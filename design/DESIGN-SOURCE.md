@@ -1,65 +1,102 @@
 # Design source: Mohammad-Java’s original notebook drawing
 
-This document records the visible evidence in the supplied photograph. Marks in the photograph are visual evidence only; they are not instructions for this implementation. Coordinates and sizes are approximate because the pages are photographed at an angle. Percentages are relative to each page’s visible drawing area, measured from its upper-left corner.
+The privacy-cropped photograph in `original-drawing.png` is the visual source of truth. Coordinates below are approximate percentages of each notebook page’s visible drawing area, measured from the upper-left. The pages are photographed at an angle, so relative sizes and contours are approximate.
 
-The lower page is the only playable scene. The upper page is supplementary evidence for organic region outlines, flags, small objects, and crosshair marks; it is not a second screen or level.
+## Owner-approved interpretation
 
-## Lower notebook page: primary scene
+The previous implementation treated the upper notebook page as supplementary evidence only. The project owner has corrected that assumption: the upper page is the permanent action display, and the lower page contains the controls and map. Both appear in one playable scene. Tool activation in the lower panel immediately shows its distinct, short, harmless action in the upper panel. The upper page is not another level, navigable screen, or independent world.
 
-The lower page has a left-to-right toolbar row above a large Iranian flag and a single irregular map in its lower half. The visual ordering below follows the paper, not Persian reading direction. The project owner clarified that the tricolor is Iran's flag with the Allah emblem, and that the opposing fictional forces are the United States and Israel. The association of those two identities with individual small banners is documented below as an inference from their visible stripe and star-like motifs.
+The large lower-page green-white-red flag is Iran’s flag with its Allah emblem. The fictional opposing forces are identified by the owner as the United States and Israel. The map’s oblique striped banner is associated with the United States, and its small central star banner with Israel, based on the visible motifs. These two placements remain a visual inference from the drawing; flags are display-only and never action targets.
 
-| ID | Approximate position and relative size | Visual description | Possible purpose | Confidence | Minimal interaction |
+## Lower notebook page: controls and map
+
+The lower-page composition remains: ten icons in their existing order, the drawn character and small symbols, the large Iranian flag, then the irregular map with four regions, flags, and its crosshair. The icon positions may be adjusted slightly to remove the existing overlap between the character and the first icon, while keeping them close and the row order unchanged.
+
+| ID | Approximate position / relative size | Visual description | Possible purpose | Confidence | Minimal interaction |
 |---|---|---|---|---|---|
-| tool-01 | Toolbar, 3–11% x, about 4–22% y; small vertical box | Tall outline with a rounded loop or oval inside | Equipment/action symbol | Shape: high; meaning: low | Selectable; shares the same reversible protection action as the other tools |
-| tool-02 | Toolbar, 11–20% x, about 4–22% y | Tall box with a plus-shaped mark | Equipment/action symbol | Shape: high; meaning: low | Selectable; no special mechanic inferred from the plus |
-| tool-03 | Toolbar, 20–27% x, about 4–22% y | Triangular or slanted form filled with crossed strokes | Equipment/action symbol | Shape: medium; meaning: low | Selectable; no attack or damage meaning assigned |
-| tool-04 | Toolbar, 27–34% x, about 4–22% y | Small slanted rectangle with a short inner shape | Equipment/action symbol | Shape: medium; meaning: low | Selectable |
-| tool-05 | Toolbar, 34–45% x, about 4–22% y | Box with a blocky object and a row of small circles along its base | Equipment/action symbol | Shape: high; meaning: low | Selectable |
-| tool-06 | Toolbar, 45–55% x, about 4–22% y | Tall box with an upright pointed form and small marks beside it | Equipment/action symbol | Shape: high; meaning: low | Selectable |
-| tool-07 | Toolbar, 55–65% x, about 4–22% y | Box with a small inner square and a dark rounded mark | Equipment/action symbol | Shape: high; meaning: low | Selectable |
-| tool-08 | Toolbar, 65–76% x, about 4–22% y | Box containing a broad arrow-like form with short strokes | Equipment/action symbol | Shape: high; meaning: low | Selectable |
-| tool-09 | Toolbar, 76–86% x, about 4–22% y | Box with overlapping crossed lines | Equipment/action symbol | Shape: high; meaning: low | Selectable; no destruction mechanic inferred |
-| tool-10 | Toolbar, 86–99% x, about 4–22% y; wider than the others | Long rectangle with a cross-like stroke and two smaller forms | Equipment/action symbol | Shape: high; meaning: low | Selectable |
-| character-lower | Left of the toolbar, about 0–16% x and 0–14% y | Rounded cartoon figure with connected circular shapes and dark dots | Character or decorative game drawing | Low | Preserve as a static drawing; do not invent a role |
-| left-figure | Far left below the row, about 1–9% x and 30–44% y | Small outlined box containing a stick-like figure | Person or marker | Low | Preserve visually; no inferred mechanic |
-| crosshatched-object | Between toolbar and map, about 34–46% x and 24–42% y | Tall rounded rectangle filled with heavy diagonal strokes | Equipment or other symbol | Low | Preserve its strokes; omit special behavior |
-| turn-mark | Between toolbar and map, about 18–27% x and 43–52% y | Open angular, chevron-like line | Direction or selection mark | Low | Static; it does not become a new control |
-| iran-flag | Above the map, about 57–89% x and 23–47% y | Large green, white, and red horizontal bands with a hand-drawn central emblem | Iranian flag with Allah emblem, clarified by project owner | High | Gentle flag movement only; no click action |
-| map-outline | Lower portion, about 2–99% x and 52–99% y | One wide, irregular, roughly rectangular boundary with a wavy lower edge | Play area containing the drawn regions | High | Fixed SVG outline; never replaced with geography |
-| territory-west-01 | Inside map, about 17–25% x and 70–79% y | Small rounded area under a dark, oblique striped mark | Territory | Medium | Selectable; can be made safe and toggled back |
-| territory-west-02 | Inside map, about 25–34% x and 74–86% y | Narrow irregular oval with two interior strokes | Territory | Medium | Selectable; can be made safe and toggled back |
-| territory-center | Inside map, about 37–56% x and 58–77% y | Largest organic region with several vertical interior strokes and a small flag above | Territory | High | Selectable; can be made safe and toggled back |
-| territory-east | Inside map, about 64–78% x and 61–76% y | Smaller organic oval with interior strokes and a wavy flag above | Territory | High | Selectable; can be made safe and toggled back |
-| flag-west-small | Inside map, left of territory-west-01, about 17–20% x and 66–73% y | Tiny dark rectangular mark on a short stem | Flag or small object | Low | Preserve neutrally; no identity or mechanic assigned |
-| flag-west-oblique | Above territory-west-01, about 20–30% x and 59–71% y | Larger slanted, dark striped banner-like form with a star-like mark | United States flag in the fictional scenario; matching this banner to the owner's stated identity is an inference from its stripes and mark | Medium for the visual match; owner supplied the identity | Static visual marker; no flag-specific action |
-| flag-center | Above territory-center, about 37–46% x and 56–66% y | Small striped rectangle with a central star-like mark | Israel flag in the fictional scenario; matching this banner to the owner's stated identity is an inference from its stripes and mark | Medium for the visual match; owner supplied the identity | Static visual marker; no flag-specific action |
-| flag-east | Above territory-east, about 63–72% x and 60–70% y | Wavy banner on a short stem, without a clear emblem | Flag or marker | Medium for “banner”; identity unknown | Static visual marker; no identity assigned |
-| map-left-stack | Along the map’s left interior edge, about 1–7% x and 55–78% y | Three small irregular marks arranged vertically | Objects or symbols | Low | Preserve as small static marks |
-| map-west-dots | West of the first territory, about 11–16% x and 67–78% y | Two small dark marks | Objects or symbols | Low | Preserve as static marks |
-| crosshair | Near the lower-middle of the map, about 41–48% x and 72–81% y | Hand-drawn circle crossed by horizontal and vertical strokes | Selection marker | High | Reuse as the selection marker and move it to the selected region |
-| right-pencil-strokes | Between flag and map at far right, about 90–99% x and 48–64% y | Several faint diagonal graphite strokes | Unclear; possibly incidental marks | Very low | Exclude from the playable scene unless later evidence identifies them |
+| `tool-01` | Toolbar, x 3–11%, y 4–22%; narrow upright box | Tall box with a rounded loop/oval | Equipment/action symbol | Shape high; identity low | One immediate, repeatable halo action |
+| `tool-02` | Toolbar, x 11–20%, y 4–22% | Tall box with a plus mark | Equipment/action symbol | Shape high; identity low | One immediate, repeatable converging-line action |
+| `tool-03` | Toolbar, x 20–27%, y 4–22% | Slanted triangle with crossing strokes | Equipment/action symbol | Shape medium; identity low | One immediate, repeatable crossed-line action |
+| `tool-04` | Toolbar, x 27–34%, y 4–22% | Slanted small rectangle with an inner shape | Equipment/action symbol | Shape medium; identity low | One immediate, repeatable rotating tile action |
+| `tool-05` | Toolbar, x 34–45%, y 4–22% | Blocky body over a row of circles | Tracked cartoon vehicle-like object | Shape high; identity medium | One immediate, gentle rolling action |
+| `tool-06` | Toolbar, x 45–55%, y 4–22% | Upright pointed form with small marks beside it | Rocket-like cartoon object | Shape high; identity medium | One immediate, upward-glide action |
+| `tool-07` | Toolbar, x 55–65%, y 4–22% | Small square with a dark rounded mark | Equipment/action symbol | Shape high; identity low | One immediate, repeatable ripple action |
+| `tool-08` | Toolbar, x 65–76%, y 4–22% | Broad arrow/aircraft-like silhouette with short strokes | Flying cartoon object is plausible | Shape high; identity medium-low | One immediate, gentle glide action |
+| `tool-09` | Toolbar, x 76–86%, y 4–22% | Overlapping crossed lines | Equipment/action symbol | Shape high; identity low | One immediate, inward-folding lines action |
+| `tool-10` | Toolbar, x 86–99%, y 4–22%; wider box | Long frame with a cross-like stroke and two small forms | Equipment/action symbol | Shape high; identity low | One immediate, repeatable light-sweep action |
+| `character-lower` | Upper-left, x 0–16%, y 0–14% | Rounded figure with connected circles and dark dots | Character/doodle | Identity low | Preserve as a friendly static drawing; keep clear of `tool-01` |
+| `left-figure` | Far left, x 1–9%, y 30–44% | Small box with a stick-like figure | Person or marker | Low | Preserve visually; no role inferred |
+| `crosshatched-object` | Between toolbar and map, x 34–46%, y 24–42% | Tall rounded rectangle filled with diagonal strokes | Unclear object | Low | Preserve neutrally; no special action |
+| `turn-mark` | Between toolbar and map, x 18–27%, y 43–52% | Open angular/chevron line | Direction mark or doodle | Low | Preserve as a drawing; not a control |
+| `iran-flag` | Above map, x 57–89%, y 23–47% | Large green, white, and red horizontal bands with central mark | Iran’s flag, clarified by owner | High | Display only; gentle motion |
+| `map-outline` | Lower half, x 2–99%, y 52–99% | Wide, irregular boundary with wavy lower edge | Map/play area | High | Fixed; never replaced by real geography |
+| `territory-west-01` | Inside map, x 17–25%, y 70–79% | Small rounded region under a dark oblique mark | Territory | Medium | Selectable; selection alone does not act |
+| `territory-west-02` | Inside map, x 25–34%, y 74–86% | Narrow irregular oval with interior lines | Territory | Medium | Selectable; selection alone does not act |
+| `territory-center` | Inside map, x 37–56%, y 58–77% | Large organic region with several interior strokes and a small banner | Territory | High | Selectable; selection alone does not act |
+| `territory-east` | Inside map, x 64–78%, y 61–76% | Smaller organic oval with interior strokes and a wavy banner | Territory | High | Selectable; selection alone does not act |
+| `flag-west-small` | Map, x 17–20%, y 66–73% | Tiny dark flag-like rectangle on a short stem | Unidentified flag/object | Low | Preserve with neutral appearance; display only |
+| `flag-west-oblique` | Above west-01, x 20–30%, y 59–71% | Slanted striped banner with a star-like mark | U.S. flag is the best visual match to owner’s clarification | Medium | Accurate local flag; display only |
+| `flag-center` | Above center, x 37–46%, y 56–66% | Small striped banner with central star-like mark | Israel flag is the best visual match to owner’s clarification | Medium | Accurate local flag; display only |
+| `flag-east` | Above east, x 63–72%, y 60–70% | Wavy, unmarked banner on a short stem | Unidentified flag/marker | Medium for banner; identity unknown | Keep neutral; display only |
+| `map-left-stack` | Map left edge, x 1–7%, y 55–78% | Three small irregular outlined marks | Symbols or objects | Low | Preserve as neutral static marks |
+| `map-west-dots` | West side, x 11–16%, y 67–78% | Two small marks | Symbols or objects | Low | Preserve as neutral static marks |
+| `crosshair` | Lower-middle, x 41–48%, y 72–81% | Circle crossed by horizontal and vertical strokes | Selection marker | High | Move with the selected lower territory |
+| `right-pencil-strokes` | Far right, x 90–99%, y 48–64% | Faint diagonal pencil marks | Possibly incidental | Very low | Exclude from the game |
 
-**Observed counts used for reconstruction:** 10 toolbar icons and 4 outlined territories. The western pair are less clear than the two larger regions, so the territory count remains a documented interpretation rather than a claim about the child’s intended rules.
+### Equipment interpretation registry
 
-## Upper notebook page: supplementary evidence
+All identities below are provisional interpretations of drawn shapes, not claims about real equipment. Each stays generic, colorful, symbolic, non-graphic, repeatable, and reversible at the state level. All ten tools share the same abstract result: the chosen game region becomes safe and remains safe. A new action never damages or targets a flag.
 
-| ID | Approximate position and relative size | Visual description | Possible purpose | Confidence | Minimal interaction |
+| ID | Preserved source shape | Corrected illustration | Persian accessible name | Confidence | Animation ID | Abstract result |
+|---|---|---|---|---|---|---|
+| `tool-01` | Upright box with oval | Rounded lens/ring device | `ابزار حلقه‌ای` | Low | `halo` | A soft ring surrounds the selected upper region |
+| `tool-02` | Upright box with plus | Rounded cross-shaped marker | `ابزار نشانه‌گذار` | Low | `converge` | Four colored bars meet gently at the region |
+| `tool-03` | Slanted shape with crossing strokes | Crossed ribbon/line symbol | `ابزار خط‌های متقاطع` | Low | `weave` | Two harmless diagonal lines weave across the region |
+| `tool-04` | Slanted block with inner form | Rounded tilted tile | `ابزار قطعهٔ چرخان` | Low | `tile-roll` | One small tile turns and settles beside the region |
+| `tool-05` | Block above round marks | Friendly generic tracked cartoon | `خودروی کارتونی` | Medium | `tracked-roll` | The existing-shape-inspired cartoon rolls past; a soft glow follows |
+| `tool-06` | Upright pointed object | Rounded rocket-like cartoon, no model detail | `موشک کارتونی` | Medium | `rocket-rise` | A small shape glides upward with a colored trail, then fades |
+| `tool-07` | Square with dark round mark | Square beacon with a round center | `نشانهٔ روشن` | Low | `dot-pulse` | A colored dot sends out gentle ripples |
+| `tool-08` | Broad arrow/aircraft-like silhouette | Friendly generic glider silhouette | `هواپیمای کارتونی` | Medium-low | `glide` | A small glider crosses the region and exits |
+| `tool-09` | Multiple crossing lines | Three crossed rounded strokes | `ابزار خط‌های پیوندی` | Low | `fold-in` | The existing abstract strokes move inward and fade |
+| `tool-10` | Long frame and cross-like mark | Rounded frame with a moving light band | `ابزار نورانی` | Low | `light-sweep` | A narrow colored light passes over the region |
+
+These interpretations may be corrected by the owner or original designer. Keep the drawn silhouette recognizable and the effect reversible if the identity changes.
+
+## Upper notebook page: permanent action scene
+
+The upper page is always visible above the lower panel. It supplies two game targets; it is neither a second level nor another map. Region and marker contours stay organic and hand-drawn. The small objects remain abstract and flags are never targets.
+
+| ID | Approximate position / relative size | Visual description | Possible purpose | Confidence | Minimal interaction |
 |---|---|---|---|---|---|
-| upper-large-outline | Center-left, about 18–69% x and 24–70% y | Large organic outline containing two or three separated vertical strokes | A close example of an irregular territory | High for shape; low for meaning | Use only as reference for hand-drawn region contours |
-| upper-flag | Above and left of the outline, about 27–43% x and 8–25% y; a thin line descends toward the outline | Small three-band flag with a dark central mark | Flag or marker | Medium for “flag”; identity unknown | Use only as reference; do not add a second screen |
-| upper-right-oval | Upper-right, about 68–96% x and 11–37% y | Oval outline with internal crosshair-like strokes | Territory or selected object | Low | Use only as evidence for small-region and marker shapes |
-| upper-angled-object | Above the upper-right oval, about 62–76% x and 7–20% y | Short pointed or angled form connected to the oval by a line | Small object or marker | Low | No separate control or mechanic inferred |
-| upper-crosshair | Lower-middle, about 43–53% x and 81–93% y | Standalone crosshair-like mark | Selection marker | High | Supports reuse of the lower-page crosshair |
-| upper-character | Lower-left edge, about 0–15% x and 72–100% y | Another rounded cartoon figure similar to the lower-page drawing | Character or doodle | Low | Supplementary evidence only; it does not add another screen or character instance |
-| upper-edge-marks | Along the far left margin | Several partial marks that cross the page edge and are mixed with the notebook border | Unclear marginal drawing | Very low | Do not reconstruct as game controls or objects |
+| `upper-large-outline` | Center-left, x 18–69%, y 24–70% | Large organic boundary with separated interior strokes | Main action region | High for shape; identity unknown | Display target; accepts abstract effects and can become safe |
+| `upper-flag` | Upper-left, x 27–43%, y 8–25%; thin line drops toward outline | Small three-band banner with a central dark mark | Unidentified flag/marker | Medium for “flag”; identity unknown | Preserve neutral colors and mark; gentle motion only |
+| `upper-right-oval` | Upper-right, x 68–96%, y 11–37% | Oval with crosshair-like interior strokes | Smaller action region/object | Medium for shape; identity unknown | Display target; accepts abstract effects and can become safe |
+| `upper-angled-object` | Above/right of oval, x 62–76%, y 7–20% | Short pointed/angled object linked to the oval | Unclear object or marker | Low | Preserve shape; no independent control or weapon meaning |
+| `upper-crosshair` | Lower-middle, x 43–53%, y 81–93% | Standalone circle with crossed strokes | Selection/action marker | High | May move temporarily to a region during an action, then return |
+| `upper-character` | Lower-left edge, x 0–15%, y 72–100% | Rounded character/doodle similar to lower-page drawing | Character or doodle | Low | Preserve as a friendly visual drawing; no role inferred |
+| `upper-edge-marks` | Far-right margin | Partial small marks across the page edge | Unclear marginal doodle | Very low | Do not reconstruct as game controls or objects |
 
-## Implementation assumptions
+## Action and state assumptions
 
-1. The lower page becomes one playable scene. The upper page informs region, flag, and crosshair shapes only; it does not become a second map or level.
-2. All ten toolbar icons are selectable, but their individual meanings are not clear enough to justify separate mechanics. Any selected icon therefore applies the same gentle protection interaction to an existing territory.
-3. The four outlined lower-map regions are the only selectable territories. Their safe state can be turned on and off by repeating the interaction.
-4. The crosshair already drawn inside the map is reused as the selection marker.
-5. The project owner identifies the large tricolor as Iran's flag with the Allah emblem and identifies the fictional opposing forces as the United States and Israel. The implementation matches the striped oblique banner to the United States and the star-marked center banner to Israel based on their visible motifs. This mapping between the two identities and the two individual banners is an implementation inference. The small dark flag and east banner remain neutral.
-6. The flags receive no country-specific game action. Interactions remain limited to selecting drawn tools and making existing territories safe.
-7. The character drawing and all uncertain small marks remain visual only. No character role, equipment specification, or combat mechanic is inferred.
-8. The approved image is a crop of the supplied photo made from its original pixel data. The room, feet, floor, binding, and visible cover strips are omitted where the drawing boundary allows it. The remaining notebook page edges are kept only where tightening the crop would cut adjacent pencil marks. The stored PNG has no photographic metadata. The uncropped HEIC is not part of the repository or website.
+1. Selecting a lower-map territory only moves the existing lower crosshair and records the choice. It does not activate a tool or change the region state.
+2. Clicking, tapping, or keyboard-activating any one of the ten lower icons starts its unique short action immediately. There is no second click or confirmation control.
+3. Selected west/center territories use `upper-large-outline`; the east territory uses `upper-right-oval`. With no selected territory, `territory-east` and `upper-right-oval` are the deterministic default target.
+4. All tools share the child-safe result of making the mapped territory and upper region safe. Repeating a tool reruns its distinct effect and leaves the safe state intact; territory clicks never toggle it back.
+5. At most one action may run at a time. Presses while it is active are ignored; no queue or persistent effect object is created.
+6. Temporary animations and Persian status messages disappear automatically. Reduced-motion mode keeps the feedback and state update while shortening/disabling motion.
+7. The lower character is moved a small amount to clear the first icon. The upper doodle remains in the upper panel because it is independently visible in that page’s drawing.
+8. The upper flag is deliberately neutral. The child and owner have identified the lower tricolor as Iran but have not identified the upper banner.
+
+## Flag geometry sources and asset status
+
+All game flags are locally bundled in `public/assets/flags/`; runtime requests never leave the site. The flag drawings are constructed for this project from the following references; no runtime flag service or stock asset is used.
+
+- Iran: [Iranian National Standard ISIRI 1, 2nd revision (2016), clauses 4-1 and 4-7](https://persian-computing.org/references/ISIRI/ISIRI-1.pdf) specifies the tricolor, red emblem, and 22 white Kufic inscriptions (11 on each inner border), along with the emblem construction. The locally included emblem geometry is adapted from [Emblem of Iran.svg on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Emblem_of_Iran.svg), which identifies its drawing as following ISIRI geometry and asserts public-domain status in Iran. No copy of the full Commons flag SVG is used. The emblem source also notes that restrictions on official insignia can exist independently of copyright; this project uses it only as the flag element requested by the owner.
+- United States: [4 U.S.C. § 1](https://uscode.house.gov/uscode/title4/subtitleI/chapter1/section1) establishes thirteen alternating stripes. [Executive Order 10834, National Archives](https://www.archives.gov/federal-register/codification/executive-order/10834.html) specifies the star positions and flag proportions; its star layout is the 50-star design adopted in 1960.
+- Israel: [The Flag and the Emblem, Israel Ministry of Foreign Affairs](https://www.gov.il/en/pages/the-flag-and-the-emblem) describes the 220-by-160 proportions, two blue stripes, and a six-pointed Star of David. The asset uses those proportions and the simple geometry shown there.
+
+Flag assets are authored or assembled locally from public flag geometry, not reused stock illustrations. The game’s hand-drawn characters, territories, equipment shapes, and composition remain derived from the owner-supplied drawing. No additional flag identity is assigned to the upper, east, or small western banner.
+
+## Evidence versus implementation assumptions
+
+The outline, relative placements, four lower regions, ten ordered icons, flags, and marks are visual evidence. The two-panel presentation and immediate per-tool actions are owner-approved clarifications. The region-to-upper-target mapping, default east target, safe-state outcome, and tool animation meanings are implementation assumptions chosen to keep the game playable without adding buttons or new permanent objects. Low-confidence identities remain neutral and reversible.
