@@ -50,14 +50,18 @@ const server = createServer(async (request, response) => {
   }
 
   const relativePath = pathname.slice(basePath.length).replace(/^\/+/, '');
-  const filePath = resolve(publicRoot, relativePath || 'index.html');
+  let filePath = resolve(publicRoot, relativePath || 'index.html');
   if (filePath !== publicRoot && !filePath.startsWith(publicRoot + sep)) {
     response.writeHead(404).end();
     return;
   }
 
   try {
-    const fileInfo = await stat(filePath);
+    let fileInfo = await stat(filePath);
+    if (fileInfo.isDirectory()) {
+      filePath = resolve(filePath, 'index.html');
+      fileInfo = await stat(filePath);
+    }
     if (!fileInfo.isFile()) {
       response.writeHead(404).end();
       return;

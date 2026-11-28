@@ -10,13 +10,17 @@
 
 > **[بازی سرزمین محمد در GitHub Pages](https://hmmftg.github.io/mohammad-java-land/)**
 >
-> آخرین اجرای گردش‌کار روی `main` (نسخهٔ `540bc9a`) اعتبارسنجی و انتشار Pages را با موفقیت تمام کرد ([گزارش اجرا](https://github.com/hmmftg/mohammad-java-land/actions/runs/46139775538)). شاخهٔ Phase 2 هنوز ادغام نشده و این نسخه در نشانی بالا منتشر نشده است. درخواست مرورگر و HTTP از محیط توسعه به میزبان GitHub Pages مهلت گرفت؛ بنابراین نمایش عمومی صفحه از این محیط مستقلاً بررسی نشد.
+> پس از انتشار این شاخه، نسخهٔ تازه بر اساس نقاشی دوم محمد در [نقاشی جدید](https://hmmftg.github.io/mohammad-java-land/new-version/) در دسترس خواهد بود. پیوند داخل بازی هم بین دو نسخه جابه‌جا می‌شود.
+>
+> آخرین اجرای مشاهده‌شدهٔ انتشار روی `main` موفق بود ([گزارش اجرا](https://github.com/hmmftg/mohammad-java-land/actions/runs/46139775538)).
 
 ### تصویر واقعی بازی
 
 ![نمای واقعی بازی در اندازهٔ دسکتاپ؛ هر دو صفحهٔ نقاشی در یک صحنه دیده می‌شوند](docs/screenshots/phase-2/desktop-idle.png)
 
 نماهای دیگر: [کنش ابزار در دسکتاپ](docs/screenshots/phase-2/desktop-action.png) · [موبایل عمودی](docs/screenshots/phase-2/mobile-portrait-idle.png) · [کنش در موبایل عمودی](docs/screenshots/phase-2/mobile-portrait-action.png) · [موبایل افقی](docs/screenshots/phase-2/mobile-landscape.png) · [نمای ابزارها](docs/screenshots/phase-2/equipment-overview.png) · [نمای پرچم‌ها](docs/screenshots/phase-2/flags-detail.png)
+
+تصویر نسخهٔ نقاشی دوم: [نمای رایانه](docs/screenshots/new-version/desktop-idle.png) · [نمای موبایل](docs/screenshots/new-version/mobile-portrait-idle.png) · [کنش ویژه](docs/screenshots/new-version/desktop-action.png)
 
 ## داستان پروژه
 
@@ -79,6 +83,8 @@ Mohammad-Java’s Land is a small, static Persian browser game made from Mohamma
 
 The owner identified the large tricolor as Iran’s flag and the fictional opposing banners as the United States and Israel. The upper-page flag remains neutral because its identity is unclear. No flag is an action target. The project is fictional and child-friendly, with no realistic military simulation, backend, runtime dependency, external service, analytics, or player-data collection.
 
-**[Open the GitHub Pages destination](https://hmmftg.github.io/mohammad-java-land/)** — the latest observed `main` workflow completed validation and deployment successfully ([run](https://github.com/hmmftg/mohammad-java-land/actions/runs/46139775538)). This Phase 2 branch is not merged, so it is not part of that deployment. Browser and direct HTTP requests to the Pages host timed out from the development environment, so the rendered public page could not be independently checked here.
+**[Open the GitHub Pages destination](https://hmmftg.github.io/mohammad-java-land/)** — the latest independently checked Pages run was for `540bc9a` ([run](https://github.com/hmmftg/mohammad-java-land/actions/runs/46139775538)). Phase 2 has since merged. Browser and HTTP requests to the Pages host timed out during development, so the current public page has not been independently checked.
+
+After this branch is published, the second drawing will be available at [the new drawing version](https://hmmftg.github.io/mohammad-java-land/new-version/). The existing game remains the default page, with links between the two static versions.
 
 Run locally with Node.js 22+: `npm ci`, then `npm run dev`. Use `npm test` for behavior checks, `npm run test:ui` for Playwright’s interactive runner, `npm run test:screenshots` to capture the actual desktop and mobile views, or `npm run verify` for full validation. The workflow deploys only `public/` after successful validation on `main`.

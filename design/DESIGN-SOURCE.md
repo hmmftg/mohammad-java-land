@@ -100,3 +100,22 @@ Flag assets are authored or assembled locally from public flag geometry, not reu
 ## Evidence versus implementation assumptions
 
 The outline, relative placements, four lower regions, ten ordered icons, flags, and marks are visual evidence. The two-panel presentation and immediate per-tool actions are owner-approved clarifications. The region-to-upper-target mapping, default east target, safe-state outcome, and tool animation meanings are implementation assumptions chosen to keep the game playable without adding buttons or new permanent objects. Low-confidence identities remain neutral and reversible.
+
+## New drawing version
+
+The owner supplied a second notebook photograph for a separate version of the game. The photograph also shows room surroundings and personal objects. It is not copied into the production site or repository. The drawing evidence is recorded here from visual inspection.
+
+| ID | Page | Position / shape in drawing | Interpretation | Interaction |
+|---|---|---|---|---|
+| `new-water` | Upper | Cup or glass at left | Karbala soil water, clarified by owner | Select as special item; temporary «الله‌اکبر» bubble and all-gun sequence |
+| `new-soil` | Upper | Small dish-like form near center | Karbala soil/dust, clarified by owner | Select as special item; temporary «یا علی» bubble and all-gun sequence |
+| `new-shrine-box` | Upper | Box with shrine image at right | Holy box with Imam Hussein shrine picture, clarified by owner | Select as special item; temporary «یا حسین» bubble and all-gun sequence |
+| `new-ship` | Lower | Large ship occupying upper portion | Main ship, clarified by owner | Remains in place and gives a brief animation when a gun fires |
+| `new-gun-1..3` | Lower-left beside the ship | Three selectable gun controls, clarified by owner | Gun controls | Each animates the ship and starts a harmless, symbolic effect from its paired Iranian origin |
+| `new-aircraft` | Lower | Three small drawn equipment silhouettes | Quadcopter, Shahed-style drone, hypersonic missile, clarified by owner | Abstract, non-graphic motifs in corresponding gun animations |
+| `new-family-row` | Lower | Line of eight stick figures inside a long outlined street | People helping Iran with their families, clarified by owner | Walk together during use of any special item |
+| `new-locations` | Lower | Seven irregular map areas with banners | Left to right: U.S., U.S., Israel, Israel, Iran, Iran, Iran, clarified by owner | Four opposing locations selectable up to a limit of three; Iranian locations are gun origins |
+
+The four opposing marker shapes are selected independently of their flags. Selecting a fourth keeps the current three and gives temporary Persian feedback. The three Iranian locations are not selectable. Gun buttons pair top-to-bottom with the three Iranian origins from left to right. A normal gun animation starts at its paired origin and briefly lights each selected marker. Special items make the family walk, show the assigned Persian phrase, and animate all guns together. With no selected locations, ship and family effects still play while map markers remain unchanged. These effects are symbolic and do not show damage or casualties.
+
+The second drawing is a new version opened from a Persian link on the existing game and has a return link to that game. The starting view remains the existing Phase 2 game. The page architecture is an implementation choice; both versions are separate static pages under the same GitHub Pages prefix. Illustrated shrine details are a simple local cartoon interpretation, not a copy of an external image.

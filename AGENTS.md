@@ -27,3 +27,13 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 - Preserve the upper panel’s drawing-derived elements and keep its unidentified flag neutral. Do not infer a national identity for any ambiguous flag.
 - Use local, accurately proportioned SVG flag assets. Cite their geometry sources and asset licensing status in the design document; keep all assets local at runtime.
 - Render temporary effects inside the correct panel coordinate space, clip them to that panel, and remove them when the action ends.
+
+## Second drawing version
+
+- Keep the Phase 2 game as the default entry. Its Persian «نقاشی جدید» link opens `public/new-version/`; the new page has a Persian link back to `../`.
+- Treat `design/DESIGN-SOURCE.md` as the interpretation record for both drawings. The second drawing has its own SVG scene and interactions, while sharing the existing local flag assets.
+- Preserve the new drawing's three upper special items, lower ship and three gun controls, family row, and seven map locations in the owner's left-to-right order: U.S., U.S., Israel, Israel, Iran, Iran, Iran.
+- Let players select or deselect at most three opposing markers. The three Iranian locations stay as fixed origins paired left-to-right with the ship's guns top-to-bottom.
+- Each gun animates from its paired origin and produces temporary, non-graphic marker glows. Each special item shows its assigned Persian phrase, moves the family row, and animates all three guns. Preserve selected markers during actions.
+- Keep the aircraft and missile motifs symbolic and child-friendly. Do not depict injuries, casualties, realistic impacts, or damage.
+- Keep both static pages compatible with the repository URL prefix, and test direct loading and links in both directions.
