@@ -51,3 +51,30 @@ test('captures approved Phase 2 idle, action, equipment, and flag views @screens
   await capture('equipment-overview', { width: 1280, height: 800, isMobile: false }, { panelOnly: 'lower' });
   await capture('flags-detail', { width: 1280, height: 800, isMobile: false }, { panelOnly: 'lower', enlargedPanel: true });
 });
+
+test('captures the new drawing version at desktop and mobile sizes @screenshots', async ({ browser }) => {
+  const directory = resolve(process.cwd(), 'docs', 'screenshots', 'new-version');
+  await mkdir(directory, { recursive: true });
+
+  for (const viewport of [
+    { name: 'desktop', width: 1280, height: 800, isMobile: false },
+    { name: 'mobile-portrait', width: 390, height: 844, isMobile: true }
+  ]) {
+    const context = await browser.newContext({
+      baseURL: test.info().project.use.baseURL,
+      viewport: { width: viewport.width, height: viewport.height },
+      isMobile: viewport.isMobile,
+      hasTouch: viewport.isMobile
+    });
+    const page = await context.newPage();
+    await page.goto('./new-version/');
+    await page.screenshot({ path: resolve(directory, `${viewport.name}-idle.png`), fullPage: true, animations: 'disabled' });
+    await page.locator('[data-location="usa-1"]').click();
+    await page.locator('[data-special="shrine"]').click();
+    await expect(page.locator('[data-phrase]')).toHaveText('یا حسین');
+    await expect(page.locator('[data-effect]')).toHaveCount(3);
+    await page.waitForTimeout(180);
+    await page.screenshot({ path: resolve(directory, `${viewport.name}-action.png`), fullPage: true });
+    await context.close();
+  }
+});

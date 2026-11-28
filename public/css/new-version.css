@@ -1,0 +1,64 @@
+:root { color-scheme: light; font-family: Tahoma, "Noto Sans Arabic", Arial, sans-serif; color: #514b40; background: #f4efde; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-width: 320px; min-height: 100%; }
+body { min-height: 100svh; overflow-x: hidden; background: #f4efde; }
+.new-game { min-height: 100svh; padding: 58px 12px 18px; display: grid; justify-items: center; align-content: center; position: relative; }
+.pages { width: min(96vw, 1050px); display: grid; gap: 10px; }
+.page { display: block; width: 100%; height: auto; overflow: hidden; touch-action: manipulation; }
+.paper { fill: #fffdf5; stroke: #e1dac7; stroke-width: 2; filter: drop-shadow(0 5px 10px rgb(72 65 49 / 13%)); }
+.back-link { position: absolute; inset-block-start: 12px; inset-inline-start: 12px; z-index: 2; padding: 9px 14px; color: #514b40; background: #fffdf5; border: 2px solid #756e60; border-radius: 14px; text-decoration: none; font: inherit; }
+.back-link:focus-visible, [role=button]:focus-visible { outline: 3px solid #df9d59; outline-offset: 3px; }
+.special-item, .gun, .selectable { cursor: pointer; outline: none; }
+.hit { fill: transparent; pointer-events: all; }
+.special-item text { text-anchor: middle; font: 700 21px Tahoma, sans-serif; fill: #625b4e; }
+.glass { fill: #e7f3ed; stroke: #726b5d; stroke-width: 7; stroke-linejoin: round; }
+.water-line { fill: #88c8d2; stroke: #56949e; stroke-width: 4; }
+.glass-shine { stroke: #fff; stroke-width: 8; stroke-linecap: round; opacity: .8; }
+.dish { fill: #e8d2a7; stroke: #776b58; stroke-width: 7; }
+.soil { fill: #a96d4c; stroke: #79533e; stroke-width: 4; }
+.soil-dot { fill: #e3bd81; }
+.box { fill: #d9bf83; stroke: #77694e; stroke-width: 7; stroke-linejoin: round; }
+.box-edge { fill: none; stroke: #8e7950; stroke-width: 5; }
+.shrine-dome { fill: #d9a94b; stroke: #806c48; stroke-width: 5; }
+.shrine-minaret { fill: #e0c57e; stroke: #806c48; stroke-width: 4; }
+.shrine-spire, .shrine-door { fill: #756d5f; }
+.ship-hull { fill: #8da5a0; stroke: #566a68; stroke-width: 8; stroke-linejoin: round; }
+.ship-deck, .ship-window { fill: #e5d4a8; stroke: #706756; stroke-width: 6; }
+.ship-mark { stroke: #847354; stroke-width: 5; }
+.gun-control-card { fill: #fffaf0; stroke: #756e60; stroke-width: 5; }
+.gun-base { fill: #d9bf83; stroke: #706756; stroke-width: 5; }
+.gun-barrel { fill: none; stroke: #647d7b; stroke-width: 12; stroke-linecap: round; }
+.gun.is-active .gun-control-card { fill: #f6e3b3; stroke: #d7954e; }
+.gun.is-active .gun-barrel { stroke: #df9d59; animation: recoil .42s ease-in-out 2; }
+[data-ship].is-active .ship-hull { animation: vessel .42s ease-in-out 2; }
+.family-row { fill: #e7bf91; stroke: #736552; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.family-row g:nth-child(even) { fill: #b8d0c1; }
+.family-row.is-walking { animation: walk .5s ease-in-out 5 alternate; }
+.street { stroke: #d4cbb6; stroke-width: 5; stroke-dasharray: 15 13; }
+.map-outline { fill: #faf4df; stroke: #756e60; stroke-width: 8; }
+.map-fill { fill: #faf4df; }
+.map-place ellipse { fill: #f3e8c8; stroke: #8a806e; stroke-width: 5; }
+.map-place[aria-pressed=true] ellipse { fill: #c8e6cb; stroke: #50885c; stroke-width: 9; }
+.iran-origin path { fill: #afc7ab; stroke: #60795f; stroke-width: 5; stroke-linejoin: round; }
+.iran-origin circle { fill: #f4dfa6; stroke: #60795f; stroke-width: 4; }
+.iran-origin.is-firing path { fill: #efbd65; stroke: #c88743; }
+.place-mark { fill: none; stroke: #857a68; stroke-width: 5; stroke-linecap: round; }
+.iran-place ellipse { fill: #dbe9d3; }
+.map-place image { pointer-events: none; }
+[data-action-effects] { pointer-events: none; }
+.shot-line { fill: none; stroke: #e4a44a; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 18 13; animation: travel .65s ease-out forwards; }
+.impact { fill: #f7d878; stroke: #dc9554; stroke-width: 6; animation: impact .7s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+.drone { fill: #9eb7a6; stroke: #526c63; stroke-width: 5; animation: travel .8s ease-out forwards; }
+.missile { fill: #e18a66; stroke: #835d4a; stroke-width: 5; animation: travel .75s ease-out forwards; }
+[data-speech-bubble] rect { fill: #fffdf5; stroke: #776c59; stroke-width: 4; }
+[data-speech-bubble] path { fill: #fffdf5; stroke: #776c59; stroke-width: 3; }
+[data-speech-bubble] text { text-anchor: middle; font: 700 26px Tahoma, sans-serif; fill: #5f5648; }
+.feedback { position: fixed; inset-inline: 50%; inset-block-end: 16px; transform: translateX(50%); padding: 10px 18px; background: #fffdf5; border: 2px solid #d9ceb5; border-radius: 20px; font-weight: 700; box-shadow: 0 3px 10px #776c5930; z-index: 4; }
+.feedback[hidden], [data-speech-bubble][hidden] { display: none; }
+@keyframes travel { from { opacity: .25; stroke-dashoffset: 90; } to { opacity: 1; stroke-dashoffset: 0; } }
+@keyframes impact { from { opacity: .9; scale: .25; } to { opacity: 0; scale: 1.8; } }
+@keyframes recoil { 50% { transform: translateY(5px); } }
+@keyframes vessel { 50% { transform: translateY(3px); } }
+@keyframes walk { to { transform: translateX(12px); } }
+@media (max-width: 600px) { .new-game { padding: 54px 6px 12px; align-content: start; } .pages { width: min(98vw, 1050px); gap: 6px; } .special-item text { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }

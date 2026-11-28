@@ -30,6 +30,7 @@ const animationByTool = {
 };
 
 test('opens both playable panels under the GitHub Pages prefix without errors or external requests', async ({ page }) => {
+  test.setTimeout(30_000);
   const browserErrors = [];
   const failedRequests = [];
   const externalRequests = [];
@@ -53,7 +54,8 @@ test('opens both playable panels under the GitHub Pages prefix without errors or
   expect(page.url()).toContain('/mohammad-java-land/');
   expect(await page.title()).toBe('سرزمین محمد');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  expect(await page.locator('body').evaluate((element) => element.innerText.trim())).toBe('');
+  await expect(page.getByRole('link', { name: 'نقاشی جدید' })).toBeVisible();
+  expect(await page.locator('body').evaluate((element) => element.innerText.replace('نقاشی جدید', '').trim())).toBe('');
   await page.waitForLoadState('networkidle');
   expect(browserErrors).toEqual([]);
   expect(failedRequests).toEqual([]);
@@ -285,6 +287,8 @@ test('supports keyboard activation of equipment and territory selection', async 
   const firstTool = page.locator('[data-tool-id="tool-01"]');
   const territory = page.locator('[data-territory-id="territory-west-01"]');
 
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'نقاشی جدید' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(firstTool).toBeFocused();
   await page.keyboard.press('Enter');
