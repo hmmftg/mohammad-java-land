@@ -2,34 +2,52 @@ const { test, expect } = require('@playwright/test');
 const { mkdir } = require('node:fs/promises');
 const { resolve } = require('node:path');
 
-test('captures @screenshots desktop and mobile game views', async ({ browser }) => {
-  const screenshotDirectory = resolve(process.cwd(), 'docs', 'screenshots');
+test('captures approved Phase 2 idle, action, equipment, and flag views @screenshots', async ({ browser }) => {
+  test.setTimeout(60_000);
+  const screenshotDirectory = resolve(process.cwd(), 'docs', 'screenshots', 'phase-2');
   await mkdir(screenshotDirectory, { recursive: true });
 
-  const views = [
-    { name: 'desktop-1280x800', width: 1280, height: 800, isMobile: false },
-    { name: 'mobile-landscape-844x390', width: 844, height: 390, isMobile: true },
-    { name: 'mobile-portrait-390x844', width: 390, height: 844, isMobile: true }
-  ];
-
-  for (const view of views) {
+  async function capture(name, viewport, { actionTool, panelOnly, enlargedPanel } = {}) {
     const context = await browser.newContext({
       baseURL: test.info().project.use.baseURL,
-      viewport: { width: view.width, height: view.height },
-      isMobile: view.isMobile,
-      hasTouch: view.isMobile
+      viewport: { width: viewport.width, height: viewport.height },
+      isMobile: viewport.isMobile,
+      hasTouch: viewport.isMobile
     });
     const page = await context.newPage();
     const response = await page.goto('./');
 
     expect(response && response.status()).toBe(200);
-    await expect(page.locator('[data-source-id="map-outline"]')).toBeVisible();
-    await page.screenshot({
-      path: resolve(screenshotDirectory, view.name + '.png'),
-      fullPage: true,
-      animations: 'disabled'
-    });
+    await expect(page.locator('[data-panel="upper"]')).toBeVisible();
+    await expect(page.locator('[data-panel="lower"]')).toBeVisible();
 
+    if (actionTool) {
+      await page.locator(`[data-tool-id="${actionTool}"]`).click();
+      await expect(page.locator('[data-game-scene]')).toHaveAttribute('data-action-state', 'active');
+      await page.waitForTimeout(180);
+      await expect(page.locator('[data-panel="upper"] [data-action-effect]')).toBeVisible();
+    }
+
+    if (enlargedPanel) {
+      await page.addStyleTag({ content: '.game-stack { width: 92vw !important; max-width: none !important; }' });
+    }
+
+    const screenshotTarget = panelOnly
+      ? page.locator(`[data-panel="${panelOnly}"]`)
+      : page;
+    await screenshotTarget.screenshot({
+      path: resolve(screenshotDirectory, `${name}.png`),
+      ...(panelOnly ? {} : { fullPage: true }),
+      ...(actionTool ? {} : { animations: 'disabled' })
+    });
     await context.close();
   }
+
+  await capture('desktop-idle', { width: 1280, height: 800, isMobile: false });
+  await capture('desktop-action', { width: 1280, height: 800, isMobile: false }, { actionTool: 'tool-05' });
+  await capture('mobile-portrait-idle', { width: 390, height: 844, isMobile: true });
+  await capture('mobile-portrait-action', { width: 390, height: 844, isMobile: true }, { actionTool: 'tool-08' });
+  await capture('mobile-landscape', { width: 844, height: 390, isMobile: true });
+  await capture('equipment-overview', { width: 1280, height: 800, isMobile: false }, { panelOnly: 'lower' });
+  await capture('flags-detail', { width: 1280, height: 800, isMobile: false }, { panelOnly: 'lower', enlargedPanel: true });
 });

@@ -9,15 +9,25 @@
     <link rel="stylesheet" href="./css/game.css">
   </head>
   <body>
-    <main class="game-shell" data-game-scene aria-label="صحنه بازی سرزمین محمد">
-      <svg
-        class="game-board"
-        data-board
-        viewBox="0 0 1000 760"
-        role="group"
-        aria-label="نقشه بازی"
-        xmlns="http://www.w3.org/2000/svg"
-      ></svg>
+    <main class="game-shell" data-game-scene data-action-state="idle" aria-label="صحنه بازی سرزمین محمد">
+      <div class="game-stack">
+        <svg
+          class="game-board upper-board"
+          data-panel="upper"
+          viewBox="0 0 1000 680"
+          role="group"
+          aria-label="صحنهٔ بالایی"
+          xmlns="http://www.w3.org/2000/svg"
+        ></svg>
+        <svg
+          class="game-board lower-board"
+          data-panel="lower"
+          viewBox="0 0 1000 600"
+          role="group"
+          aria-label="ابزارها و نقشهٔ پایین"
+          xmlns="http://www.w3.org/2000/svg"
+        ></svg>
+      </div>
       <div class="feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
     </main>
     <script type="module" src="./js/game.js"></script>

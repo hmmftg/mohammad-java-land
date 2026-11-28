@@ -1,6 +1,6 @@
 # سرزمین محمد
 
-## Mohammad-Java's Land
+## Mohammad-Java’s Land
 
 **طراح اصلی بازی: محمد**
 
@@ -8,44 +8,47 @@
 
 این بازی صرفاً یک بازی کودکانه و تخیلی است و شبیه‌سازی جنگ واقعی یا عملیات نظامی نیست.
 
-> **[نشانی بازی در GitHub Pages](https://hmmftg.github.io/mohammad-java-land/)**
+> **[بازی سرزمین محمد در GitHub Pages](https://hmmftg.github.io/mohammad-java-land/)**
 >
-> انتشار زنده هنوز تأیید نشده است. این نشانی پس از فعال‌شدن GitHub Pages و انتشار موفق شاخهٔ `main` در دسترس خواهد بود.
+> آخرین اجرای گردش‌کار روی `main` (نسخهٔ `540bc9a`) اعتبارسنجی و انتشار Pages را با موفقیت تمام کرد ([گزارش اجرا](https://github.com/hmmftg/mohammad-java-land/actions/runs/46139775538)). شاخهٔ Phase 2 هنوز ادغام نشده و این نسخه در نشانی بالا منتشر نشده است. درخواست مرورگر و HTTP از محیط توسعه به میزبان GitHub Pages مهلت گرفت؛ بنابراین نمایش عمومی صفحه از این محیط مستقلاً بررسی نشد.
 
-### تصویر بازی
+### تصویر واقعی بازی
 
-![نمای واقعی بازی در اندازهٔ دسکتاپ، ۱۲۸۰ در ۸۰۰](docs/screenshots/desktop-1280x800.png)
+![نمای واقعی بازی در اندازهٔ دسکتاپ؛ هر دو صفحهٔ نقاشی در یک صحنه دیده می‌شوند](docs/screenshots/phase-2/desktop-idle.png)
 
-نماهای دیگر: [موبایل افقی](docs/screenshots/mobile-landscape-844x390.png) · [موبایل عمودی](docs/screenshots/mobile-portrait-390x844.png)
+نماهای دیگر: [کنش ابزار در دسکتاپ](docs/screenshots/phase-2/desktop-action.png) · [موبایل عمودی](docs/screenshots/phase-2/mobile-portrait-idle.png) · [کنش در موبایل عمودی](docs/screenshots/phase-2/mobile-portrait-action.png) · [موبایل افقی](docs/screenshots/phase-2/mobile-landscape.png) · [نمای ابزارها](docs/screenshots/phase-2/equipment-overview.png) · [نمای پرچم‌ها](docs/screenshots/phase-2/flags-detail.png)
 
 ## داستان پروژه
 
-محمد این بازی را در دفتر خود کشید. این پروژه طرح او را به یک صحنهٔ تعاملی تبدیل می‌کند: ردیف نمادهای خودش، پرچم، شکل‌های نقشه و نشانه‌های کوچک در جای خود می‌مانند و با انتخاب نماد و منطقه، بازیکن می‌تواند یک منطقه را امن کند. هیچ منوی شروع یا صفحهٔ دیگری وجود ندارد؛ بازی مستقیم باز می‌شود.
+محمد طرح بازی را در دفترش کشید. در نسخهٔ بازی، صفحهٔ بالایی دفتر محل نمایش کنش‌هاست و صفحهٔ پایینی ابزارها و نقشه را نگه می‌دارد. هر دو صفحه هم‌زمان روی یک صفحهٔ بازی نمایش داده می‌شوند؛ صفحه یا مرحلهٔ جداگانه‌ای وجود ندارد.
 
 ## وفاداری به نقاشی
 
-نقاشی اصلی مرجع طراحی است. صفحهٔ پایین دفتر صحنهٔ بازی است و صفحهٔ بالا فقط برای درک بهتر شکل منطقه‌ها، پرچم‌ها و نشانهٔ انتخاب استفاده شده است. با توضیح شما، پرچم سه‌رنگ با نشان الله، پرچم ایران است و نیروهای مقابل در داستان تخیلی با پرچم آمریکا و اسرائیل نشان داده می‌شوند. تطبیق پرچم کجِ راه‌راه با آمریکا و پرچم ستاره‌دار با اسرائیل از روی شکل نمادها استنباط شده است. این شناسایی فقط ظاهر پرچم‌های موجود را مشخص می‌کند و کنش جداگانه‌ای برای آن‌ها اضافه نمی‌کند. چون معنی نمادهای ردیف ابزار روشن نیست، همهٔ آن‌ها یک واکنش ساده و قابل برگشت دارند. این فرض‌ها در [سند تحلیل نقاشی](design/DESIGN-SOURCE.md) ثبت شده‌اند.
+نقاشی اصلی مرجع تصویری بازی است. ترتیب ده نماد، چهار منطقهٔ نقشه، شکل‌های نامنظم، پرچم‌ها، نشانهٔ انتخاب و شخصیت‌های کشیده‌شده حفظ شده‌اند. صفحهٔ بالایی به‌عنوان صحنهٔ نمایش کنش‌ها تفسیر شده است؛ منطقهٔ بزرگ و ناحیهٔ بیضی آن جای نمایش بازخورد هستند.
 
-بازی با SVGهای دست‌ساز و ساده بازسازی شده است؛ دارایی آماده یا گرافیک بیرونی ندارد. تصویر مرجع داخل سایت منتشر نمی‌شود و تنها در پوشهٔ طراحی مخزن نگهداری می‌شود.
+با توضیح صاحب پروژه، پرچم سه‌رنگ بزرگ، پرچم ایران با نشان الله است و نیروهای مقابل در داستان تخیلی با پرچم آمریکا و اسرائیل شناخته می‌شوند. تطبیق دو پرچم کوچک نقشه با این هویت‌ها از روی شکل آن‌ها استنباط شده است. پرچم صفحهٔ بالا و دو پرچم کوچک نامشخص خنثی می‌مانند. هیچ پرچمی هدف کنش نیست.
+
+معنی دقیق بسیاری از نمادهای ابزار روشن نیست. تصویر هر ابزار شکل اصلی را نگه می‌دارد و تفسیر آن در [سند مرجع طراحی](design/DESIGN-SOURCE.md) به‌عنوان موقت ثبت شده است تا محمد یا صاحب پروژه بتوانند آن را اصلاح کنند. SVGهای پرچم از منابع هندسی مستندشده در همان سند ساخته و در مخزن نگهداری می‌شوند؛ هیچ دارایی یا سرویس بیرونی هنگام اجرای بازی بارگیری نمی‌شود.
 
 ## روش بازی
 
-1. یکی از نمادهای ردیف بالای نقاشی را انتخاب کنید.
-2. یکی از چهار شکل موجود در نقشه را انتخاب کنید.
-3. منطقه امن می‌شود؛ با انتخاب دوباره، می‌توانید آن را به حالت قبلی برگردانید.
+1. در صورت تمایل، یکی از چهار منطقهٔ نقشه را انتخاب کنید. علامت نشانه‌گیرِ موجود، انتخاب را نشان می‌دهد؛ انتخاب منطقه به‌تنهایی کنشی انجام نمی‌دهد.
+2. یکی از ده نماد ابزار را با ماوس، لمس یا صفحه‌کلید فعال کنید. کنش مربوط به همان ابزار فوراً در صفحهٔ بالا اجرا می‌شود و به کلیک دوم نیاز ندارد.
+3. هر ابزار حرکت تصویری متفاوتی دارد. نتیجهٔ مشترک و کودکانهٔ بازی امن‌شدن منطقهٔ انتخابی است. اگر منطقه‌ای انتخاب نشده باشد، منطقهٔ شرقی هدف پیش‌فرض است.
+4. پیام کوتاه فارسی خودکار ناپدید می‌شود. با پایان کنش، ابزارها دوباره آماده‌اند؛ استفادهٔ دوباره امن‌بودن منطقه را برنمی‌گرداند.
 
-علامت انتخابِ موجود در نقاشی محل انتخاب را نشان می‌دهد. بازخورد فارسی پس از چند لحظه خودکار ناپدید می‌شود. بازی با ماوس و صفحهٔ لمسی کار می‌کند.
+بازی از نمایش آسیب، خون، تلفات، تخریب واقعی یا هدف‌گیری جغرافیایی استفاده نمی‌کند. حرکت‌ها و تغییر رنگ‌ها نمادین و آرام هستند و با گزینهٔ کاهش حرکت مرورگر سازگارند.
 
 ## اجرای محلی و آزمون
 
-پیش‌نیازها: Node.js 22 یا جدیدتر و npm. سرور تولیدی به Node.js نیاز ندارد؛ Node فقط برای توسعه و آزمون محلی استفاده می‌شود.
+پیش‌نیاز توسعه و آزمون: Node.js نسخهٔ ۲۲ یا جدیدتر و npm. میزبانی تولیدی فقط فایل‌های ایستا را ارائه می‌کند و به Node.js نیاز ندارد.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-سرور محلی در `http://127.0.0.1:4173/` اجرا می‌شود. برای آزمون Playwright و گرفتن تصویرها:
+سرور محلی در `http://127.0.0.1:4173/` اجرا می‌شود. دستورهای آزمون:
 
 ```sh
 npm test
@@ -54,30 +57,28 @@ npm run test:screenshots
 npm run verify
 ```
 
-آزمون‌ها بازی را زیر پیشوند `/mohammad-java-land/` نیز اجرا می‌کنند تا سازگاری با نشانی پروژه در GitHub Pages بررسی شود. تصویرهای تأییدشده در `docs/screenshots/` ذخیره می‌شوند.
+آزمون‌های Playwright بازی را زیر پیشوند `/mohammad-java-land/` اجرا می‌کنند. آن‌ها دو پنل، شمار ابزار و منطقه‌ها، هندسهٔ پرچم‌ها، کنش‌های ده ابزار، ورودی ماوس/لمس/صفحه‌کلید، کاهش حرکت و نبود درخواست خارجی را بررسی می‌کنند. تصویرهای واقعی مرورگر در `docs/screenshots/phase-2/` نگهداری می‌شوند؛ تصویرهای Phase 1 در `docs/screenshots/` برای مقایسه باقی مانده‌اند.
 
 ## انتشار در GitHub Pages
 
-گردش‌کار `.github/workflows/ci-pages.yml` آزمون مرورگر را برای Pull Request به `main` و هر push به `main` اجرا می‌کند. پس از موفقیت آزمون، فقط محتوای `public/` منتشر می‌شود. برای فعال‌سازی اولیه در مخزن GitHub، در **Settings → Pages** منبع انتشار را روی **GitHub Actions** بگذارید. اجرای دستی هم از بخش **Actions** با `workflow_dispatch` ممکن است.
+گردش‌کار [`.github/workflows/ci-pages.yml`](.github/workflows/ci-pages.yml) برای Pull Request به `main` و push به `main` آزمون مرورگر را اجرا می‌کند. پس از موفقیت آزمون، فقط محتوای `public/` منتشر می‌شود. آخرین اجرای مشاهده‌شده تنظیم Pages و انتشار را با موفقیت گذراند. اجرای دستی از بخش **Actions** با `workflow_dispatch` نیز در دسترس است.
 
-## حریم خصوصی
+## حریم خصوصی و مجوز
 
-بازی هیچ حساب کاربری، اطلاعات بازیکن، آمار، تبلیغ، سرویس بیرونی یا درخواست شبکه‌ای ندارد. تصویر اصلی HEIC و عکس کامل محیط در مخزن نیستند. نسخهٔ برش‌خوردهٔ نقاشی برای مستندسازی در `design/original-drawing.png` نگهداری می‌شود و در خروجی منتشرشدهٔ سایت قرار نمی‌گیرد.
+بازی حساب کاربری، اطلاعات بازیکن، آمار، تبلیغ، سرویس بیرونی یا درخواست شبکه‌ای ندارد. عکس کامل HEIC در مخزن نیست. تصویر برش‌خوردهٔ نقاشی فقط برای مستندسازی در `design/` نگهداری می‌شود و در خروجی منتشرشدهٔ سایت قرار نمی‌گیرد.
 
-## مجوز
-
-مجوز MIT در فایل [LICENSE](LICENSE) برای کد منبع پروژه است. نقاشی اصلی و تصویرهای SVG برگرفته از آن شامل مجوز کد نیستند؛ برای استفادهٔ جداگانه از آن‌ها با صاحب پروژه هماهنگ کنید.
+مجوز MIT در فایل [`LICENSE`](LICENSE) کد پروژه را پوشش می‌دهد. پرچم‌ها به‌صورت SVG محلی ساخته شده‌اند؛ مرجع هندسی و وضعیت مجوز نشان ایران در [سند طراحی](design/DESIGN-SOURCE.md) ثبت شده است. نقاشی محمد و شکل‌های مشتق‌شده از آن شامل مجوز کد نیستند؛ برای استفادهٔ جداگانه از آن‌ها با صاحب پروژه هماهنگ کنید.
 
 ---
 
 ## English summary
 
-Mohammad-Java's Land is a small, static Persian browser game made from Mohammad's original notebook drawing. The lower notebook page is reconstructed as one interactive SVG scene. Players choose one of the ten drawn symbols and a drawn region to toggle a gentle, reversible safe state. The game has Persian feedback, mouse and touch support, no external runtime services, and no added menu screens.
+Mohammad-Java’s Land is a small, static Persian browser game made from Mohammad’s original notebook drawing. The upper notebook page is the action scene; the lower page keeps the ten original equipment icons and four map regions. Both stay visible on one page.
 
-**Original game designer: Mohammad-Java.** The upper notebook page informs the visual shapes only; it is not a second level. Following the project owner's clarification, the tricolor is Iran's flag with the Allah emblem, and the fictional opposing flags represent the United States and Israel. Matching the two small banners to those identities is an inference from their stripes and star-like marks. Tool symbols with unclear meanings share a minimal interaction. See [design/DESIGN-SOURCE.md](design/DESIGN-SOURCE.md) for the visual inventory and assumptions.
+**Original game designer: Mohammad-Java.** One click or keyboard activation runs a distinct, gentle animation for the chosen existing tool. Players may select a lower-map region first; region selection alone does not act. Every tool has the same abstract result of making its mapped region safe. Unclear equipment identities remain provisional and are documented for the owner and designer.
 
-**[GitHub Pages destination](https://hmmftg.github.io/mohammad-java-land/)** — live publication has not yet been verified; the URL is expected to work after Pages is configured and `main` deploys successfully.
+The owner identified the large tricolor as Iran’s flag and the fictional opposing banners as the United States and Israel. The upper-page flag remains neutral because its identity is unclear. No flag is an action target. The project is fictional and child-friendly, with no realistic military simulation, backend, runtime dependency, external service, analytics, or player-data collection.
 
-Run locally with Node.js 22+: `npm ci`, then `npm run dev`. Use `npm test` for Playwright behavior checks, `npm run test:ui` for the interactive runner, `npm run test:screenshots` to capture the desktop and mobile views, or `npm run verify` for the full validation run. GitHub Pages is configured in `.github/workflows/ci-pages.yml` and deploys only `public/` after successful validation on `main`.
+**[Open the GitHub Pages destination](https://hmmftg.github.io/mohammad-java-land/)** — the latest observed `main` workflow completed validation and deployment successfully ([run](https://github.com/hmmftg/mohammad-java-land/actions/runs/46139775538)). This Phase 2 branch is not merged, so it is not part of that deployment. Browser and direct HTTP requests to the Pages host timed out from the development environment, so the rendered public page could not be independently checked here.
 
-The uncropped HEIC photo is not in the repository. The privacy-cropped reference is kept under `design/` and excluded from deployment. The game collects no player data and makes no runtime requests to external services. The MIT license covers the source code only; the original drawing and its derived SVG illustrations are excluded.
+Run locally with Node.js 22+: `npm ci`, then `npm run dev`. Use `npm test` for behavior checks, `npm run test:ui` for Playwright’s interactive runner, `npm run test:screenshots` to capture the actual desktop and mobile views, or `npm run verify` for full validation. The workflow deploys only `public/` after successful validation on `main`.
