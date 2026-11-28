@@ -51,7 +51,7 @@ test('opens the playable scene under the GitHub Pages prefix without errors or e
   await expect(page.locator('[data-game-scene]')).toBeVisible();
   await expect(page.locator('svg[viewBox]')).toBeVisible();
   expect(page.url()).toContain('/mohammad-java-land/');
-  expect(await page.title()).toBe("سرزمین محمد — Mohammad-Java's Land");
+  expect(await page.title()).toBe('سرزمین محمد');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   expect(await page.locator('body').evaluate((element) => element.innerText.trim())).toBe('');
   expect(browserErrors).toEqual([]);
@@ -118,7 +118,9 @@ test('exposes Persian names and contains no added visible game controls or headi
   const labels = await page.getByRole('button').evaluateAll((elements) =>
     elements.map((element) => element.getAttribute('aria-label') || '')
   );
-  expect(labels.every((label) => /[\u0600-\u06FF]/.test(label))).toBeTruthy();
+  expect(
+    labels.every((label) => /[\u0600-\u06FF]/.test(label) && !/[A-Za-z]/.test(label))
+  ).toBeTruthy();
   await expect(page.getByText('سرزمین محمد', { exact: true })).toHaveCount(0);
 });
 
@@ -134,6 +136,27 @@ test('selects one drawn equipment icon at a time', async ({ page }) => {
   await secondTool.click();
   await expect(firstTool).toHaveAttribute('aria-pressed', 'false');
   await expect(secondTool).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('supports keyboard selection of drawn tools and territories', async ({ page }) => {
+  await page.goto('./');
+  const firstTool = page.locator('[data-tool-id="tool-01"]');
+  const secondTool = page.locator('[data-tool-id="tool-02"]');
+  const territory = page.locator('[data-territory-id="territory-center"]');
+
+  await page.keyboard.press('Tab');
+  await expect(firstTool).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(firstTool).toHaveAttribute('aria-pressed', 'true');
+
+  await page.keyboard.press('Tab');
+  await expect(secondTool).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(secondTool).toHaveAttribute('aria-pressed', 'true');
+
+  await territory.focus();
+  await page.keyboard.press('Enter');
+  await expect(territory).toHaveAttribute('data-state', 'safe');
 });
 
 test('selects a territory and moves the existing crosshair marker', async ({ page }) => {
