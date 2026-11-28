@@ -1,0 +1,19 @@
+{
+  "name": "mohammad-java-land",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small Persian browser game based on Mohammad-Java's original drawing.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "playwright test --grep-invert @screenshots",
+    "test:ui": "playwright test --ui",
+    "test:screenshots": "playwright test tests/screenshots.spec.js",
+    "verify": "npm test && npm run test:screenshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
