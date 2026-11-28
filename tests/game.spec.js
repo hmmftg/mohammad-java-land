@@ -1,36 +1,35 @@
 const { test, expect } = require('@playwright/test');
+const { readFile } = require('node:fs/promises');
+const { resolve } = require('node:path');
 
-const drawingIds = [
-  'tool-01',
-  'tool-02',
-  'tool-03',
-  'tool-04',
-  'tool-05',
-  'tool-06',
-  'tool-07',
-  'tool-08',
-  'tool-09',
-  'tool-10',
-  'character-lower',
-  'left-figure',
-  'crosshatched-object',
-  'turn-mark',
-  'iran-flag',
-  'map-outline',
-  'territory-west-01',
-  'territory-west-02',
-  'territory-center',
-  'territory-east',
-  'flag-west-small',
-  'flag-west-oblique',
-  'flag-center',
-  'flag-east',
-  'map-left-stack',
-  'map-west-dots',
-  'crosshair'
+const lowerDrawingIds = [
+  'tool-01', 'tool-02', 'tool-03', 'tool-04', 'tool-05',
+  'tool-06', 'tool-07', 'tool-08', 'tool-09', 'tool-10',
+  'character-lower', 'left-figure', 'crosshatched-object', 'turn-mark', 'iran-flag',
+  'map-outline', 'territory-west-01', 'territory-west-02', 'territory-center', 'territory-east',
+  'flag-west-small', 'flag-west-oblique', 'flag-center', 'flag-east',
+  'map-left-stack', 'map-west-dots', 'crosshair'
 ];
 
-test('opens the playable scene under the GitHub Pages prefix without errors or external requests', async ({ page }) => {
+const upperDrawingIds = [
+  'upper-large-outline', 'upper-flag', 'upper-right-oval',
+  'upper-angled-object', 'upper-crosshair', 'upper-character'
+];
+
+const animationByTool = {
+  'tool-01': 'halo',
+  'tool-02': 'converge',
+  'tool-03': 'weave',
+  'tool-04': 'tile-roll',
+  'tool-05': 'tracked-roll',
+  'tool-06': 'rocket-rise',
+  'tool-07': 'dot-pulse',
+  'tool-08': 'glide',
+  'tool-09': 'fold-in',
+  'tool-10': 'light-sweep'
+};
+
+test('opens both playable panels under the GitHub Pages prefix without errors or external requests', async ({ page }) => {
   const browserErrors = [];
   const failedRequests = [];
   const externalRequests = [];
@@ -49,17 +48,19 @@ test('opens the playable scene under the GitHub Pages prefix without errors or e
 
   expect(response && response.status()).toBe(200);
   await expect(page.locator('[data-game-scene]')).toBeVisible();
-  await expect(page.locator('svg[viewBox]')).toBeVisible();
+  await expect(page.locator('svg[data-panel="upper"]')).toBeVisible();
+  await expect(page.locator('svg[data-panel="lower"]')).toBeVisible();
   expect(page.url()).toContain('/mohammad-java-land/');
   expect(await page.title()).toBe('سرزمین محمد');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   expect(await page.locator('body').evaluate((element) => element.innerText.trim())).toBe('');
+  await page.waitForLoadState('networkidle');
   expect(browserErrors).toEqual([]);
   expect(failedRequests).toEqual([]);
   expect(externalRequests).toEqual([]);
 });
 
-test('uses relative stylesheet, module, and favicon paths under the repository prefix', async ({ page }) => {
+test('uses relative page, script, stylesheet, and image paths under the repository prefix', async ({ page }) => {
   const localFailures = [];
   page.on('response', (response) => {
     if (new URL(response.url()).origin === new URL(test.info().project.use.baseURL).origin && response.status() >= 400) {
@@ -68,49 +69,59 @@ test('uses relative stylesheet, module, and favicon paths under the repository p
   });
 
   await page.goto('./');
+  await page.waitForLoadState('networkidle');
 
   await expect(page.locator('link[rel="stylesheet"]')).toHaveAttribute('href', './css/game.css');
   await expect(page.locator('script[type="module"]')).toHaveAttribute('src', './js/game.js');
-  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', './assets/icons/crosshair.svg');
-  await page.waitForLoadState('networkidle');
+  await expect(page.locator('[data-flag-asset="iran"]')).toHaveAttribute('href', './assets/flags/iran.svg');
   expect(localFailures).toEqual([]);
 });
 
-test('renders every documented lower-page drawing element exactly once', async ({ page }) => {
+test('renders every documented element from both notebook pages exactly once', async ({ page }) => {
   await page.goto('./');
 
   const actualIds = await page.locator('[data-source-id]').evaluateAll((elements) =>
     elements.map((element) => element.getAttribute('data-source-id')).sort()
   );
 
-  expect(actualIds).toEqual([...drawingIds].sort());
+  expect(actualIds).toEqual([...lowerDrawingIds, ...upperDrawingIds].sort());
+  await expect(page.locator('[data-panel="upper"]')).toHaveCount(1);
+  await expect(page.locator('[data-panel="lower"]')).toHaveCount(1);
   await expect(page.locator('[data-tool-id]')).toHaveCount(10);
   await expect(page.locator('[data-territory-id]')).toHaveCount(4);
-  await expect(page.locator('[data-source-id="map-outline"]')).toBeVisible();
-  await expect(page.locator('[data-source-id="iran-flag"]')).toBeVisible();
-  await expect(page.locator('[data-source-id="crosshair"]')).toBeVisible();
+  await expect(page.locator('[data-action-target]')).toHaveCount(2);
 });
 
-test('uses the owner-identified Persian flag names for the drawn flags', async ({ page }) => {
+test('renders the owner-identified flags accurately and keeps unidentified flags neutral', async ({ page }) => {
   await page.goto('./');
+  await page.waitForLoadState('networkidle');
 
-  await expect(page.locator('[data-source-id="iran-flag"]')).toHaveAttribute(
-    'aria-label',
-    'پرچم ایران با نشان الله'
-  );
-  await expect(page.locator('[data-source-id="flag-west-oblique"]')).toHaveAttribute(
-    'aria-label',
-    'پرچم آمریکا'
-  );
-  await expect(page.locator('[data-source-id="flag-center"]')).toHaveAttribute(
-    'aria-label',
-    'پرچم اسرائیل'
-  );
-  await expect(page.locator('.usa-canton')).toBeVisible();
-  await expect(page.locator('.israel-star')).toBeVisible();
+  await expect(page.locator('[data-source-id="iran-flag"]')).toHaveAttribute('aria-label', 'پرچم ایران با نشان الله');
+  await expect(page.locator('[data-source-id="flag-west-oblique"]')).toHaveAttribute('aria-label', 'پرچم آمریکا');
+  await expect(page.locator('[data-source-id="flag-center"]')).toHaveAttribute('aria-label', 'پرچم اسرائیل');
+  for (const id of ['upper-flag', 'flag-east', 'flag-west-small']) {
+    await expect(page.locator(`[data-source-id="${id}"]`)).toHaveAttribute('aria-label', 'پرچم نامشخص');
+  }
+  await expect(page.locator('[data-flag-asset]')).toHaveCount(6);
+
+  const flagSource = (name) => readFile(resolve(process.cwd(), `public/assets/flags/${name}.svg`), 'utf8');
+  const [iran, usa, israel] = await Promise.all([
+    flagSource('iran'), flagSource('united-states'), flagSource('israel')
+  ]);
+
+  expect((iran.match(/الله أكبر/g) || [])).toHaveLength(22);
+  expect(iran).toContain('Emblem of Iran.svg');
+  expect(iran).toContain('id="iran-emblem"');
+  expect((usa.match(/class="stripe"/g) || [])).toHaveLength(13);
+  expect((usa.match(/class="star"/g) || [])).toHaveLength(50);
+  expect((israel.match(/class="stripe"/g) || [])).toHaveLength(2);
+  expect((israel.match(/class="star-triangle"/g) || [])).toHaveLength(2);
+  expect(iran).toContain('viewBox="0 0 700 400"');
+  expect(usa).toContain('viewBox="0 0 1900 1000"');
+  expect(israel).toContain('viewBox="0 0 1100 800"');
 });
 
-test('exposes Persian names and contains no added visible game controls or heading', async ({ page }) => {
+test('keeps the ten Persian-named icons and four map regions as the only buttons', async ({ page }) => {
   await page.goto('./');
 
   await expect(page.locator('button, input, textarea, select, nav, aside, header, footer, h1, h2')).toHaveCount(0);
@@ -118,85 +129,176 @@ test('exposes Persian names and contains no added visible game controls or headi
   const labels = await page.getByRole('button').evaluateAll((elements) =>
     elements.map((element) => element.getAttribute('aria-label') || '')
   );
-  expect(
-    labels.every((label) => /[\u0600-\u06FF]/.test(label) && !/[A-Za-z]/.test(label))
-  ).toBeTruthy();
+  expect(labels.every((label) => /[\u0600-\u06FF]/.test(label) && !/[A-Za-z]/.test(label))).toBeTruthy();
   await expect(page.getByText('سرزمین محمد', { exact: true })).toHaveCount(0);
 });
 
-test('selects one drawn equipment icon at a time', async ({ page }) => {
+test('keeps the lower character clear of the first toolbar icon', async ({ page }) => {
   await page.goto('./');
-  const firstTool = page.locator('[data-tool-id="tool-01"]');
-  const secondTool = page.locator('[data-tool-id="tool-02"]');
 
-  await firstTool.click();
-  await expect(firstTool).toHaveAttribute('aria-pressed', 'true');
-  await expect(secondTool).toHaveAttribute('aria-pressed', 'false');
-
-  await secondTool.click();
-  await expect(firstTool).toHaveAttribute('aria-pressed', 'false');
-  await expect(secondTool).toHaveAttribute('aria-pressed', 'true');
+  const [character, firstTool] = await Promise.all([
+    page.locator('[data-source-id="character-lower"]').boundingBox(),
+    page.locator('[data-tool-id="tool-01"]').boundingBox()
+  ]);
+  expect(character).not.toBeNull();
+  expect(firstTool).not.toBeNull();
+  const overlaps = character.x < firstTool.x + firstTool.width &&
+    firstTool.x < character.x + character.width &&
+    character.y < firstTool.y + firstTool.height &&
+    firstTool.y < character.y + character.height;
+  expect(overlaps).toBeFalsy();
 });
 
-test('supports keyboard selection of drawn tools and territories', async ({ page }) => {
-  await page.goto('./');
-  const firstTool = page.locator('[data-tool-id="tool-01"]');
-  const secondTool = page.locator('[data-tool-id="tool-02"]');
-  const territory = page.locator('[data-territory-id="territory-center"]');
-
-  await page.keyboard.press('Tab');
-  await expect(firstTool).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(firstTool).toHaveAttribute('aria-pressed', 'true');
-
-  await page.keyboard.press('Tab');
-  await expect(secondTool).toBeFocused();
-  await page.keyboard.press('Space');
-  await expect(secondTool).toHaveAttribute('aria-pressed', 'true');
-
-  await territory.focus();
-  await page.keyboard.press('Enter');
-  await expect(territory).toHaveAttribute('data-state', 'safe');
-});
-
-test('selects a territory and moves the existing crosshair marker', async ({ page }) => {
+test('selecting a lower territory moves its marker but does not start an action', async ({ page }) => {
   await page.goto('./');
   const territory = page.locator('[data-territory-id="territory-center"]');
-  const crosshair = page.locator('[data-source-id="crosshair"]');
+  const marker = page.locator('[data-source-id="crosshair"]');
+  const upper = page.locator('[data-panel="upper"]');
 
   await territory.click();
 
   await expect(territory).toHaveAttribute('aria-pressed', 'true');
-  await expect(crosshair).toHaveAttribute('data-selected-territory', 'territory-center');
+  await expect(page.locator('[data-game-scene]')).toHaveAttribute('data-action-state', 'idle');
+  await expect(upper.locator('[data-action-effect]')).toHaveCount(0);
+  await expect(territory).toHaveAttribute('data-state', 'ready');
+  await expect(marker).toHaveAttribute('data-selected-territory', 'territory-center');
   await expect(page.getByRole('status')).toHaveText('منطقه انتخاب شد');
 });
 
-test('applies and reverses the same gentle protection action', async ({ page }) => {
+test('each equipment icon immediately runs its own action and safely updates its mapped region', async ({ page }) => {
+  test.setTimeout(60_000);
   await page.goto('./');
-  const tool = page.locator('[data-tool-id="tool-05"]');
-  const territory = page.locator('[data-territory-id="territory-east"]');
+  const scene = page.locator('[data-game-scene]');
+  const upper = page.locator('[data-panel="upper"]');
+  const safeTerritory = page.locator('[data-territory-id="territory-east"]');
+  const observedAnimations = new Set();
+  await page.evaluate(() => {
+    window.actionStateChanges = [];
+    const target = document.querySelector('[data-game-scene]');
+    new MutationObserver(() => window.actionStateChanges.push(target.dataset.actionState)).observe(target, {
+      attributes: true,
+      attributeFilter: ['data-action-state']
+    });
+  });
 
-  await tool.click();
-  await territory.click();
-  await expect(territory).toHaveAttribute('data-state', 'safe');
-  await expect(page.getByRole('status')).toHaveText('منطقه امن شد');
+  for (const [toolId, animationId] of Object.entries(animationByTool)) {
+    await page.locator(`[data-tool-id="${toolId}"]`).click();
+    const effect = upper.locator('[data-action-effect]');
 
-  await territory.click();
-  await expect(territory).toHaveAttribute('data-state', 'ready');
-  await expect(page.getByRole('status')).toHaveText('منطقه دوباره آماده است');
+    await expect(scene).toHaveAttribute('data-action-state', 'active');
+    await expect(effect).toHaveAttribute('data-animation-id', animationId);
+    await expect(page.locator(`[data-tool-id="${toolId}"]`)).toHaveAttribute('data-activating', 'true');
+    await expect(page.getByRole('status')).toHaveText('عملیات آغاز شد');
+    observedAnimations.add(await effect.getAttribute('data-animation-id'));
+    await expect(scene).toHaveAttribute('data-action-state', 'idle');
+    await expect(safeTerritory).toHaveAttribute('data-state', 'safe');
+    await expect(upper.locator('[data-action-target="upper-east"]')).toHaveAttribute('data-state', 'safe');
+    await expect(upper.locator('[data-action-effect]')).toHaveCount(0);
+    await expect(page.getByRole('status')).toHaveText('منطقه امن شد');
+  }
+
+  expect(observedAnimations.size).toBe(10);
+  const states = await page.evaluate(() => window.actionStateChanges);
+  expect(states).toEqual(Array.from({ length: 10 }, () => ['active', 'resolving', 'idle']).flat());
 });
 
-test('automatically dismisses temporary Persian feedback', async ({ page }) => {
+test('uses the selected territory target and the crosshair remains aligned with that territory', async ({ page }) => {
+  await page.goto('./');
+  const territory = page.locator('[data-territory-id="territory-center"]');
+  const lowerMarker = page.locator('[data-source-id="crosshair"]');
+  const upper = page.locator('[data-panel="upper"]');
+
+  await territory.click();
+  await page.locator('[data-tool-id="tool-02"]').click();
+
+  const effect = upper.locator('[data-action-effect]');
+  await expect(effect).toHaveAttribute('data-animation-id', 'converge');
+  await expect(effect).toHaveAttribute('data-target-id', 'upper-main');
+  await expect(lowerMarker).toHaveAttribute('data-selected-territory', 'territory-center');
+
+  const [territoryBounds, markerBounds, alignment] = await Promise.all([
+    territory.boundingBox(), lowerMarker.boundingBox(),
+    effect.evaluate((element) => {
+      const target = element.ownerSVGElement.querySelector('[data-action-target="upper-main"]');
+      const bounds = target.getBBox();
+      const matrix = element.transform.baseVal.consolidate().matrix;
+      return {
+        targetX: bounds.x + bounds.width / 2,
+        targetY: bounds.y + bounds.height / 2,
+        effectX: matrix.e,
+        effectY: matrix.f
+      };
+    })
+  ]);
+  const markerCenter = { x: markerBounds.x + markerBounds.width / 2, y: markerBounds.y + markerBounds.height / 2 };
+  const territoryCenter = { x: territoryBounds.x + territoryBounds.width / 2, y: territoryBounds.y + territoryBounds.height / 2 };
+  expect(Math.abs(markerCenter.x - territoryCenter.x)).toBeLessThan(26);
+  expect(Math.abs(markerCenter.y - territoryCenter.y)).toBeLessThan(26);
+  expect(Math.abs(alignment.effectX - alignment.targetX)).toBeLessThan(10);
+  expect(Math.abs(alignment.effectY - alignment.targetY)).toBeLessThan(10);
+  await expect(page.locator('[data-game-scene]')).toHaveAttribute('data-action-state', 'idle');
+  await expect(territory).toHaveAttribute('data-state', 'safe');
+  await expect(upper.locator('[data-action-target="upper-main"]')).toHaveAttribute('data-state', 'safe');
+});
+
+test('uses the deterministic east target when no territory has been selected', async ({ page }) => {
   await page.goto('./');
   await page.locator('[data-tool-id="tool-01"]').click();
-  await page.locator('[data-territory-id="territory-west-01"]').click();
+
+  const upper = page.locator('[data-panel="upper"]');
+  await expect(upper.locator('[data-action-effect]')).toHaveAttribute('data-target-id', 'upper-east');
+  await expect(page.locator('[data-territory-id="territory-east"]')).toHaveAttribute('data-state', 'safe', { timeout: 2_000 });
+});
+
+test('prevents overlapping actions and allows tools to be reused', async ({ page }) => {
+  await page.goto('./');
+  const first = page.locator('[data-tool-id="tool-01"]');
+  const second = page.locator('[data-tool-id="tool-02"]');
+  const scene = page.locator('[data-game-scene]');
+  const upper = page.locator('[data-panel="upper"]');
+
+  await first.click();
+  await second.click();
+  await expect(scene).toHaveAttribute('data-action-state', 'active');
+  await expect(upper.locator('[data-action-effect]')).toHaveAttribute('data-animation-id', 'halo');
+  await expect(upper.locator('[data-action-effect]')).toHaveCount(1);
+  await expect(scene).toHaveAttribute('data-action-state', 'idle');
+
+  await second.click();
+  await expect(upper.locator('[data-action-effect]')).toHaveAttribute('data-animation-id', 'converge');
+  await expect(scene).toHaveAttribute('data-action-state', 'idle');
+  await expect(upper.locator('[data-action-effect]')).toHaveCount(0);
+});
+
+test('automatically dismisses temporary Persian action feedback', async ({ page }) => {
+  await page.goto('./');
+  await page.locator('[data-tool-id="tool-05"]').click();
 
   const notice = page.getByRole('status');
-  await expect(notice).toHaveText('منطقه امن شد');
+  await expect(notice).toHaveText('عملیات آغاز شد');
+  await expect(notice).toHaveText('منطقه امن شد', { timeout: 2_000 });
   await expect(notice).toBeHidden({ timeout: 2_500 });
 });
 
-test('supports touchscreen selection on the mobile scene', async ({ browser }) => {
+test('supports keyboard activation of equipment and territory selection', async ({ page }) => {
+  await page.goto('./');
+  const firstTool = page.locator('[data-tool-id="tool-01"]');
+  const territory = page.locator('[data-territory-id="territory-west-01"]');
+
+  await page.keyboard.press('Tab');
+  await expect(firstTool).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-game-scene]')).toHaveAttribute('data-action-state', 'active');
+  await expect(page.locator('[data-panel="upper"] [data-action-effect]')).toHaveAttribute('data-animation-id', 'halo');
+
+  await expect(page.locator('[data-game-scene]')).toHaveAttribute('data-action-state', 'idle');
+  await territory.focus();
+  await page.keyboard.press('Space');
+  await expect(territory).toHaveAttribute('aria-pressed', 'true');
+  await expect(territory).toHaveAttribute('data-state', 'ready');
+});
+
+test('supports touchscreen equipment activation on mobile', async ({ browser }) => {
   const context = await browser.newContext({
     baseURL: test.info().project.use.baseURL,
     viewport: { width: 390, height: 844 },
@@ -206,38 +308,59 @@ test('supports touchscreen selection on the mobile scene', async ({ browser }) =
   const page = await context.newPage();
 
   await page.goto('./');
-  await page.locator('[data-tool-id="tool-03"]').tap();
-  await page.locator('[data-territory-id="territory-west-02"]').tap();
-  await expect(page.locator('[data-territory-id="territory-west-02"]')).toHaveAttribute('data-state', 'safe');
-
+  await page.locator('[data-tool-id="tool-08"]').tap();
+  await expect(page.locator('[data-panel="upper"] [data-action-effect]')).toHaveAttribute('data-animation-id', 'glide');
+  await expect(page.locator('[data-territory-id="territory-east"]')).toHaveAttribute('data-state', 'safe', { timeout: 2_000 });
   await context.close();
 });
 
-test('fits mobile portrait and landscape viewports without horizontal overflow', async ({ browser }) => {
-  for (const viewport of [{ width: 390, height: 844 }, { width: 844, height: 390 }]) {
-    const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, viewport, isMobile: true });
+test('fits both panels on desktop and mobile portrait and keeps mobile landscape scrollable', async ({ browser }) => {
+  const viewports = [
+    { width: 1280, height: 800, isMobile: false, shouldFit: true },
+    { width: 390, height: 844, isMobile: true, shouldFit: true },
+    { width: 844, height: 390, isMobile: true, shouldFit: false }
+  ];
+
+  for (const viewport of viewports) {
+    const context = await browser.newContext({
+      baseURL: test.info().project.use.baseURL,
+      viewport: { width: viewport.width, height: viewport.height },
+      isMobile: viewport.isMobile,
+      hasTouch: viewport.isMobile
+    });
     const page = await context.newPage();
     await page.goto('./');
 
-    const dimensions = await page.locator('svg[viewBox]').evaluate((element) => ({
-      width: element.getBoundingClientRect().width,
-      scrollWidth: document.documentElement.scrollWidth,
-      clientWidth: document.documentElement.clientWidth
-    }));
-    expect(dimensions.width).toBeGreaterThan(0);
-    expect(dimensions.width).toBeLessThanOrEqual(viewport.width);
-    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+    const dimensions = await page.evaluate(() => {
+      const upper = document.querySelector('[data-panel="upper"]').getBoundingClientRect();
+      const lower = document.querySelector('[data-panel="lower"]').getBoundingClientRect();
+      return {
+        upperBottom: upper.bottom,
+        lowerBottom: lower.bottom,
+        pageWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+        lowerReachable: document.documentElement.scrollHeight >= lower.bottom
+      };
+    });
+    expect(dimensions.pageWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+    expect(dimensions.lowerReachable).toBeTruthy();
+    if (viewport.shouldFit) expect(dimensions.lowerBottom).toBeLessThanOrEqual(viewport.height);
+    else expect(dimensions.lowerBottom).toBeGreaterThan(viewport.height);
     await context.close();
   }
 });
 
-test('respects the reduced-motion preference', async ({ page }) => {
+test('respects reduced motion while keeping actions usable', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
 
-  const durationMilliseconds = await page.locator('[data-source-id="iran-flag"]').evaluate((element) => {
+  const flagDuration = await page.locator('[data-source-id="iran-flag"]').evaluate((element) => {
     const duration = getComputedStyle(element).animationDuration.split(',')[0].trim();
     return duration.endsWith('ms') ? Number.parseFloat(duration) : Number.parseFloat(duration) * 1_000;
   });
-  expect(durationMilliseconds).toBeLessThanOrEqual(0.02);
+  expect(flagDuration).toBeLessThanOrEqual(0.02);
+
+  await page.locator('[data-tool-id="tool-03"]').click();
+  await expect(page.locator('[data-panel="upper"] [data-action-effect]')).toHaveAttribute('data-animation-id', 'weave');
+  await expect(page.locator('[data-territory-id="territory-east"]')).toHaveAttribute('data-state', 'safe', { timeout: 1_000 });
 });

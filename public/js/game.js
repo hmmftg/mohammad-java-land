@@ -1,8 +1,12 @@
 import { renderDrawing } from './map.js';
+import { renderBattleScene } from './battle-scene.js';
 import { attachInteractions } from './interactions.js';
 
-const board = document.querySelector('[data-board]');
+const scene = document.querySelector('[data-game-scene]');
+const upperBoard = document.querySelector('[data-panel="upper"]');
+const lowerBoard = document.querySelector('[data-panel="lower"]');
 const feedback = document.querySelector('[role="status"]');
 
-board.innerHTML = renderDrawing();
-attachInteractions(board, feedback);
+upperBoard.innerHTML = renderBattleScene();
+lowerBoard.innerHTML = renderDrawing();
+attachInteractions(lowerBoard, upperBoard, scene, feedback);

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" role="img" aria-labelledby="title">
+  <title id="title">پرچم نامشخص</title>
+  <rect width="700" height="133.333" fill="#91a4b6"/>
+  <rect y="133.333" width="700" height="133.334" fill="#f7f1e3"/>
+  <rect y="266.667" width="700" height="133.333" fill="#b9b4a7"/>
+  <circle cx="350" cy="200" r="29" fill="none" stroke="#707c84" stroke-width="12"/>
+  <circle cx="350" cy="200" r="6" fill="#707c84"/>
+</svg>

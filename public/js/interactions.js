@@ -1,9 +1,21 @@
-export function attachInteractions(board, feedback) {
-  const tools = Array.from(board.querySelectorAll('[data-tool-id]'));
-  const territories = Array.from(board.querySelectorAll('[data-territory-id]'));
-  const marker = board.querySelector('[data-source-id="crosshair"]');
-  let selectedToolId = null;
+import { equipmentDefinitions } from './equipment.js';
+import { getUpperTarget, renderActionEffect } from './battle-scene.js';
+
+const ACTION_RESOLUTION_TIME = 360;
+const REDUCED_MOTION_ACTIVE_TIME = 100;
+const REDUCED_MOTION_RESOLUTION_TIME = 80;
+const FEEDBACK_TIME = 1_800;
+
+export function attachInteractions(lowerBoard, upperBoard, scene, feedback) {
+  const tools = Array.from(lowerBoard.querySelectorAll('[data-tool-id]'));
+  const territories = Array.from(lowerBoard.querySelectorAll('[data-territory-id]'));
+  const lowerMarker = lowerBoard.querySelector('[data-source-id="crosshair"]');
+  const upperMarker = upperBoard.querySelector('[data-source-id="upper-crosshair"]');
+  const effects = upperBoard.querySelector('[data-action-effects]');
   let selectedTerritory = null;
+  let currentAction = null;
+  let actionTimer = 0;
+  let resolvingTimer = 0;
   let feedbackTimer = 0;
 
   function notify(message) {
@@ -13,31 +25,18 @@ export function attachInteractions(board, feedback) {
     feedbackTimer = window.setTimeout(() => {
       feedback.hidden = true;
       feedback.textContent = '';
-    }, 1_800);
+      feedbackTimer = 0;
+    }, FEEDBACK_TIME);
   }
 
-  function selectTool(tool) {
-    selectedToolId = tool.dataset.toolId;
-    for (const candidate of tools) {
-      const selected = candidate === tool;
-      candidate.classList.toggle('is-selected', selected);
-      candidate.setAttribute('aria-pressed', String(selected));
-    }
-    notify('آماده‌ای؟');
-  }
-
-  function showFlash(x, y) {
-    const flash = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    flash.setAttribute('class', 'temporary-flash');
-    flash.setAttribute('cx', x);
-    flash.setAttribute('cy', y);
-    flash.setAttribute('r', '18');
-    flash.setAttribute('aria-hidden', 'true');
-    board.append(flash);
-    window.setTimeout(() => flash.remove(), 750);
+  function setTerritorySafe(territory) {
+    territory.dataset.state = 'safe';
+    territory.setAttribute('aria-label', territory.dataset.name + '، امن');
   }
 
   function selectTerritory(territory) {
+    if (currentAction) return;
+
     if (selectedTerritory) {
       selectedTerritory.classList.remove('is-selected');
       selectedTerritory.setAttribute('aria-pressed', 'false');
@@ -46,45 +45,95 @@ export function attachInteractions(board, feedback) {
     selectedTerritory = territory;
     territory.classList.add('is-selected');
     territory.setAttribute('aria-pressed', 'true');
+    lowerMarker.setAttribute(
+      'transform',
+      'translate(' + territory.dataset.markerX + ' ' + territory.dataset.markerY + ')'
+    );
+    lowerMarker.setAttribute('data-selected-territory', territory.dataset.territoryId);
+    notify('منطقه انتخاب شد');
+  }
 
-    const markerX = territory.dataset.markerX;
-    const markerY = territory.dataset.markerY;
-    marker.setAttribute('transform', 'translate(' + markerX + ' ' + markerY + ')');
-    marker.setAttribute('data-selected-territory', territory.dataset.territoryId);
+  function finishAction(action) {
+    if (currentAction !== action) return;
 
-    if (!selectedToolId) {
-      notify('منطقه انتخاب شد');
-      return;
-    }
+    action.effect.remove();
+    action.tool.classList.remove('is-activating');
+    action.tool.setAttribute('data-activating', 'false');
+    upperMarker.setAttribute('transform', 'translate(460 610)');
+    scene.dataset.actionState = 'idle';
+    delete scene.dataset.currentAction;
+    delete scene.dataset.currentAnimation;
+    currentAction = null;
+    actionTimer = 0;
+    resolvingTimer = 0;
+  }
 
-    const isSafe = territory.dataset.state === 'safe';
-    territory.dataset.state = isSafe ? 'ready' : 'safe';
-    territory.setAttribute('aria-label', territory.dataset.name + (isSafe ? '، آماده' : '، امن'));
-    showFlash(markerX, markerY);
-    notify(isSafe ? 'منطقه دوباره آماده است' : 'منطقه امن شد');
+  function resolveAction(action, territory) {
+    if (currentAction !== action) return;
+
+    scene.dataset.actionState = 'resolving';
+    setTerritorySafe(territory);
+    action.target.dataset.state = 'safe';
+    notify('منطقه امن شد');
+    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? REDUCED_MOTION_RESOLUTION_TIME
+      : ACTION_RESOLUTION_TIME;
+    resolvingTimer = window.setTimeout(() => finishAction(action), delay);
+  }
+
+  function activateTool(toolElement) {
+    if (currentAction) return;
+
+    const tool = equipmentDefinitions.find((definition) => definition.id === toolElement.dataset.toolId);
+    if (!tool) return;
+
+    const territory = selectedTerritory || lowerBoard.querySelector('[data-territory-id="territory-east"]');
+    const targetId = territory.dataset.targetId;
+    const target = upperBoard.querySelector('[data-action-target="' + targetId + '"]');
+    const point = getUpperTarget(targetId);
+    effects.insertAdjacentHTML('beforeend', renderActionEffect(tool, targetId));
+    const renderedEffect = effects.lastElementChild;
+
+    const action = { tool: toolElement, effect: renderedEffect, target, territory };
+    currentAction = action;
+    scene.dataset.actionState = 'active';
+    scene.dataset.currentAction = tool.id;
+    scene.dataset.currentAnimation = tool.animation;
+    toolElement.classList.add('is-activating');
+    toolElement.setAttribute('data-activating', 'true');
+    upperMarker.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') scale(.72)');
+    notify('عملیات آغاز شد');
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const duration = reducedMotion ? REDUCED_MOTION_ACTIVE_TIME : tool.duration - ACTION_RESOLUTION_TIME;
+    actionTimer = window.setTimeout(() => resolveAction(action, territory), duration);
   }
 
   function interactiveFromTarget(target) {
     if (!(target instanceof Element)) return null;
     const interactive = target.closest('[data-tool-id], [data-territory-id]');
-    return interactive && board.contains(interactive) ? interactive : null;
+    return interactive && lowerBoard.contains(interactive) ? interactive : null;
   }
 
-  board.addEventListener('click', (event) => {
+  lowerBoard.addEventListener('click', (event) => {
     const interactive = interactiveFromTarget(event.target);
-    if (!interactive) return;
+    if (!interactive || currentAction) return;
 
-    if (interactive.hasAttribute('data-tool-id')) {
-      selectTool(interactive);
-    } else {
-      selectTerritory(interactive);
-    }
+    if (interactive.hasAttribute('data-tool-id')) activateTool(interactive);
+    else selectTerritory(interactive);
   });
 
-  board.addEventListener('keydown', (event) => {
+  lowerBoard.addEventListener('keydown', (event) => {
     const interactive = interactiveFromTarget(event.target);
     if (!interactive || (event.key !== 'Enter' && event.key !== ' ')) return;
     event.preventDefault();
     interactive.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
   });
+
+  return () => {
+    window.clearTimeout(actionTimer);
+    window.clearTimeout(resolvingTimer);
+    window.clearTimeout(feedbackTimer);
+    if (currentAction) currentAction.effect.remove();
+  };
 }

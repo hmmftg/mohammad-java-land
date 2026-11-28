@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1000" role="img" aria-labelledby="title">
+  <title id="title">پرچم آمریکا</title>
+  <rect width="1900" height="1000" fill="#fff"/>
+  <rect class="stripe" y="0" width="1900" height="76.923" fill="#b22234"/>
+  <rect class="stripe" y="76.923" width="1900" height="76.923" fill="#fff"/>
+  <rect class="stripe" y="153.846" width="1900" height="76.923" fill="#b22234"/>
+  <rect class="stripe" y="230.769" width="1900" height="76.923" fill="#fff"/>
+  <rect class="stripe" y="307.692" width="1900" height="76.923" fill="#b22234"/>
+  <rect class="stripe" y="384.615" width="1900" height="76.923" fill="#fff"/>
+  <rect class="stripe" y="461.538" width="1900" height="76.923" fill="#b22234"/>
+  <rect class="stripe" y="538.461" width="1900" height="76.923" fill="#fff"/>
+  <rect class="stripe" y="615.384" width="1900" height="76.923" fill="#b22234"/>
+  <rect class="stripe" y="692.307" width="1900" height="76.923" fill="#fff"/>
+  <rect class="stripe" y="769.230" width="1900" height="76.923" fill="#b22234"/>
+  <rect class="stripe" y="846.153" width="1900" height="76.923" fill="#fff"/>
+  <rect class="stripe" y="923.076" width="1900" height="76.924" fill="#b22234"/>
+  <rect x="0" y="0" width="760" height="538.461" fill="#3c3b6e"/>
+  <defs>
+    <path id="star" d="M0-19 4.4-6.1 18-5.9 7.1 2.2 11.2 15.1 0 7.2-11.2 15.1-7.1 2.2-18-5.9-4.4-6.1Z" fill="#fff"/>
+  </defs>
+  <g data-star-count="50" aria-label="۵۰ ستاره">
+    <g class="star-row-six">
+      <use class="star" href="#star" x="70" y="36"/><use class="star" href="#star" x="194" y="36"/><use class="star" href="#star" x="318" y="36"/><use class="star" href="#star" x="442" y="36"/><use class="star" href="#star" x="566" y="36"/><use class="star" href="#star" x="690" y="36"/>
+    </g>
+    <g class="star-row-five">
+      <use class="star" href="#star" x="132" y="94"/><use class="star" href="#star" x="256" y="94"/><use class="star" href="#star" x="380" y="94"/><use class="star" href="#star" x="504" y="94"/><use class="star" href="#star" x="628" y="94"/>
+    </g>
+    <g class="star-row-six">
+      <use class="star" href="#star" x="70" y="152"/><use class="star" href="#star" x="194" y="152"/><use class="star" href="#star" x="318" y="152"/><use class="star" href="#star" x="442" y="152"/><use class="star" href="#star" x="566" y="152"/><use class="star" href="#star" x="690" y="152"/>
+    </g>
+    <g class="star-row-five">
+      <use class="star" href="#star" x="132" y="210"/><use class="star" href="#star" x="256" y="210"/><use class="star" href="#star" x="380" y="210"/><use class="star" href="#star" x="504" y="210"/><use class="star" href="#star" x="628" y="210"/>
+    </g>
+    <g class="star-row-six">
+      <use class="star" href="#star" x="70" y="268"/><use class="star" href="#star" x="194" y="268"/><use class="star" href="#star" x="318" y="268"/><use class="star" href="#star" x="442" y="268"/><use class="star" href="#star" x="566" y="268"/><use class="star" href="#star" x="690" y="268"/>
+    </g>
+    <g class="star-row-five">
+      <use class="star" href="#star" x="132" y="326"/><use class="star" href="#star" x="256" y="326"/><use class="star" href="#star" x="380" y="326"/><use class="star" href="#star" x="504" y="326"/><use class="star" href="#star" x="628" y="326"/>
+    </g>
+    <g class="star-row-six">
+      <use class="star" href="#star" x="70" y="384"/><use class="star" href="#star" x="194" y="384"/><use class="star" href="#star" x="318" y="384"/><use class="star" href="#star" x="442" y="384"/><use class="star" href="#star" x="566" y="384"/><use class="star" href="#star" x="690" y="384"/>
+    </g>
+    <g class="star-row-five">
+      <use class="star" href="#star" x="132" y="442"/><use class="star" href="#star" x="256" y="442"/><use class="star" href="#star" x="380" y="442"/><use class="star" href="#star" x="504" y="442"/><use class="star" href="#star" x="628" y="442"/>
+    </g>
+    <g class="star-row-six">
+      <use class="star" href="#star" x="70" y="500"/><use class="star" href="#star" x="194" y="500"/><use class="star" href="#star" x="318" y="500"/><use class="star" href="#star" x="442" y="500"/><use class="star" href="#star" x="566" y="500"/><use class="star" href="#star" x="690" y="500"/>
+    </g>
+  </g>
+</svg>

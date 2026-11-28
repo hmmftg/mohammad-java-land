@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" role="img" aria-labelledby="title">
+  <title id="title">پرچم اسرائیل</title>
+  <rect width="1100" height="800" fill="#fff"/>
+  <rect class="stripe" x="0" y="75" width="1100" height="125" fill="#0038b8"/>
+  <rect class="stripe" x="0" y="600" width="1100" height="125" fill="#0038b8"/>
+  <g fill="none" stroke="#0038b8" stroke-width="24" stroke-linejoin="round">
+    <polygon class="star-triangle" points="550,235 715,520 385,520"/>
+    <polygon class="star-triangle" points="550,565 715,280 385,280"/>
+  </g>
+</svg>
