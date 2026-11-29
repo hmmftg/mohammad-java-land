@@ -43,6 +43,8 @@
 
 بازی از نمایش آسیب، خون، تلفات، تخریب واقعی یا هدف‌گیری جغرافیایی استفاده نمی‌کند. حرکت‌ها و تغییر رنگ‌ها نمادین و آرام هستند و با گزینهٔ کاهش حرکت مرورگر سازگارند.
 
+نسخهٔ جداگانهٔ [نقاشی دوم](https://hmmftg.github.io/mohammad-java-land/new-version/) پس از ادغام و انتشار این شاخه در دسترس خواهد بود. این نسخه سه کنترل توپ در ردیفی بالای کشتی، سه ابزار ویژه، خانواده‌ها و نقشهٔ همان نقاشی را دارد. پرتابه‌ها از مبدأهای مشخص‌شده روی نقشه با مسیر خمیده و سرعت متناسب با ابزار حرکت می‌کنند؛ خط مسیر کم‌رنگ است تا خود ابزار و بازخورد هدف دیده شوند. این حرکت فقط بازخورد تصویری و کودکانه است و شبیه‌سازی فیزیکی یا نظامی نیست.
+
 ## اجرای محلی و آزمون
 
 پیش‌نیاز توسعه و آزمون: Node.js نسخهٔ ۲۲ یا جدیدتر و npm. میزبانی تولیدی فقط فایل‌های ایستا را ارائه می‌کند و به Node.js نیاز ندارد.
@@ -85,6 +87,6 @@ The owner identified the large tricolor as Iran’s flag and the fictional oppos
 
 **[Open the GitHub Pages destination](https://hmmftg.github.io/mohammad-java-land/)** — the latest independently checked Pages run was for `540bc9a` ([run](https://github.com/hmmftg/mohammad-java-land/actions/runs/46139775538)). Phase 2 has since merged. Browser and HTTP requests to the Pages host timed out during development, so the current public page has not been independently checked.
 
-After this branch is published, the second drawing will be available at [the new drawing version](https://hmmftg.github.io/mohammad-java-land/new-version/). The existing game remains the default page, with links between the two static versions.
+After this branch is merged and deployed, the second drawing will be available as a separate page at [the new drawing version](https://hmmftg.github.io/mohammad-java-land/new-version/). Its three gun controls sit in a row above the ship and launch distinct, curved projectile animations from the paired map origins; motion timing varies by motif and distance. The faint trails keep the moving silhouettes and target feedback clear. These are visual effects, not a physics or military simulation. The existing game remains the default page, with links between the two static versions.
 
 Run locally with Node.js 22+: `npm ci`, then `npm run dev`. Use `npm test` for behavior checks, `npm run test:ui` for Playwright’s interactive runner, `npm run test:screenshots` to capture the actual desktop and mobile views, or `npm run verify` for full validation. The workflow deploys only `public/` after successful validation on `main`.
