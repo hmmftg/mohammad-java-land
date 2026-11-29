@@ -46,17 +46,26 @@ body { min-height: 100svh; overflow-x: hidden; background: #f4efde; }
 .iran-place ellipse { fill: #dbe9d3; }
 .map-place image { pointer-events: none; }
 [data-action-effects] { pointer-events: none; }
-.shot-line { fill: none; stroke: #e4a44a; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 18 13; animation: travel .65s ease-out forwards; }
-.impact { fill: #f7d878; stroke: #dc9554; stroke-width: 6; animation: impact .7s ease-out forwards; transform-box: fill-box; transform-origin: center; }
-.drone { fill: #9eb7a6; stroke: #526c63; stroke-width: 5; animation: travel .8s ease-out forwards; }
-.missile { fill: #e18a66; stroke: #835d4a; stroke-width: 5; animation: travel .75s ease-out forwards; }
+.contrail { fill: none; stroke: #e3a655; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1000; opacity: .09; }
+.contrail.quadcopter { stroke: #82a996; stroke-width: 4; opacity: .07; }
+.contrail.shahed { stroke: #d39a62; stroke-width: 5; opacity: .09; }
+.contrail.hypersonic { stroke: #e08b68; stroke-width: 7; opacity: .12; }
+.projectile { stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.projectile.quadcopter { fill: #a9c7b2; stroke: #536f61; }
+.projectile.shahed { fill: #d1ab76; stroke: #785b43; }
+.projectile.hypersonic { fill: #e18a66; stroke: #835d4a; }
+.projectile-core { fill: #f7e7bd; stroke: currentColor; stroke-width: 2; }
+.projectile-fins { fill: #b46f57; stroke: #835d4a; stroke-width: 2; }
+.projectile-flame { fill: #f2c66e; stroke: #cf8a4d; stroke-width: 1.5; }
+.launch-flash { fill: #f5cf73; stroke: #d7954e; stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; animation: launchFlash .28s ease-out both; }
+.impact { fill: #f7d878; stroke: #dc9554; stroke-width: 5; opacity: 0; animation: impact .36s ease-out both; transform-box: fill-box; transform-origin: center; }
 [data-speech-bubble] rect { fill: #fffdf5; stroke: #776c59; stroke-width: 4; }
 [data-speech-bubble] path { fill: #fffdf5; stroke: #776c59; stroke-width: 3; }
 [data-speech-bubble] text { text-anchor: middle; font: 700 26px Tahoma, sans-serif; fill: #5f5648; }
 .feedback { position: fixed; inset-inline: 50%; inset-block-end: 16px; transform: translateX(50%); padding: 10px 18px; background: #fffdf5; border: 2px solid #d9ceb5; border-radius: 20px; font-weight: 700; box-shadow: 0 3px 10px #776c5930; z-index: 4; }
 .feedback[hidden], [data-speech-bubble][hidden] { display: none; }
-@keyframes travel { from { opacity: .25; stroke-dashoffset: 90; } to { opacity: 1; stroke-dashoffset: 0; } }
-@keyframes impact { from { opacity: .9; scale: .25; } to { opacity: 0; scale: 1.8; } }
+@keyframes launchFlash { 0% { opacity: .9; scale: .4; } 100% { opacity: 0; scale: 1.55; } }
+@keyframes impact { 0% { opacity: 0; scale: .35; } 18% { opacity: .95; scale: .9; } 100% { opacity: 0; scale: 1.65; } }
 @keyframes recoil { 50% { transform: translateY(5px); } }
 @keyframes vessel { 50% { transform: translateY(3px); } }
 @keyframes walk { to { transform: translateX(12px); } }
