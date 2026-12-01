@@ -1,4 +1,4 @@
-import { renderDrawing } from './map.js';
+import { renderDrawing, renderTools } from './map.js';
 import { renderBattleScene } from './battle-scene.js';
 import { attachInteractions } from './interactions.js';
 
@@ -9,4 +9,7 @@ const feedback = document.querySelector('[role="status"]');
 
 upperBoard.innerHTML = renderBattleScene();
 lowerBoard.innerHTML = renderDrawing();
-attachInteractions(lowerBoard, upperBoard, scene, feedback);
+const toolbar = document.querySelector('[data-tool-bar]');
+toolbar.innerHTML = renderTools();
+const detach = attachInteractions(lowerBoard, upperBoard, scene, feedback, toolbar);
+window.addEventListener('pagehide', () => detach());

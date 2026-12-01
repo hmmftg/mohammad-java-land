@@ -6,9 +6,7 @@ const REDUCED_MOTION_ACTIVE_TIME = 100;
 const REDUCED_MOTION_RESOLUTION_TIME = 80;
 const FEEDBACK_TIME = 1_800;
 
-export function attachInteractions(lowerBoard, upperBoard, scene, feedback) {
-  const tools = Array.from(lowerBoard.querySelectorAll('[data-tool-id]'));
-  const territories = Array.from(lowerBoard.querySelectorAll('[data-territory-id]'));
+export function attachInteractions(lowerBoard, upperBoard, scene, feedback, toolbar) {
   const lowerMarker = lowerBoard.querySelector('[data-source-id="crosshair"]');
   const upperMarker = upperBoard.querySelector('[data-source-id="upper-crosshair"]');
   const effects = upperBoard.querySelector('[data-action-effects]');
@@ -59,7 +57,8 @@ export function attachInteractions(lowerBoard, upperBoard, scene, feedback) {
     action.effect.remove();
     action.tool.classList.remove('is-activating');
     action.tool.setAttribute('data-activating', 'false');
-    upperMarker.setAttribute('transform', 'translate(460 610)');
+    action.tool.removeAttribute('aria-busy');
+    upperMarker.setAttribute('transform', 'translate(460 497)');
     scene.dataset.actionState = 'idle';
     delete scene.dataset.currentAction;
     delete scene.dataset.currentAnimation;
@@ -101,6 +100,7 @@ export function attachInteractions(lowerBoard, upperBoard, scene, feedback) {
     scene.dataset.currentAnimation = tool.animation;
     toolElement.classList.add('is-activating');
     toolElement.setAttribute('data-activating', 'true');
+    toolElement.setAttribute('aria-busy', 'true');
     upperMarker.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') scale(.72)');
     notify('عملیات آغاز شد');
 
@@ -112,12 +112,13 @@ export function attachInteractions(lowerBoard, upperBoard, scene, feedback) {
   function interactiveFromTarget(target) {
     if (!(target instanceof Element)) return null;
     const interactive = target.closest('[data-tool-id], [data-territory-id]');
-    return interactive && lowerBoard.contains(interactive) ? interactive : null;
+    return interactive && (lowerBoard.contains(interactive) || toolbar.contains(interactive)) ? interactive : null;
   }
 
-  lowerBoard.addEventListener('click', (event) => {
+  scene.addEventListener('click', (event) => {
     const interactive = interactiveFromTarget(event.target);
-    if (!interactive || currentAction) return;
+    if (!interactive) return;
+    if (currentAction) { notify('کمی صبر کن'); return; }
 
     if (interactive.hasAttribute('data-tool-id')) activateTool(interactive);
     else selectTerritory(interactive);
@@ -134,6 +135,8 @@ export function attachInteractions(lowerBoard, upperBoard, scene, feedback) {
     window.clearTimeout(actionTimer);
     window.clearTimeout(resolvingTimer);
     window.clearTimeout(feedbackTimer);
-    if (currentAction) currentAction.effect.remove();
+    if (currentAction) finishAction(currentAction);
+    feedback.hidden = true;
+    feedback.textContent = '';
   };
 }

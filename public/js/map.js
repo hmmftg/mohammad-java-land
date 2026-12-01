@@ -24,12 +24,14 @@ const territoryDefinitions = [
 ];
 
 function renderTool(tool) {
-  return '<g class="tool" data-source-id="' + tool.id + '" data-tool-id="' + tool.id +
-    '" data-animation-id="' + tool.animation + '" data-activating="false" role="button" tabindex="0" aria-label="' +
-    tool.label + '" transform="translate(' + tool.x + ' 16)" focusable="true">' +
-    '<rect class="tool-hit-target" x="-6" y="0" width="' + (tool.width + 12) + '" height="138" rx="15"/>' +
-    '<rect class="selection-outline" x="-5" y="0" width="' + (tool.width + 10) + '" height="138" rx="15"/>' +
-    '<g class="tool-art" transform="scale(1 1.45)">' + tool.art + '</g></g>';
+  return '<button type="button" class="tool" data-source-id="' + tool.id + '" data-tool-id="' + tool.id +
+    '" data-animation-id="' + tool.animation + '" data-activating="false" aria-label="' + tool.label + '">' +
+    '<svg viewBox="0 0 ' + (tool.width + 8) + ' 90" aria-hidden="true" focusable="false"><g class="tool-art">' +
+    tool.art + '</g></svg></button>';
+}
+
+export function renderTools() {
+  return equipmentDefinitions.map(renderTool).join('');
 }
 
 function renderTerritory(territory) {
@@ -43,17 +45,16 @@ function renderTerritory(territory) {
 
 export function renderDrawing() {
   return [
-    '<defs><filter id="paper-shadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#655b4b" flood-opacity=".13"/></filter></defs>',
+    '<defs><linearGradient id="lower-surface" x2="0" y2="1"><stop stop-color="#fff5ce"/><stop offset="1" stop-color="#d5efdf"/></linearGradient><linearGradient id="lower-map-fill" x2="0" y2="1"><stop stop-color="#99d7d4"/><stop offset="1" stop-color="#57adb6"/></linearGradient><linearGradient id="lower-region-fill" x2="0" y2="1"><stop stop-color="#ffe9af"/><stop offset=".68" stop-color="#eac179"/><stop offset="1" stop-color="#cba364"/></linearGradient><linearGradient id="lower-safe-fill" x2="0" y2="1"><stop stop-color="#d3f0a2"/><stop offset="1" stop-color="#72bd80"/></linearGradient></defs>',
     '<g class="lower-page-content" transform="scale(1 .7894736842)">',
-    '<rect class="paper paper-shadow" x="14" y="12" width="972" height="736" rx="30"/>',
-    '<g data-source-id="character-lower" class="character" transform="translate(18 120) scale(.65)" aria-hidden="true">',
-    '<path class="character-fill" d="M19 134C20 111 31 100 45 97L56 78L82 81L94 101L99 136C86 149 41 150 19 134Z"/>',
-    '<ellipse class="character-fill" cx="60" cy="81" rx="31" ry="27"/>',
-    '<ellipse class="character-fill" cx="72" cy="124" rx="24" ry="19"/>',
-    '<circle class="character-mark" cx="46" cy="77" r="4"/><circle class="character-mark" cx="59" cy="73" r="4"/><circle class="character-mark" cx="72" cy="77" r="4"/>',
+    '<rect class="paper paper-shadow" x="14" y="154" width="972" height="594" rx="30"/>',
+    '<g data-source-id="character-lower" class="character" transform="translate(18 128) scale(.65)" aria-hidden="true">',
+    '<path class="character-fill" d="M22 135Q20 109 40 100L80 100Q100 110 99 135Q61 153 22 135Z"/><path class="character-clothes" d="M22 135Q28 109 45 102L61 119L80 102Q96 108 99 135Q62 151 22 135Z"/>',
+    '<ellipse class="character-fill" cx="60" cy="81" rx="31" ry="27"/><path class="character-hair" d="M30 81Q24 47 60 49Q88 46 91 79Q74 73 60 64Q47 75 30 81Z"/><ellipse class="character-fill" cx="72" cy="124" rx="18" ry="14"/>',
+    '<circle class="character-mark" cx="48" cy="82" r="3.5"/><circle class="character-mark" cx="71" cy="82" r="3.5"/><circle class="character-cheek" cx="40" cy="91" r="4"/><circle class="character-cheek" cx="79" cy="91" r="4"/>',
     '<path class="character-smile" d="M46 96C54 101 66 101 74 95M28 118L20 126"/>',
     '</g>',
-    '<g class="drawn-tools" role="group" aria-label="ابزارها">', equipmentDefinitions.map(renderTool).join(''), '</g>',
+    
     '<g data-source-id="left-figure" class="left-figure" transform="translate(0 15)" aria-hidden="true">',
     '<path class="figure-frame" d="M29 213L89 209L92 294L28 297Z"/><circle class="figure-head" cx="58" cy="232" r="11"/>',
     '<path class="figure-lines" d="M58 244L57 275M57 256L39 269M57 257L76 266M57 275L43 289M57 275L72 289"/>',

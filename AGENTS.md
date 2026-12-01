@@ -37,3 +37,11 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 - Each gun animates from its paired origin and produces temporary, non-graphic marker glows. Each special item shows its assigned Persian phrase, moves the family row, and animates all three guns. Preserve selected markers during actions.
 - Keep the aircraft and missile motifs symbolic and child-friendly. Do not depict injuries, casualties, realistic impacts, or damage.
 - Keep both static pages compatible with the repository URL prefix, and test direct loading and links in both directions.
+
+## Phase 3 presentation rules
+
+- Maintain the common 2D visual system and locally authored assets; preserve each original object's ID and game mechanics.
+- Native controls may replace SVG interactive wrappers without adding controls. The original toolbar may wrap to two rows of five on narrow phones, keeping its drawing order.
+- Use at least 44 CSS-pixel primary tool controls, keyboard focus, non-color-only selection cues and temporary Persian feedback.
+- Keep the existing navigation links only. Do not add a menu, audio control, new scenery, countries, targeting mechanics or damage.
+- Preserve historic screenshots and capture current browser screenshots under `docs/screenshots/phase-3/`; review actual visual output before approval.

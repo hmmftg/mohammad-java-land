@@ -1,3 +1,4 @@
+@import url("./design-tokens.css");
 :root { color-scheme: light; font-family: Tahoma, "Noto Sans Arabic", Arial, sans-serif; color: #514b40; background: #f4efde; }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-width: 320px; min-height: 100%; }
@@ -71,3 +72,73 @@ body { min-height: 100svh; overflow-x: hidden; background: #f4efde; }
 @keyframes walk { to { transform: translateX(12px); } }
 @media (max-width: 600px) { .new-game { padding: 54px 6px 12px; align-content: start; } .pages { width: min(98vw, 1050px); gap: 6px; } .special-item text { font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+
+/* Phase 3: shared styling and polished versions of the existing drawing. */
+.new-game { align-content: start; padding: 8px; gap: 8px; }
+.new-game .game-header, .pages { width: min(100%, 1100px); }
+.pages { gap: 8px; direction: ltr; }
+.page { border-radius: 17px; }
+.page.upper .paper { fill: url(#special-surface); stroke: #b5c8b7; filter: none; }
+.page.lower .paper { fill: url(#new-lower-surface); stroke: #8db9c2; filter: none; }
+.ship-controls { width: max(156px, 46%); margin-left: clamp(0px, calc(65.4% - max(78px, 23%)), 54%); grid-template-columns: repeat(3, minmax(44px, 1fr)); }
+.ship-controls .gun svg { max-height: 54px; }
+.gun-control-card { fill: #e4f0e9; stroke: #78949d; stroke-width: 2.6; }
+.gun-base { fill: #e5bf76; stroke: #715938; stroke-width: 4; }
+.gun-barrel { stroke: #4e8296; stroke-width: 11; }
+.special-item .hit { fill: #fff9e9; stroke: #afc8bc; stroke-width: 2; filter: drop-shadow(0 5px 0 #325b6925); }
+.special-item:focus-visible .hit, .special-item.is-active .hit { stroke: #1d63ae; stroke-width: 7; fill: #fff1bf; }
+.special-item:active .hit { fill: #fce4a6; }
+.special-item text { fill: #26465a; font-family: inherit; font-size: 25px; }
+.glass { fill: url(#special-glass); stroke: #3e8099; stroke-width: 6; }
+.water-line { fill: url(#special-water); stroke: #227a9c; }
+.dish { fill: url(#special-gold); stroke: #84633c; }
+.soil { fill: #ad7651; stroke: #74472f; }
+.soil-dot { fill: #f0be77; }
+.box { fill: url(#special-gold); stroke: #88612e; }
+.box-edge { stroke: #a77339; }
+.shrine-dome { fill: #ffcc59; stroke: #956426; }
+.shrine-minaret { fill: #f9df92; stroke: #956426; }
+.ship-hull { fill: url(#ship-hull-fill); stroke: #244f6b; stroke-width: 7; filter: drop-shadow(0 8px 0 #24495c22); }
+.ship-deck { fill: url(#ship-deck-fill); stroke: #8b6940; }
+.ship-window { fill: #bce6ee; stroke: #3f788d; }
+.ship-mark { stroke: #4f8391; }
+.ship-highlight { fill: none; stroke: #edfbf8; stroke-width: 5; stroke-linecap: round; opacity: .8; }
+.family-row { stroke: #74523a; stroke-width: 3.3; }
+.family-head { fill: #f6d1a2; }
+.family-hair { fill: #684636; stroke: #684636; stroke-width: 1.7; }
+.family-eye { fill: #2f424b; stroke: none; }
+.family-smile { fill: none; stroke: #935452; stroke-width: 2; }
+.family-body { fill: #59a7be; stroke: #386a7f; }
+.family-row > g:nth-child(3n+2) .family-body { fill: #e48d72; stroke: #985b47; }
+.family-row > g:nth-child(3n) .family-body { fill: #87b86d; stroke: #4c8054; }
+.family-leg { fill: none; stroke: #395c70; stroke-width: 7; }
+.family-arm { fill: none; stroke: #b4815c; stroke-width: 6; }
+.family-collar { fill: none; stroke: #fff3d4; stroke-width: 3; }
+.street { stroke: #8f9c82; }
+.map-outline { fill: url(#new-map-fill); stroke: #337d8c; }
+.map-fill { fill: url(#new-map-fill); }
+.map-place ellipse { fill: url(#new-place-fill); stroke: #957144; filter: drop-shadow(0 4px 0 #325e6930); }
+.map-place[aria-pressed=true] ellipse { fill: url(#new-safe-fill); stroke: #205eaa; stroke-width: 9; stroke-dasharray: 10 5; }
+.selectable:focus-visible ellipse { stroke: #205eaa; stroke-width: 9; }
+.iran-place ellipse { fill: url(#new-safe-fill); stroke: #4c8156; }
+.iran-origin path { fill: #afc7ab; stroke: #406c57; }
+.iran-origin.is-firing path { fill: #ffcb66; stroke: #b17632; }
+.place-mark { stroke: #835f40; }
+[data-speech-bubble] { pointer-events: none; }
+[data-speech-bubble] text { font-family: inherit; font-size: 29px; fill: #26465a; }
+[data-speech-bubble] rect, [data-speech-bubble] path { stroke: #557d8b; }
+@media (hover:hover) { .special-item:hover .hit { stroke: #4c829a; fill: #fff1bf; } }
+@media (max-width: 560px) {
+  .new-game { padding: 8px; align-content: start; }
+  .pages, .new-game .game-header { width: 100%; }
+  .special-item text { font-size: 29px; }
+  .ship-controls { gap: 4px; padding: 4px; }
+  .ship-controls .gun { min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+html, body { min-width: 0; }
+body { background: radial-gradient(ellipse at 50% 0%, #fff8df 0%, #e8f4eb 48%, #c6e5ec 100%); }
+.new-game { padding-inline: max(8px, env(safe-area-inset-left), env(safe-area-inset-right)); padding-block: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom)); }

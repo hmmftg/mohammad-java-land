@@ -90,3 +90,12 @@ The owner identified the large tricolor as Iran’s flag and the fictional oppos
 After this branch is merged and deployed, the second drawing will be available as a separate page at [the new drawing version](https://hmmftg.github.io/mohammad-java-land/new-version/). Its three gun controls sit in a row above the ship and launch distinct, curved projectile animations from the paired map origins; motion timing varies by motif and distance. The faint trails keep the moving silhouettes and target feedback clear. These are visual effects, not a physics or military simulation. The existing game remains the default page, with links between the two static versions.
 
 Run locally with Node.js 22+: `npm ci`, then `npm run dev`. Use `npm test` for behavior checks, `npm run test:ui` for Playwright’s interactive runner, `npm run test:screenshots` to capture the actual desktop and mobile views, or `npm run verify` for full validation. The workflow deploys only `public/` after successful validation on `main`.
+
+
+## Phase 3 — بهبود ظاهر و تجربهٔ کاربری
+
+هر دو نقاشی از سبک تصویری دوبعدی مشترک، رنگ‌بندی تازه، ابزارهای لمسی بزرگ‌تر و بازخورد فارسی خواناتر استفاده می‌کنند. قواعد بازی، ترتیب ابزارها، پرچم‌ها و اشیای نقاشی تغییر نکرده‌اند. در موبایل، ده ابزار نقاشی اول در دو ردیف پنج‌تایی قرار می‌گیرند.
+
+[Design and verification notes](design/UI-UX-PHASE-3.md) · [Visual review instructions](docs/PHASE-3-VISUAL-REVIEW.md) · [Asset credits](design/ASSET-CREDITS.md)
+
+Run `npm run verify` for current behavior and responsive tests. The Phase 3 browser screenshots are generated into their own folders and uploaded by CI; the previous screenshots remain historical comparisons.

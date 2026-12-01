@@ -1,3 +1,4 @@
+@import url("./design-tokens.css");
 :root {
   color-scheme: light;
   font-family: Tahoma, "Noto Sans Arabic", Arial, sans-serif;
@@ -498,3 +499,76 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Phase 3: compact illustration panels and independently sized native controls. */
+.game-shell { align-content: start; justify-items: center; padding: 8px; gap: 8px; }
+.game-header, .game-stack { width: min(100%, 1100px, max(560px, calc(100svh - 145px))); }
+.game-stack { gap: 7px; }
+.upper-board { aspect-ratio: 1000 / 485; }
+.lower-board { aspect-ratio: 1000 / 480; }
+.game-board { overflow: hidden; border-radius: 16px; }
+.upper-board .paper { fill: url(#upper-surface); stroke: #8ebac3; stroke-width: 3; }
+.lower-board .paper { fill: url(#lower-surface); stroke: #a7c7bb; stroke-width: 3; }
+.paper-shadow { filter: none; }
+.upper-region { fill: url(#upper-region-fill); stroke: #376d57; stroke-width: 5; filter: drop-shadow(0 7px 0 #346e5530); }
+[data-action-target="upper-east"] .upper-region { fill: url(#upper-east-fill); stroke: #926b42; }
+[data-action-target][data-state="safe"] .upper-region { fill: url(#upper-safe-fill); stroke: #26734e; stroke-dasharray: 14 5; }
+.upper-region-detail { stroke: #416f57; opacity: .55; stroke-width: 4; }
+.map-boundary { fill: url(#lower-map-fill); stroke: #367e91; stroke-width: 6; }
+.territory-fill { fill: url(#lower-region-fill); stroke: #8a6743; filter: drop-shadow(0 5px 0 #3f62683b); }
+.territory-detail { stroke: #986e44; stroke-width: 3.5; opacity: .72; }
+.territory[data-state="safe"] .territory-fill { fill: url(#lower-safe-fill); stroke: #246d4b; stroke-dasharray: 11 4; }
+.territory.is-selected .territory-fill, .territory:focus-visible .territory-fill { stroke: #175fba; stroke-width: 8; stroke-dasharray: none; filter: drop-shadow(0 0 5px #fff); }
+.selection-marker circle, .selection-marker path, .upper-selection-marker circle, .upper-selection-marker path { stroke: #244d67; }
+.territory-fill { pointer-events: all; }
+.map-flag, .upper-neutral-flag { pointer-events: none; }
+.flagpole { stroke: #526a76; stroke-width: 4; }
+.flag-art { filter: drop-shadow(0 2px 1px #254a6233); }
+.character-fill { fill: #f6d1a2; stroke: #76543d; }
+.character-clothes { fill: #479ab1; stroke: #325e70; stroke-width: 3; }
+.character-hair { fill: #614536; stroke: #614536; stroke-width: 2; }
+.character-cheek { fill: #ec9d87; stroke: none; }
+.character-mark { fill: #354c58; }
+.character-smile { stroke: #8c4c48; }
+.figure-frame, .crosshatched-card { fill: #fff2c7; stroke: #88744c; }
+.crosshatch-lines { stroke: #6a9c9b; }
+.angled-fill { fill: #91c2d0; stroke: #41697e; }
+.angled-detail { stroke: #effbfb; }
+.turn-mark path { stroke: #496e73; }
+.tool { outline: revert; }
+.tool-art { filter: none; }
+.tool.is-activating .tool-art { filter: drop-shadow(0 0 3px #f0ad32); }
+.equip-frame { fill: #e6f0ed; stroke: #7295a0; stroke-width: 2; }
+.equip-glass { fill: #55b7d2; stroke: #235d79; }
+.equip-glass-inner { fill: #e0f9ff; stroke: #4a9eb9; }
+.equip-base, .equip-tread { fill: #e9b64e; stroke: #785633; }
+.equip-vehicle { fill: #58a579; stroke: #366e52; }
+.equip-vehicle-light { fill: #b6de8a; stroke: #366e52; }
+.equip-rocket { fill: #f18469; stroke: #914d3e; }
+.equip-glider { fill: #5daed4; stroke: #285d7d; }
+.equip-ribbon { stroke: #e16f66; }
+.equip-ribbon-alt { stroke: #437fc3; }
+.equip-square { fill: #6eb6de; stroke: #315f85; }
+.equip-beacon, .equip-tile { fill: #ffca55; stroke: #976720; }
+.effect-ring, .effect-pulse, .effect-impact { stroke-width: 7; }
+.action-effect { filter: drop-shadow(0 2px 4px #fff5b8); }
+[data-action-state="active"] .upper-board { box-shadow: 0 0 0 2px #e8b955, var(--shadow); }
+.game-header .feedback { animation: feedback-in 180ms ease-out both; }
+@media (max-width: 560px) {
+  .game-header, .game-stack { width: 100%; }
+  .game-shell { padding: 8px; align-content: start; }
+  .game-stack { gap: 8px; }
+  .game-board { border-radius: 12px; }
+  .game-toolbar .tool { min-height: 56px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .game-header, .game-stack { width: min(100%, 740px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Apply after the legacy page stylesheet so the shared palette wins. */
+html, body { min-width: 0; }
+body { background: radial-gradient(ellipse at 50% 0%, #fff8df 0%, #e8f4eb 48%, #c6e5ec 100%); }
+.game-shell { padding-inline: max(8px, env(safe-area-inset-left), env(safe-area-inset-right)); padding-block: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom)); }

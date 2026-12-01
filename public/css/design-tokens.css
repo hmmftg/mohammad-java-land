@@ -1,0 +1,138 @@
+
+/* Phase 3: shared, dependency-free 2D presentation. */
+:root {
+  color-scheme: light;
+  font-family: Tahoma, "Noto Sans Arabic", "Segoe UI", Arial, sans-serif;
+  --ink: #263f50;
+  --ink-soft: #486274;
+  --surface: #fffaf0;
+  --surface-warm: #f9e9c3;
+  --sky: #9edcf0;
+  --sea: #76c6cc;
+  --terrain: #83bd70;
+  --sand: #f3d69b;
+  --accent: #ffbf47;
+  --selection: #236bc2;
+  --safe: #2d8257;
+  --shadow: 0 5px 0 #24495c22, 0 12px 30px #24495c25;
+  --focus: 3px solid #185ca8;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+html, body { min-width: 0; }
+body {
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% 0%, #fff8df 0%, #e8f4eb 48%, #c6e5ec 100%);
+}
+.game-shell, .new-game {
+  min-height: 100svh;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  gap: 8px;
+}
+.game-header {
+  direction: rtl;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  width: 100%;
+}
+.game-header .version-link, .game-header .back-link {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  flex: 0 1 auto;
+  line-height: 1.35;
+  color: #fff;
+  background: linear-gradient(155deg, #39677e, #254a62);
+  border: 1px solid #254a62;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #1c3c4e;
+  text-decoration: none;
+  font-size: clamp(.85rem, 2.8vw, 1rem);
+  font-weight: 700;
+}
+.game-header .version-link:focus-visible, .game-header .back-link:focus-visible { outline: var(--focus); outline-offset: 3px; }
+.game-header .feedback {
+  position: static;
+  inset: auto;
+  transform: none;
+  translate: none;
+  padding: 5px 10px;
+  max-width: 53%;
+  border: 1px solid #87b6bd;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: #244b60;
+  box-shadow: 0 2px 0 #b0ccd1;
+  font-size: clamp(.8rem, 2.9vw, 1rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+.game-header .feedback[hidden] { display: none; }
+.game-board, .page {
+  overflow: hidden;
+  border-radius: 17px;
+  box-shadow: var(--shadow);
+  background: #f6f7df;
+}
+.game-toolbar, .ship-controls {
+  direction: ltr; /* Preserve original drawing order, independently of Persian text. */
+  display: grid;
+  align-items: stretch;
+  gap: 5px;
+  background: linear-gradient(180deg, #f8f3da, #dce9df);
+  border: 1px solid #b1c9c8;
+  border-radius: 15px;
+  padding: 6px;
+  box-shadow: 0 3px 0 #24495c1a;
+}
+.game-toolbar { grid-template-columns: repeat(10, minmax(44px, 1fr)); }
+.tool, .ship-controls .gun {
+  appearance: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #a1b9c3;
+  border-radius: 10px;
+  background: linear-gradient(155deg, #fffdfa 12%, #e7eff0 100%);
+  box-shadow: 0 3px 0 #9cb8c0;
+  padding: 2px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  color: var(--ink);
+  transition: background 130ms var(--ease), box-shadow 130ms var(--ease), transform 130ms var(--ease);
+}
+.tool svg, .ship-controls .gun svg { display: block; width: 100%; max-height: 49px; overflow: visible; pointer-events: none; }
+.tool:active, .ship-controls .gun:active { transform: translateY(2px); box-shadow: 0 1px 0 #9cb8c0; }
+.tool:focus-visible, .ship-controls .gun:focus-visible { outline: var(--focus); outline-offset: 2px; }
+.tool.is-activating, .ship-controls .gun.is-active {
+  background: linear-gradient(155deg, #fff5b9, #ffcb68);
+  border-color: #9c610a;
+  box-shadow: 0 2px 0 #b87918, 0 0 0 2px #f4bc4e;
+}
+[data-action-state="active"] .tool:not(.is-activating),
+[data-action-state="resolving"] .tool:not(.is-activating),
+[data-action-state="active"] .ship-controls .gun:not(.is-active) { opacity: .66; }
+@media (hover: hover) {
+  .tool:hover, .ship-controls .gun:hover { border-color: #246c95; background: #fff6cf; }
+  .game-header a:hover { background: #386e89; }
+}
+@media (max-width: 560px) {
+  .game-toolbar { grid-template-columns: repeat(5, minmax(44px, 1fr)); gap: 6px; }
+  .tool svg { max-height: 47px; }
+  .game-board, .page { border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+.tool:focus, .ship-controls .gun:focus { outline: var(--focus); outline-offset: 2px; }

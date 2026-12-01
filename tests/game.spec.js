@@ -126,7 +126,8 @@ test('renders the owner-identified flags accurately and keeps unidentified flags
 test('keeps the ten Persian-named icons and four map regions as the only buttons', async ({ page }) => {
   await page.goto('./');
 
-  await expect(page.locator('button, input, textarea, select, nav, aside, header, footer, h1, h2')).toHaveCount(0);
+  await expect(page.locator('button[data-tool-id]')).toHaveCount(10);
+  await expect(page.locator('button:not([data-tool-id]), input, textarea, select, nav, aside, header, footer, h1, h2')).toHaveCount(0);
   await expect(page.getByRole('button')).toHaveCount(14);
   const labels = await page.getByRole('button').evaluateAll((elements) =>
     elements.map((element) => element.getAttribute('aria-label') || '')
