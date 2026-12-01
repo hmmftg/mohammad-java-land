@@ -48,7 +48,7 @@ export function renderDrawing() {
     '<defs><linearGradient id="lower-surface" x2="0" y2="1"><stop stop-color="#fff5ce"/><stop offset="1" stop-color="#d5efdf"/></linearGradient><linearGradient id="lower-map-fill" x2="0" y2="1"><stop stop-color="#99d7d4"/><stop offset="1" stop-color="#57adb6"/></linearGradient><linearGradient id="lower-region-fill" x2="0" y2="1"><stop stop-color="#ffe9af"/><stop offset=".68" stop-color="#eac179"/><stop offset="1" stop-color="#cba364"/></linearGradient><linearGradient id="lower-safe-fill" x2="0" y2="1"><stop stop-color="#d3f0a2"/><stop offset="1" stop-color="#72bd80"/></linearGradient></defs>',
     '<g class="lower-page-content" transform="scale(1 .7894736842)">',
     '<rect class="paper paper-shadow" x="14" y="154" width="972" height="594" rx="30"/>',
-    '<g data-source-id="character-lower" class="character" transform="translate(18 120) scale(.65)" aria-hidden="true">',
+    '<g data-source-id="character-lower" class="character" transform="translate(18 128) scale(.65)" aria-hidden="true">',
     '<path class="character-fill" d="M22 135Q20 109 40 100L80 100Q100 110 99 135Q61 153 22 135Z"/><path class="character-clothes" d="M22 135Q28 109 45 102L61 119L80 102Q96 108 99 135Q62 151 22 135Z"/>',
     '<ellipse class="character-fill" cx="60" cy="81" rx="31" ry="27"/><path class="character-hair" d="M30 81Q24 47 60 49Q88 46 91 79Q74 73 60 64Q47 75 30 81Z"/><ellipse class="character-fill" cx="72" cy="124" rx="18" ry="14"/>',
     '<circle class="character-mark" cx="48" cy="82" r="3.5"/><circle class="character-mark" cx="71" cy="82" r="3.5"/><circle class="character-cheek" cx="40" cy="91" r="4"/><circle class="character-cheek" cx="79" cy="91" r="4"/>',

@@ -502,7 +502,7 @@ body {
 
 /* Phase 3: compact illustration panels and independently sized native controls. */
 .game-shell { align-content: start; justify-items: center; padding: 8px; gap: 8px; }
-.game-header, .game-stack { width: min(100%, 1100px, max(560px, calc(104svh - 142px))); }
+.game-header, .game-stack { width: min(100%, 1100px, max(560px, calc(100svh - 145px))); }
 .game-stack { gap: 7px; }
 .upper-board { aspect-ratio: 1000 / 485; }
 .lower-board { aspect-ratio: 1000 / 480; }
@@ -567,3 +567,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Apply after the legacy page stylesheet so the shared palette wins. */
+html, body { min-width: 0; }
+body { background: radial-gradient(ellipse at 50% 0%, #fff8df 0%, #e8f4eb 48%, #c6e5ec 100%); }
+.game-shell { padding-inline: max(8px, env(safe-area-inset-left), env(safe-area-inset-right)); padding-block: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom)); }

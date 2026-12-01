@@ -7,8 +7,6 @@ const REDUCED_MOTION_RESOLUTION_TIME = 80;
 const FEEDBACK_TIME = 1_800;
 
 export function attachInteractions(lowerBoard, upperBoard, scene, feedback, toolbar) {
-  const tools = Array.from(toolbar.querySelectorAll('[data-tool-id]'));
-  const territories = Array.from(lowerBoard.querySelectorAll('[data-territory-id]'));
   const lowerMarker = lowerBoard.querySelector('[data-source-id="crosshair"]');
   const upperMarker = upperBoard.querySelector('[data-source-id="upper-crosshair"]');
   const effects = upperBoard.querySelector('[data-action-effects]');

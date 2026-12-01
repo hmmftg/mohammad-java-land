@@ -49,6 +49,7 @@ test('captures Phase 3 original drawing idle, action, and detail views @screensh
   await capture('mobile-portrait-action', { width: 390, height: 844, isMobile: true }, { actionTool: 'tool-08' });
   await capture('mobile-landscape', { width: 844, height: 390, isMobile: true });
   await capture('desktop-wide', { width: 1920, height: 1080, isMobile: false });
+  await capture('tablet-landscape', { width: 1024, height: 768, isMobile: true });
   await capture('tablet-portrait', { width: 768, height: 1024, isMobile: true });
   await capture('small-mobile', { width: 360, height: 800, isMobile: true });
   await capture('equipment-overview', { width: 1280, height: 800, isMobile: false });
@@ -65,6 +66,7 @@ test('captures the new drawing version at desktop and mobile sizes @screenshots'
     { name: 'mobile-portrait', width: 390, height: 844, isMobile: true },
     { name: 'small-mobile', width: 360, height: 800, isMobile: true },
     { name: 'mobile-landscape', width: 844, height: 390, isMobile: true },
+    { name: 'tablet-landscape', width: 1024, height: 768, isMobile: true },
     { name: 'tablet-portrait', width: 768, height: 1024, isMobile: true },
     { name: 'desktop-wide', width: 1920, height: 1080, isMobile: false }
   ]) {
