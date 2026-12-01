@@ -121,3 +121,7 @@ The four opposing marker shapes are selected independently of their flags. Selec
 Projectile motifs now visibly leave their paired origin, follow a curved route whose height and travel time vary by motif and distance, rotate along the route, and leave a faint, short-lived trail. A single temporary glow marks each selected location after its incoming shots arrive. The motion is an illustrative animation, not a ballistic simulation or guidance model; it adds no damage, impact debris, or flag-based response.
 
 The second drawing is a new version opened from a Persian link on the existing game and has a return link to that game. The starting view remains the existing Phase 2 game. The page architecture is an implementation choice; both versions are separate static pages under the same GitHub Pages prefix. Illustrated shrine details are a simple local cartoon interpretation, not a copy of an external image.
+
+## Phase 3 presentation clarification
+
+The owner requested a drastic 2D UI/UX upgrade. Presentation-only changes include locally authored shading, richer colors, character illustrations, native wrappers for the existing tools, compact unused panel margins, and two rows of five original tools on narrow phones with unchanged order. No new object identity or game outcome is inferred. See [UI-UX-PHASE-3.md](UI-UX-PHASE-3.md).

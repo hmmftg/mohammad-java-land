@@ -1,0 +1,3 @@
+# Asset credits — Phase 3
+
+All new artwork is locally authored SVG geometry and CSS color/gradient styling derived from the existing drawings. No external asset pack, font, sound, texture or image was added. Existing flag references and license notes remain in [DESIGN-SOURCE.md](DESIGN-SOURCE.md#flag-geometry-sources-and-asset-status). The MIT code license does not extend to Mohammad-Java's original artwork.

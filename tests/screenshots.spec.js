@@ -2,9 +2,9 @@ const { test, expect } = require('@playwright/test');
 const { mkdir } = require('node:fs/promises');
 const { resolve } = require('node:path');
 
-test('captures approved Phase 2 idle, action, equipment, and flag views @screenshots', async ({ browser }) => {
+test('captures Phase 3 original drawing idle, action, and detail views @screenshots', async ({ browser }) => {
   test.setTimeout(60_000);
-  const screenshotDirectory = resolve(process.cwd(), 'docs', 'screenshots', 'phase-2');
+  const screenshotDirectory = resolve(process.cwd(), 'docs', 'screenshots', 'phase-3', 'original');
   await mkdir(screenshotDirectory, { recursive: true });
 
   async function capture(name, viewport, { actionTool, panelOnly, enlargedPanel } = {}) {
@@ -48,17 +48,25 @@ test('captures approved Phase 2 idle, action, equipment, and flag views @screens
   await capture('mobile-portrait-idle', { width: 390, height: 844, isMobile: true });
   await capture('mobile-portrait-action', { width: 390, height: 844, isMobile: true }, { actionTool: 'tool-08' });
   await capture('mobile-landscape', { width: 844, height: 390, isMobile: true });
-  await capture('equipment-overview', { width: 1280, height: 800, isMobile: false }, { panelOnly: 'lower' });
+  await capture('desktop-wide', { width: 1920, height: 1080, isMobile: false });
+  await capture('tablet-portrait', { width: 768, height: 1024, isMobile: true });
+  await capture('small-mobile', { width: 360, height: 800, isMobile: true });
+  await capture('equipment-overview', { width: 1280, height: 800, isMobile: false });
   await capture('flags-detail', { width: 1280, height: 800, isMobile: false }, { panelOnly: 'lower', enlargedPanel: true });
 });
 
 test('captures the new drawing version at desktop and mobile sizes @screenshots', async ({ browser }) => {
-  const directory = resolve(process.cwd(), 'docs', 'screenshots', 'new-version');
+  test.setTimeout(60_000);
+  const directory = resolve(process.cwd(), 'docs', 'screenshots', 'phase-3', 'second-drawing');
   await mkdir(directory, { recursive: true });
 
   for (const viewport of [
     { name: 'desktop', width: 1280, height: 800, isMobile: false },
-    { name: 'mobile-portrait', width: 390, height: 844, isMobile: true }
+    { name: 'mobile-portrait', width: 390, height: 844, isMobile: true },
+    { name: 'small-mobile', width: 360, height: 800, isMobile: true },
+    { name: 'mobile-landscape', width: 844, height: 390, isMobile: true },
+    { name: 'tablet-portrait', width: 768, height: 1024, isMobile: true },
+    { name: 'desktop-wide', width: 1920, height: 1080, isMobile: false }
   ]) {
     const context = await browser.newContext({
       baseURL: test.info().project.use.baseURL,

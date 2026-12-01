@@ -126,10 +126,11 @@ function showTargetResponses(targets, arrivals, reduced) {
   return Math.max(...[...arrivals.values()]) + 360;
 }
 
-function runAction(guns, special = null) {
-  if (busy) return;
+function runAction(guns, special = null, source = null) {
+  if (busy) { notify('کمی صبر کن'); return; }
   busy = true;
   game.dataset.actionState = 'active';
+  if (source) { source.classList.add('is-active'); source.setAttribute('aria-busy', 'true'); }
   game.querySelector('[data-ship]').classList.add('is-active');
   if (special) {
     phrase.textContent = special.phrase;
@@ -162,6 +163,7 @@ function runAction(guns, special = null) {
       game.querySelector(`[data-gun="${gun.id}"]`).classList.remove('is-active');
       game.querySelector(`[data-origin="${gun.origin}"]`).classList.remove('is-firing');
     }
+    game.querySelectorAll('[aria-busy="true"]').forEach((element) => { element.removeAttribute('aria-busy'); element.classList.remove('is-active'); });
     game.dataset.actionState = 'idle';
     busy = false;
   }, reduced ? 150 : actionDuration + 120);
@@ -172,16 +174,16 @@ function activate(element) {
   if (element.hasAttribute('data-location')) selectLocation(element);
   else if (element.hasAttribute('data-gun')) {
     const gun = gunDefinitions.find(({ id }) => id === element.dataset.gun);
-    runAction([gun]);
+    runAction([gun], null, element);
   } else {
-    runAction(gunDefinitions, specialDefinitions[element.dataset.special]);
+    runAction(gunDefinitions, specialDefinitions[element.dataset.special], element);
   }
 }
 
 game.addEventListener('click', (event) => activate(resolveElement(event.target)));
 game.addEventListener('keydown', (event) => {
   const element = resolveElement(event.target);
-  if (!element || (event.key !== 'Enter' && event.key !== ' ')) return;
+  if (!element || element instanceof HTMLButtonElement || (event.key !== 'Enter' && event.key !== ' ')) return;
   event.preventDefault();
   activate(element);
 });
@@ -189,6 +191,13 @@ window.addEventListener('pagehide', () => {
   window.clearTimeout(finishTimer);
   window.clearTimeout(messageTimer);
   window.clearTimeout(bubbleTimer);
+  effects.replaceChildren();
+  game.querySelectorAll('.is-active, .is-firing, .is-walking').forEach(element => element.classList.remove('is-active', 'is-firing', 'is-walking'));
+  game.querySelectorAll('[aria-busy="true"]').forEach(element => element.removeAttribute('aria-busy'));
+  bubble.setAttribute('hidden', '');
+  feedback.hidden = true;
+  game.dataset.actionState = 'idle';
+  busy = false;
 });
 
 export { gunDefinitions, specialDefinitions };
