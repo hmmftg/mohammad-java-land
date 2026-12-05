@@ -187,7 +187,7 @@ game.addEventListener('keydown', (event) => {
   event.preventDefault();
   activate(element);
 });
-window.addEventListener('pagehide', () => {
+function resetTransientState() {
   window.clearTimeout(finishTimer);
   window.clearTimeout(messageTimer);
   window.clearTimeout(bubbleTimer);
@@ -198,6 +198,12 @@ window.addEventListener('pagehide', () => {
   feedback.hidden = true;
   game.dataset.actionState = 'idle';
   busy = false;
-});
+  finishTimer = messageTimer = bubbleTimer = 0;
+  feedback.textContent = '';
+  phrase.textContent = '';
+}
+window.addEventListener('pagehide', resetTransientState);
+window.addEventListener('pageshow', event => { if (event.persisted) resetTransientState(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) resetTransientState(); });
 
 export { gunDefinitions, specialDefinitions };
