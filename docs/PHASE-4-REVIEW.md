@@ -10,3 +10,7 @@ Static JavaScript syntax checks are performed before commit. Full Playwright ver
 
 ## Review
 Download the PR browser-validation artifact, compare the Phase 4 captures with the preserved historical ones, inspect performance attachments and complete DESIGNER-PLAYTEST.md. Do not approve visual baselines automatically.
+
+
+## 320px CI regression
+The initial Phase 4 CI run reported 44/45 behavioral tests passing; the repeated touch selection test failed when deselecting a map marker at 320px. Source inspection identified the narrow header's flex wrapping and disappearing feedback element as a likely cause of changing map coordinates. The fix reserves a fixed-height two-column header on narrow screens so showing, changing or hiding Persian feedback cannot shift the scene. The original same-coordinate touch assertion remains intact and is strengthened with position checks and an explicit feedback lifecycle regression test. Browser verification of the fix is pending CI.
