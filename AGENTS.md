@@ -45,3 +45,11 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 - Use at least 44 CSS-pixel primary tool controls, keyboard focus, non-color-only selection cues and temporary Persian feedback.
 - Keep the existing navigation links only. Do not add a menu, audio control, new scenery, countries, targeting mechanics or damage.
 - Preserve historic screenshots and capture current browser screenshots under `docs/screenshots/phase-3/`; review actual visual output before approval.
+
+
+## Phase 4
+- Keep character/object movement decorative, symbolic and reduced-motion compatible. Do not alter action outcomes or targeting.
+- Preserve the local OFL font and license. No remote runtime font or audio services.
+- Preserve existing selection geometry and identities; invisible hit areas must not overlap competing controls.
+- Clear transient effects and timers on navigation/visibility changes; preserve already completed state.
+- Keep designer answers unconfirmed until provided. Capture Phase 4 screenshots in their own directory and require manual visual approval.

@@ -99,3 +99,7 @@ Run locally with Node.js 22+: `npm ci`, then `npm run dev`. Use `npm test` for b
 [Design and verification notes](design/UI-UX-PHASE-3.md) · [Visual review instructions](docs/PHASE-3-VISUAL-REVIEW.md) · [Asset credits](design/ASSET-CREDITS.md)
 
 Run `npm run verify` for current behavior and responsive tests. The Phase 3 browser screenshots are generated into their own folders and uploaded by CI; the previous screenshots remain historical comparisons.
+
+
+## Phase 4 — نقاشی زنده
+حرکت مستقل دست‌وپاهای شخصیت‌ها، حرکت ملایم اشیای موجود، قلم محلی وزیرمتن و بازخورد بهتر ابزارها، بدون افزودن قانون یا ابزار تازه. [گزارش مرحلهٔ چهارم](docs/PHASE-4-REVIEW.md) · [آزمایش با محمد](docs/DESIGNER-PLAYTEST.md) · [مشخصات طراح](design/DESIGNER-SPECIFICATION.md). تصاویر و گزارش‌های آزمون جدید در خروجی CI قرار می‌گیرند.
