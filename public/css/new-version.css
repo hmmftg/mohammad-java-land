@@ -1,5 +1,5 @@
 @import url("./design-tokens.css");
-:root { color-scheme: light; font-family: Tahoma, "Noto Sans Arabic", Arial, sans-serif; color: #514b40; background: #f4efde; }
+:root { color-scheme: light; font-family: var(--game-font); color: #514b40; background: #f4efde; }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-width: 320px; min-height: 100%; }
 body { min-height: 100svh; overflow-x: hidden; background: #f4efde; }
@@ -11,7 +11,7 @@ body { min-height: 100svh; overflow-x: hidden; background: #f4efde; }
 .back-link:focus-visible, [role=button]:focus-visible { outline: 3px solid #df9d59; outline-offset: 3px; }
 .special-item, .gun, .selectable { cursor: pointer; outline: none; }
 .hit { fill: transparent; pointer-events: all; }
-.special-item text { text-anchor: middle; font: 700 21px Tahoma, sans-serif; fill: #625b4e; }
+.special-item text { text-anchor: middle; font: 700 21px var(--game-font); fill: #625b4e; }
 .glass { fill: #e7f3ed; stroke: #726b5d; stroke-width: 7; stroke-linejoin: round; }
 .water-line { fill: #88c8d2; stroke: #56949e; stroke-width: 4; }
 .glass-shine { stroke: #fff; stroke-width: 8; stroke-linecap: round; opacity: .8; }
@@ -62,7 +62,7 @@ body { min-height: 100svh; overflow-x: hidden; background: #f4efde; }
 .impact { fill: #f7d878; stroke: #dc9554; stroke-width: 5; opacity: 0; animation: impact .36s ease-out both; transform-box: fill-box; transform-origin: center; }
 [data-speech-bubble] rect { fill: #fffdf5; stroke: #776c59; stroke-width: 4; }
 [data-speech-bubble] path { fill: #fffdf5; stroke: #776c59; stroke-width: 3; }
-[data-speech-bubble] text { text-anchor: middle; font: 700 26px Tahoma, sans-serif; fill: #5f5648; }
+[data-speech-bubble] text { text-anchor: middle; font: 700 26px var(--game-font); fill: #5f5648; }
 .feedback { position: fixed; inset-inline: 50%; inset-block-end: 16px; transform: translateX(50%); padding: 10px 18px; background: #fffdf5; border: 2px solid #d9ceb5; border-radius: 20px; font-weight: 700; box-shadow: 0 3px 10px #776c5930; z-index: 4; }
 .feedback[hidden], [data-speech-bubble][hidden] { display: none; }
 @keyframes launchFlash { 0% { opacity: .9; scale: .4; } 100% { opacity: 0; scale: 1.55; } }

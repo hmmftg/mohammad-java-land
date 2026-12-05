@@ -1,7 +1,7 @@
 @import url("./design-tokens.css");
 :root {
   color-scheme: light;
-  font-family: Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+  font-family: var(--game-font);
   color: #534f43;
   background: #f4efde;
   --ink: #696254;

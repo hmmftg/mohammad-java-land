@@ -1,8 +1,23 @@
+@font-face {
+  font-family: Vazirmatn;
+  src: url("../assets/fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Vazirmatn;
+  src: url("../assets/fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
 
 /* Phase 3: shared, dependency-free 2D presentation. */
 :root {
   color-scheme: light;
-  font-family: Tahoma, "Noto Sans Arabic", "Segoe UI", Arial, sans-serif;
+  --game-font: Vazirmatn, Tahoma, "Noto Sans Arabic", "Segoe UI", Arial, sans-serif;
+  font-family: var(--game-font);
   --ink: #263f50;
   --ink-soft: #486274;
   --surface: #fffaf0;
@@ -136,3 +151,9 @@ body {
 }
 
 .tool:focus, .ship-controls .gun:focus { outline: var(--focus); outline-offset: 2px; }
+
+.game-header .feedback { overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 360px) {
+  .game-header { flex-wrap: wrap; }
+  .game-header .feedback { max-width: 100%; }
+}
