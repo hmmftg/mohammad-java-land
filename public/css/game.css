@@ -1,7 +1,7 @@
 @import url("./design-tokens.css");
 :root {
   color-scheme: light;
-  font-family: Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+  font-family: var(--game-font);
   color: #534f43;
   background: #f4efde;
   --ink: #696254;
@@ -572,3 +572,19 @@ body {
 html, body { min-width: 0; }
 body { background: radial-gradient(ellipse at 50% 0%, #fff8df 0%, #e8f4eb 48%, #c6e5ec 100%); }
 .game-shell { padding-inline: max(8px, env(safe-area-inset-left), env(safe-area-inset-right)); padding-block: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom)); }
+
+/* Invisible touch padding preserves the visible map contours. */
+.territory-hit { fill: transparent; stroke: transparent; stroke-width: 24; pointer-events: all; }
+.territory-detail { pointer-events: none; }
+.character .character-mark, .upper-character .character-mark {
+  transform-box: fill-box; transform-origin: center; animation: character-blink 7s ease-in-out infinite;
+}
+.upper-character .character-mark { animation-delay: -3s; }
+@keyframes character-blink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.12); } }
+@media (prefers-reduced-motion: reduce) {
+  .character .character-mark, .upper-character .character-mark { animation: none !important; }
+}
+
+.action-tool-preview { pointer-events: none; animation: tool-preview 960ms ease-out both; }
+@keyframes tool-preview { 0% { opacity: 0; } 18%, 72% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .action-tool-preview { animation: none !important; opacity: 1; } }

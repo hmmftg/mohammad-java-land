@@ -136,6 +136,8 @@ export function attachInteractions(lowerBoard, upperBoard, scene, feedback, tool
     window.clearTimeout(resolvingTimer);
     window.clearTimeout(feedbackTimer);
     if (currentAction) finishAction(currentAction);
+    effects.replaceChildren();
+    actionTimer = resolvingTimer = feedbackTimer = 0;
     feedback.hidden = true;
     feedback.textContent = '';
   };

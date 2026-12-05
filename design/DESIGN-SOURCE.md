@@ -125,3 +125,7 @@ The second drawing is a new version opened from a Persian link on the existing g
 ## Phase 3 presentation clarification
 
 The owner requested a drastic 2D UI/UX upgrade. Presentation-only changes include locally authored shading, richer colors, character illustrations, native wrappers for the existing tools, compact unused panel margins, and two rows of five original tools on narrow phones with unchanged order. No new object identity or game outcome is inferred. See [UI-UX-PHASE-3.md](UI-UX-PHASE-3.md).
+
+
+## Phase 4
+Existing provisional equipment and flag identities remain unchanged. Living illustrations use only decorative shading and motion inside original objects. See [DESIGNER-SPECIFICATION.md](DESIGNER-SPECIFICATION.md) for outstanding confirmations.

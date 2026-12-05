@@ -27,7 +27,8 @@ export function renderActionEffect(tool, targetId) {
 
   return '<g class="action-effect effect-' + tool.animation + '" data-action-effect="" data-animation-id="' +
     tool.animation + '" data-target-id="' + targetId + '" aria-hidden="true" transform="translate(' +
-    target.x + ' ' + target.y + ')">' + shape + '</g>';
+    target.x + ' ' + target.y + ')">' + shape +
+    '<g class="action-tool-preview" aria-hidden="true" transform="translate(-32 -76) scale(.8)">' + tool.art + '</g></g>';
 }
 
 export function renderBattleScene() {

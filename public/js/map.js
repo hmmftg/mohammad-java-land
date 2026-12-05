@@ -40,7 +40,8 @@ function renderTerritory(territory) {
     (territory.transform ? ' transform="' + territory.transform + '"' : '') +
     ' data-marker-x="' + territory.markerX + '" data-marker-y="' + territory.markerY +
     '" data-name="' + territory.label + '" data-state="ready" role="button" tabindex="0" ' +
-    'aria-label="' + territory.label + '، آماده" aria-pressed="false" focusable="true">' + territory.art + '</g>';
+    'aria-label="' + territory.label + '، آماده" aria-pressed="false" focusable="true">' +
+    territory.art.replace('<path class="territory-fill"', '<path class="territory-hit"').split('/>')[0] + '/>' + territory.art + '</g>';
 }
 
 export function renderDrawing() {

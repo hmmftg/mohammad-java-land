@@ -2,9 +2,9 @@ const { test, expect } = require('@playwright/test');
 const { mkdir } = require('node:fs/promises');
 const { resolve } = require('node:path');
 
-test('captures Phase 3 original drawing idle, action, and detail views @screenshots', async ({ browser }) => {
+test('captures Phase 4 original drawing idle, action, and detail views @screenshots', async ({ browser }) => {
   test.setTimeout(60_000);
-  const screenshotDirectory = resolve(process.cwd(), 'docs', 'screenshots', 'phase-3', 'original');
+  const screenshotDirectory = resolve(process.cwd(), 'docs', 'screenshots', 'phase-4', 'original');
   await mkdir(screenshotDirectory, { recursive: true });
 
   async function capture(name, viewport, { actionTool, panelOnly, enlargedPanel } = {}) {
@@ -16,6 +16,7 @@ test('captures Phase 3 original drawing idle, action, and detail views @screensh
     });
     const page = await context.newPage();
     const response = await page.goto('./');
+    await page.evaluate(() => document.fonts.ready);
 
     expect(response && response.status()).toBe(200);
     await expect(page.locator('[data-panel="upper"]')).toBeVisible();
@@ -51,6 +52,7 @@ test('captures Phase 3 original drawing idle, action, and detail views @screensh
   await capture('desktop-wide', { width: 1920, height: 1080, isMobile: false });
   await capture('tablet-landscape', { width: 1024, height: 768, isMobile: true });
   await capture('tablet-portrait', { width: 768, height: 1024, isMobile: true });
+  await capture('smallest-mobile', { width: 320, height: 568, isMobile: true });
   await capture('small-mobile', { width: 360, height: 800, isMobile: true });
   await capture('equipment-overview', { width: 1280, height: 800, isMobile: false });
   await capture('flags-detail', { width: 1280, height: 800, isMobile: false }, { panelOnly: 'lower', enlargedPanel: true });
@@ -58,12 +60,13 @@ test('captures Phase 3 original drawing idle, action, and detail views @screensh
 
 test('captures the new drawing version at desktop and mobile sizes @screenshots', async ({ browser }) => {
   test.setTimeout(60_000);
-  const directory = resolve(process.cwd(), 'docs', 'screenshots', 'phase-3', 'second-drawing');
+  const directory = resolve(process.cwd(), 'docs', 'screenshots', 'phase-4', 'second-drawing');
   await mkdir(directory, { recursive: true });
 
   for (const viewport of [
     { name: 'desktop', width: 1280, height: 800, isMobile: false },
     { name: 'mobile-portrait', width: 390, height: 844, isMobile: true },
+    { name: 'smallest-mobile', width: 320, height: 568, isMobile: true },
     { name: 'small-mobile', width: 360, height: 800, isMobile: true },
     { name: 'mobile-landscape', width: 844, height: 390, isMobile: true },
     { name: 'tablet-landscape', width: 1024, height: 768, isMobile: true },
@@ -78,6 +81,7 @@ test('captures the new drawing version at desktop and mobile sizes @screenshots'
     });
     const page = await context.newPage();
     await page.goto('./new-version/');
+    await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: resolve(directory, `${viewport.name}-idle.png`), fullPage: true, animations: 'disabled' });
     await page.locator('[data-location="usa-1"]').click();
     await page.locator('[data-special="shrine"]').click();
@@ -86,5 +90,22 @@ test('captures the new drawing version at desktop and mobile sizes @screenshots'
     await page.waitForTimeout(180);
     await page.screenshot({ path: resolve(directory, `${viewport.name}-action.png`), fullPage: true });
     await context.close();
+  }
+});
+
+test('captures selected, focus and reduced-motion review states @screenshots', async ({ page }) => {
+  for (const [url, folder, marker, control] of [
+    ['./', 'original', '[data-territory-id="territory-center"]', '[data-tool-id="tool-01"]'],
+    ['./new-version/', 'second-drawing', '[data-location="usa-1"]', '[data-gun="gun-1"]']
+  ]) {
+    const directory = resolve(process.cwd(), 'docs', 'screenshots', 'phase-4', folder);
+    await mkdir(directory, { recursive: true });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator(marker).click();
+    await page.locator(control).focus();
+    await page.screenshot({ path: resolve(directory, 'selected-focus-reduced-motion.png'), fullPage: true, animations: 'disabled' });
   }
 });
