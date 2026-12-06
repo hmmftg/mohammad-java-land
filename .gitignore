@@ -4,3 +4,6 @@ test-results/
 playwright/.cache/
 .DS_Store
 Thumbs.db
+
+# Generated only for release verification and Pages publication.
+public/release.json

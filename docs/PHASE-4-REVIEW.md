@@ -14,3 +14,7 @@ Download the PR browser-validation artifact, compare the Phase 4 captures with t
 
 ## 320px CI regression
 The initial Phase 4 CI run reported 44/45 behavioral tests passing; the repeated touch selection test failed when deselecting a map marker at 320px. Source inspection identified the narrow header's flex wrapping and disappearing feedback element as a likely cause of changing map coordinates. The fix reserves a fixed-height two-column header on narrow screens so showing, changing or hiding Persian feedback cannot shift the scene. The original same-coordinate touch assertion remains intact and is strengthened with position checks and an explicit feedback lifecycle regression test. Browser verification of the fix is pending CI.
+
+
+## Final Phase 4 verification
+PR #6 merged on 2026-12-05. The subsequent [run 47530995160](https://github.com/hmmftg/mohammad-java-land/actions/runs/47530995160) at commit `1bbfbfed373dd96a909ea45e5fa4572fd588be83` passed 46 behavioral and three screenshot tests and successfully deployed Pages. The 320px regression is covered by the passing suite. [Actual browser artifact](https://github.com/hmmftg/mohammad-java-land/actions/runs/47530995160/artifacts/15937556671) is available at review; its images and attached performance values have not been independently reviewed. A separate duplicate-artifact failure across retries was corrected with run-attempt-specific artifact names.

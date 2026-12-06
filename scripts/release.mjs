@@ -1,0 +1,118 @@
+import { createHash } from 'node:crypto';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve, join, relative, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { setTimeout as sleep } from 'node:timers/promises';
+
+export const manifestName = 'release.json';
+export const productionURL = 'https://hmmftg.github.io/mohammad-java-land/';
+export const maximumBytes = 1_500_000;
+export const requiredFiles = [
+  'index.html', 'new-version/index.html', 'js/game.js', 'new-version/game.js',
+  'css/game.css', 'css/new-version.css', 'css/design-tokens.css',
+  'assets/fonts/Vazirmatn-Regular.woff2', 'assets/fonts/Vazirmatn-Bold.woff2',
+  'assets/fonts/OFL.txt'
+];
+
+const allowedExtensions = /\.(html|css|js|svg|woff2|txt)$/;
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+
+export async function buildManifest(root, revision, version) {
+  if (!/^[a-f0-9]{40}$/.test(revision)) throw new Error('Expected a full Git commit SHA');
+  if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Expected a package version');
+  const files = [];
+  async function walk(directory) {
+    for (const entry of await readdir(directory, { withFileTypes: true })) {
+      const file = join(directory, entry.name);
+      const path = relative(root, file).split(sep).join('/');
+      if (path === manifestName && entry.isFile()) continue;
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(entry.name)) {
+        throw new Error('Unsafe or unexpected public path: ' + path);
+      }
+      if (entry.isDirectory()) await walk(file);
+      else if (entry.isFile() && allowedExtensions.test(path)) {
+        const bytes = await readFile(file);
+        files.push({ path, bytes: bytes.length, sha256: digest(bytes) });
+      } else throw new Error('Unexpected public entry: ' + path);
+    }
+  }
+  await walk(root);
+  files.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+  for (const path of requiredFiles) {
+    if (!files.some(file => file.path === path && file.bytes > 0)) throw new Error('Missing or empty release file: ' + path);
+  }
+  const totalBytes = files.reduce((total, file) => total + file.bytes, 0);
+  if (totalBytes > maximumBytes) throw new Error('Public payload exceeds ' + maximumBytes + ' bytes: ' + totalBytes);
+  return { schema: 1, revision, version, totalBytes, files };
+}
+
+export function serializeManifest(manifest) {
+  return JSON.stringify(manifest, null, 2) + '\n';
+}
+
+export async function verifyDeployment(manifest, {
+  fetchImpl = fetch, attempts = 8, delayMs = 15_000, timeoutMs = 15_000,
+  pause = sleep, log = console.log
+} = {}) {
+  async function retrieve(path, attempt) {
+    const url = new URL(path, productionURL);
+    url.searchParams.set('revision', manifest.revision);
+    url.searchParams.set('check', String(attempt));
+    const response = await fetchImpl(url, {
+      signal: AbortSignal.timeout(timeoutMs), redirect: 'error', cache: 'no-store'
+    });
+    if (!response.ok) throw new Error(path + ': HTTP ' + response.status);
+    return Buffer.from(await response.arrayBuffer());
+  }
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      const remote = await retrieve(manifestName, attempt);
+      if (!remote.equals(Buffer.from(serializeManifest(manifest)))) {
+        throw new Error('Live release manifest does not match expected revision ' + manifest.revision);
+      }
+      // Verify canonical directory routes, then all other published bytes.
+      // Limit simultaneous requests to avoid unnecessary load on Pages.
+      for (let start = 0; start < manifest.files.length; start += 5) {
+        const batch = manifest.files.slice(start, start + 5);
+        const checks = await Promise.allSettled(batch.map(async file => {
+          const route = file.path === 'index.html' ? './'
+            : file.path === 'new-version/index.html' ? 'new-version/' : file.path;
+          const bytes = await retrieve(route, attempt);
+          if (bytes.length !== file.bytes || digest(bytes) !== file.sha256) {
+            throw new Error('Live file differs from release manifest: ' + file.path);
+          }
+        }));
+        const failure = checks.find(result => result.status === 'rejected');
+        if (failure) throw failure.reason;
+      }
+      log('Verified live revision ' + manifest.revision + ': ' + manifest.files.length + ' files, ' + manifest.totalBytes + ' bytes');
+      return;
+    } catch (error) {
+      lastError = error;
+      log('Live verification attempt ' + attempt + '/' + attempts + ': ' + error.message);
+      if (attempt < attempts) await pause(delayMs);
+    }
+  }
+  throw lastError || new Error('Live verification did not execute');
+}
+
+async function main() {
+  const [command, revision] = process.argv.slice(2);
+  if (!['manifest', 'verify'].includes(command)) throw new Error('Usage: node scripts/release.mjs manifest|verify <commit-sha>');
+  const root = resolve('public');
+  const { version } = JSON.parse(await readFile('package.json', 'utf8'));
+  const manifest = await buildManifest(root, revision, version);
+  if (command === 'manifest') {
+    await writeFile(join(root, manifestName), serializeManifest(manifest));
+    console.log('Prepared ' + manifest.files.length + ' public files (' + manifest.totalBytes + ' bytes) for ' + revision);
+  } else {
+    const prepared = await readFile(join(root, manifestName), 'utf8');
+    if (prepared !== serializeManifest(manifest)) throw new Error('Local release manifest differs from public files');
+    await verifyDeployment(manifest);
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main().catch(error => { console.error(error.message); process.exitCode = 1; });
+}

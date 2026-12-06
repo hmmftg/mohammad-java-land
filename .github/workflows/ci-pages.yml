@@ -67,6 +67,14 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v6
 
+      - name: Set up Node.js for release verification
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Create static release manifest
+        run: node scripts/release.mjs manifest "$GITHUB_SHA"
+
       # A rerun retains the run ID but increments the attempt. Use the same
       # attempt-specific name in both actions to avoid duplicate Pages artifacts.
       - name: Upload website artifact
@@ -80,3 +88,6 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Verify the deployed revision and public assets
+        run: node scripts/release.mjs verify "$GITHUB_SHA"

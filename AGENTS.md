@@ -53,3 +53,9 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 - Preserve existing selection geometry and identities; invisible hit areas must not overlap competing controls.
 - Clear transient effects and timers on navigation/visibility changes; preserve already completed state.
 - Keep designer answers unconfirmed until provided. Capture Phase 4 screenshots in their own directory and require manual visual approval.
+
+## Phase 5 release gate
+- Do not add gameplay features in release preparation. Keep both existing routes and original mechanics.
+- `npm run verify` includes release checks and browser tests. Pages artifacts are unique per run attempt.
+- Generate `public/release.json` only in the deployment workspace; verify the exact deployed revision and public file hashes after publishing. No game runtime code requests the manifest.
+- Do not publish a release or tag until CI, deployment, actual screenshot review and owner/designer approval are recorded. Never invent approvals or performance results.
