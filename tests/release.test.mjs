@@ -2,10 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { buildManifest, serializeManifest, verifyDeployment, requiredFiles, maximumBytes } from '../scripts/release.mjs';
 
 const revision = 'a'.repeat(40);
+
+test('the actual checked-out public tree is a valid release payload', async () => {
+  const manifest = await buildManifest(resolve('public'), revision, '1.0.0');
+  assert.ok(manifest.files.length >= requiredFiles.length);
+  assert.ok(manifest.totalBytes > 0 && manifest.totalBytes <= maximumBytes);
+});
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'mjl-release-'));
   t.after(() => rm(root, { recursive: true, force: true }));
