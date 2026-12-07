@@ -8,7 +8,8 @@
     "test": "playwright test --grep-invert @screenshots",
     "test:ui": "playwright test --ui",
     "test:screenshots": "playwright test tests/screenshots.spec.js",
-    "verify": "npm test && npm run test:screenshots"
+    "verify": "npm run test:release && npm test && npm run test:screenshots",
+    "test:release": "node --test tests/release.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0"

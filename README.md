@@ -10,11 +10,13 @@
 
 > **[بازی سرزمین محمد در GitHub Pages](https://hmmftg.github.io/mohammad-java-land/)**
 >
-> پس از انتشار این شاخه، نسخهٔ تازه بر اساس نقاشی دوم محمد در [نقاشی جدید](https://hmmftg.github.io/mohammad-java-land/new-version/) در دسترس خواهد بود. پیوند داخل بازی هم بین دو نسخه جابه‌جا می‌شود.
+> نسخهٔ دوم بر اساس نقاشی محمد در [نقاشی جدید](https://hmmftg.github.io/mohammad-java-land/new-version/) در دسترس است. پیوند داخل بازی هم بین دو نسخه جابه‌جا می‌شود.
 >
-> آخرین اجرای مشاهده‌شدهٔ انتشار روی `main` موفق بود ([گزارش اجرا](https://github.com/hmmftg/mohammad-java-land/actions/runs/46139775538)).
+> انتشار مرحلهٔ چهارم و اصلاح گردش‌کار در ۵ دسامبر ۲۰۲۶ موفق بود ([گزارش اجرا](https://github.com/hmmftg/mohammad-java-land/actions/runs/47530995160)).
 
-### تصویر واقعی بازی
+### تصاویر تاریخی بازی (پیش از مرحلهٔ چهارم)
+
+این تصاویر مرجع مقایسه هستند؛ آخرین تصاویر واقعی مرحلهٔ چهارم در [خروجی آزمون مرورگر](https://github.com/hmmftg/mohammad-java-land/actions/runs/47530995160/artifacts/15937556671) در دسترس‌اند.
 
 ![نمای واقعی بازی در اندازهٔ دسکتاپ؛ هر دو صفحهٔ نقاشی در یک صحنه دیده می‌شوند](docs/screenshots/phase-2/desktop-idle.png)
 
@@ -43,7 +45,7 @@
 
 بازی از نمایش آسیب، خون، تلفات، تخریب واقعی یا هدف‌گیری جغرافیایی استفاده نمی‌کند. حرکت‌ها و تغییر رنگ‌ها نمادین و آرام هستند و با گزینهٔ کاهش حرکت مرورگر سازگارند.
 
-نسخهٔ جداگانهٔ [نقاشی دوم](https://hmmftg.github.io/mohammad-java-land/new-version/) پس از ادغام و انتشار این شاخه در دسترس خواهد بود. این نسخه سه کنترل توپ در ردیفی بالای کشتی، سه ابزار ویژه، خانواده‌ها و نقشهٔ همان نقاشی را دارد. پرتابه‌ها از مبدأهای مشخص‌شده روی نقشه با مسیر خمیده و سرعت متناسب با ابزار حرکت می‌کنند؛ خط مسیر کم‌رنگ است تا خود ابزار و بازخورد هدف دیده شوند. این حرکت فقط بازخورد تصویری و کودکانه است و شبیه‌سازی فیزیکی یا نظامی نیست.
+نسخهٔ جداگانهٔ [نقاشی دوم](https://hmmftg.github.io/mohammad-java-land/new-version/) در دسترس است. این نسخه سه کنترل توپ در ردیفی بالای کشتی، سه ابزار ویژه، خانواده‌ها و نقشهٔ همان نقاشی را دارد. پرتابه‌ها از مبدأهای مشخص‌شده روی نقشه با مسیر خمیده و سرعت متناسب با ابزار حرکت می‌کنند؛ خط مسیر کم‌رنگ است تا خود ابزار و بازخورد هدف دیده شوند. این حرکت فقط بازخورد تصویری و کودکانه است و شبیه‌سازی فیزیکی یا نظامی نیست.
 
 ## اجرای محلی و آزمون
 
@@ -54,12 +56,13 @@ npm ci
 npm run dev
 ```
 
-سرور محلی در `http://127.0.0.1:4173/` اجرا می‌شود. دستورهای آزمون:
+سرور محلی در `http://127.0.0.1:4173/` اجرا می‌شود. برای نصب مرورگر آزمون، `npx playwright install chromium` را اجرا کنید. دستورهای آزمون:
 
 ```sh
 npm test
 npm run test:ui
 npm run test:screenshots
+npm run test:release
 npm run verify
 ```
 
@@ -85,9 +88,9 @@ Mohammad-Java’s Land is a small, static Persian browser game made from Mohamma
 
 The owner identified the large tricolor as Iran’s flag and the fictional opposing banners as the United States and Israel. The upper-page flag remains neutral because its identity is unclear. No flag is an action target. The project is fictional and child-friendly, with no realistic military simulation, backend, runtime dependency, external service, analytics, or player-data collection.
 
-**[Open the GitHub Pages destination](https://hmmftg.github.io/mohammad-java-land/)** — the latest independently checked Pages run was for `540bc9a` ([run](https://github.com/hmmftg/mohammad-java-land/actions/runs/46139775538)). Phase 2 has since merged. Browser and HTTP requests to the Pages host timed out during development, so the current public page has not been independently checked.
+**[Play the original drawing](https://hmmftg.github.io/mohammad-java-land/)** — Phase 4 and its retry-safe deployment fix passed CI on December 5, 2026 ([run 47530995160](https://github.com/hmmftg/mohammad-java-land/actions/runs/47530995160)). The workflow reports successful deployment; direct live-site verification is added in Phase 5.
 
-After this branch is merged and deployed, the second drawing will be available as a separate page at [the new drawing version](https://hmmftg.github.io/mohammad-java-land/new-version/). Its three gun controls sit in a row above the ship and launch distinct, curved projectile animations from the paired map origins; motion timing varies by motif and distance. The faint trails keep the moving silhouettes and target feedback clear. These are visual effects, not a physics or military simulation. The existing game remains the default page, with links between the two static versions.
+The second drawing is available as a separate page at [the new drawing version](https://hmmftg.github.io/mohammad-java-land/new-version/). Its three gun controls sit in a row above the ship and launch distinct, curved projectile animations from the paired map origins; motion timing varies by motif and distance. The faint trails keep the moving silhouettes and target feedback clear. These are visual effects, not a physics or military simulation. The existing game remains the default page, with links between the two static versions.
 
 Run locally with Node.js 22+: `npm ci`, then `npm run dev`. Use `npm test` for behavior checks, `npm run test:ui` for Playwright’s interactive runner, `npm run test:screenshots` to capture the actual desktop and mobile views, or `npm run verify` for full validation. The workflow deploys only `public/` after successful validation on `main`.
 
@@ -103,3 +106,7 @@ Run `npm run verify` for current behavior and responsive tests. The Phase 3 brow
 
 ## Phase 4 — نقاشی زنده
 حرکت مستقل دست‌وپاهای شخصیت‌ها، حرکت ملایم اشیای موجود، قلم محلی وزیرمتن و بازخورد بهتر ابزارها، بدون افزودن قانون یا ابزار تازه. [گزارش مرحلهٔ چهارم](docs/PHASE-4-REVIEW.md) · [آزمایش با محمد](docs/DESIGNER-PLAYTEST.md) · [مشخصات طراح](design/DESIGNER-SPECIFICATION.md). تصاویر و گزارش‌های آزمون جدید در خروجی CI قرار می‌گیرند.
+
+## Phase 5 — آمادگی انتشار ۱٫۰٫۰
+
+گزارش وضعیت انتشار: [RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md) · [تاریخچهٔ تغییرات](CHANGELOG.md). گردش‌کار انتشار یک فایل ایستای `release.json` شامل نسخه، شناسهٔ commit و هش فایل‌های عمومی می‌سازد و پس از انتشار، هر دو نشانی بازی و محتوای دارایی‌ها را بررسی می‌کند. بازی هیچ درخواست تازه‌ای هنگام اجرا نمی‌فرستد. تأیید نهایی طراح و بررسی تصویری هنوز لازم است؛ نسخهٔ رسمی GitHub Release هنوز منتشر نشده است.
