@@ -129,3 +129,7 @@ The owner requested a drastic 2D UI/UX upgrade. Presentation-only changes includ
 
 ## Phase 4
 Existing provisional equipment and flag identities remain unchanged. Living illustrations use only decorative shading and motion inside original objects. See [DESIGNER-SPECIFICATION.md](DESIGNER-SPECIFICATION.md) for outstanding confirmations.
+
+
+## Third drawing
+See [THIRD-DRAWING.md](THIRD-DRAWING.md) for the separate source interpretation and provisional interactions.

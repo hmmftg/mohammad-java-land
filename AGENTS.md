@@ -59,3 +59,9 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 - `npm run verify` includes release checks and browser tests. Pages artifacts are unique per run attempt.
 - Generate `public/release.json` only in the deployment workspace; verify the exact deployed revision and public file hashes after publishing. No game runtime code requests the manifest.
 - Do not publish a release or tag until CI, deployment, actual screenshot review and owner/designer approval are recorded. Never invent approvals or performance results.
+
+
+## Third drawing
+- Preserve the two existing routes and the third route `public/third-version/`. Read `design/THIRD-DRAWING.md`. Keep the third drawing symbolic, local, Persian and two-dimensional. Do not assign unconfirmed identities or new combat mechanics.
+- Maintain third-version tests and screenshots. No original photograph in public or git.
+- Include all three routes in the release manifest and post-deployment integrity checks.

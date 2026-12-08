@@ -73,7 +73,9 @@ test('uses relative page, script, stylesheet, and image paths under the reposito
   await page.goto('./');
   await page.waitForLoadState('networkidle');
 
-  await expect(page.locator('link[rel="stylesheet"]')).toHaveAttribute('href', './css/game.css');
+  await expect(page.locator('link[rel="stylesheet"]')).toHaveCount(2);
+  await expect(page.locator('link[rel="stylesheet"][href="./css/game.css"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="stylesheet"][href="./css/third-navigation.css"]')).toHaveCount(1);
   await expect(page.locator('script[type="module"]')).toHaveAttribute('src', './js/game.js');
   await expect(page.locator('[data-flag-asset="iran"]')).toHaveAttribute('href', './assets/flags/iran.svg');
   expect(localFailures).toEqual([]);
@@ -290,6 +292,8 @@ test('supports keyboard activation of equipment and territory selection', async 
 
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'نقاشی جدید' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'نقاشی سوم', exact: true })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(firstTool).toBeFocused();
   await page.keyboard.press('Enter');

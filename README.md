@@ -110,3 +110,8 @@ Run `npm run verify` for current behavior and responsive tests. The Phase 3 brow
 ## Phase 5 — آمادگی انتشار ۱٫۰٫۰
 
 گزارش وضعیت انتشار: [RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md) · [تاریخچهٔ تغییرات](CHANGELOG.md). گردش‌کار انتشار یک فایل ایستای `release.json` شامل نسخه، شناسهٔ commit و هش فایل‌های عمومی می‌سازد و پس از انتشار، هر دو نشانی بازی و محتوای دارایی‌ها را بررسی می‌کند. بازی هیچ درخواست تازه‌ای هنگام اجرا نمی‌فرستد. تأیید نهایی طراح و بررسی تصویری هنوز لازم است؛ نسخهٔ رسمی GitHub Release هنوز منتشر نشده است.
+
+
+## نقاشی سوم
+
+[بازی نقاشی سوم](https://hmmftg.github.io/mohammad-java-land/third-version/) — اشیای صفحهٔ بالا و قاب‌های صفحهٔ پایین با تصویرسازی دوبعدی و حرکت‌های نمادین. [مرجع طراحی](design/THIRD-DRAWING.md) · [گزارش بررسی](docs/THIRD-GAME-REVIEW.md). هویت شکل‌های نامشخص هنوز نیازمند تأیید طراح است. پس از ادغام و انتشار در دسترس خواهد بود.
