@@ -54,8 +54,21 @@ test('opens both playable panels under the GitHub Pages prefix without errors or
   expect(page.url()).toContain('/mohammad-java-land/');
   expect(await page.title()).toBe('سرزمین محمد');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.getByRole('link', { name: 'نقاشی جدید' })).toBeVisible();
-  expect(await page.locator('body').evaluate((element) => element.innerText.replace('نقاشی جدید', '').trim())).toBe('');
+  const navigation = [
+    { label: 'نقاشی جدید', href: './new-version/' },
+    { label: 'نقاشی سوم', href: './third-version/' }
+  ];
+  await expect(page.getByRole('link')).toHaveCount(navigation.length);
+  for (const { label, href } of navigation) {
+    const link = page.getByRole('link', { name: label, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', href);
+  }
+  // The idle drawing must still contain no unrelated visible text.
+  expect(await page.locator('body').evaluate((element, labels) =>
+    labels.reduce((remaining, label) => remaining.replace(label, ''), element.innerText).trim(),
+    navigation.map(({ label }) => label)
+  )).toBe('');
   await page.waitForLoadState('networkidle');
   expect(browserErrors).toEqual([]);
   expect(failedRequests).toEqual([]);
