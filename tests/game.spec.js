@@ -54,8 +54,21 @@ test('opens both playable panels under the GitHub Pages prefix without errors or
   expect(page.url()).toContain('/mohammad-java-land/');
   expect(await page.title()).toBe('سرزمین محمد');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await expect(page.getByRole('link', { name: 'نقاشی جدید' })).toBeVisible();
-  expect(await page.locator('body').evaluate((element) => element.innerText.replace('نقاشی جدید', '').trim())).toBe('');
+  const navigation = [
+    { label: 'نقاشی جدید', href: './new-version/' },
+    { label: 'نقاشی سوم', href: './third-version/' }
+  ];
+  await expect(page.getByRole('link')).toHaveCount(navigation.length);
+  for (const { label, href } of navigation) {
+    const link = page.getByRole('link', { name: label, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', href);
+  }
+  // The idle drawing must still contain no unrelated visible text.
+  expect(await page.locator('body').evaluate((element, labels) =>
+    labels.reduce((remaining, label) => remaining.replace(label, ''), element.innerText).trim(),
+    navigation.map(({ label }) => label)
+  )).toBe('');
   await page.waitForLoadState('networkidle');
   expect(browserErrors).toEqual([]);
   expect(failedRequests).toEqual([]);
@@ -73,7 +86,9 @@ test('uses relative page, script, stylesheet, and image paths under the reposito
   await page.goto('./');
   await page.waitForLoadState('networkidle');
 
-  await expect(page.locator('link[rel="stylesheet"]')).toHaveAttribute('href', './css/game.css');
+  await expect(page.locator('link[rel="stylesheet"]')).toHaveCount(2);
+  await expect(page.locator('link[rel="stylesheet"][href="./css/game.css"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="stylesheet"][href="./css/third-navigation.css"]')).toHaveCount(1);
   await expect(page.locator('script[type="module"]')).toHaveAttribute('src', './js/game.js');
   await expect(page.locator('[data-flag-asset="iran"]')).toHaveAttribute('href', './assets/flags/iran.svg');
   expect(localFailures).toEqual([]);
@@ -290,6 +305,8 @@ test('supports keyboard activation of equipment and territory selection', async 
 
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'نقاشی جدید' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'نقاشی سوم', exact: true })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(firstTool).toBeFocused();
   await page.keyboard.press('Enter');

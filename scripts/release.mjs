@@ -9,6 +9,7 @@ export const productionURL = 'https://hmmftg.github.io/mohammad-java-land/';
 export const maximumBytes = 1_500_000;
 export const requiredFiles = [
   'index.html', 'new-version/index.html', 'js/game.js', 'new-version/game.js',
+  'third-version/index.html', 'third-version/game.js', 'css/third-version.css', 'css/third-navigation.css',
   'css/game.css', 'css/new-version.css', 'css/design-tokens.css',
   'assets/fonts/Vazirmatn-Regular.woff2', 'assets/fonts/Vazirmatn-Bold.woff2',
   'assets/fonts/OFL.txt'
@@ -77,7 +78,8 @@ export async function verifyDeployment(manifest, {
         const batch = manifest.files.slice(start, start + 5);
         const checks = await Promise.allSettled(batch.map(async file => {
           const route = file.path === 'index.html' ? './'
-            : file.path === 'new-version/index.html' ? 'new-version/' : file.path;
+            : file.path === 'new-version/index.html' ? 'new-version/'
+            : file.path === 'third-version/index.html' ? 'third-version/' : file.path;
           const bytes = await retrieve(route, attempt);
           if (bytes.length !== file.bytes || digest(bytes) !== file.sha256) {
             throw new Error('Live file differs from release manifest: ' + file.path);

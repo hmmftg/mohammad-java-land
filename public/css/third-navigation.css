@@ -1,0 +1,5 @@
+/* Version navigation only: leave both existing game scenes unchanged. */
+.game-header .drawing-links{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:0;grid-column:1;grid-row:1}
+.game-header .drawing-links .third-game-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 10px;text-decoration:none;text-align:center;line-height:1.35;border:1px solid #24536e;border-radius:11px;background:#39677e;color:white;font:inherit;font-weight:700;font-size:.85rem;box-shadow:0 3px 0 #24495c}
+.game-header .third-game-link:focus-visible{outline:3px solid #185ca8;outline-offset:2px}
+@media(max-width:560px){.game-header .drawing-links{display:grid;grid-template-columns:1fr;gap:3px;align-content:center}.game-header .drawing-links .version-link,.game-header .drawing-links .back-link,.game-header .drawing-links .third-game-link{min-height:30px;min-width:0;max-width:100%;padding:3px 5px;font-size:.75rem;line-height:1.25;overflow-wrap:anywhere;justify-self:stretch;text-align:center;border-radius:9px;box-shadow:0 2px 0 #24495c}}
