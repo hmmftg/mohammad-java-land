@@ -309,7 +309,9 @@ body {
 
 .upper-selection-marker {
   pointer-events: none;
-  transition: transform 180ms ease-out;
+  /* The marker is the authoritative destination, not moving artwork. */
+  transition: none;
+  animation: none;
 }
 
 .upper-selection-marker circle,
