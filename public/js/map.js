@@ -23,11 +23,24 @@ const territoryDefinitions = [
   }
 ];
 
+const shortToolLabels = Object.freeze({
+  "tool-01": "حلقه",
+  "tool-02": "نشانه",
+  "tool-03": "تقاطع",
+  "tool-04": "چرخان",
+  "tool-05": "خودرو",
+  "tool-06": "موشک",
+  "tool-07": "روشن",
+  "tool-08": "هواپیما",
+  "tool-09": "پیوند",
+  "tool-10": "نور"
+});
+
 function renderTool(tool) {
   return '<button type="button" class="tool" data-source-id="' + tool.id + '" data-tool-id="' + tool.id +
     '" data-animation-id="' + tool.animation + '" data-activating="false" aria-label="' + tool.label + '">' +
     '<svg viewBox="0 0 ' + (tool.width + 8) + ' 90" aria-hidden="true" focusable="false"><g class="tool-art">' +
-    tool.art + '</g></svg></button>';
+    tool.art + '</g></svg><span class="ui-control-label" aria-hidden="true">' + shortToolLabels[tool.id] + '</span></button>';
 }
 
 export function renderTools() {
