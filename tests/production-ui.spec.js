@@ -36,6 +36,34 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
    expect(failures).toEqual([]);
  });
 }
+for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
+ test('all three illustrated special cards retain bounded, clickable SVG geometry at '+viewport.width,async({page})=>{
+  test.setTimeout(30000);
+  await page.setViewportSize(viewport);
+  await page.goto('./illustrated/second/');
+  for(const name of ['water','soil','shrine']){
+   const card=page.locator('[data-special="'+name+'"]');
+   await expect(card.locator('.edition-sprite foreignObject')).not.toHaveCount(0);
+   await card.scrollIntoViewIfNeeded();
+   const geometry=await card.evaluate(el=>{
+    const hit=el.querySelector('.hit').getBoundingClientRect();
+    const bounds=el.getBoundingClientRect();
+    const center=document.elementFromPoint(bounds.x+bounds.width/2,bounds.y+bounds.height/2);
+    return {
+     delta:[bounds.left-hit.left,bounds.top-hit.top,bounds.right-hit.right,bounds.bottom-hit.bottom],
+     centerHitsCard:!!center&&el.contains(center)
+    };
+   });
+   for(const difference of geometry.delta)expect(Math.abs(difference)).toBeLessThan(2);
+   expect(geometry.centerHitsCard).toBeTruthy();
+   await card.click();
+   await expect(card).toHaveAttribute('aria-busy','true');
+   await expect(page.locator('[data-new-game]')).toHaveAttribute('data-action-state','active');
+   await expect(page.locator('[data-new-game]')).toHaveAttribute('data-action-state','idle',{timeout:5000});
+   await expect(card).not.toHaveAttribute('aria-busy','true');
+  }
+ });
+}
 test('maritime illustration retains all original family figures and actual smoke layer',async({page})=>{
  await page.goto('./illustrated/second/');
  await expect(page.locator('[data-ship] [data-production-art="objects/ship"]')).toHaveCount(1);

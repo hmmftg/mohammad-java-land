@@ -1,6 +1,9 @@
 const { test, expect } = require('@playwright/test');
 const { mkdir } = require('node:fs/promises');
 const { resolve } = require('node:path');
+// Read the source asset manifest as JSON in the CommonJS Playwright runner.
+// The release suite asserts that it matches the browser module's catalogue.
+const productionCatalog = require('../docs/production-assets.json');
 const drawings = [
  {id:'first',title:'نقاشی اول',classic:'./',scene:'[data-game-scene]',control:'[data-tool-id="tool-01"]',art:'[data-tool-id="tool-01"] [data-illustration="ring"]',count:'[data-tool-id]',n:10},
  {id:'second',title:'نقاشی دوم',classic:'./new-version/',scene:'[data-new-game]',control:'[data-special="water"]',art:'[data-special="water"] [data-illustration="water"]',count:'[data-special]',n:3},
@@ -45,7 +48,6 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
     return Promise.all(urls.map(async url=>{const img=new Image();img.src=url;await img.decode();return {url,width:img.naturalWidth,height:img.naturalHeight}}));
    });
    expect(decoded.length).toBeGreaterThan(0);
-   const {productionCatalog}=await import('../public/js/production-assets.js');
    for(const image of decoded){
      const path=new URL(image.url).pathname;
      expect(path).toContain('/assets/production/');

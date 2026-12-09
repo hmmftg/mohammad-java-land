@@ -763,13 +763,18 @@ export function viewportStyle(width,height,overflow='hidden') {
   return 'width:'+width+'px;height:'+height+'px;max-width:none;max-height:none;min-height:0;padding:0;overflow:'+overflow+';pointer-events:none;filter:none';
 }
 
-// Two nested viewports ensure adjacent atlas cells cannot bleed into a
-// letterboxed crop. The source cell is always rendered at its native aspect.
+// A bounded foreignObject isolates the atlas from its parent SVG's geometry.
+// Overflow clipping on nested SVGs alone does not constrain getBBox() or
+// getBoundingClientRect(): Chromium includes the entire underlying atlas,
+// which can move the apparent center of an interactive group outside its hit area.
+// The inner SVG keeps native pixels, clipping, and image decoding unchanged.
 export function cropMarkup(group,name,{x=0,y=0,width,height,className='',fluid=false}={}) {
   const cell=getCell(group,name);
   const w=width??cell.w,h=height??cell.h;
   const outerStyle=fluid?'width:100%;height:auto;max-width:100%;padding:0;overflow:hidden;pointer-events:none':viewportStyle(w,h);
   return '<svg class="production-crop '+className+'" data-production-art="'+group+'/'+name+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="0 0 '+cell.w+' '+cell.h+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" style="'+outerStyle+'">'+
-    '<svg x="0" y="0" width="'+cell.w+'" height="'+cell.h+'" viewBox="'+cell.x+' '+cell.y+' '+cell.w+' '+cell.h+'" preserveAspectRatio="none" style="'+viewportStyle(cell.w,cell.h)+'">'+
-    '<image href="'+cell.href+'" x="0" y="0" width="'+cell.atlas.width+'" height="'+cell.atlas.height+'" preserveAspectRatio="none"/></svg></svg>';
+    '<foreignObject x="0" y="0" width="'+cell.w+'" height="'+cell.h+'" aria-hidden="true" style="overflow:hidden;pointer-events:none">'+
+    '<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+cell.w+'px;height:'+cell.h+'px;overflow:hidden;pointer-events:none;line-height:0">'+
+    '<svg xmlns="http://www.w3.org/2000/svg" x="0" y="0" width="'+cell.w+'" height="'+cell.h+'" viewBox="'+cell.x+' '+cell.y+' '+cell.w+' '+cell.h+'" preserveAspectRatio="none" style="display:block;'+viewportStyle(cell.w,cell.h)+'">'+
+    '<image href="'+cell.href+'" x="0" y="0" width="'+cell.atlas.width+'" height="'+cell.atlas.height+'" preserveAspectRatio="none"/></svg></div></foreignObject></svg>';
 }

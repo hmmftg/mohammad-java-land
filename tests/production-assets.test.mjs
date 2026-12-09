@@ -4,6 +4,15 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { productionCatalog } from '../public/js/production-assets.js';
 
+test('browser production catalogue matches the independently recorded source manifest', async () => {
+  const source = JSON.parse(await readFile('docs/production-assets.json','utf8'));
+  const dimensionsAndCells = atlases => Object.fromEntries(Object.entries(atlases).map(([name, asset]) => [
+    name, {file:asset.file,width:asset.width,height:asset.height,bytes:asset.bytes,sha256:asset.sha256,cells:asset.cells||{}}
+  ]));
+  assert.deepEqual(dimensionsAndCells(productionCatalog.atlases),dimensionsAndCells(source.atlases));
+  assert.deepEqual(productionCatalog.rigs,source.rigs);
+});
+
 function webpDimensions(bytes){
   assert.equal(bytes.toString('ascii',0,4),'RIFF');
   assert.equal(bytes.toString('ascii',8,12),'WEBP');
