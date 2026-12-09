@@ -35,3 +35,9 @@ The generated `release.json` contains only package version, commit SHA, file len
 5. Link the final release and evidence in README.
 
 No tag or GitHub Release has been created as part of this candidate PR.
+
+
+### Illustrated editions
+- Run `npm run sync:illustrated` when canonical game HTML changes; release tests reject stale generated pages.
+- Verify `/illustrated/first/`, `/illustrated/second/`, `/illustrated/third/` as well as the four existing routes. Verify all five WebP asset rows and the separate Persian edition links.
+- Review actual screenshots in `docs/screenshots/illustrated/` on desktop and mobile; confirm both versions remain accessible and motion preferences work.

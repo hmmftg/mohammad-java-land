@@ -135,3 +135,14 @@ Run `npm run verify` for current behavior and responsive tests. The Phase 3 brow
 ## Phase 10 — دفتر نقاشی رنگارنگ و زنده
 
 با الهام از تصویر مفهومی، رنگ‌های بنفش، سبز و نارنجی برای سه نقاشی، بافت کاغذ، جزئیات رنگی و نورهای ملایم به کار رفته‌اند. قطعات تزئینی در چارچوب حرکت‌های قبلی جان می‌گیرند؛ قواعد و مختصات بازی تغییر نکرده‌اند. [گزارش مرحلهٔ دهم](docs/PHASE-10-PAINTED-NOTEBOOK.md).
+
+
+## نسخهٔ جدید — دفتر مصور
+
+در [صفحهٔ انتخاب بازی](https://hmmftg.github.io/mohammad-java-land/collection/) برای هر نقاشی دو پیوند مستقل وجود دارد: نسخهٔ قبلی و نسخهٔ جدید. نسخه‌های جدید از برش‌های واقعی تصاویر مفهومی ساخته‌شده، قاب‌های دفتر، نور ملایم و حرکت محلی اجزا استفاده می‌کنند. قواعد و مسیرهای قبلی حفظ شده‌اند.
+
+- `illustrated/first/` — نقاشی اول
+- `illustrated/second/` — نقاشی دوم
+- `illustrated/third/` — نقاشی سوم
+
+Run `npm run sync:illustrated` after editing a canonical HTML page. The release suite checks synchronization, local artwork and all seven public routes. See [illustrated edition review](docs/ILLUSTRATED-EDITIONS.md).

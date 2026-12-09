@@ -1,0 +1,156 @@
+/* Opt-in illustrated edition only. Classic routes never load this stylesheet. */
+body.illustrated {
+  --edition-paper:#fff4dc; --edition-gold:#e1ae4e;
+  --edition-edge:#bd9b64; --edition-ink:#443a50;
+  background:
+    radial-gradient(ellipse at 30% 0%,#fffdf3 0%,transparent 65%),
+    repeating-linear-gradient(5deg,#b3956911 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(90deg,#fffcf540 0 1px,transparent 1px 7px),#f0dfc0;
+  color:var(--edition-ink);
+}
+.illustrated .game-shell,.illustrated .new-game,.illustrated .third-game {
+  width:min(100%,1080px);margin-inline:auto;padding:12px max(8px,env(safe-area-inset-left),env(safe-area-inset-right)) 22px;
+  min-height:100svh;gap:12px;align-content:start;
+}
+.illustrated .game-shell .game-header,.illustrated .game-shell .game-stack,
+.illustrated .new-game .game-header,.illustrated .pages,.illustrated .third-header,
+.illustrated .edition-heading {width:100%;max-width:1000px;box-sizing:border-box}
+.illustrated .edition-heading {
+  position:relative;display:flex;align-items:center;justify-content:center;gap:15px;text-align:center;
+  padding:15px 12px 9px;border-radius:20px;
+  border:2px solid var(--ui-accent);outline:1px dashed var(--ui-accent);outline-offset:-6px;
+  background:linear-gradient(180deg,#fffdfa,#fff0cf);
+  box-shadow:0 4px 0 #b3976970,0 8px 18px #9b704b25;
+}
+.illustrated .edition-heading::before {
+  content:"";position:absolute;inset:0 8px auto;height:9px;border-radius:12px;
+  background:repeating-linear-gradient(90deg,transparent 0 20px,#9c7547 20px 24px,#f9e3b4 24px 27px,#9c7547 27px 30px,transparent 30px 42px);
+  pointer-events:none;opacity:.65;
+}
+.illustrated .edition-heading h1 {margin:0;color:var(--ui-deep);font:700 clamp(1.45rem,4vw,2.4rem)/1.4 Vazirmatn,Tahoma,sans-serif}
+.illustrated .edition-heading p {margin:0;color:#6b563d;font-size:clamp(.75rem,2.4vw,1rem)}
+.illustrated .edition-flourish {font-size:clamp(1.2rem,4vw,2.2rem);color:#e0ad3b;text-shadow:0 2px 0 #8e6e3c}
+.illustrated .game-header,.illustrated .third-header {
+  background:linear-gradient(180deg,#fffdf0,#ffefd0);border:1px solid #c8a878;border-radius:17px;
+  box-shadow:0 3px 0 #b28e5a80,0 6px 12px #9b704b20;
+  height:62px;block-size:62px;min-block-size:62px;max-block-size:62px;
+  grid-template-columns:minmax(0,3fr) minmax(0,2fr);
+}
+.illustrated .drawing-links,.illustrated .third-links {grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.illustrated .game-header .drawing-links a,.illustrated .third-links a {
+  border-radius:11px;background:linear-gradient(180deg,var(--ui-accent),var(--ui-deep));
+  border:1px solid var(--ui-deep);box-shadow:inset 0 1px 0 #ffffff66,0 3px 0 #5b453c;
+  text-shadow:0 1px 1px #0005;font-size:clamp(.68rem,1.3vw,.9rem);
+}
+.illustrated .game-header .drawing-links .collection-link,.illustrated .third-links .collection-link {
+  background:linear-gradient(180deg,#ffedb9,#f2d394);color:#664c31;text-shadow:none;
+  border-color:#bb9556;box-shadow:0 3px 0 #ba955d;
+}
+.illustrated .game-header .drawing-links .classic-link,.illustrated .third-links .classic-link {
+  background:linear-gradient(180deg,#fff7df,#ecd8b0);color:#6b5439;text-shadow:none;
+  border-color:#c5a475;box-shadow:0 3px 0 #bca070;
+}
+.illustrated .ui-guide {background:#fffaf0;border:1px dashed var(--ui-accent);color:#443a50}
+.illustrated .ui-guide-title {color:var(--ui-deep)}
+.illustrated .game-board,.illustrated .page,.illustrated .notebook {
+  border-radius:18px;border:2px solid var(--ui-accent);outline:1px dashed #fff8df;outline-offset:-5px;
+  box-shadow:0 4px 0 #a88a5c70,0 10px 24px #a37b4c29;
+}
+.illustrated .game-stack,.illustrated .pages {gap:12px}
+.illustrated .game-toolbar {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;
+  padding:10px;border:2px solid var(--ui-accent);border-radius:18px;
+  background:linear-gradient(150deg,#fff6e2,var(--ui-tint));box-shadow:0 4px 0 #b2966f70;
+}
+.illustrated .game-toolbar .tool,.illustrated .ship-controls .gun,
+.illustrated .object,.illustrated .panel {
+  border:1px solid #caad79;border-radius:12px;
+  background:var(--edition-paper);
+  box-shadow:inset 0 0 0 2px #fff9ec,0 3px 0 #b49b77;
+  overflow:hidden;
+}
+.illustrated .game-toolbar .tool {min-height:90px;padding:3px;grid-template-rows:minmax(0,1fr) auto;gap:2px}
+.illustrated .game-toolbar .tool > svg,.illustrated .ship-controls .gun > svg {
+  height:76px;max-height:76px;width:100%;filter:none;
+}
+.illustrated .ui-control-label {font-size:clamp(.72rem,1.7vw,.98rem);font-weight:700;color:var(--ui-deep);line-height:1.35}
+.illustrated .game-toolbar .tool.is-activating,.illustrated .ship-controls .gun.is-active,
+.illustrated .object.is-active,.illustrated .panel.is-active {
+  border-color:#c78d28;box-shadow:inset 0 0 0 2px #fff5b4,0 0 0 2px #f4c767,0 4px 0 #c39b53;
+  background:#fff1b7;
+}
+.illustrated .object[aria-pressed="true"] {outline:3px solid #3978a8;outline-offset:-4px}
+.illustrated .object .label,.illustrated .panel .label {
+  background:#fff6e2;color:#5d4434;border:1px solid #d5b883;border-radius:9px;
+  font-size:clamp(.72rem,2vw,.95rem);padding:2px;line-height:1.4;bottom:4px;
+}
+.illustrated .object[aria-pressed="true"] .label {background:#245e91;color:#fff}
+.illustrated .special-item .hit {fill:#fff4dc;stroke:#d9b866;stroke-width:6}
+.illustrated .special-item.is-active .hit,.illustrated .special-item:focus-visible .hit {fill:#fff1b7;stroke:#c08b26;stroke-width:8}
+.illustrated .special-item text {fill:#375d41}
+.illustrated .ship-controls {
+  background:#f7edd1;border:2px solid #b1bb83;box-shadow:0 3px 0 #a6a47a;
+}
+.illustrated .ship-controls .gun {min-height:88px;padding:3px}
+.illustrated .edition-hidden-art {visibility:hidden!important;pointer-events:none!important}
+.illustrated .notebook {background:repeating-linear-gradient(0deg,#fff4dc 0 29px,#dfc79b42 29px 30px)}
+/* A deliberately different, roomy sticker-gallery layout for drawing three.
+   DOM order, existing object identities and interaction counts are unchanged. */
+.illustrated .upper-layout,.illustrated .lower-layout {
+  grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(116px,auto);
+  height:auto;min-height:0;max-height:none;aspect-ratio:auto;gap:10px;
+}
+.illustrated .upper-layout .object,.illustrated .lower-layout .panel[data-panel],.illustrated .upper-layout .penguin {
+  grid-area:auto;min-width:0;min-height:116px;height:clamp(116px,19vw,196px);width:100%;
+}
+.illustrated .upper-layout .penguin {
+  transform:none;justify-self:stretch;align-self:stretch;
+  background:transparent;padding:16px;box-sizing:border-box;
+}
+.illustrated .object > svg,.illustrated .panel > svg {
+  width:100%;height:100%;max-height:100%;max-width:100%;padding:5px 5px 27px;box-sizing:border-box;
+}
+.illustrated .object.pilot > svg {padding-bottom:27px}
+.illustrated .object.block .label,.illustrated .object.vials .label,.illustrated .object.pilot .label {font-size:clamp(.72rem,2vw,.95rem);padding:2px}
+.illustrated .edition-sprite,.illustrated .edition-sprite *,.illustrated .edition-landscape {pointer-events:none}
+.illustrated .edition-part-turn {transform-box:view-box;transform-origin:50% 50%}
+.illustrated .edition-glints {fill:#fff5a8;stroke:#cf9d32;stroke-width:.7;opacity:0}
+.illustrated .edition-glint-delay {opacity:.65}
+.illustrated .edition-image-art {stroke:none}
+/* Animate only the decorative crop inside a fixed circular viewport, never
+   the hit area, map marker, selected point or flight positioning group. */
+@media(prefers-reduced-motion:no-preference) {
+ .illustrated .tool.is-activating .edition-part-turn,.illustrated .action-tool-preview .edition-part-turn,
+ .illustrated .gun.is-active .edition-part-turn,.illustrated .object.is-active .edition-part-turn,
+ .illustrated .panel.is-active .edition-part-turn,.illustrated .effect .edition-part-turn {animation:edition-local-turn 720ms linear 1}
+ .illustrated .tool.is-activating .edition-glints,.illustrated .action-tool-preview .edition-glints,
+ .illustrated .gun.is-active .edition-glints,.illustrated .special-item.is-active .edition-glints,
+ .illustrated [data-ship].is-active .edition-glints,.illustrated .object.is-active .edition-glints,
+ .illustrated .panel.is-active .edition-glints,.illustrated .effect .edition-glints {animation:edition-gentle-glow 440ms ease-in-out 2 alternate}
+}
+@keyframes edition-local-turn {from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes edition-gentle-glow {from{opacity:.15}to{opacity:.95;filter:drop-shadow(0 0 2px #ffd26b)}}
+@media(max-width:760px) {
+ .illustrated .game-header,.illustrated .third-header {
+  grid-template-columns:minmax(0,1fr);grid-template-rows:52px 44px;
+  height:109px;block-size:109px;min-block-size:109px;max-block-size:109px;
+ }
+ .illustrated .drawing-links,.illustrated .third-links {grid-column:1;grid-row:1}
+ .illustrated .game-header .drawing-links a,.illustrated .third-links a {font-size:.72rem;padding:2px}
+ .illustrated .game-toolbar {gap:5px;padding:5px}
+ .illustrated .game-toolbar .tool {min-height:69px;padding:2px}
+ .illustrated .game-toolbar .tool > svg {height:53px;max-height:53px}
+ .illustrated .ship-controls .gun {min-height:66px}
+ .illustrated .ship-controls .gun > svg {height:45px;max-height:45px}
+ .illustrated .upper-layout,.illustrated .lower-layout {gap:6px;grid-auto-rows:minmax(104px,auto)}
+ .illustrated .upper-layout .object,.illustrated .lower-layout .panel[data-panel],.illustrated .upper-layout .penguin {height:clamp(104px,32vw,150px);min-height:104px}
+ .illustrated .object .label,.illustrated .panel .label {font-size:.72rem}
+}
+@media(max-width:350px) {
+ .illustrated .ui-control-label {font-size:.66rem}
+ .illustrated .game-header .drawing-links a,.illustrated .third-links a {font-size:.66rem}
+}
+@media(prefers-reduced-motion:reduce) {
+ .illustrated .edition-part-turn,.illustrated .edition-glints {animation:none!important;transition:none!important}
+ .illustrated .edition-glints {opacity:0}
+}

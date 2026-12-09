@@ -89,3 +89,9 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 - Owner requested the generated concept board as visual direction. Use its cream paper, purple/green/orange accents, decorative jewel/flower shapes, reflections and part movements. It is not authoritative for new objects, identities, flags, counts, mechanics, or geometry. Do not copy the flat concept board into the runtime.
 - Keep local SVG part origins explicit (nested stationary anchor + animated child). Do not alter action controller code, projectile paths, crosshair positions or existing hit areas. All new paint effects are decorative, pointer-events:none and reduced-motion compatible.
 - Preserve all existing test assertions and release/deploy gates; actual screenshots require manual review.
+
+
+## Phase 11 illustrated editions
+- Owner requested independent illustrated editions, using the generated concept images directly. Preserve the three classic routes and original controllers. New routes are derived from canonical HTML via `npm run sync:illustrated`; do not maintain independent copies of gameplay.
+- The five local WebP rows contain cropped generated art. Use only matching artwork; preserve ambiguous objects and the eight original Game 2 family figures. Do not copy mockup counters, stages, scores, pause/sound controls or new mechanics. Keep the existing flag identities and coordinate mappings. The first game's new scenery is decorative only.
+- Rotate local cropped artwork in fixed viewports, never placement containers or target markers. New art must be pointer-inert, locally hosted, reduced-motion compatible and included in release integrity checks. The collection must retain separate classic and illustrated links. Keep the 1.5 MB release budget.
