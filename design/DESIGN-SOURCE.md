@@ -133,3 +133,7 @@ Existing provisional equipment and flag identities remain unchanged. Living illu
 
 ## Third drawing
 See [THIRD-DRAWING.md](THIRD-DRAWING.md) for the separate source interpretation and provisional interactions.
+
+
+## Phase 7 presentation exception
+Owner requested a separate collection screen and richer shared 2D presentation across all three games. Existing routes, drawing geometry, element identity, gameplay and flags stay unchanged. Collection previews are schematic artwork; original drawings remain authoritative. No new in-game mechanics or objects are authorized.

@@ -49,7 +49,7 @@ test('manifest enforces the static payload budget', async t => {
   await assert.rejects(buildManifest(root, revision, '1.0.0'), /payload exceeds/);
 });
 
-test('live verification retries stale metadata and verifies all three routes and all assets', async t => {
+test('live verification retries stale metadata and verifies all four routes and all assets', async t => {
   const { root, files } = await fixture(t);
   const manifest = await buildManifest(root, revision, '1.0.0');
   const seen = new Set();
@@ -60,12 +60,12 @@ test('live verification retries stale metadata and verifies all three routes and
     if (path === 'release.json') {
       return new Response(++requests === 1 ? '{}' : serializeManifest(manifest));
     }
-    const key = path === '' ? 'index.html' : path === 'new-version/' ? 'new-version/index.html' : path === 'third-version/' ? 'third-version/index.html' : path;
+    const key = path === '' ? 'index.html' : path === 'new-version/' ? 'new-version/index.html' : path === 'third-version/' ? 'third-version/index.html' : path === 'collection/' ? 'collection/index.html' : path;
     return files.has(key) ? new Response(files.get(key)) : new Response('', { status: 404 });
   };
   await verifyDeployment(manifest, { fetchImpl, attempts: 2, pause: async () => {}, log: () => {} });
   assert.equal(requests, 2);
-  assert.ok(seen.has('') && seen.has('new-version/') && seen.has('third-version/'));
+  assert.ok(seen.has('') && seen.has('new-version/') && seen.has('third-version/') && seen.has('collection/'));
   assert.equal(seen.size, requiredFiles.length + 1);
 });
 

@@ -65,3 +65,9 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 - Preserve the two existing routes and the third route `public/third-version/`. Read `design/THIRD-DRAWING.md`. Keep the third drawing symbolic, local, Persian and two-dimensional. Do not assign unconfirmed identities or new combat mechanics.
 - Maintain third-version tests and screenshots. No original photograph in public or git.
 - Include all three routes in the release manifest and post-deployment integrity checks.
+
+
+## Phase 7 shared presentation
+- Owner requested the separate collection page and shared visual polish. Preserve the three existing routes, geometry, flags, counts and outcomes. Only the collection navigation link is added inside each game.
+- Shared UI: `public/css/ui-shell.css`, `ui-components.css`, `ui-motion.css`. Preserve stable header dimensions and 44px navigation/control targets. Motion must stay decorative and reduced-motion compatible.
+- Collection thumbnails are locally authored schematic previews, not screenshots. Capture actual Phase 7 screenshots separately; include collection in release verification.

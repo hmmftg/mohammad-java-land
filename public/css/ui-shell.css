@@ -1,0 +1,79 @@
+@import url("./ui-components.css");
+@import url("./ui-motion.css");
+
+:root {
+  --ui-ink:#203d51; --ui-muted:#54717c; --ui-cream:#fffaf0;
+  --ui-focus:#164e91; --ui-ease:cubic-bezier(.22,.75,.2,1);
+  --ui-shadow:0 3px 0 #294f5b38,0 9px 22px #26495e25;
+  --ui-radius:20px;
+}
+body.phase7 {
+  --ui-accent:#1d7270; --ui-deep:#205568; --ui-tint:#e0f2e6; --ui-sky:#d3edf0;
+  color:var(--ui-ink);
+  background:radial-gradient(ellipse at 48% -15%,#fff6ce 0%,transparent 52%),
+    radial-gradient(ellipse at 5% 75%,#d2e8de 0%,transparent 55%),
+    repeating-linear-gradient(45deg,#ffffff36 0 1px,transparent 1px 14px),var(--ui-sky);
+}
+body.phase7[data-drawing="second"] { --ui-accent:#27669a; --ui-deep:#224e79; --ui-tint:#e0eef8; --ui-sky:#cfe7f3; }
+body.phase7[data-drawing="third"] { --ui-accent:#9c5542; --ui-deep:#654357; --ui-tint:#f4e3dc; --ui-sky:#e9e4ed; }
+
+.phase7 .game-header,.phase7 .third-header {
+  direction:rtl; display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr);
+  grid-template-rows:minmax(0,1fr); box-sizing:border-box; height:58px;
+  block-size:58px; min-block-size:58px; max-block-size:58px;
+  align-items:center; gap:7px; padding:3px 4px; border-radius:16px;
+  background:#fffaf0db; border:1px solid #fff;
+  box-shadow:0 2px 0 #315a6525,0 5px 12px #315a6514;
+}
+.phase7 .drawing-links,.phase7 .third-links {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-column:1; grid-row:1; min-width:0; gap:5px; align-items:stretch;
+}
+.phase7 .game-header .drawing-links a,.phase7 .third-links a {
+  position:static; display:grid; place-items:center; text-align:center;
+  min-width:0; min-height:44px; max-width:100%; padding:3px 5px;
+  background:linear-gradient(155deg,var(--ui-accent),var(--ui-deep));
+  color:#fff; border:1px solid var(--ui-deep); border-radius:11px;
+  box-shadow:0 2px 0 #254651; text-decoration:none;
+  font:700 clamp(.70rem,1.35vw,.92rem)/1.35 Vazirmatn,Tahoma,sans-serif;
+  overflow-wrap:anywhere; justify-self:stretch; touch-action:manipulation;
+  transition:filter 150ms var(--ui-ease),box-shadow 150ms var(--ui-ease);
+}
+.phase7 .game-header .drawing-links .collection-link,.phase7 .third-links .collection-link {
+  background:linear-gradient(155deg,#fff8e0,#f6dfad); color:#543c26;
+  border-color:#bca16b; box-shadow:0 2px 0 #bca16b;
+}
+.phase7 .game-header .feedback,.phase7 .third-header .third-status {
+  grid-column:2; grid-row:1; align-self:stretch; justify-self:stretch;
+  min-width:0; max-width:100%; max-height:100%; overflow-wrap:anywhere;
+  display:grid; place-items:center; padding:3px 5px; text-align:center;
+  color:var(--ui-ink); font:700 clamp(.76rem,1.5vw,.94rem)/1.35 Vazirmatn,Tahoma,sans-serif;
+  border:1px solid #b5d3d0; border-radius:11px; background:#fffdf5;
+  box-shadow:inset 0 2px 5px #2958650d; overflow:auto;
+}
+.phase7 .game-header .feedback[hidden] { display:none; }
+.phase7 .third-header .third-status:empty { opacity:0; }
+.phase7 .third-header .third-status:not(:empty) { opacity:1; }
+.phase7 .game-shell .game-header,.phase7 .game-shell .game-stack {
+  width:min(100%,1100px,max(560px,calc(100svh - 173px)));
+}
+.phase7 .game-stack,.phase7 .pages { gap:8px; }
+.phase7 .game-board,.phase7 .page,.phase7 .notebook {
+  border-radius:var(--ui-radius); box-shadow:0 0 0 1px #fffdf0,var(--ui-shadow);
+}
+.phase7 .notebook { background:linear-gradient(150deg,#fff9e6,var(--ui-tint) 62%,#eedbc0); border-color:#b5a7a5; }
+.phase7 .notebook::before { opacity:1; }
+.phase7 .binding { background:repeating-linear-gradient(90deg,transparent 0 12px,#577785 12px 17px,#eef8ef 17px 20px,#577785 20px 24px,transparent 24px 32px); opacity:.9; }
+@media(max-width:760px) {
+  .phase7 .game-header,.phase7 .third-header { grid-template-columns:minmax(0,1fr); grid-template-rows:52px 44px; gap:5px; height:109px; block-size:109px; min-block-size:109px; max-block-size:109px; padding:3px 4px; }
+  .phase7 .drawing-links,.phase7 .third-links { grid-column:1; grid-row:1; }
+  .phase7 .game-header .feedback,.phase7 .third-header .third-status { grid-column:1; grid-row:2; font-size:.79rem; }
+  .phase7 .game-header .drawing-links a,.phase7 .third-links a { min-height:44px; font-size:.79rem; padding:2px 4px; }
+}
+@media(max-width:560px) {
+  .phase7 .game-shell .game-header,.phase7 .game-shell .game-stack { width:100%; }
+  .phase7 .game-board,.phase7 .page,.phase7 .notebook { border-radius:13px; }
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .phase7 .game-shell .game-header,.phase7 .game-shell .game-stack { width:min(100%,740px); }
+}
