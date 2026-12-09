@@ -9,7 +9,7 @@
     "test:ui": "playwright test --ui",
     "test:screenshots": "playwright test --grep @screenshots",
     "verify": "npm run test:release && npm test && npm run test:screenshots",
-    "test:release": "node --test tests/release.test.mjs"
+    "test:release": "node --test tests/release.test.mjs tests/pages-artifact.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0"

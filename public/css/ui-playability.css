@@ -8,7 +8,7 @@
   border-radius:11px; background:#fffaf0;
   color:#254655; text-align:center;
   font:700 clamp(.70rem,1.3vw,.84rem)/1.35 Vazirmatn,Tahoma,sans-serif;
-  overflow:auto;
+  overflow:hidden;
 }
 .phase7 .ui-guide-title {color:var(--ui-deep);font-size:.75em}
 .phase7 .ui-guide-selected {display:none}
@@ -80,3 +80,6 @@
   .phase7 .object[aria-pressed="true"] .label {color:white}
   .phase7 .tool,.phase7 .gun,.phase7 .object,.phase7 .panel {border-color:#355565}
 }
+
+/* Static guidance must not introduce a browser-generated Tab stop. */
+.phase7 .ui-guide {overflow:clip;align-content:center}

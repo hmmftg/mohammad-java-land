@@ -77,3 +77,9 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 - Owner requested further UI/UX refinement. Permit only contextual Persian instructions in the existing reserved feedback area and short labels on existing controls. Preserve original accessible names, object order, counts, coordinates, outcomes and all three existing game routes.
 - Keep `ui-playability.css` scoped to presentation. Never introduce transform transitions on target, crosshair, or flight placement containers. The coordinate regression suite is mandatory and must not be weakened.
 - Capture current screenshots separately; do not claim visual or physical-device approval without evidence.
+
+
+## Phase 9 detail and workflow corrections
+- Decorative SVG details may refine existing objects only. Animate local artwork parts, never target/marker/flight placement transforms, hit areas, or real-world weapon behavior. Preserve counts and labels. Keep reduced-motion static and transient effects cleaned up.
+- Static guides and status areas are not sequential focus stops; preserve the real keyboard navigation assertions. Do not mask regressions by calling focus directly in Tab-order tests.
+- Pages artifact readiness checks must use the exact upload ID and attempt-specific name, bounded retries, no duplicate upload/deploy, and mandatory post-deploy integrity verification.

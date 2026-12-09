@@ -1,0 +1,55 @@
+/* Phase 9: local, decorative 2D light and part movement only.
+   Placement groups, map markers, interaction hit areas and flight transforms
+   are deliberately excluded from every transform animation below. */
+.phase7 .detail-ink,.phase7 .detail-stitch {fill:none;stroke:#46636b;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.phase7 .detail-stitch {stroke:#fff5da;stroke-width:1.7}
+.phase7 .detail-glint,.phase7 .detail-object-glint {fill:#fff4bd;stroke:#fff8df;stroke-width:1.4;stroke-linecap:round;opacity:.8}
+.phase7 path.detail-object-glint {fill:none;stroke-width:2.5}
+.phase7 .detail-ring {fill:none;stroke:#fff4b1;stroke-width:1.8;opacity:.8}
+.phase7 .detail-wheel-spokes {fill:none;stroke:#fff3d3;stroke-width:1.2;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
+.phase7 .detail-water-bubbles {fill:#e2fbff;stroke:#3d9bb4;stroke-width:2;opacity:.8}
+.phase7 .detail-water-line,.phase7 .detail-dish-rim,.phase7 .detail-ship-line,.phase7 .detail-deck-glint,.phase7 .detail-gold-line {fill:none;stroke:#fff5d4;stroke-width:3;stroke-linecap:round;opacity:.8}
+.phase7 .detail-water-line {stroke:#cff6f8}
+.phase7 .detail-soil-grains {fill:#deb17b;stroke:#9b6749;stroke-width:1.6}
+.phase7 .detail-gold-stars {fill:#fff4bb;stroke:#ffed9d;stroke-width:3;stroke-linecap:round}
+.phase7 .detail-portholes circle {fill:#24586c;stroke:#f5d080;stroke-width:3}
+.phase7 .detail-portholes .detail-porthole-light {fill:#d3faff;stroke:none}
+.phase7 .detail-ship-line {stroke:#8bd1db;stroke-width:4}
+.phase7 .detail-shirt-seam {fill:none;stroke:#fff2d6;stroke-width:2;stroke-linecap:round}
+.phase7 .detail-shirt-button {fill:#fff2d6;stroke:none}
+.phase7 .detail-control-light {fill:#a1c9a0;stroke:#527b69;stroke-width:1.5}
+.phase7 .gun.is-active .detail-control-light {fill:#ffdc81;stroke:#a67a37}
+.phase7 .detail-metal-ring,.phase7 .detail-dial-hand,.phase7 .detail-pilot-prop,.phase7 .detail-spinner {transform-box:fill-box;transform-origin:center}
+.phase7 .detail-person-arm {transform-box:fill-box}
+.phase7 .detail-arm-left {transform-origin:right top}
+.phase7 .detail-arm-right {transform-origin:left top}
+.phase7 .detail-water-ripple {stroke-linecap:round}
+
+/* Lights remain steady when idle; animations only run during existing
+   active states or on the existing cloned, short-lived artwork. */
+@media(prefers-reduced-motion:no-preference) {
+ .phase7 .tool.is-activating .detail-glint,.phase7 .action-tool-preview .detail-glint,
+ .phase7 .tool.is-activating .detail-ring,.phase7 .action-tool-preview .detail-ring,
+ .phase7 .object.is-active .detail-object-glint,.phase7 .panel.is-active .detail-object-glint,
+ .phase7 .effect .detail-object-glint,.phase7 .gun.is-active .detail-control-light,
+ .phase7 .special-item.is-active .detail-gold-stars,.phase7 [data-ship].is-active .detail-porthole-light,
+ .phase7 .special-item.is-active .detail-soil-grains {animation:detail-light 480ms ease-in-out 2 alternate}
+ .phase7 .tool.is-activating .detail-wheel-spokes,.phase7 .action-tool-preview .detail-wheel-spokes,
+ .phase7 .panel.is-active .detail-wheel-spokes,.phase7 .effect .detail-wheel-spokes,
+ .phase7 .panel.is-active .detail-spinner,.phase7 .effect .detail-spinner,
+ .phase7 .panel.is-active .detail-dial-hand,.phase7 .effect .detail-dial-hand,
+ .phase7 .object.is-active .detail-pilot-prop {animation:detail-turn 720ms linear 1}
+ .phase7 .object.is-active .detail-metal-ring {animation:detail-rock 400ms ease-in-out 2 alternate}
+ .phase7 .panel.is-active .detail-arm-left,.phase7 .effect .detail-arm-left {animation:detail-wave 420ms ease-in-out 2 alternate}
+ .phase7 .panel.is-active .detail-arm-right,.phase7 .effect .detail-arm-right {animation:detail-wave 420ms ease-in-out 2 alternate-reverse}
+ .phase7 .special-item.is-active .detail-water-bubbles {animation:detail-bubbles 600ms ease-in-out 2 alternate}
+ .phase7 .panel.is-active .detail-water-ripple,.phase7 .effect .detail-water-ripple {animation:detail-light 480ms ease-in-out 2 alternate}
+}
+@keyframes detail-light {from{opacity:.55}to{opacity:1;filter:drop-shadow(0 0 2px #ffd26b)}}
+@keyframes detail-turn {from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes detail-rock {from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes detail-wave {from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes detail-bubbles {from{opacity:.4;transform:translateY(0)}to{opacity:1;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce) {
+ .phase7 [class*="detail-"] {animation:none!important;transition:none!important}
+}
