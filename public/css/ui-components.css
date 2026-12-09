@@ -1,0 +1,33 @@
+/* Shared illustrated surfaces and controls; geometry and hit regions are unchanged. */
+.phase7 .game-toolbar,.phase7 .ship-controls {background:linear-gradient(180deg,#fff6dd,var(--ui-tint));border-color:#a7c7bf;box-shadow:0 3px 0 #52778035,inset 0 1px 0 #fff}
+.phase7 .tool,.phase7 .ship-controls .gun,.phase7 .object,.phase7 .panel {
+ background:radial-gradient(ellipse at 30% 0%,#fffdfa 0%,transparent 65%),linear-gradient(150deg,#fff9ea,var(--ui-tint));border-color:#9cb9b8;box-shadow:inset 0 1px 0 #fff,0 3px 0 #53798065;transition:background 160ms var(--ui-ease),box-shadow 160ms var(--ui-ease),border-color 160ms var(--ui-ease)
+}
+.phase7 .tool svg,.phase7 .ship-controls .gun svg,.phase7 .object svg,.phase7 .panel svg {filter:drop-shadow(0 2px 1px #244b6226)}
+.phase7 .tool.is-activating,.phase7 .ship-controls .gun.is-active,.phase7 .object.is-active,.phase7 .panel.is-active {background:linear-gradient(150deg,#fff6bf,#ffc969);border-color:#a16819;box-shadow:0 0 0 2px #e2a53c,0 2px 0 #ac782d,inset 0 1px 0 #fff}
+.phase7 .object[aria-pressed="true"] {outline:2px solid #245e91;outline-offset:-4px;border-color:#245e91;box-shadow:0 3px 0 #245e9180}
+.phase7 .territory.is-selected .territory-fill {stroke:#164e91;stroke-width:9;filter:drop-shadow(0 0 5px #fff5d0)}
+.phase7 .map-place[aria-pressed="true"] ellipse:not(.map-hit) {stroke:#164e91;stroke-dasharray:10 5;filter:drop-shadow(0 0 4px #fff4bc)}
+.phase7 .upper-board .paper,.phase7 .lower-board .paper,.phase7 .page .paper {stroke-width:4}
+.phase7 .map-boundary,.phase7 .map-outline {filter:drop-shadow(0 4px 0 #28546b27)}
+.phase7 .equip-frame {fill:#f2f7e8;stroke:#5c8791}
+.phase7 .equip-glass {fill:#48b5cd}
+.phase7 .equip-base,.phase7 .equip-tread {fill:#f4c368}
+.phase7 .equip-vehicle {fill:#67b28e}
+.phase7 .equip-glider {fill:#60a9d8}
+.phase7 .special-item .hit {stroke:#91b9c1;stroke-width:3;fill:#fff8e6}
+.phase7 .special-item.is-active .hit,.phase7 .special-item:focus-visible .hit {stroke:#164e91;stroke-width:7;fill:#fff0ba}
+.phase7 .family-head {stroke:#815c46}
+.phase7 .ship-window {fill:#d8f6f7}
+.phase7 .object .label,.phase7 .panel .label {background:#fffdf4f5;color:#203d51;border-radius:6px;font-weight:700}
+.phase7 .object[aria-pressed="true"] .label {color:#fff;background:#245e91}
+.phase7 .tool:focus-visible,.phase7 .ship-controls .gun:focus-visible,.phase7 .object:focus-visible,.phase7 .panel:focus-visible,.phase7 a:focus-visible {outline:3px solid #164e91;outline-offset:2px}
+@media(hover:hover) {
+ .phase7 .tool:hover,.phase7 .ship-controls .gun:hover,.phase7 .object:hover,.phase7 .panel:hover {border-color:#377c9b;box-shadow:0 3px 0 #377c9b70,inset 0 0 0 1px #fff}
+ .phase7 a:hover {filter:brightness(1.1)}
+}
+@media(max-width:560px) {
+ .phase7 .game-toolbar {gap:6px}
+ .phase7 .object .label,.phase7 .panel .label {font-size:clamp(9px,2.7vw,12px)}
+ .phase7 .object.block .label,.phase7 .object.vials .label,.phase7 .object.pilot .label {font-size:clamp(8px,2.5vw,11px)}
+}

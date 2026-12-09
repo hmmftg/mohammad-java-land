@@ -1,0 +1,13 @@
+/* Decorative visual emphasis only; action code and timing remain unchanged. */
+.phase7 [data-action-state="active"] .upper-board,.phase7 [data-action-state="active"] .page.upper,.phase7 [data-action-state="active"] .upper-page {box-shadow:0 0 0 2px #e7b54a,0 6px 20px #dca73a45,var(--ui-shadow)}
+.phase7 .tool.is-activating svg,.phase7 .ship-controls .gun.is-active svg,.phase7 .panel.is-active svg {animation:ui-control-glow 520ms ease-out both}
+.phase7 .object.is-selected::after {content:"";position:absolute;inset:5px;border-radius:inherit;border:2px dashed #245e91;pointer-events:none}
+.phase7 .object.is-selected:not(.is-active)::after {animation:ui-selected-in 360ms ease-out both}
+.phase7 .third-status:not(:empty),.phase7 .feedback:not([hidden]) {animation:ui-status-in 180ms ease-out both}
+@keyframes ui-control-glow {from{filter:drop-shadow(0 0 1px #ffcd60)}45%{filter:drop-shadow(0 0 5px #f7bd4c)}to{filter:drop-shadow(0 2px 1px #244b6226)}}
+@keyframes ui-selected-in {from{opacity:.3}to{opacity:1}}
+@keyframes ui-status-in {from{opacity:.4}to{opacity:1}}
+@media(prefers-reduced-motion:reduce) {
+ .phase7 *,.phase7 *::before,.phase7 *::after {animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .phase7 .object.is-selected::after {animation:none!important}
+}

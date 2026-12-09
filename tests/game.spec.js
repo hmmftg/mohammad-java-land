@@ -56,7 +56,8 @@ test('opens both playable panels under the GitHub Pages prefix without errors or
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   const navigation = [
     { label: 'نقاشی جدید', href: './new-version/' },
-    { label: 'نقاشی سوم', href: './third-version/' }
+    { label: 'نقاشی سوم', href: './third-version/' },
+    { label: 'دفتر نقاشی‌ها', href: './collection/' }
   ];
   await expect(page.getByRole('link')).toHaveCount(navigation.length);
   for (const { label, href } of navigation) {
@@ -307,6 +308,8 @@ test('supports keyboard activation of equipment and territory selection', async 
   await expect(page.getByRole('link', { name: 'نقاشی جدید' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'نقاشی سوم', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'دفتر نقاشی‌ها', exact: true })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(firstTool).toBeFocused();
   await page.keyboard.press('Enter');

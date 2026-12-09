@@ -1,0 +1,13 @@
+@import url("./design-tokens.css");
+@import url("./ui-shell.css");
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body.phase7{min-height:100svh}
+.collection{width:min(100%,1100px);margin-inline:auto;padding:clamp(14px,4vw,48px) max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+.collection-intro{text-align:center;margin:0 auto 28px;max-width:620px}.notebook-emblem{width:82px;height:68px;display:block;margin:0 auto 8px}
+.collection-kicker{color:#306c6f;font-size:.94rem;font-weight:700;margin:0 0 4px}.collection h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.35;letter-spacing:-.02em;margin:0;color:#203d51}.collection-description{font-size:clamp(.95rem,2.8vw,1.12rem);color:#415e6a;margin:10px 0 0}
+.collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.drawing-card{--card-accent:#216f6e;display:block;overflow:hidden;min-width:0;text-decoration:none;color:#203d51;border:1px solid #b0c9bd;border-radius:22px;background:#fffaf0;box-shadow:0 4px 0 #8ba9a5,0 10px 24px #26495e19;transition:box-shadow 180ms var(--ui-ease),transform 180ms var(--ui-ease)}
+.card-second{--card-accent:#2a6390}.card-third{--card-accent:#985846}
+.drawing-cover{background:linear-gradient(150deg,#d9eee1,#fff0cf);padding:12px}.card-second .drawing-cover{background:linear-gradient(150deg,#e1f0fa,#fff0ce)}.card-third .drawing-cover{background:linear-gradient(150deg,#f3e0df,#ffefce)}
+.drawing-cover svg{display:block;width:100%;height:auto}.drawing-card-body{padding:18px}.drawing-number{display:grid;place-items:center;background:#e9f1e7;color:var(--card-accent);font-weight:700;width:36px;height:36px;border-radius:12px;float:inline-start;margin-inline-end:8px}.drawing-card h2{font-size:1.25rem;line-height:36px;margin:0}.drawing-card p{color:#4e6873;font-size:.94rem;line-height:1.65;min-height:3.3em;margin:12px 0}.play-label{display:flex;align-items:center;justify-content:space-between;min-height:44px;border-radius:12px;background:var(--card-accent);color:#fff;font-weight:700;padding:8px 14px}.drawing-card:focus-visible{outline:3px solid #164e91;outline-offset:4px}.collection-credit{color:#4e6873;text-align:center;margin:25px 0 0;font-size:.9rem}
+@media(hover:hover){.drawing-card:hover{transform:translateY(-3px);box-shadow:0 6px 0 #8ba9a5,0 16px 30px #26495e26}}
+@media(max-width:760px){.collection-grid{grid-template-columns:1fr;gap:14px;max-width:470px;margin:auto}.drawing-card-body{padding:14px}.drawing-card p{min-height:0}.drawing-cover{padding:8px 20px}.drawing-cover svg{max-height:150px}}

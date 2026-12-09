@@ -115,3 +115,8 @@ Run `npm run verify` for current behavior and responsive tests. The Phase 3 brow
 ## نقاشی سوم
 
 [بازی نقاشی سوم](https://hmmftg.github.io/mohammad-java-land/third-version/) — اشیای صفحهٔ بالا و قاب‌های صفحهٔ پایین با تصویرسازی دوبعدی و حرکت‌های نمادین. [مرجع طراحی](design/THIRD-DRAWING.md) · [گزارش بررسی](docs/THIRD-GAME-REVIEW.md). هویت شکل‌های نامشخص هنوز نیازمند تأیید طراح است. پس از ادغام و انتشار در دسترس خواهد بود.
+
+
+## Phase 7 — دفتر نقاشی‌های محمد
+
+[دفتر نقاشی‌ها](https://hmmftg.github.io/mohammad-java-land/collection/) پس از ادغام و انتشار این مرحله، صفحهٔ انتخاب هر سه بازی است. نشانی‌های قبلی بازی‌ها تغییر نمی‌کنند. رابط دوبعدی مشترک، قاب‌های تازه، انتخاب‌های واضح و نوار پیوندها و پیام‌های ثابت، بدون تغییر قوانین بازی. [گزارش مرحلهٔ هفتم](docs/PHASE-7-UI-UX-REVIEW.md).
