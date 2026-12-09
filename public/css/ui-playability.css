@@ -1,0 +1,82 @@
+/* Phase 8 — labels, guidance and layered paper illustrations.
+   Do not animate transforms on map markers, targets or action-flight groups. */
+.phase7 .ui-guide {
+  grid-column:2; grid-row:1;
+  align-self:stretch; min-width:0; max-height:100%;
+  display:grid; align-content:center; gap:1px;
+  padding:2px 8px; border:1px dashed #9cb8b4;
+  border-radius:11px; background:#fffaf0;
+  color:#254655; text-align:center;
+  font:700 clamp(.70rem,1.3vw,.84rem)/1.35 Vazirmatn,Tahoma,sans-serif;
+  overflow:auto;
+}
+.phase7 .ui-guide-title {color:var(--ui-deep);font-size:.75em}
+.phase7 .ui-guide-selected {display:none}
+.phase7 main:has([aria-pressed="true"]) .ui-guide-idle {display:none}
+.phase7 main:has([aria-pressed="true"]) .ui-guide-selected {display:block}
+.phase7 main:has([aria-pressed="true"]) .ui-guide {border-style:solid;border-color:var(--ui-accent);background:var(--ui-tint)}
+.phase7 .game-header:has(.feedback:not([hidden])) .ui-guide,
+.phase7 .third-header:has(.third-status:not(:empty)) .ui-guide {display:none}
+.phase7 .game-header .feedback:not([hidden]),.phase7 .third-status:not(:empty) {
+  border-inline-start:4px solid var(--ui-accent);
+  background:linear-gradient(110deg,#fffdf5,var(--ui-tint));
+}
+.phase7 .game-toolbar,.phase7 .ship-controls {
+  background:linear-gradient(0deg,#203d5110,transparent 45%),repeating-linear-gradient(90deg,transparent 0 17px,#8ab4a714 17px 18px),#f6ead0;
+  border-color:#9cafa3;
+}
+.phase7 .game-toolbar .tool,.phase7 .ship-controls .gun {
+  grid-template-rows:minmax(0,1fr) auto; gap:1px;
+  min-height:60px; padding:2px 2px 3px;
+  overflow:hidden; border-radius:11px;
+}
+.phase7 .game-toolbar .tool svg,.phase7 .ship-controls .gun svg {
+  max-height:39px; height:39px; width:100%;
+}
+.phase7 .ui-control-label {
+  display:block; min-width:0; max-width:100%;
+  direction:rtl; text-align:center; font:700 .65rem/1.3 Vazirmatn,Tahoma,sans-serif;
+  color:#244555; overflow-wrap:anywhere; pointer-events:none;
+}
+.phase7 .game-toolbar .tool.is-activating .ui-control-label,.phase7 .ship-controls .gun.is-active .ui-control-label {color:#62420b}
+.phase7 .game-toolbar .tool:focus-visible,.phase7 .ship-controls .gun:focus-visible {outline-offset:-3px}
+.phase7 .game-toolbar .tool:focus-visible .ui-control-label,.phase7 .ship-controls .gun:focus-visible .ui-control-label {text-decoration:underline;text-underline-offset:2px}
+
+/* Existing SVG gradient stops, not new scenery or geometry. */
+.phase7 #upper-surface stop:first-child {stop-color:#a6dce9}
+.phase7 #upper-surface stop:last-child {stop-color:#fff1cc}
+.phase7 #lower-surface stop:first-child {stop-color:#fff4d6}
+.phase7 #lower-surface stop:last-child {stop-color:#d4ede0}
+.phase7 #upper-region-fill stop:first-child {stop-color:#d3ebac}
+.phase7 #lower-map-fill stop:first-child {stop-color:#a5ddd4}
+.phase7 #lower-map-fill stop:last-child {stop-color:#63aebc}
+.phase7 #special-surface stop:first-child {stop-color:#fff5d4}
+.phase7 #new-lower-surface stop:first-child {stop-color:#c3e8f1}
+.phase7 #new-lower-surface stop:last-child {stop-color:#e6edce}
+.phase7 .upper-region-detail,.phase7 .territory-detail {stroke-linecap:round}
+.phase7 .equip-highlight,.phase7 .glass-shine {stroke:#fffefa}
+.phase7 .object,.phase7 .panel {box-shadow:inset 0 1px 0 #fff,0 3px 0 #8e938c88}
+.phase7 .object .label,.phase7 .panel .label {
+  background:#fffdf5; border:1px solid #d5d9c8;
+  padding:1px 2px; line-height:1.35; color:#203d51;
+}
+.phase7 .object[aria-pressed="true"] .label {background:#245e91;color:#fff;border-color:#245e91}
+.phase7 .object.is-selected::before {
+  content:"";position:absolute;inset-block-start:5px;inset-inline-end:5px;
+  width:13px;height:7px;box-sizing:border-box;border-inline-start:3px solid #245e91;
+  border-block-end:3px solid #245e91;transform:rotate(-45deg);
+  z-index:2;pointer-events:none;
+}
+.phase7 .panel.is-active .label {background:#fff1c1;border-color:#c28a2a;color:#62420b}
+@media(max-width:760px) {
+  .phase7 .ui-guide {grid-column:1;grid-row:2;font-size:.73rem;line-height:1.3;padding:1px 4px;gap:0}
+  .phase7 .ui-guide-title {font-size:.72em}
+}
+@media(max-width:350px) {
+  .phase7 .ui-control-label {font-size:.61rem}
+}
+@media(prefers-contrast:more) {
+  .phase7 .ui-guide,.phase7 .ui-control-label,.phase7 .object .label,.phase7 .panel .label {color:#142d3c}
+  .phase7 .object[aria-pressed="true"] .label {color:white}
+  .phase7 .tool,.phase7 .gun,.phase7 .object,.phase7 .panel {border-color:#355565}
+}

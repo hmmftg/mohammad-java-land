@@ -71,3 +71,9 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 - Owner requested the separate collection page and shared visual polish. Preserve the three existing routes, geometry, flags, counts and outcomes. Only the collection navigation link is added inside each game.
 - Shared UI: `public/css/ui-shell.css`, `ui-components.css`, `ui-motion.css`. Preserve stable header dimensions and 44px navigation/control targets. Motion must stay decorative and reduced-motion compatible.
 - Collection thumbnails are locally authored schematic previews, not screenshots. Capture actual Phase 7 screenshots separately; include collection in release verification.
+
+
+## Phase 8 playability polish
+- Owner requested further UI/UX refinement. Permit only contextual Persian instructions in the existing reserved feedback area and short labels on existing controls. Preserve original accessible names, object order, counts, coordinates, outcomes and all three existing game routes.
+- Keep `ui-playability.css` scoped to presentation. Never introduce transform transitions on target, crosshair, or flight placement containers. The coordinate regression suite is mandatory and must not be weakened.
+- Capture current screenshots separately; do not claim visual or physical-device approval without evidence.

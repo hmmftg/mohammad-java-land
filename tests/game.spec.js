@@ -65,10 +65,14 @@ test('opens both playable panels under the GitHub Pages prefix without errors or
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', href);
   }
-  // The idle drawing must still contain no unrelated visible text.
+  // Permit only the owner-requested guide and labels, not unrelated UI.
+  const toolLabels = ["حلقه","نشانه","تقاطع","چرخان","خودرو","موشک","روشن","هواپیما","پیوند","نور"];
+  await expect(page.locator('.ui-control-label')).toHaveText(toolLabels);
+  await expect(page.locator('.ui-guide-title')).toHaveText('نقاشی اول');
+  await expect(page.locator('.ui-guide-idle')).toHaveText('روی یک ابزار بزن؛ می‌توانی ابتدا منطقه‌ای را انتخاب کنی.');
+  const permitted = [...navigation.map(({ label }) => label), 'نقاشی اول', 'روی یک ابزار بزن؛ می‌توانی ابتدا منطقه‌ای را انتخاب کنی.', ...toolLabels];
   expect(await page.locator('body').evaluate((element, labels) =>
-    labels.reduce((remaining, label) => remaining.replace(label, ''), element.innerText).trim(),
-    navigation.map(({ label }) => label)
+    labels.reduce((remaining, label) => remaining.replace(label, ''), element.innerText).trim(), permitted
   )).toBe('');
   await page.waitForLoadState('networkidle');
   expect(browserErrors).toEqual([]);
