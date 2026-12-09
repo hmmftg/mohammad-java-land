@@ -309,7 +309,9 @@ body {
 
 .upper-selection-marker {
   pointer-events: none;
-  transition: transform 180ms ease-out;
+  /* The marker is the authoritative destination, not moving artwork. */
+  transition: none;
+  animation: none;
 }
 
 .upper-selection-marker circle,
@@ -588,3 +590,28 @@ body { background: radial-gradient(ellipse at 50% 0%, #fff8df 0%, #e8f4eb 48%, #
 .action-tool-preview { pointer-events: none; animation: tool-preview 960ms ease-out both; }
 @keyframes tool-preview { 0% { opacity: 0; } 18%, 72% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .action-tool-preview { animation: none !important; opacity: 1; } }
+
+/* Game 1 coordinate integrity: never animate a placement/flight transform.
+   Local arrival artwork keeps its existing colors and shapes but cannot
+   independently translate away from the destination. */
+.action-effect .action-flight { pointer-events: none; }
+.action-effect .action-tool-preview { animation: none; opacity: 1; }
+.action-effect .action-arrival { opacity: 0; }
+.action-effect .action-arrival > * { animation: none !important; }
+.action-effect .arrival-halo { fill: #fff3c54d; stroke: #e2b64b; stroke-width: 4; }
+.action-effect[data-arrived="true"] .action-arrival { animation: centered-arrival 360ms ease-out both; }
+.action-effect[data-arrived="true"] .action-flight { animation: centered-preview-out 360ms ease-out both; }
+@keyframes centered-arrival {
+  0% { opacity: .25; }
+  35% { opacity: 1; }
+  75% { opacity: .85; }
+  100% { opacity: 0; }
+}
+@keyframes centered-preview-out {
+  0%, 40% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .action-effect[data-arrived="true"] .action-arrival { animation: none !important; opacity: 1; }
+  .action-effect[data-arrived="true"] .action-flight { animation: none !important; opacity: 1; }
+}

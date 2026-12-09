@@ -15,6 +15,7 @@ export function attachInteractions(lowerBoard, upperBoard, scene, feedback, tool
   let actionTimer = 0;
   let resolvingTimer = 0;
   let feedbackTimer = 0;
+  let flightFrame = 0;
 
   function notify(message) {
     window.clearTimeout(feedbackTimer);
@@ -51,9 +52,50 @@ export function attachInteractions(lowerBoard, upperBoard, scene, feedback, tool
     notify('منطقه انتخاب شد');
   }
 
+  // The actual toolbar lies below this clipped SVG. Project its center into
+  // the upper scene, using the existing lower-edge entry rather than a new
+  // in-game origin or a hard-coded screen pixel coordinate.
+  function getFlightEntry(toolElement, destination) {
+    const bounds = toolElement.getBoundingClientRect();
+    const matrix = effects.getScreenCTM();
+    const view = upperBoard.viewBox.baseVal;
+    const projected = matrix
+      ? new DOMPoint(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2).matrixTransform(matrix.inverse())
+      : destination;
+    return {
+      x: Math.max(view.x + 54, Math.min(view.x + view.width - 54, projected.x)),
+      y: view.y + view.height - 52
+    };
+  }
+
+  function cancelFlight() {
+    window.cancelAnimationFrame(flightFrame);
+    flightFrame = 0;
+  }
+
+  function positionFlight(action, progress) {
+    const t = Math.max(0, Math.min(1, progress));
+    // Pure UI easing; both endpoints are exact and independent of tool art.
+    const eased = t * t * (3 - 2 * t);
+    const x = (action.entry.x - action.point.x) * (1 - eased);
+    const y = (action.entry.y - action.point.y) * (1 - eased);
+    action.flight.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+  }
+
+  function startFlight(action, duration) {
+    const started = performance.now();
+    function frame(now) {
+      if (currentAction !== action || scene.dataset.actionState !== 'active') return;
+      positionFlight(action, (now - started) / duration);
+      if (now - started < duration) flightFrame = window.requestAnimationFrame(frame);
+    }
+    flightFrame = window.requestAnimationFrame(frame);
+  }
+
   function finishAction(action) {
     if (currentAction !== action) return;
 
+    cancelFlight();
     action.effect.remove();
     action.tool.classList.remove('is-activating');
     action.tool.setAttribute('data-activating', 'false');
@@ -70,6 +112,9 @@ export function attachInteractions(lowerBoard, upperBoard, scene, feedback, tool
   function resolveAction(action, territory) {
     if (currentAction !== action) return;
 
+    cancelFlight();
+    positionFlight(action, 1);
+    action.effect.dataset.arrived = 'true';
     scene.dataset.actionState = 'resolving';
     setTerritorySafe(territory);
     action.target.dataset.state = 'safe';
@@ -90,10 +135,13 @@ export function attachInteractions(lowerBoard, upperBoard, scene, feedback, tool
     const targetId = territory.dataset.targetId;
     const target = upperBoard.querySelector('[data-action-target="' + targetId + '"]');
     const point = getUpperTarget(targetId);
-    effects.insertAdjacentHTML('beforeend', renderActionEffect(tool, targetId));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const entry = reducedMotion ? point : getFlightEntry(toolElement, point);
+    effects.insertAdjacentHTML('beforeend', renderActionEffect(tool, targetId, entry));
     const renderedEffect = effects.lastElementChild;
 
-    const action = { tool: toolElement, effect: renderedEffect, target, territory };
+    const action = { tool: toolElement, effect: renderedEffect, target, territory,
+      flight: renderedEffect.querySelector('[data-action-flight]'), entry, point };
     currentAction = action;
     scene.dataset.actionState = 'active';
     scene.dataset.currentAction = tool.id;
@@ -104,8 +152,8 @@ export function attachInteractions(lowerBoard, upperBoard, scene, feedback, tool
     upperMarker.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') scale(.72)');
     notify('عملیات آغاز شد');
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const duration = reducedMotion ? REDUCED_MOTION_ACTIVE_TIME : tool.duration - ACTION_RESOLUTION_TIME;
+    if (!reducedMotion) startFlight(action, duration);
     actionTimer = window.setTimeout(() => resolveAction(action, territory), duration);
   }
 
@@ -135,6 +183,7 @@ export function attachInteractions(lowerBoard, upperBoard, scene, feedback, tool
     window.clearTimeout(actionTimer);
     window.clearTimeout(resolvingTimer);
     window.clearTimeout(feedbackTimer);
+    cancelFlight();
     if (currentAction) finishAction(currentAction);
     effects.replaceChildren();
     actionTimer = resolvingTimer = feedbackTimer = 0;
