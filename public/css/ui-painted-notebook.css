@@ -1,0 +1,144 @@
+/* Phase 10: concept-board inspired, local SVG decoration.
+   No changes to hit geometry, target placement, flight containers or timing. */
+body.phase7[data-drawing="first"] {
+  --ui-accent:#68479a; --ui-deep:#49366c; --ui-tint:#eee5f6; --ui-sky:#f2e7d4;
+}
+body.phase7[data-drawing="second"] {
+  --ui-accent:#35784e; --ui-deep:#28543d; --ui-tint:#e3efd9; --ui-sky:#e7ecd5;
+}
+body.phase7[data-drawing="third"] {
+  --ui-accent:#a95832; --ui-deep:#77412a; --ui-tint:#f7e5d4; --ui-sky:#f4e3d3;
+}
+body.phase7 {
+  background:
+    radial-gradient(ellipse at 42% -20%,#fffdf0 0%,transparent 68%),
+    repeating-linear-gradient(5deg,#c59d6810 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(95deg,#fff9e64d 0 1px,transparent 1px 7px),
+    var(--ui-sky);
+}
+.phase7 .game-header,.phase7 .third-header {
+  background:linear-gradient(180deg,#fffdf0,#fff3da);
+  box-shadow:inset 0 0 0 1px #fff,0 3px 0 #785c3929,0 7px 16px #775b3820;
+  border-color:#d7c6a9;
+}
+.phase7 .game-board,.phase7 .page,.phase7 .notebook {
+  box-shadow:0 0 0 1px #fffdf0,0 4px 0 #b5a08066,0 8px 18px #74533323;
+  outline:1px solid #ae98785e;outline-offset:-1px;
+}
+.phase7 .game-toolbar,.phase7 .ship-controls {
+  background:repeating-linear-gradient(0deg,#9b8a7410 0 1px,transparent 1px 9px),linear-gradient(150deg,#fff8e6,#eedfc4);
+}
+.phase7 .game-toolbar .tool,.phase7 .ship-controls .gun,.phase7 .object,.phase7 .panel {
+  background:radial-gradient(ellipse at 20% 5%,#fffdf5 0%,transparent 65%),linear-gradient(155deg,#fff7df,var(--ui-tint));
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #75665350;
+  border-color:#b9a98c;
+}
+.phase7 .game-toolbar .tool.is-activating,.phase7 .ship-controls .gun.is-active,.phase7 .object.is-active,.phase7 .panel.is-active {
+  background:radial-gradient(ellipse at 50% 30%,#fffdf0,#ffdf94 70%,#f0c576);
+  border-color:#b9842e;box-shadow:inset 0 0 0 1px #fff3cc,0 0 0 2px #e6b555,0 3px 0 #95713755;
+}
+.phase7 .equip-frame {fill:#f4ecda;stroke:#495b60;stroke-width:2.4}
+.phase7 .equip-ribbon {stroke:#d65c50}
+.phase7 .equip-ribbon-alt {stroke:#428cbd}
+.phase7 .equip-vehicle {fill:#edb259;stroke:#795c3b}
+.phase7 .equip-tread {fill:#54656e;stroke:#3a4955}
+.phase7 .equip-wheel {fill:#b6b9b5;stroke:#e1c57b}
+.phase7 .equip-tile {fill:#6ec6c7;stroke:#375f6d}
+.phase7 .equip-square {fill:#468fbd;stroke:#315b7e}
+.phase7 .equip-glider {fill:#e9b55b;stroke:#825a3c}
+.phase7 .paint-ring-gold {fill:none;stroke:#e6ad3e;stroke-width:6}
+.phase7 .paint-ring-edge,.phase7 .paint-red-inlay {fill:none;stroke:#f6b08a;stroke-width:1.6;stroke-linejoin:round}
+.phase7 .paint-red-inlay {stroke:#fcd4a4;stroke-width:1}
+.phase7 .paint-jewel,.phase7 .paint-blue-jewel {fill:#82d8e6;stroke:#286780;stroke-width:1.4}
+.phase7 .paint-gold-jewel {fill:#ffe08b;stroke:#a77b32;stroke-width:1.2}
+.phase7 .paint-red-jewel {fill:#ef846d;stroke:#985447;stroke-width:1.5}
+.phase7 .paint-blue-inset {fill:none;stroke:#4c94bc;stroke-width:3}
+.phase7 .paint-gold-line {fill:none;stroke:#edbd58;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.phase7 .paint-shine,.phase7 .paint-metal-shine {fill:none;stroke:#fff9de;stroke-width:2;stroke-linecap:round;opacity:.9}
+.phase7 .paint-fold-line {fill:none;stroke:#ffecc6;stroke-width:1.8;stroke-linecap:round}
+.phase7 .paint-ribbon-red {fill:#e77b67;stroke:#984d46;stroke-width:1.2}
+.phase7 .paint-ribbon-blue {fill:#6aaed1;stroke:#3d6c92;stroke-width:1.2}
+.phase7 .paint-petal {fill:#57a6ab;stroke:#315e71;stroke-width:1.3}
+.phase7 .paint-vehicle-inset {fill:#f3be6b;stroke:#93653c;stroke-width:1.3}
+.phase7 .paint-window {fill:#a1e2eb;stroke:#40788e;stroke-width:1.4}
+.phase7 .paint-tread-line {fill:none;stroke:#92a3a8;stroke-width:1.6;stroke-linecap:round}
+.phase7 .paint-cream-inset {fill:#fff6e1;stroke:#bd8e67;stroke-width:1.1}
+.phase7 .paint-blue-tile {fill:#286c9c;stroke:#97d2e8;stroke-width:1.5}
+.phase7 .paint-glider-inset {fill:#f4cc72;stroke:#8d7043;stroke-width:1.3}
+.phase7 .paint-luminous-star {fill:#fff3af;stroke:#dbab46;stroke-width:.7;opacity:.9}
+.phase7 .paint-corner-star {opacity:.85}
+.phase7 .paint-glass-rim {fill:none;stroke:#c9f5fc;stroke-width:4;stroke-linecap:round}
+.phase7 .paint-water-ripple {fill:none;stroke:#f2ffff;stroke-width:2.8;stroke-linecap:round;opacity:.8}
+.phase7 .paint-water-bead {fill:#d7f6fb;stroke:#5ab7ce;stroke-width:1.7}
+.phase7 .paint-soil-stones {fill:#ddad82;stroke:#956a4e;stroke-width:2;stroke-linejoin:round}
+.phase7 .paint-pot-pattern {fill:none;stroke:#fff1b7;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.phase7 .paint-shrine-inlay {fill:#67b4ba;stroke:#e7c479;stroke-width:2}
+.phase7 .paint-window-warm {fill:#ffe6a1;stroke:#b88a47;stroke-width:1.7}
+.phase7 .paint-ship-water {fill:none;stroke:#73bace;stroke-width:5;stroke-linecap:round;opacity:.8}
+.phase7 .paint-ship-stripe {fill:none;stroke:#dd9368;stroke-width:5;stroke-linecap:round}
+.phase7 .paint-ship-medallion circle {fill:#317b94;stroke:#eec46b;stroke-width:2}
+.phase7 .paint-ship-medallion path {stroke:#ffdf88;stroke-width:2.3;stroke-linecap:round}
+.phase7 .paint-cheeks {fill:#e99a86;stroke:none;opacity:.65}
+.phase7 .paint-hair-light {fill:none;stroke:#a37856;stroke-width:1.8;stroke-linecap:round}
+.phase7 .paint-shirt-dot {fill:#fff3cc;stroke:none}
+.phase7 .paint-block-border {fill:none;stroke:#f4e5bb;stroke-width:2;stroke-dasharray:3 2;stroke-linejoin:round}
+.phase7 .paint-vial-cap {fill:none;stroke:#718995;stroke-width:1.5;stroke-linecap:round}
+.phase7 .paint-vial-liquid {fill:#b98a5b;stroke:#916b4d;stroke-width:1.3}
+.phase7 .paint-vial-water {fill:#c4ecf1;stroke:#7bb3c0;stroke-width:1.3}
+.phase7 .paint-propeller {fill:#f1ece0;stroke:#78929b;stroke-width:2;stroke-linejoin:round}
+.phase7 .paint-dial-border {fill:none;stroke:#dd9565;stroke-width:3}
+.phase7 .paint-dial-ticks {fill:none;stroke:#fff2c7;stroke-width:2;stroke-linecap:round}
+.phase7 .paint-dial-pointer {fill:none;stroke:#fff5d3;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.phase7 .paint-boat-stripe {fill:none;stroke:#e99e6e;stroke-width:3;stroke-linecap:round}
+.phase7 .paint-vehicle-body {fill:#e49b63;stroke:#986c46;stroke-width:1.6;stroke-linejoin:round}
+.phase7 .paint-wing-gold {fill:#f2c56b;stroke:#a57b43;stroke-width:1.6;stroke-linejoin:round}
+.phase7 .paint-flower {fill:#e89880;stroke:#a05d50;stroke-width:1.3}
+.phase7 .paint-jewel-turn,.phase7 .paint-petal-turn,.phase7 .paint-metal-turn,.phase7 .paint-propeller-turn,.phase7 .paint-dial-turn,.phase7 .paint-flower-turn {
+  transform-box:view-box;transform-origin:0 0;
+}
+.phase7 .paint-flower-turn {transform-box:fill-box;transform-origin:center}
+.phase7 .paint-luminous-star,.phase7 .paint-water-bead,.phase7 .paint-water-ripple,
+.phase7 .paint-metal-turn,.phase7 .paint-vial-liquid,.phase7 .paint-vial-water,
+.phase7 .paint-ship-water path,.phase7 .paint-penguin-eyes {pointer-events:none}
+.phase7 [class^="paint-"],.phase7 [class*=" paint-"] {pointer-events:none}
+.phase7 .paint-penguin-eyes {transform-box:fill-box;transform-origin:center}
+
+/* Bounded, action-scoped decorative animation. CSS changes only child
+   artwork; no JS loops, new action states or motion on placement groups. */
+@media(prefers-reduced-motion:no-preference) {
+ .phase7 .tool.is-activating .paint-jewel-turn,.phase7 .action-tool-preview .paint-jewel-turn,
+ .phase7 .tool.is-activating .paint-petal-turn,.phase7 .action-tool-preview .paint-petal-turn,
+ .phase7 .object.is-active .paint-metal-turn,.phase7 .object.is-active .paint-propeller-turn,
+ .phase7 .panel.is-active .paint-dial-turn,.phase7 .effect .paint-dial-turn,
+ .phase7 .panel.is-active .paint-flower-turn,.phase7 .effect .paint-flower-turn {
+   animation:paint-local-turn 720ms linear 1;
+ }
+ .phase7 .tool.is-activating .paint-luminous-star,.phase7 .action-tool-preview .paint-luminous-star,
+ .phase7 .tool.is-activating .paint-lamp-glow,.phase7 .action-tool-preview .paint-lamp-glow,
+ .phase7 .special-item.is-active .paint-window-warm,.phase7 .special-item.is-active .paint-luminous-star,
+ .phase7 [data-ship].is-active .paint-window-warm,.phase7 .object.is-active .paint-window-warm,
+ .phase7 .panel.is-active .paint-window-warm,.phase7 .effect .paint-window-warm {
+   animation:paint-soft-light 440ms ease-in-out 2 alternate;
+ }
+ .phase7 .special-item.is-active .paint-water-bead {animation:paint-bubble-float 680ms ease-out 1}
+ .phase7 .special-item.is-active .paint-water-ripple,
+ .phase7 .new-game[data-action-state="active"] .paint-ship-water path,
+ .phase7 .panel.is-active .paint-water-ripple,.phase7 .effect .paint-water-ripple {
+   animation:paint-ripple-flow 640ms ease-in-out 1;
+ }
+ .phase7 .object.is-active .paint-vial-liquid,.phase7 .object.is-active .paint-vial-water {
+   transform-box:fill-box;transform-origin:center;animation:paint-liquid-sway 420ms ease-in-out 2 alternate;
+ }
+ .phase7 .paint-delay {animation-delay:90ms!important}
+ .phase7 .object.pilot.is-active .detail-arm-left {animation:detail-wave 420ms ease-in-out 2 alternate}
+ .phase7 .third-game[data-action-state="active"] .paint-penguin-eyes {animation:paint-blink 680ms ease-in-out 1}
+}
+@keyframes paint-local-turn {from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes paint-soft-light {from{opacity:.7}to{opacity:1;filter:drop-shadow(0 0 2px #ffd26b)}}
+@keyframes paint-bubble-float {from{transform:translateY(0);opacity:.8}to{transform:translateY(-8px);opacity:.5}}
+@keyframes paint-ripple-flow {0%,100%{opacity:.7;transform:translateX(0)}50%{opacity:1;transform:translateX(3px)}}
+@keyframes paint-liquid-sway {from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes paint-blink {0%,42%,58%,100%{transform:scaleY(1)}50%{transform:scaleY(.18)}}
+@media(prefers-reduced-motion:reduce) {
+ .phase7 [class^="paint-"],.phase7 [class*=" paint-"] {animation:none!important;transition:none!important}
+}
