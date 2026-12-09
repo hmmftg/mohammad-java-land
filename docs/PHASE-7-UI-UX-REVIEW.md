@@ -10,3 +10,6 @@ Baseline main: `8ca5a55cce4bcfd207f290cef8ddf78da1b63d28`. [Main workflow 481056
 
 ## Verification
 CI captures actual screenshots in `docs/screenshots/phase-7/`. Existing historical screenshots remain. The covers are illustrations, not screenshots. Static syntax checks are not equivalent to browser testing; review CI output and actual rendered images before merge. Physical-device testing, formal accessibility audit and visual approval remain outstanding.
+
+## First-game coordinate correction
+The shared polish did not address a pre-existing SVG placement collision: the action container used `effect-converge` or `effect-weave`, and CSS animated its placement transform as well as the child artwork. Other locally translated shapes could pass their intended point. The coordinate fix keeps the outer target transform immutable; a separate symbolic artwork preview moves from the toolbar's projected upper-panel entry to the mapped target, then resolves at that exact point. No lower-to-upper mapping, mechanics or durations change. See `FIRST-GAME-COORDINATES.md`.

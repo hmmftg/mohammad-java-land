@@ -20,15 +20,22 @@ export function getUpperTarget(targetId) {
   return upperTargets[targetId] || upperTargets['upper-east'];
 }
 
-export function renderActionEffect(tool, targetId) {
+// The destination group owns the fixed target transform. Only a separate
+// descendant moves; no animation selector can replace the target transform.
+export function renderActionEffect(tool, targetId, entry) {
   const target = getUpperTarget(targetId);
   const shape = effectMarkupByAnimation[tool.animation];
   if (!shape) throw new Error('Unknown equipment animation: ' + tool.animation);
+  const dx = entry.x - target.x;
+  const dy = entry.y - target.y;
 
-  return '<g class="action-effect effect-' + tool.animation + '" data-action-effect="" data-animation-id="' +
-    tool.animation + '" data-target-id="' + targetId + '" aria-hidden="true" transform="translate(' +
-    target.x + ' ' + target.y + ')">' + shape +
-    '<g class="action-tool-preview" aria-hidden="true" transform="translate(-32 -76) scale(.8)">' + tool.art + '</g></g>';
+  return '<g class="action-effect action-kind-' + tool.animation + '" data-action-effect="" data-animation-id="' +
+    tool.animation + '" data-target-id="' + targetId + '" data-arrived="false" aria-hidden="true" transform="translate(' +
+    target.x + ' ' + target.y + ')">' +
+    '<g class="action-arrival" data-action-arrival=""><circle class="arrival-halo" r="52"/>' + shape + '</g>' +
+    '<g class="action-flight" data-action-flight="" transform="translate(' + dx + ' ' + dy + ')">' +
+    '<g class="action-tool-preview" aria-hidden="true" transform="scale(.8) translate(-36 -43)">' +
+    tool.art + '</g></g></g>';
 }
 
 export function renderBattleScene() {
