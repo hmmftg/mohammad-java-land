@@ -34,3 +34,13 @@
  .collection .play-label {min-height:44px;font-size:.85rem;padding:5px 9px}
  .collection-credit {margin-top:16px}
 }
+
+/* Concept-board palette: purple, green and warm orange notebook tabs. */
+.collection .card-first {--card-accent:#68479a}
+.collection .card-second {--card-accent:#35784e}
+.collection .card-third {--card-accent:#a95832}
+.collection-intro {background:linear-gradient(155deg,#fff9e6,#f3e7d3);border-color:#d5c3a5}
+.collection .drawing-card {outline:1px dashed #b29d7c70;outline-offset:-5px}
+.collection .card-first .drawing-cover {background-image:repeating-linear-gradient(0deg,transparent 0 22px,#9379a818 22px 23px),linear-gradient(145deg,#fff7df,#eee0f3)}
+.collection .card-second .drawing-cover {background-image:repeating-linear-gradient(0deg,transparent 0 22px,#73965a18 22px 23px),linear-gradient(145deg,#fff7df,#e3efd9)}
+.collection .card-third .drawing-cover {background-image:repeating-linear-gradient(0deg,transparent 0 22px,#a9866018 22px 23px),linear-gradient(145deg,#fff7df,#f5dfc8)}

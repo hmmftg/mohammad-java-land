@@ -83,3 +83,9 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 - Decorative SVG details may refine existing objects only. Animate local artwork parts, never target/marker/flight placement transforms, hit areas, or real-world weapon behavior. Preserve counts and labels. Keep reduced-motion static and transient effects cleaned up.
 - Static guides and status areas are not sequential focus stops; preserve the real keyboard navigation assertions. Do not mask regressions by calling focus directly in Tab-order tests.
 - Pages artifact readiness checks must use the exact upload ID and attempt-specific name, bounded retries, no duplicate upload/deploy, and mandatory post-deploy integrity verification.
+
+
+## Phase 10 painted notebook
+- Owner requested the generated concept board as visual direction. Use its cream paper, purple/green/orange accents, decorative jewel/flower shapes, reflections and part movements. It is not authoritative for new objects, identities, flags, counts, mechanics, or geometry. Do not copy the flat concept board into the runtime.
+- Keep local SVG part origins explicit (nested stationary anchor + animated child). Do not alter action controller code, projectile paths, crosshair positions or existing hit areas. All new paint effects are decorative, pointer-events:none and reduced-motion compatible.
+- Preserve all existing test assertions and release/deploy gates; actual screenshots require manual review.
