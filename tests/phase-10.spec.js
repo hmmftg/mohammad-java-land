@@ -65,6 +65,14 @@ test('third drawing local dial and pilot spin around their explicit anchors',asy
   await expect(page.locator('[data-third-game]')).toHaveAttribute('data-action-state','idle');
 });
 
+test('concept-board accents and paper texture override baseline shell styles',async({page})=>{
+  for(const [route,color] of [['./','#68479a'],['./new-version/','#35784e'],['./third-version/','#a95832']]){
+    await page.goto(route);
+    expect(await page.locator('body').evaluate(el=>getComputedStyle(el).getPropertyValue('--ui-accent').trim())).toBe(color);
+    expect(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundImage)).toContain('5deg');
+  }
+});
+
 test('painted notebook details do not introduce new focus stops or overflow',async({page})=>{
   await page.setViewportSize({width:320,height:568});
   for(const [route,first] of [['./','[data-tool-id="tool-01"]'],['./new-version/','[data-special="water"]'],['./third-version/','[data-object="ring"]']]){

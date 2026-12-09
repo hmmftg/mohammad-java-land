@@ -2,7 +2,6 @@
 @import url("./ui-motion.css");
 @import url("./ui-playability.css");
 @import url("./ui-art-detail.css");
-@import url("./ui-painted-notebook.css");
 
 :root {
   --ui-ink:#203d51; --ui-muted:#54717c; --ui-cream:#fffaf0;
