@@ -29,6 +29,7 @@ export const requiredFiles = [
   'assets/production/parts.webp',
   'illustrated/first/index.html', 'illustrated/first/game.js',
   'illustrated/second/index.html', 'illustrated/second/game.js',
+  'illustrated/sea-picture/index.html', 'illustrated/sea-picture/game.css', 'illustrated/sea-picture/game.js', 'illustrated/sea-picture/board.webp',
   'illustrated/third/index.html', 'illustrated/third/game.js',
   'assets/illustrated/row-0.webp', 'assets/illustrated/row-1.webp', 'assets/illustrated/row-2.webp',
   'assets/illustrated/row-3.webp', 'assets/illustrated/row-4.webp',

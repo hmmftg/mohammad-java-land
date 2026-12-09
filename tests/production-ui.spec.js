@@ -9,7 +9,7 @@ test('collection uses actual source illustrations and source button skins withou
   await expect(page.locator('body')).toHaveAttribute('data-production-ui','true');
   await expect(page.locator('.drawing-cover [data-production-art]')).toHaveCount(3);
   await expect(page.locator('.collection-boy-art [data-production-art="notebook/collection-boy"]')).toHaveCount(1);
-  await expect(page.getByRole('link')).toHaveCount(6);
+  await expect(page.getByRole('link')).toHaveCount(7);
   await expect(page.locator('.edition-first')).toHaveCSS('border-image-source',/button-purple\.webp/);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
 });
