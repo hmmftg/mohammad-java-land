@@ -102,3 +102,8 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 - Keep generated illustrated entry pages synchronized; classic routes remain untouched. Frame and button source slices must not replace real text or interaction semantics. Do not copy mockup counters, additional controls, or target markings as live game state.
 - Local cutout parts use an explicit symmetric pivot canvas; remove their pixels from the static base. Do not animate arbitrary image/background crops, hit areas, map markers, or flight transforms. Keep existing original coordinate and keyboard tests.
 - The 411-asset extraction is a design reference archive containing duplicate/alternative/printed-state references. Only runtime-suitable assets are used. Keep the 1.5 MB release budget and inspect actual screenshots before claiming exact visual approval.
+
+
+## Picture edition of drawing two
+- Owner requested the exact generated UI as a clickable picture. This independent optional edition is a visual interaction prototype, not a replacement for the original seven-marker gameplay. The base image is a local full-size WebP; hit rectangles are relative to its unchanged 4:3 view. Keep real native buttons, Persian accessible names, live feedback and keyboard focus.
+- The image contains a single castle and a printed action trail; those are static picture details, not live target state. Local effects are decorative only. Preserve all earlier routes and controllers; do not infer missing map targets or modify their mechanics. Keep the 1.5 MB release budget.

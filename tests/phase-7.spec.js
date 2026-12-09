@@ -9,7 +9,7 @@ const drawings = [
 test('collection opens every drawing and each drawing returns to the collection',async({page})=>{
  const errors=[],external=[];const origin=new URL(test.info().project.use.baseURL).origin;
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(new URL(r.url()).origin!==origin)external.push(r.url())});
- for(const d of drawings){await page.goto('./collection/');await expect(page.getByRole('link')).toHaveCount(6);await page.getByRole('link',{name:d.label,exact:true}).click();await expect(page.locator(d.scene)).toBeVisible();await expect(page.locator(d.control)).toBeVisible();await page.getByRole('link',{name:'دفتر نقاشی‌ها',exact:true}).click();await expect(page).toHaveURL(/\/collection\/$/)}
+ for(const d of drawings){await page.goto('./collection/');await expect(page.getByRole('link')).toHaveCount(7);await page.getByRole('link',{name:d.label,exact:true}).click();await expect(page.locator(d.scene)).toBeVisible();await expect(page.locator(d.control)).toBeVisible();await page.getByRole('link',{name:'دفتر نقاشی‌ها',exact:true}).click();await expect(page).toHaveURL(/\/collection\/$/)}
  expect(errors).toEqual([]);expect(external).toEqual([]);
 });
 for(const viewport of [{width:320,height:568},{width:360,height:800},{width:390,height:844},{width:844,height:390},{width:1280,height:800}]){

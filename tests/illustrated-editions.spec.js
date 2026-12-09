@@ -13,7 +13,7 @@ const drawings = [
 test('collection offers classic and new editions with independent links',async({page})=>{
   await page.goto('./collection/');
   await expect(page.locator('.drawing-card')).toHaveCount(3);
-  await expect(page.locator('.edition-link')).toHaveCount(3);
+  await expect(page.locator('.edition-link')).toHaveCount(4);
   for(const drawing of drawings){
     await page.goto('./collection/');
     const choice=page.getByRole('link',{name:'نسخهٔ جدید '+drawing.title,exact:true});

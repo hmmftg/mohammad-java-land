@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0d6"><title>سرزمین محمد — دفتر مصور کشتی</title>
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<main class="shell" data-picture-game data-state="idle">
+<nav aria-label="انتخاب بازی" class="navigation"><a href="../../collection/">دفتر نقاشی‌ها</a><a href="../second/">نسخهٔ قبلی</a></nav>
+
+<h1 class="sr-only">بازی کشتی و هدف — نسخهٔ تصویری</h1>
+<div class="board" aria-label="صفحهٔ مصور بازی">
+<img class="base" src="./board.webp" width="1448" height="1086" alt="دفتر مصور رنگارنگ با سه شیء ویژه، کشتی، خانواده، قلعه و سه ابزار" draggable="false" fetchpriority="high">
+<div class="hit-layer" dir="ltr">
+<button class="hit special" data-item="water" style="--x:15.5%;--y:13.6%;--w:19.5%;--h:20%" aria-label="آب" aria-pressed="false"></button>
+<button class="hit special" data-item="soil" style="--x:40.7%;--y:13.1%;--w:19.6%;--h:20.5%" aria-label="خاک" aria-pressed="false"></button>
+<button class="hit special" data-item="shrine" style="--x:67.4%;--y:12.3%;--w:18%;--h:21.3%" aria-label="حرم" aria-pressed="false"></button>
+<button class="hit scene" data-scene="family" style="--x:3%;--y:42.7%;--w:18%;--h:17.2%" aria-label="خانواده"></button>
+<button class="hit scene" data-scene="ship" style="--x:6%;--y:60%;--w:38%;--h:11%" aria-label="کشتی"></button>
+<button class="hit scene" data-scene="castle" style="--x:79%;--y:43.5%;--w:16%;--h:16.5%" aria-label="قلعه"></button>
+<button class="hit tool" data-tool="light" style="--x:20%;--y:73.8%;--w:19%;--h:12.6%" aria-label="ابزار نور" aria-pressed="false"></button>
+<button class="hit tool" data-tool="rocket" style="--x:40%;--y:73.8%;--w:19%;--h:12.6%" aria-label="موشک کارتونی" aria-pressed="false"></button>
+<button class="hit tool" data-tool="ring" style="--x:60.5%;--y:73.8%;--w:19%;--h:12.6%" aria-label="ابزار حلقه" aria-pressed="false"></button>
+<button class="hit start" data-start style="--x:36.4%;--y:87%;--w:26.3%;--h:11.2%" aria-label="شلیک — نمایش ابزار"></button>
+</div>
+<div class="effects" aria-hidden="true"></div>
+</div>
+<div class="feedback" role="status" aria-live="polite" aria-atomic="true">یکی از اشیا یا ابزارهای رنگی را انتخاب کن.</div>
+</main><script src="./game.js" defer></script>
+</body></html>

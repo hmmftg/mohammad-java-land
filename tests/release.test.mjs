@@ -49,7 +49,7 @@ test('manifest enforces the static payload budget', async t => {
   await assert.rejects(buildManifest(root, revision, '1.0.0'), /payload exceeds/);
 });
 
-test('live verification retries stale metadata and verifies all seven routes and all assets', async t => {
+test('live verification retries stale metadata and verifies all eight routes and all assets', async t => {
   const { root, files } = await fixture(t);
   const manifest = await buildManifest(root, revision, '1.0.0');
   const seen = new Set();
@@ -65,7 +65,7 @@ test('live verification retries stale metadata and verifies all seven routes and
   };
   await verifyDeployment(manifest, { fetchImpl, attempts: 2, pause: async () => {}, log: () => {} });
   assert.equal(requests, 2);
-  for (const route of ['', 'new-version/', 'third-version/', 'collection/', 'illustrated/first/', 'illustrated/second/', 'illustrated/third/']) assert.ok(seen.has(route), route);
+  for (const route of ['', 'new-version/', 'third-version/', 'collection/', 'illustrated/first/', 'illustrated/second/', 'illustrated/third/', 'illustrated/sea-picture/']) assert.ok(seen.has(route), route);
   assert.equal(seen.size, requiredFiles.length + 1);
 });
 

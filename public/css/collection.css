@@ -61,3 +61,7 @@
 .edition-link:focus-visible {outline:3px solid #164e91;outline-offset:3px}
 .edition-choice .drawing-card {height:100%}
 @media(max-width:760px) {.edition-choice {gap:5px}.edition-link {min-height:44px;font-size:.88rem}}
+
+/* Optional picture edition of the second drawing. */
+.edition-choice:has(.picture-edition-link){grid-template-rows:1fr auto auto}
+.picture-edition-link{--edition-accent:#315b9a}
