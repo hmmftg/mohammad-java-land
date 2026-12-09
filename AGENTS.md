@@ -95,3 +95,10 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 - Owner requested independent illustrated editions, using the generated concept images directly. Preserve the three classic routes and original controllers. New routes are derived from canonical HTML via `npm run sync:illustrated`; do not maintain independent copies of gameplay.
 - The five local WebP rows contain cropped generated art. Use only matching artwork; preserve ambiguous objects and the eight original Game 2 family figures. Do not copy mockup counters, stages, scores, pause/sound controls or new mechanics. Keep the existing flag identities and coordinate mappings. The first game's new scenery is decorative only.
 - Rotate local cropped artwork in fixed viewports, never placement containers or target markers. New art must be pointer-inert, locally hosted, reduced-motion compatible and included in release integrity checks. The collection must retain separate classic and illustrated links. Keep the 1.5 MB release budget.
+
+
+## Production illustrated notebook
+- Use actual source crops from the owner-approved extraction, not another simplified icon redraw. Native crop sizes and SHA-256 are in `public/js/production-assets.js`; source mappings and masks are in `docs/production-assets.json`.
+- Keep generated illustrated entry pages synchronized; classic routes remain untouched. Frame and button source slices must not replace real text or interaction semantics. Do not copy mockup counters, additional controls, or target markings as live game state.
+- Local cutout parts use an explicit symmetric pivot canvas; remove their pixels from the static base. Do not animate arbitrary image/background crops, hit areas, map markers, or flight transforms. Keep existing original coordinate and keyboard tests.
+- The 411-asset extraction is a design reference archive containing duplicate/alternative/printed-state references. Only runtime-suitable assets are used. Keep the 1.5 MB release budget and inspect actual screenshots before claiming exact visual approval.

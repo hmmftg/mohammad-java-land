@@ -1,0 +1,1427 @@
+{
+  "schema": 1,
+  "atlases": {
+    "frame-purple": {
+      "file": "frame-purple.webp",
+      "width": 54,
+      "height": 54,
+      "bytes": 1960,
+      "gitSha": "31364f12b12107cd7881d41676dd000d7a95ea4f",
+      "sha256": "292eb647c87beeb7093aa5a1a858e977487f3512859db630055703e642bea0d8"
+    },
+    "frame-green": {
+      "file": "frame-green.webp",
+      "width": 54,
+      "height": 54,
+      "bytes": 1884,
+      "gitSha": "7b7c41b8d77276a6d2b4fec816dea6acafbedc25",
+      "sha256": "e9f579fdfe1576d7b68904b54a775794ca84f896594829a94bd96e741b5d9f91"
+    },
+    "frame-orange": {
+      "file": "frame-orange.webp",
+      "width": 54,
+      "height": 54,
+      "bytes": 2162,
+      "gitSha": "df7f4dc00584186a447b3da0e8a431e841ad67d2",
+      "sha256": "d7adb1066a8483d00e6eb49ef2c50ef02c68409eae0eccb7538f28baee079d35"
+    },
+    "frame-collection": {
+      "file": "frame-collection.webp",
+      "width": 54,
+      "height": 54,
+      "bytes": 2188,
+      "gitSha": "5a41e827a62c7d651702a507b2332f2d57319022",
+      "sha256": "b6667dc93b508d4845d621e3a050fe9714a2c0ab5cdc0f314ecb85b756af6d88"
+    },
+    "button-purple": {
+      "file": "button-purple.webp",
+      "width": 36,
+      "height": 31,
+      "bytes": 1050,
+      "gitSha": "f87fdd477619b8ddf4bc79298aee6efd3d7ac335",
+      "sha256": "4a7249ed520cb070cb24ff9c17641200d1f77f46a03c542e66af80226eac7b27"
+    },
+    "button-green": {
+      "file": "button-green.webp",
+      "width": 36,
+      "height": 32,
+      "bytes": 1040,
+      "gitSha": "e2b601ec341fc9c2b36b977d108bca4b911fed57",
+      "sha256": "cf843b175560c6416124e83f79697d381218b76255ae9fa8d55bb8f597504292"
+    },
+    "button-orange": {
+      "file": "button-orange.webp",
+      "width": 36,
+      "height": 33,
+      "bytes": 1080,
+      "gitSha": "b8f2cff59b10b958948d9661b6d5acc0e58856aa",
+      "sha256": "7b0da82bdfabae1c3922aad764949a7e5e3ab2442013f89dd12fce3dce6ebf1d"
+    },
+    "binding": {
+      "file": "binding.webp",
+      "width": 364,
+      "height": 36,
+      "bytes": 5322,
+      "gitSha": "c72fda36613e9e63d64c5a1d3676d65099821cf1",
+      "sha256": "365881e1f2888021a9659a1b3cb0512257ef75653095e0f7c3a5aef444457df7"
+    },
+    "paper": {
+      "file": "paper.webp",
+      "width": 34,
+      "height": 14,
+      "bytes": 232,
+      "gitSha": "ff6bdb7d90070d8ac1f7cf11018d16c7b34c05f3",
+      "sha256": "fb651ce8ab311a7bff422e6061b1d62e29a9802edf94640c8af69dfaeb661220"
+    },
+    "notebook": {
+      "file": "notebook.webp",
+      "width": 768,
+      "height": 282,
+      "cells": {
+        "leaf-purple-left": [
+          2,
+          2,
+          95,
+          47
+        ],
+        "leaf-purple-right": [
+          101,
+          2,
+          77,
+          52
+        ],
+        "leaf-green-left": [
+          182,
+          2,
+          100,
+          51
+        ],
+        "leaf-green-right": [
+          286,
+          2,
+          85,
+          52
+        ],
+        "leaf-orange-left": [
+          375,
+          2,
+          94,
+          51
+        ],
+        "leaf-orange-right": [
+          473,
+          2,
+          102,
+          52
+        ],
+        "gold-left": [
+          579,
+          2,
+          80,
+          61
+        ],
+        "gold-right": [
+          663,
+          2,
+          90,
+          60
+        ],
+        "star": [
+          2,
+          67,
+          37,
+          35
+        ],
+        "flower": [
+          43,
+          67,
+          34,
+          36
+        ],
+        "sun": [
+          81,
+          67,
+          67,
+          65
+        ],
+        "pencils": [
+          152,
+          67,
+          49,
+          72
+        ],
+        "collection-marker": [
+          205,
+          67,
+          61,
+          56
+        ],
+        "collection-ship": [
+          270,
+          67,
+          111,
+          60
+        ],
+        "collection-plane": [
+          385,
+          67,
+          83,
+          56
+        ],
+        "collection-boy": [
+          472,
+          67,
+          128,
+          123
+        ],
+        "rainbow": [
+          604,
+          67,
+          79,
+          54
+        ],
+        "cloud": [
+          687,
+          67,
+          77,
+          52
+        ],
+        "crayon-left": [
+          2,
+          194,
+          41,
+          86
+        ],
+        "crayon-right": [
+          47,
+          194,
+          37,
+          83
+        ],
+        "leaves": [
+          88,
+          194,
+          54,
+          44
+        ]
+      },
+      "bytes": 35270,
+      "gitSha": "eea506fe4257a88d1af44741aaa579cb658075d6",
+      "sha256": "9f92e73f591ce0508ef0228370379bbf1b8d426305aeb54bb554e6c6bb367c49"
+    },
+    "scenery": {
+      "file": "scenery.webp",
+      "width": 768,
+      "height": 266,
+      "cells": {
+        "forest-left": [
+          2,
+          2,
+          59,
+          58
+        ],
+        "forest-center": [
+          65,
+          2,
+          46,
+          48
+        ],
+        "forest-right": [
+          115,
+          2,
+          40,
+          45
+        ],
+        "tree-cluster": [
+          159,
+          2,
+          43,
+          43
+        ],
+        "lighthouse": [
+          206,
+          2,
+          51,
+          91
+        ],
+        "harbour": [
+          261,
+          2,
+          51,
+          40
+        ],
+        "village": [
+          316,
+          2,
+          50,
+          41
+        ],
+        "boat": [
+          370,
+          2,
+          76,
+          51
+        ],
+        "guide": [
+          450,
+          2,
+          114,
+          115
+        ],
+        "birds": [
+          568,
+          2,
+          66,
+          57
+        ],
+        "greenery": [
+          638,
+          2,
+          65,
+          41
+        ],
+        "bubbles": [
+          2,
+          121,
+          73,
+          60
+        ],
+        "sprout": [
+          79,
+          121,
+          59,
+          52
+        ],
+        "shrine-trim": [
+          142,
+          121,
+          126,
+          30
+        ],
+        "girl-guide": [
+          272,
+          121,
+          113,
+          143
+        ],
+        "smoke": [
+          389,
+          121,
+          85,
+          64
+        ]
+      },
+      "bytes": 34564,
+      "gitSha": "97ec032555ac0fb411357daf33b8a9ee84b6162a",
+      "sha256": "15afdc7047aa6ecf027c882347833719955ffd312a6cb182371f097675c710dc"
+    },
+    "stickers": {
+      "file": "stickers.webp",
+      "width": 1024,
+      "height": 721,
+      "cells": {
+        "ring": [
+          2,
+          2,
+          194,
+          170
+        ],
+        "marker": [
+          200,
+          2,
+          191,
+          180
+        ],
+        "ribbon": [
+          395,
+          2,
+          188,
+          169
+        ],
+        "flower": [
+          587,
+          2,
+          197,
+          182
+        ],
+        "vehicle": [
+          2,
+          188,
+          237,
+          167
+        ],
+        "rocket": [
+          243,
+          188,
+          178,
+          171
+        ],
+        "square": [
+          425,
+          188,
+          200,
+          166
+        ],
+        "glider": [
+          629,
+          188,
+          288,
+          161
+        ],
+        "banner": [
+          2,
+          363,
+          193,
+          171
+        ],
+        "light": [
+          199,
+          363,
+          246,
+          169
+        ],
+        "wheel": [
+          449,
+          363,
+          199,
+          185
+        ],
+        "lever": [
+          652,
+          363,
+          198,
+          185
+        ],
+        "horn": [
+          2,
+          552,
+          250,
+          167
+        ]
+      },
+      "bytes": 185134,
+      "gitSha": "7e32ff664e28cffd54d3e052b9650697f5a00c33",
+      "sha256": "4d2060e9c75be44853a7ad835ce8fdb1e75d555cfcf2fa64406836eeffaabcf0"
+    },
+    "objects": {
+      "file": "objects.webp",
+      "width": 768,
+      "height": 462,
+      "cells": {
+        "water": [
+          2,
+          2,
+          137,
+          94
+        ],
+        "soil": [
+          143,
+          2,
+          140,
+          96
+        ],
+        "shrine": [
+          287,
+          2,
+          136,
+          108
+        ],
+        "keyring": [
+          427,
+          2,
+          108,
+          100
+        ],
+        "box": [
+          539,
+          2,
+          103,
+          88
+        ],
+        "vials": [
+          646,
+          2,
+          108,
+          80
+        ],
+        "pilot": [
+          2,
+          114,
+          181,
+          77
+        ],
+        "wheels": [
+          187,
+          114,
+          195,
+          77
+        ],
+        "tracked": [
+          386,
+          114,
+          147,
+          70
+        ],
+        "round": [
+          537,
+          114,
+          79,
+          79
+        ],
+        "wing": [
+          2,
+          197,
+          147,
+          67
+        ],
+        "boat": [
+          153,
+          197,
+          150,
+          76
+        ],
+        "figures": [
+          307,
+          197,
+          137,
+          67
+        ],
+        "rotor": [
+          448,
+          197,
+          121,
+          104
+        ],
+        "ship": [
+          2,
+          305,
+          268,
+          155
+        ]
+      },
+      "bytes": 68440,
+      "gitSha": "070edbd067a01fc5c7fde95d2e6de26c845d46f4",
+      "sha256": "f09cc484d2748af9b28a9bc62bd467bd33e72bcb2b6d13d3a6ffccb1c0391627"
+    },
+    "parts": {
+      "file": "parts.webp",
+      "width": 768,
+      "height": 108,
+      "cells": {
+        "keyring-loop": [
+          2,
+          2,
+          58,
+          58
+        ],
+        "pilot-spinner": [
+          64,
+          2,
+          18,
+          18
+        ],
+        "truck-hub-1": [
+          86,
+          2,
+          18,
+          18
+        ],
+        "truck-hub-2": [
+          108,
+          2,
+          18,
+          18
+        ],
+        "truck-hub-3": [
+          130,
+          2,
+          18,
+          18
+        ],
+        "truck-hub-4": [
+          152,
+          2,
+          18,
+          18
+        ],
+        "track-hub-1": [
+          174,
+          2,
+          14,
+          14
+        ],
+        "track-hub-2": [
+          192,
+          2,
+          14,
+          14
+        ],
+        "track-hub-3": [
+          210,
+          2,
+          14,
+          14
+        ],
+        "track-hub-4": [
+          228,
+          2,
+          14,
+          14
+        ],
+        "track-hub-5": [
+          246,
+          2,
+          14,
+          14
+        ],
+        "round-disc": [
+          264,
+          2,
+          64,
+          64
+        ],
+        "rotor-ornament": [
+          332,
+          2,
+          104,
+          104
+        ]
+      },
+      "bytes": 6220,
+      "gitSha": "e3914e55e69812afc93332fd78ee5fa479999aa2",
+      "sha256": "06cec7c0aa7538aaa88cfd143702038dbdb8491d1e0c77f2b3f69101ab3e95b6"
+    }
+  },
+  "rigs": {
+    "keyring": [
+      {
+        "name": "keyring-loop",
+        "x": 25,
+        "y": 2,
+        "w": 58,
+        "h": 58,
+        "kind": "hinge",
+        "pivot": [
+          54,
+          31
+        ]
+      }
+    ],
+    "pilot": [
+      {
+        "name": "pilot-spinner",
+        "x": 44,
+        "y": 47,
+        "w": 18,
+        "h": 18,
+        "kind": "turn",
+        "pivot": [
+          53,
+          56
+        ]
+      }
+    ],
+    "wheels": [
+      {
+        "name": "truck-hub-1",
+        "x": 26,
+        "y": 53,
+        "w": 18,
+        "h": 18,
+        "kind": "turn",
+        "pivot": [
+          35,
+          62
+        ]
+      },
+      {
+        "name": "truck-hub-2",
+        "x": 64,
+        "y": 53,
+        "w": 18,
+        "h": 18,
+        "kind": "turn",
+        "pivot": [
+          73,
+          62
+        ]
+      },
+      {
+        "name": "truck-hub-3",
+        "x": 118,
+        "y": 51,
+        "w": 18,
+        "h": 18,
+        "kind": "turn",
+        "pivot": [
+          127,
+          60
+        ]
+      },
+      {
+        "name": "truck-hub-4",
+        "x": 148,
+        "y": 51,
+        "w": 18,
+        "h": 18,
+        "kind": "turn",
+        "pivot": [
+          157,
+          60
+        ]
+      }
+    ],
+    "tracked": [
+      {
+        "name": "track-hub-1",
+        "x": 38,
+        "y": 49,
+        "w": 14,
+        "h": 14,
+        "kind": "turn",
+        "pivot": [
+          45,
+          56
+        ]
+      },
+      {
+        "name": "track-hub-2",
+        "x": 58,
+        "y": 49,
+        "w": 14,
+        "h": 14,
+        "kind": "turn",
+        "pivot": [
+          65,
+          56
+        ]
+      },
+      {
+        "name": "track-hub-3",
+        "x": 77,
+        "y": 49,
+        "w": 14,
+        "h": 14,
+        "kind": "turn",
+        "pivot": [
+          84,
+          56
+        ]
+      },
+      {
+        "name": "track-hub-4",
+        "x": 95,
+        "y": 49,
+        "w": 14,
+        "h": 14,
+        "kind": "turn",
+        "pivot": [
+          102,
+          56
+        ]
+      },
+      {
+        "name": "track-hub-5",
+        "x": 114,
+        "y": 49,
+        "w": 14,
+        "h": 14,
+        "kind": "turn",
+        "pivot": [
+          121,
+          56
+        ]
+      }
+    ],
+    "round": [
+      {
+        "name": "round-disc",
+        "x": 6,
+        "y": 0,
+        "w": 64,
+        "h": 64,
+        "kind": "turn",
+        "pivot": [
+          38,
+          32
+        ]
+      }
+    ],
+    "rotor": [
+      {
+        "name": "rotor-ornament",
+        "x": 8,
+        "y": 0,
+        "w": 104,
+        "h": 104,
+        "kind": "turn",
+        "pivot": [
+          60,
+          52
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "frame-purple": {
+      "source": "11-masked-ui/purple-game-frame-overlay",
+      "notes": "Native 18px corner/edge slices; transparent center."
+    },
+    "frame-green": {
+      "source": "11-masked-ui/green-game-frame-overlay",
+      "notes": "Native 18px corner/edge slices; transparent center."
+    },
+    "frame-orange": {
+      "source": "11-masked-ui/orange-game-frame-overlay",
+      "notes": "Native 18px corner/edge slices; transparent center."
+    },
+    "frame-collection": {
+      "source": "11-masked-ui/collection-frame-overlay",
+      "notes": "Native 18px corner/edge slices; transparent center."
+    },
+    "button-purple": {
+      "source": "11-masked-ui/collection-start-purple",
+      "notes": "Text-free native endcaps and sampled center strip, live Persian label overlays."
+    },
+    "button-green": {
+      "source": "11-masked-ui/collection-start-green",
+      "notes": "Text-free native endcaps and sampled center strip, live Persian label overlays."
+    },
+    "button-orange": {
+      "source": "11-masked-ui/collection-start-orange",
+      "notes": "Text-free native endcaps and sampled center strip, live Persian label overlays."
+    },
+    "binding": {
+      "source": "06-decorations/spiral-binding-strip",
+      "notes": "Native texture; repeat only as decoration."
+    },
+    "paper": {
+      "source": "06-decorations/paper-clean-patch",
+      "notes": "Native texture; repeat only as decoration."
+    },
+    "notebook/leaf-purple-left": {
+      "source": "06-decorations/g1-top-leaf-left",
+      "nativeSize": [
+        95,
+        47
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/leaf-purple-right": {
+      "source": "06-decorations/g1-top-leaf-right",
+      "nativeSize": [
+        77,
+        52
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/leaf-green-left": {
+      "source": "06-decorations/g2-top-leaf-left",
+      "nativeSize": [
+        100,
+        51
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/leaf-green-right": {
+      "source": "06-decorations/g2-top-leaf-right",
+      "nativeSize": [
+        85,
+        52
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/leaf-orange-left": {
+      "source": "06-decorations/g3-top-leaf-left",
+      "nativeSize": [
+        94,
+        51
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/leaf-orange-right": {
+      "source": "06-decorations/g3-top-leaf-right",
+      "nativeSize": [
+        102,
+        52
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/gold-left": {
+      "source": "06-decorations/g3-flourish-left",
+      "nativeSize": [
+        80,
+        61
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/gold-right": {
+      "source": "06-decorations/g3-flourish-right",
+      "nativeSize": [
+        90,
+        60
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/star": {
+      "source": "06-decorations/header-gold-star",
+      "nativeSize": [
+        37,
+        35
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/flower": {
+      "source": "06-decorations/collection-flower",
+      "nativeSize": [
+        34,
+        36
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/sun": {
+      "source": "06-decorations/collection-sun",
+      "nativeSize": [
+        67,
+        65
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/pencils": {
+      "source": "05-collection-and-flow/pencil-cup",
+      "nativeSize": [
+        49,
+        72
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/collection-marker": {
+      "source": "05-collection-and-flow/collection-marker-icon",
+      "nativeSize": [
+        61,
+        56
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/collection-ship": {
+      "source": "05-collection-and-flow/collection-ship-icon",
+      "nativeSize": [
+        111,
+        60
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/collection-plane": {
+      "source": "05-collection-and-flow/collection-plane-icon",
+      "nativeSize": [
+        83,
+        56
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/collection-boy": {
+      "source": "05-collection-and-flow/collection-boy",
+      "nativeSize": [
+        128,
+        123
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/rainbow": {
+      "source": "06-decorations/header-rainbow",
+      "nativeSize": [
+        79,
+        54
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/cloud": {
+      "source": "06-decorations/header-cloud",
+      "nativeSize": [
+        77,
+        52
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/crayon-left": {
+      "source": "06-decorations/collection-crayon-left",
+      "nativeSize": [
+        41,
+        86
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/crayon-right": {
+      "source": "06-decorations/collection-crayon-right",
+      "nativeSize": [
+        37,
+        83
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "notebook/leaves": {
+      "source": "06-decorations/collection-leaves",
+      "nativeSize": [
+        54,
+        44
+      ],
+      "notes": "Original paper-backed ornament, used as decorative crop."
+    },
+    "scenery/forest-left": {
+      "source": "02-game-1/forest-left",
+      "nativeSize": [
+        59,
+        58
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/forest-center": {
+      "source": "02-game-1/forest-center",
+      "nativeSize": [
+        46,
+        48
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/forest-right": {
+      "source": "02-game-1/forest-right",
+      "nativeSize": [
+        40,
+        45
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/tree-cluster": {
+      "source": "02-game-1/tree-cluster",
+      "nativeSize": [
+        43,
+        43
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/lighthouse": {
+      "source": "02-game-1/lighthouse",
+      "nativeSize": [
+        51,
+        91
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/harbour": {
+      "source": "02-game-1/harbour-buildings",
+      "nativeSize": [
+        51,
+        40
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/village": {
+      "source": "02-game-1/small-village",
+      "nativeSize": [
+        50,
+        41
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/boat": {
+      "source": "02-game-1/sailing-boat",
+      "nativeSize": [
+        76,
+        51
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/guide": {
+      "source": "02-game-1/pilot-guide-character",
+      "nativeSize": [
+        114,
+        115
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/birds": {
+      "source": "03-game-2/birds",
+      "nativeSize": [
+        66,
+        57
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/greenery": {
+      "source": "03-game-2/shore-greenery",
+      "nativeSize": [
+        65,
+        41
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/bubbles": {
+      "source": "03-game-2/water-bubbles",
+      "nativeSize": [
+        73,
+        60
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/sprout": {
+      "source": "03-game-2/soil-sprout",
+      "nativeSize": [
+        59,
+        52
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/shrine-trim": {
+      "source": "03-game-2/shrine-gold-trim",
+      "nativeSize": [
+        126,
+        30
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/girl-guide": {
+      "source": "04-game-3/girl-guide",
+      "nativeSize": [
+        113,
+        143
+      ],
+      "notes": "Original source crop, feathered edges; no new selectable object."
+    },
+    "scenery/smoke": {
+      "source": "03-game-2/ship-smoke",
+      "nativeSize": [
+        85,
+        64
+      ],
+      "notes": "Pale smoke silhouette; bottom flag excluded, separately animated."
+    },
+    "stickers/ring": {
+      "source": "09-transparent-stickers/gold-ring",
+      "nativeSize": [
+        194,
+        170
+      ],
+      "notes": "Full native resolution; negligible alpha noise removed, no resizing."
+    },
+    "stickers/marker": {
+      "source": "09-transparent-stickers/blue-marker",
+      "nativeSize": [
+        191,
+        180
+      ],
+      "notes": "Full native resolution; negligible alpha noise removed, no resizing."
+    },
+    "stickers/ribbon": {
+      "source": "09-transparent-stickers/red-ribbon",
+      "nativeSize": [
+        188,
+        169
+      ],
+      "notes": "Full native resolution; negligible alpha noise removed, no resizing."
+    },
+    "stickers/flower": {
+      "source": "09-transparent-stickers/flower-tile",
+      "nativeSize": [
+        197,
+        182
+      ],
+      "notes": "Full native resolution; negligible alpha noise removed, no resizing."
+    },
+    "stickers/vehicle": {
+      "source": "09-transparent-stickers/yellow-tracked-vehicle",
+      "nativeSize": [
+        237,
+        167
+      ],
+      "notes": "Full native resolution; negligible alpha noise removed, no resizing."
+    },
+    "stickers/rocket": {
+      "source": "09-transparent-stickers/rocket",
+      "nativeSize": [
+        178,
+        171
+      ],
+      "notes": "Full native resolution; negligible alpha noise removed, no resizing."
+    },
+    "stickers/square": {
+      "source": "09-transparent-stickers/luminous-square",
+      "nativeSize": [
+        200,
+        166
+      ],
+      "notes": "Full native resolution; negligible alpha noise removed, no resizing."
+    },
+    "stickers/glider": {
+      "source": "09-transparent-stickers/glider",
+      "nativeSize": [
+        288,
+        161
+      ],
+      "notes": "Full native resolution; negligible alpha noise removed, no resizing."
+    },
+    "stickers/banner": {
+      "source": "09-transparent-stickers/red-gold-flag",
+      "nativeSize": [
+        193,
+        171
+      ],
+      "notes": "Full native resolution; negligible alpha noise removed, no resizing."
+    },
+    "stickers/light": {
+      "source": "09-transparent-stickers/light-beam",
+      "nativeSize": [
+        246,
+        169
+      ],
+      "notes": "Full native resolution; negligible alpha noise removed, no resizing."
+    },
+    "stickers/wheel": {
+      "source": "09-transparent-stickers/wheel",
+      "nativeSize": [
+        199,
+        185
+      ],
+      "notes": "Full native resolution; negligible alpha noise removed, no resizing."
+    },
+    "stickers/lever": {
+      "source": "09-transparent-stickers/lever",
+      "nativeSize": [
+        198,
+        185
+      ],
+      "notes": "Full native resolution; negligible alpha noise removed, no resizing."
+    },
+    "stickers/horn": {
+      "source": "09-transparent-stickers/horn",
+      "nativeSize": [
+        250,
+        167
+      ],
+      "notes": "Full native resolution; negligible alpha noise removed, no resizing."
+    },
+    "objects/water": {
+      "source": "03-game-2/water-object-card",
+      "nativeSize": [
+        137,
+        94
+      ],
+      "notes": "Native concept board artwork, live label separate; moving parts cut from base where rigged."
+    },
+    "objects/soil": {
+      "source": "03-game-2/soil-object-card",
+      "nativeSize": [
+        140,
+        96
+      ],
+      "notes": "Native concept board artwork, live label separate; moving parts cut from base where rigged."
+    },
+    "objects/shrine": {
+      "source": "03-game-2/shrine-object-card",
+      "nativeSize": [
+        136,
+        108
+      ],
+      "notes": "Native concept board artwork, live label separate; moving parts cut from base where rigged."
+    },
+    "parts/keyring-loop": {
+      "source": "04-game-3/keyring",
+      "nativeSize": [
+        58,
+        58
+      ],
+      "notes": "Actual isolated source part, symmetric pivot canvas."
+    },
+    "objects/keyring": {
+      "source": "04-game-3/keyring",
+      "nativeSize": [
+        108,
+        100
+      ],
+      "notes": "Native concept board artwork, live label separate; moving parts cut from base where rigged."
+    },
+    "objects/box": {
+      "source": "04-game-3/shrine-box",
+      "nativeSize": [
+        103,
+        88
+      ],
+      "notes": "Native concept board artwork, live label separate; moving parts cut from base where rigged."
+    },
+    "objects/vials": {
+      "source": "04-game-3/glass-vials",
+      "nativeSize": [
+        108,
+        80
+      ],
+      "notes": "Native concept board artwork, live label separate; moving parts cut from base where rigged."
+    },
+    "parts/pilot-spinner": {
+      "source": "04-game-3/pilot-plane",
+      "nativeSize": [
+        18,
+        18
+      ],
+      "notes": "Actual isolated source part, symmetric pivot canvas."
+    },
+    "objects/pilot": {
+      "source": "04-game-3/pilot-plane",
+      "nativeSize": [
+        181,
+        77
+      ],
+      "notes": "Native concept board artwork, live label separate; moving parts cut from base where rigged."
+    },
+    "parts/truck-hub-1": {
+      "source": "04-game-3/wheeled-truck",
+      "nativeSize": [
+        18,
+        18
+      ],
+      "notes": "Actual isolated source part, symmetric pivot canvas."
+    },
+    "parts/truck-hub-2": {
+      "source": "04-game-3/wheeled-truck",
+      "nativeSize": [
+        18,
+        18
+      ],
+      "notes": "Actual isolated source part, symmetric pivot canvas."
+    },
+    "parts/truck-hub-3": {
+      "source": "04-game-3/wheeled-truck",
+      "nativeSize": [
+        18,
+        18
+      ],
+      "notes": "Actual isolated source part, symmetric pivot canvas."
+    },
+    "parts/truck-hub-4": {
+      "source": "04-game-3/wheeled-truck",
+      "nativeSize": [
+        18,
+        18
+      ],
+      "notes": "Actual isolated source part, symmetric pivot canvas."
+    },
+    "objects/wheels": {
+      "source": "04-game-3/wheeled-truck",
+      "nativeSize": [
+        195,
+        77
+      ],
+      "notes": "Native concept board artwork, live label separate; moving parts cut from base where rigged."
+    },
+    "parts/track-hub-1": {
+      "source": "04-game-3/tracked-vehicle",
+      "nativeSize": [
+        14,
+        14
+      ],
+      "notes": "Actual isolated source part, symmetric pivot canvas."
+    },
+    "parts/track-hub-2": {
+      "source": "04-game-3/tracked-vehicle",
+      "nativeSize": [
+        14,
+        14
+      ],
+      "notes": "Actual isolated source part, symmetric pivot canvas."
+    },
+    "parts/track-hub-3": {
+      "source": "04-game-3/tracked-vehicle",
+      "nativeSize": [
+        14,
+        14
+      ],
+      "notes": "Actual isolated source part, symmetric pivot canvas."
+    },
+    "parts/track-hub-4": {
+      "source": "04-game-3/tracked-vehicle",
+      "nativeSize": [
+        14,
+        14
+      ],
+      "notes": "Actual isolated source part, symmetric pivot canvas."
+    },
+    "parts/track-hub-5": {
+      "source": "04-game-3/tracked-vehicle",
+      "nativeSize": [
+        14,
+        14
+      ],
+      "notes": "Actual isolated source part, symmetric pivot canvas."
+    },
+    "objects/tracked": {
+      "source": "04-game-3/tracked-vehicle",
+      "nativeSize": [
+        147,
+        70
+      ],
+      "notes": "Native concept board artwork, live label separate; moving parts cut from base where rigged."
+    },
+    "parts/round-disc": {
+      "source": "04-game-3/round-symbol",
+      "nativeSize": [
+        64,
+        64
+      ],
+      "notes": "Actual isolated source part, symmetric pivot canvas."
+    },
+    "objects/round": {
+      "source": "04-game-3/round-symbol",
+      "nativeSize": [
+        79,
+        79
+      ],
+      "notes": "Native concept board artwork, live label separate; moving parts cut from base where rigged."
+    },
+    "objects/wing": {
+      "source": "04-game-3/winged-symbol",
+      "nativeSize": [
+        147,
+        67
+      ],
+      "notes": "Native concept board artwork, live label separate; moving parts cut from base where rigged."
+    },
+    "objects/boat": {
+      "source": "04-game-3/boat",
+      "nativeSize": [
+        150,
+        76
+      ],
+      "notes": "Native concept board artwork, live label separate; moving parts cut from base where rigged."
+    },
+    "objects/figures": {
+      "source": "04-game-3/four-figures",
+      "nativeSize": [
+        137,
+        67
+      ],
+      "notes": "Native concept board artwork, live label separate; moving parts cut from base where rigged."
+    },
+    "parts/rotor-ornament": {
+      "source": "04-game-3/rotor",
+      "nativeSize": [
+        104,
+        104
+      ],
+      "notes": "Actual isolated source part, symmetric pivot canvas."
+    },
+    "objects/rotor": {
+      "source": "04-game-3/rotor",
+      "nativeSize": [
+        121,
+        104
+      ],
+      "notes": "Native concept board artwork, live label separate; moving parts cut from base where rigged."
+    },
+    "objects/ship": {
+      "source": "03-game-2/main-ship",
+      "nativeSize": [
+        268,
+        155
+      ],
+      "notes": "Native silhouette; cropped away printed scores, speech, sky. Separate smoke layer."
+    }
+  }
+}

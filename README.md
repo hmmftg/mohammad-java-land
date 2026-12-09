@@ -146,3 +146,8 @@ Run `npm run verify` for current behavior and responsive tests. The Phase 3 brow
 - `illustrated/third/` — نقاشی سوم
 
 Run `npm run sync:illustrated` after editing a canonical HTML page. The release suite checks synchronization, local artwork and all seven public routes. See [illustrated edition review](docs/ILLUSTRATED-EDITIONS.md).
+
+
+## دفتر مصور — نسخهٔ تولیدی
+
+نسخه‌های جدید با برش‌های اصلی تصویر مفهومی، قاب‌ها و گوشه‌های واقعی، دکمه‌های مصور، کاغذ و صحافی، شخصیت‌ها و جزئیات اشیای جداشده به‌روزرسانی شده‌اند. هیچ تصویر ۸۰×۸۰ برای نسخهٔ جدید استفاده نمی‌شود. مسیرها و کنترل‌کننده‌های نسخهٔ قبلی حفظ شده‌اند. [گزارش تولید و نقشهٔ منابع](docs/PRODUCTION-NOTEBOOK.md).
