@@ -10,7 +10,7 @@ export const maximumBytes = 1_500_000;
 export const requiredFiles = [
   'index.html', 'new-version/index.html', 'js/game.js', 'new-version/game.js',
   'third-version/index.html', 'third-version/game.js', 'css/third-version.css', 'css/third-navigation.css',
-  'collection/index.html', 'css/collection.css', 'css/ui-shell.css', 'css/ui-components.css', 'css/ui-motion.css', 'css/ui-playability.css',
+  'collection/index.html', 'css/collection.css', 'css/ui-shell.css', 'css/ui-components.css', 'css/ui-motion.css', 'css/ui-playability.css', 'css/ui-art-detail.css',
   'css/game.css', 'css/new-version.css', 'css/design-tokens.css',
   'assets/fonts/Vazirmatn-Regular.woff2', 'assets/fonts/Vazirmatn-Bold.woff2',
   'assets/fonts/OFL.txt'
