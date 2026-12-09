@@ -11,12 +11,18 @@ export const requiredFiles = [
   'index.html', 'new-version/index.html', 'js/game.js', 'new-version/game.js',
   'third-version/index.html', 'third-version/game.js', 'css/third-version.css', 'css/third-navigation.css',
   'collection/index.html', 'css/collection.css', 'css/ui-shell.css', 'css/ui-components.css', 'css/ui-motion.css', 'css/ui-playability.css', 'css/ui-art-detail.css', 'css/ui-painted-notebook.css',
+  'css/illustrated.css', 'js/illustrated-art.js',
+  'illustrated/first/index.html', 'illustrated/first/game.js',
+  'illustrated/second/index.html', 'illustrated/second/game.js',
+  'illustrated/third/index.html', 'illustrated/third/game.js',
+  'assets/illustrated/row-0.webp', 'assets/illustrated/row-1.webp', 'assets/illustrated/row-2.webp',
+  'assets/illustrated/row-3.webp', 'assets/illustrated/row-4.webp',
   'css/game.css', 'css/new-version.css', 'css/design-tokens.css',
   'assets/fonts/Vazirmatn-Regular.woff2', 'assets/fonts/Vazirmatn-Bold.woff2',
   'assets/fonts/OFL.txt'
 ];
 
-const allowedExtensions = /\.(html|css|js|svg|woff2|txt)$/;
+const allowedExtensions = /\.(html|css|js|svg|woff2|txt|webp)$/;
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export async function buildManifest(root, revision, version) {
@@ -79,9 +85,7 @@ export async function verifyDeployment(manifest, {
         const batch = manifest.files.slice(start, start + 5);
         const checks = await Promise.allSettled(batch.map(async file => {
           const route = file.path === 'index.html' ? './'
-            : file.path === 'new-version/index.html' ? 'new-version/'
-            : file.path === 'third-version/index.html' ? 'third-version/'
-            : file.path === 'collection/index.html' ? 'collection/' : file.path;
+            : file.path.endsWith('/index.html') ? file.path.slice(0, -'index.html'.length) : file.path;
           const bytes = await retrieve(route, attempt);
           if (bytes.length !== file.bytes || digest(bytes) !== file.sha256) {
             throw new Error('Live file differs from release manifest: ' + file.path);
