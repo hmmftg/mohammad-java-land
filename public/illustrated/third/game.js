@@ -1,5 +1,7 @@
 import { replaceSvgArt } from '../../js/illustrated-art.js';
+import { decorateNotebook } from '../../js/production-ui.js';
 await import('../../third-version/game.js');
+decorateNotebook();
 
 // Match the generated artwork only to existing objects. Unmatched/ambiguous
 // elements keep their canonical artwork instead of inventing new identities.

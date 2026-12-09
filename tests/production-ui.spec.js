@@ -1,0 +1,78 @@
+const { test, expect } = require('@playwright/test');
+const { mkdir } = require('node:fs/promises');
+const { resolve } = require('node:path');
+const routes=[['first','[data-game-scene]'],['second','[data-new-game]'],['third','[data-third-game]']];
+
+test('collection uses actual source illustrations and source button skins without adding focus stops',async({page})=>{
+  await page.setViewportSize({width:320,height:568});
+  await page.goto('./collection/');
+  await expect(page.locator('body')).toHaveAttribute('data-production-ui','true');
+  await expect(page.locator('.drawing-cover [data-production-art]')).toHaveCount(3);
+  await expect(page.locator('.collection-boy-art [data-production-art="notebook/collection-boy"]')).toHaveCount(1);
+  await expect(page.getByRole('link')).toHaveCount(6);
+  await expect(page.locator('.edition-first')).toHaveCSS('border-image-source',/button-purple\.webp/);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
+});
+for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
+ test('actual notebook frames, ornaments, native artwork and controls at '+viewport.width,async({page})=>{
+   test.setTimeout(30000);
+   await page.setViewportSize(viewport);
+   const failures=[];page.on('pageerror',e=>failures.push(e.message));page.on('requestfailed',r=>failures.push(r.url()));
+   for(const [id,scene] of routes){
+     await page.goto('./illustrated/'+id+'/');
+     await expect(page.locator('body')).toHaveAttribute('data-production-ui','true');
+     await expect(page.locator(scene)).toBeVisible();
+     await expect(page.locator('.edition-heading .production-corner-left')).toBeVisible();
+     const theme={first:'purple',second:'green',third:'orange'}[id];
+     await expect(page.locator('.edition-heading')).toHaveCSS('border-image-source',new RegExp('frame-'+theme+'\\.webp'));
+     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
+     const loaded=await page.locator('[data-production-art] image').evaluateAll(async images=>{
+       const urls=[...new Set(images.map(el=>el.getAttribute('href')))];
+       await Promise.all(urls.map(async url=>{const img=new Image();img.src=url;await img.decode()}));return urls;
+     });
+     expect(loaded.length).toBeGreaterThanOrEqual(2);
+     expect(loaded.every(url=>url.includes('/assets/production/'))).toBeTruthy();
+   }
+   expect(failures).toEqual([]);
+ });
+}
+test('maritime illustration retains all original family figures and actual smoke layer',async({page})=>{
+ await page.goto('./illustrated/second/');
+ await expect(page.locator('[data-ship] [data-production-art="objects/ship"]')).toHaveCount(1);
+ await expect(page.locator('[data-ship] .production-ship-smoke')).toHaveCount(1);
+ await expect(page.locator('[data-family] > g')).toHaveCount(8);
+ await page.locator('[data-special="water"]').click();
+ await expect(page.locator('.production-ship-smoke')).toHaveCSS('animation-name','production-steam');
+ await expect(page.locator('[data-new-game]')).toHaveAttribute('data-action-state','idle');
+ await expect(page.locator('.production-ship-smoke')).toHaveCSS('animation-name','none');
+});
+test('third-game native isolated hubs and ornament animate locally and respect reduced motion',async({page})=>{
+ await page.goto('./illustrated/third/');
+ await expect(page.locator('[data-panel="wheels"] [data-production-part]')).toHaveCount(4);
+ await expect(page.locator('[data-panel="tracked"] [data-production-part]')).toHaveCount(5);
+ await expect(page.locator('[data-object="keyring"] [data-production-part]')).toHaveCount(0); // ID remains ring, not an invented keyring control.
+ await expect(page.locator('[data-object="ring"] [data-production-part="keyring-loop"]')).toHaveCount(1);
+ await expect(page.locator('[data-object="pilot"] [data-production-part="pilot-spinner"]')).toHaveCount(1);
+ const wheel=page.locator('[data-panel="wheels"]');
+ await wheel.click();
+ await expect(wheel.locator('.edition-part-turn').first()).toHaveCSS('animation-name','edition-local-turn');
+ await expect(page.locator('[data-effects] [data-production-part]')).toHaveCount(4);
+ await expect(page.locator('[data-third-game]')).toHaveAttribute('data-action-state','idle');
+ await page.emulateMedia({reducedMotion:'reduce'});await wheel.click();
+ await expect(wheel.locator('.edition-part-turn').first()).toHaveCSS('animation-name','none');
+ await expect(page.locator('[data-third-game]')).toHaveAttribute('data-action-state','idle');
+});
+test('captures production illustrated notebook at desktop and mobile @screenshots',async({page})=>{
+ test.setTimeout(60000);
+ const out=resolve('docs/screenshots/production');await mkdir(out,{recursive:true});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
+   await page.setViewportSize({width,height});
+   for(const [id,route] of [['collection','./collection/'],...routes.map(([id])=>[id,'./illustrated/'+id+'/'])]){
+     await page.goto(route);await expect(page.locator('body')).toHaveAttribute('data-production-ui','true');
+     await page.evaluate(()=>document.fonts.ready);
+     await page.locator('[data-production-art] image').evaluateAll(async images=>{for(const url of new Set(images.map(e=>e.getAttribute('href')))){const image=new Image();image.src=url;await image.decode()}});
+     await page.screenshot({path:resolve(out,id+'-'+name+'.png'),fullPage:true,animations:'disabled'});
+   }
+ }
+});

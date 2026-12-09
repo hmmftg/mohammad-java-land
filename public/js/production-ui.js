@@ -1,0 +1,54 @@
+import { cropMarkup } from './production-assets.js';
+
+const themes={first:'purple',second:'green',third:'orange',collection:'collection'};
+const ornament=(group,name,className)=>'<span class="production-ornament '+className+'" aria-hidden="true">'+cropMarkup(group,name,{fluid:true})+'</span>';
+export function decorateNotebook() {
+  const drawing=document.body.dataset.drawing;
+  const heading=document.querySelector('.edition-heading');
+  if(!heading||heading.dataset.productionReady)return;
+  const theme=themes[drawing];
+  if(!theme||theme==='collection')return;
+  heading.dataset.productionReady='true';
+  heading.insertAdjacentHTML('beforeend',
+    ornament('notebook','leaf-'+theme+'-left','production-corner-left')+
+    ornament('notebook','leaf-'+theme+'-right','production-corner-right'));
+  for(const star of heading.querySelectorAll('.edition-flourish')){
+    star.innerHTML=cropMarkup('notebook','star',{fluid:true});
+    star.classList.add('production-header-star');
+  }
+  if(drawing==='third')heading.insertAdjacentHTML('beforeend',
+    ornament('notebook','gold-left','production-gold-left')+
+    ornament('notebook','gold-right','production-gold-right')+
+    ornament('scenery','girl-guide','production-girl-guide'));
+  for(const link of document.querySelectorAll('.drawing-links a,.third-links a')){
+    const match=link.getAttribute('href')?.match(/illustrated\/(first|second|third)\//);
+    if(match)link.dataset.productionTheme=themes[match[1]];
+  }
+  document.body.dataset.productionUi='true';
+}
+
+export function decorateCollection() {
+  const intro=document.querySelector('.collection-intro');
+  if(!intro||intro.dataset.productionReady)return;
+  intro.dataset.productionReady='true';
+  intro.insertAdjacentHTML('beforeend',
+    ornament('notebook','collection-boy','collection-boy-art')+
+    ornament('notebook','rainbow','collection-rainbow-art')+
+    ornament('notebook','cloud','collection-cloud-art')+
+    ornament('notebook','sun','collection-sun-art')+
+    ornament('notebook','pencils','collection-pencils-art')+
+    ornament('notebook','leaves','collection-leaves-art')+
+    ornament('notebook','crayon-left','collection-crayon-left-art')+
+    ornament('notebook','crayon-right','collection-crayon-right-art')+
+    ornament('notebook','flower','collection-flower-art'));
+  const emblem=intro.querySelector('.notebook-emblem');
+  if(emblem)emblem.classList.add('production-old-emblem');
+  for(const [drawing,name,theme] of [['first','collection-marker','purple'],['second','collection-ship','green'],['third','collection-plane','orange']]){
+    const card=document.querySelector('.card-'+drawing);
+    card.dataset.productionTheme=theme;
+    card.querySelector('.drawing-cover').innerHTML=cropMarkup('notebook',name,{fluid:true});
+    document.querySelector('.edition-'+drawing).dataset.productionTheme=theme;
+  }
+  document.body.dataset.productionUi='true';
+}
+if(document.body.dataset.drawing==='collection')decorateCollection();

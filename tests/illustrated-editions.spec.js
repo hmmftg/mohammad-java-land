@@ -42,10 +42,17 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
    const decoded=await page.locator('.edition-sprite image').evaluateAll(async images=>{
     const urls=[...new Set(images.map(el=>el.getAttribute('href')))];
-    return Promise.all(urls.map(async url=>{const img=new Image();img.src=url;await img.decode();return [img.naturalWidth,img.naturalHeight]}));
+    return Promise.all(urls.map(async url=>{const img=new Image();img.src=url;await img.decode();return {url,width:img.naturalWidth,height:img.naturalHeight}}));
    });
    expect(decoded.length).toBeGreaterThan(0);
-   for(const size of decoded)expect(size).toEqual([480,80]);
+   const {productionCatalog}=await import('../public/js/production-assets.js');
+   for(const image of decoded){
+     const path=new URL(image.url).pathname;
+     expect(path).toContain('/assets/production/');
+     const asset=Object.values(productionCatalog.atlases).find(a=>path.endsWith('/'+a.file));
+     expect(asset).toBeDefined();
+     expect([image.width,image.height]).toEqual([asset.width,asset.height]);
+   }
    if(drawing.id==='third')await expect(page.locator('[data-object]')).toHaveCount(5);
    if(drawing.id==='second')await expect(page.locator('[data-family] > g')).toHaveCount(8);
    await page.locator(drawing.control).click();
