@@ -73,3 +73,21 @@ test('capture second edition vector close-ups @screenshots',async({page})=>{
   await page.screenshot({path:resolve(out,name+'-full.png'),fullPage:true,animations:'disabled'});
  }
 });
+
+test('illustrated second edition reuses the activated control artwork in its existing display',async({page})=>{
+ await page.goto(route);
+ const scene=page.locator('[data-new-game]');
+ await scene.locator('[data-location]').first().click();
+ for(const button of await scene.locator('[data-gun]').all()){
+  const artwork=await button.locator('.sea-control-art').innerHTML();
+  await button.click();
+  const copy=scene.locator('.sea-display-art');
+  await expect(copy).toHaveCount(1);
+  expect(await copy.innerHTML()).toBe(artwork);
+  await expect(copy.locator('image,foreignObject')).toHaveCount(0);
+  await expect(scene).toHaveAttribute('data-action-state','idle',{timeout:5000});
+  await expect(copy).toHaveCount(0);
+ }
+ await page.goto('./new-version/');
+ await expect(page.locator('.sea-control-art,.sea-display-art')).toHaveCount(0);
+});

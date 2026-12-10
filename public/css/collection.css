@@ -16,9 +16,9 @@
 /* Phase 8: more compact, illustrated collection cards on small screens. */
 .collection-intro {padding:14px 12px;border:1px solid #ffffffbd;border-radius:22px;background:linear-gradient(155deg,#fff9e6d9,#e2f0e2b3);box-shadow:0 3px 0 #739c9329}
 .collection .drawing-card {border-top:5px solid var(--card-accent)}
-.collection .drawing-cover {position:relative;background-image:repeating-linear-gradient(0deg,transparent 0 22px,#8eaca613 22px 23px),linear-gradient(145deg,#fff7df,#d9eee1)}
-.collection .card-second .drawing-cover {background-image:repeating-linear-gradient(0deg,transparent 0 22px,#8eaca613 22px 23px),linear-gradient(145deg,#fff7df,#e1f0fa)}
-.collection .card-third .drawing-cover {background-image:repeating-linear-gradient(0deg,transparent 0 22px,#8eaca613 22px 23px),linear-gradient(145deg,#fff7df,#f3e0df)}
+.collection .drawing-cover {position:relative;background-image:linear-gradient(145deg,#fff7df,#d9eee1)}
+.collection .card-second .drawing-cover {background-image:linear-gradient(145deg,#fff7df,#e1f0fa)}
+.collection .card-third .drawing-cover {background-image:linear-gradient(145deg,#fff7df,#f3e0df)}
 .collection .drawing-cover svg {filter:drop-shadow(0 3px 2px #31596920)}
 .collection .drawing-number {background:var(--card-accent);color:#fff}
 .collection .play-label {box-shadow:inset 0 1px 0 #ffffff35,0 2px 0 #183a4a40}
@@ -42,9 +42,9 @@
 .collection .card-third {--card-accent:#a95832}
 .collection-intro {background:linear-gradient(155deg,#fff9e6,#f3e7d3);border-color:#d5c3a5}
 .collection .drawing-card {outline:1px dashed #b29d7c70;outline-offset:-5px}
-.collection .card-first .drawing-cover {background-image:repeating-linear-gradient(0deg,transparent 0 22px,#9379a818 22px 23px),linear-gradient(145deg,#fff7df,#eee0f3)}
-.collection .card-second .drawing-cover {background-image:repeating-linear-gradient(0deg,transparent 0 22px,#73965a18 22px 23px),linear-gradient(145deg,#fff7df,#e3efd9)}
-.collection .card-third .drawing-cover {background-image:repeating-linear-gradient(0deg,transparent 0 22px,#a9866018 22px 23px),linear-gradient(145deg,#fff7df,#f5dfc8)}
+.collection .card-first .drawing-cover {background-image:linear-gradient(145deg,#fff7df,#eee0f3)}
+.collection .card-second .drawing-cover {background-image:linear-gradient(145deg,#fff7df,#e3efd9)}
+.collection .card-third .drawing-cover {background-image:linear-gradient(145deg,#fff7df,#f5dfc8)}
 
 /* Phase 11 — two explicit choices per drawing, without nested links. */
 .edition-choice {display:grid;grid-template-rows:1fr auto;min-width:0;gap:7px;--edition-accent:#68479a}

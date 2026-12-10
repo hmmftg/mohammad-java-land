@@ -1,7 +1,7 @@
 @font-face{font-family:Vazirmatn;src:url('../../assets/fonts/Vazirmatn-Regular.woff2') format('woff2');font-display:swap}
 @font-face{font-family:Vazirmatn;src:url('../../assets/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 *{box-sizing:border-box}
-body.illustrated.living-first{margin:0;background:radial-gradient(ellipse at 30% 0%,#fffdf4,#f2e3c4);color:#5d456c;font-family:Vazirmatn,Tahoma,sans-serif}
+body.illustrated.living-first{margin:0;background:#fffaf1;color:#5d456c;font-family:Vazirmatn,Tahoma,sans-serif}
 .living-game{width:min(1120px,100%);margin:auto;padding:12px;display:grid;gap:12px}
 .living-first .edition-heading{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px 62px;background:linear-gradient(#fffdf4,#ffefd0);border:2px solid #aa86bc;border-image-source:url("../../assets/production/frame-purple.webp");border-image-slice:18;border-image-width:12px;border-radius:16px;min-height:100px}
 .edition-heading h1,.edition-heading p{margin:0}

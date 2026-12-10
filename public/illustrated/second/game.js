@@ -20,6 +20,7 @@ ship.innerHTML=shipMarkup();
 ship.insertAdjacentHTML('beforebegin',shoreMarkup());
 // Three fictional display illustrations, no changes to the classic controller,
 // its timing, existing symbolic effects, origins or selection rules.
+// The shared controller reuses the native artwork from each control.
 for(const [i,name] of ['quadcopter','delta','cartoon-rocket'].entries()){
  const button=root.querySelector('[data-gun="gun-'+(i+1)+'"]');
  const svg=button.querySelector('svg');
