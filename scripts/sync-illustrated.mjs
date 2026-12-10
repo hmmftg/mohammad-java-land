@@ -1,11 +1,12 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { replaceNavigation, renderEntrance } from './navigation.mjs';
 
 export const editions = [
   {
     "id": "first",
-    "source": "index.html",
+    "source": "classic/first/index.html",
     "base": "../../",
     "prefix": "./",
     "title": "نقاشی اول",
@@ -29,20 +30,21 @@ export const editions = [
   }
 ];
 export function buildIllustratedPage(source, edition) {
- const links=editions.filter(e=>e.id!==edition.id).map(e=>`<a href="${edition.prefix}illustrated/${e.id}/">${e.title}</a>`).join('');
- const navClass=edition.id==="third"?"third-links":"drawing-links";
- const nav=`<div class="${navClass}">${links}<a class="collection-link" href="${edition.prefix}collection/">دفتر نقاشی‌ها</a><a class="classic-link" href="${edition.classic}">نسخهٔ قبلی</a></div>`;
  const heading=`\n      <header class="edition-heading"><span class="edition-flourish" aria-hidden="true">✦</span><div><h1>${edition.title}</h1><p>دفتر رنگارنگ محمد — نسخهٔ جدید</p></div><span class="edition-flourish" aria-hidden="true">✦</span></header>`;
- return source.replace("<head>",`<head>\n    <base href="${edition.base}">`)
+ return replaceNavigation(source,edition.id,'new',edition.prefix).replace("<head>",`<head>\n    <base href="${edition.base}">`)
  .replace(/<title>[^<]+<\/title>/,`<title>سرزمین محمد — ${edition.title} (نسخهٔ جدید)</title>`)
- .replace("</head>",`<link rel="stylesheet" href="${edition.prefix}css/illustrated.css">\n<link rel="stylesheet" href="${edition.prefix}css/production.css">\n</head>`)
+ .replace(`<link rel="stylesheet" href="${edition.prefix}css/navigation.css">`,`<link rel="stylesheet" href="${edition.prefix}css/illustrated.css">\n<link rel="stylesheet" href="${edition.prefix}css/production.css">\n<link rel="stylesheet" href="${edition.prefix}css/navigation.css">`)
  .replace('class="phase7"','class="phase7 illustrated" data-edition="illustrated"')
  .replace(/<main\b[^>]*>/,m=>m+heading)
- .replace(/<div class="(?:drawing-links|third-links)">[\s\S]*?<\/div>/,nav)
  .replace(/<script type="module" src="[^"]+"><\/script>/,`<script type="module" src="${edition.prefix}illustrated/${edition.id}/game.js"></script>`);
 }
 
 export async function syncIllustrated({ root = resolve('public'), check = false } = {}) {
+  const collection=await readFile(resolve(root,'collection/index.html'),'utf8');
+  const entrance=renderEntrance(collection);
+  const entry=resolve(root,'index.html');
+  if(check){if(await readFile(entry,'utf8')!==entrance)throw Error('Main entrance is stale: run npm run sync:illustrated')}
+  else await writeFile(entry,entrance);
   for (const edition of editions) {
     const source = await readFile(resolve(root, edition.source), 'utf8');
     const target = resolve(root, 'illustrated', edition.id, 'index.html');

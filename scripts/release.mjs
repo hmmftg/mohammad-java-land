@@ -8,7 +8,7 @@ export const manifestName = 'release.json';
 export const productionURL = 'https://hmmftg.github.io/mohammad-java-land/';
 export const maximumBytes = 1_500_000;
 export const requiredFiles = [
-  'index.html', 'new-version/index.html', 'js/game.js', 'new-version/game.js',
+  'index.html', 'classic/first/index.html', 'css/navigation.css', 'new-version/index.html', 'js/game.js', 'new-version/game.js',
   'third-version/index.html', 'third-version/game.js', 'css/third-version.css', 'css/third-navigation.css',
   'collection/index.html', 'css/collection.css', 'css/ui-shell.css', 'css/ui-components.css', 'css/ui-motion.css', 'css/ui-playability.css', 'css/ui-art-detail.css', 'css/ui-painted-notebook.css',
   'css/illustrated.css', 'js/illustrated-art.js',

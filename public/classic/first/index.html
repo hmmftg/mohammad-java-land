@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <base href="../../">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#c6e5ec">
+    <title>سرزمین محمد — نقاشی اول (نسخهٔ کلاسیک)</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/crosshair.svg">
+    <link rel="stylesheet" href="./css/game.css">
+    <link rel="stylesheet" href="./css/third-navigation.css">
+  <link rel="stylesheet" href="./css/navigation.css">
+</head>
+  <body class="phase7" data-drawing="first">
+    <main class="game-shell" data-game-scene data-action-state="idle" aria-label="صحنه بازی سرزمین محمد">
+      <div class="game-header"><!-- game-nav:start --><nav class="game-nav" aria-label="انتخاب نقاشی و نسخه" data-nav-current="first" data-nav-current-edition="classic"><div class="game-nav-games"><a href="./collection/" class="nav-home" data-nav-home>دفتر نقاشی‌ها</a><a href="./classic/first/" data-nav-game="first" aria-current="true">نقاشی اول</a><a href="./new-version/" data-nav-game="second">نقاشی دوم</a><a href="./third-version/" data-nav-game="third">نقاشی سوم</a></div><div class="game-nav-editions" aria-label="نسخه‌های همین نقاشی"><a href="./illustrated/first/" data-nav-edition="new">نسخهٔ جدید</a><a href="./classic/first/" data-nav-edition="classic" aria-current="page">نسخهٔ کلاسیک</a></div></nav><!-- game-nav:end --><div class="ui-guide" tabindex="-1"><span class="ui-guide-title">نقاشی اول</span><span class="ui-guide-idle">روی یک ابزار بزن؛ می‌توانی ابتدا منطقه‌ای را انتخاب کنی.</span><span class="ui-guide-selected">حالا یکی از ابزارها را انتخاب کن.</span></div><div class="feedback" tabindex="-1" role="status" aria-live="polite" aria-atomic="true" hidden></div></div>
+      <div class="game-stack">
+        <svg
+          class="game-board upper-board"
+          data-panel="upper"
+          viewBox="0 40 1000 485"
+          role="group"
+          aria-label="صحنهٔ بالایی"
+          xmlns="http://www.w3.org/2000/svg"
+        ></svg>
+        <div class="game-toolbar" data-tool-bar role="group" aria-label="ابزارها"></div>
+        <svg
+          class="game-board lower-board"
+          data-panel="lower"
+          viewBox="0 120 1000 480"
+          role="group"
+          aria-label="ابزارها و نقشهٔ پایین"
+          xmlns="http://www.w3.org/2000/svg"
+        ></svg>
+      </div>
+    </main>
+    <script type="module" src="./js/game.js"></script>
+  </body>
+</html>
