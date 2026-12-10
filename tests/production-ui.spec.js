@@ -119,3 +119,24 @@ test('captures production illustrated notebook at desktop and mobile @screenshot
    }
  }
 });
+
+for(const width of [320,1280]){
+ test('collection and every illustrated edition have clean untiled backgrounds at '+width,async({page})=>{
+  test.setTimeout(30000);
+  await page.setViewportSize({width,height:800});
+  const textureRequests=[];
+  page.on('request',req=>{if(/\/(paper|binding)\.webp(?:\?|$)/.test(req.url()))textureRequests.push(req.url())});
+  for(const route of ['./collection/','./illustrated/first/','./illustrated/second/','./illustrated/third/','./illustrated/sea-picture/']){
+   await page.goto(route);
+   await expect(page.locator('body')).toHaveCSS('background-image','none');
+   await expect(page.locator('body')).toHaveCSS('background-color','rgb(255, 250, 241)');
+   const textures=await page.locator('body,.collection-intro,.drawing-card,.drawing-cover,.edition-heading,.binding,.ship-controls,.gun,.notebook,.object,.panel,.living-panel').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).backgroundImage).filter(value=>/repeating-linear-gradient|(?:paper|binding)\.webp/.test(value)));
+   expect(textures).toEqual([]);
+   if(await page.locator('.edition-heading').count()){
+    expect(await page.locator('.edition-heading').evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toBe('none');
+   }
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
+  }
+  expect(textureRequests).toEqual([]);
+ });
+}
