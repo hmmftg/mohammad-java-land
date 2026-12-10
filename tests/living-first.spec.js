@@ -64,7 +64,8 @@ test('living first screenshots @screenshots',async({page})=>{
   await page.locator('[data-production-art] image').evaluateAll(async images=>{for(const url of new Set(images.map(el=>el.getAttribute('href')))){const image=new Image();image.src=url;await image.decode()}});
   await page.screenshot({path:resolve(out,name+'-idle.png'),fullPage:true,animations:'disabled'});
   await page.locator('[data-start]').click();
-  await expect(page.locator(root)).toHaveAttribute('data-action-state','resolving');
+  // The full-motion scene needs scheduling headroom on shared CI runners.
+  await expect(page.locator(root)).toHaveAttribute('data-action-state','resolving',{timeout:6000});
   await page.screenshot({path:resolve(out,name+'-result.png'),fullPage:true,animations:'disabled'});
  }
 });

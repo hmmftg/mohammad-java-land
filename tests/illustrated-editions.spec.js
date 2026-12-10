@@ -4,6 +4,9 @@ const { resolve } = require('node:path');
 // Read the source asset manifest as JSON in the CommonJS Playwright runner.
 // The release suite asserts that it matches the browser module's catalogue.
 const productionCatalog = require('../docs/production-assets.json');
+// Game 1 uses a 2100 ms display and an 850 ms resolution phase.
+// A 3000 ms global assertion timeout leaves only 50 ms for frame scheduling.
+const livingDisplayTimeout = 6000;
 const drawings = [
  {id:'first',title:'نقاشی اول',classic:'./',scene:'[data-game-scene]',control:'[data-tool-id="tool-01"]',art:'[data-tool-id="tool-01"] [data-illustration="ring"]',count:'[data-tool-id]',n:10},
  {id:'second',title:'نقاشی دوم',classic:'./new-version/',scene:'[data-new-game]',control:'[data-special="water"]',art:'[data-special="water"] [data-illustration="water"]',count:'[data-special]',n:3},
@@ -66,7 +69,17 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
     expect(await preview.innerHTML()).toBe(await page.locator(drawing.control+' .tool-art').innerHTML());
     await expect(page.locator('[data-flight]')).toHaveCSS('animation-name','none');
    }
-   await expect(page.locator(drawing.scene)).toHaveAttribute('data-action-state','idle');
+   if(drawing.id==='first'){
+    await expect(page.locator(drawing.scene)).toHaveAttribute('data-action-state','idle',{timeout:livingDisplayTimeout});
+    await expect(page.locator('[data-flight]')).toHaveAttribute('visibility','hidden');
+    await expect(page.locator('[data-source-art]')).toHaveAttribute('visibility','visible');
+    await expect(page.locator('[data-arrival] > *,[data-trail] > *')).toHaveCount(0);
+    await expect(page.locator('[data-start]')).toBeEnabled();
+    await expect(page.locator('[data-replay]')).toBeEnabled();
+    await expect(page.locator('[data-status]')).toHaveText('آفرین! نمایش کامل شد');
+   }else{
+    await expect(page.locator(drawing.scene)).toHaveAttribute('data-action-state','idle');
+   }
   }
   expect(errors).toEqual([]);expect(bad).toEqual([]);
  });
@@ -102,10 +115,10 @@ test('illustrated first game keeps the selected artwork and exact destination in
  await page.locator('[data-tool-id="tool-01"]').click();
  await page.locator('[data-start]').click();
  await expect(page.locator('[data-flight]')).toHaveAttribute('visibility','visible');
- await expect(page.locator('[data-game-scene]')).toHaveAttribute('data-action-state','resolving');
+ await expect(page.locator('[data-game-scene]')).toHaveAttribute('data-action-state','resolving',{timeout:livingDisplayTimeout});
  const actual=await page.locator('[data-flight]').evaluate(el=>{const m=el.transform.baseVal.consolidate().matrix;return [m.e,m.f]});
  expect(actual).toEqual([594,235]);
- await expect(page.locator('[data-game-scene]')).toHaveAttribute('data-action-state','idle');
+ await expect(page.locator('[data-game-scene]')).toHaveAttribute('data-action-state','idle',{timeout:livingDisplayTimeout});
  await expect(page.locator('[data-flight]')).toHaveAttribute('visibility','hidden');
  await expect(page.locator('[data-arrival] > *')).toHaveCount(0);
 });
