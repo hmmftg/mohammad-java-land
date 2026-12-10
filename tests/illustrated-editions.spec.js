@@ -8,7 +8,7 @@ const productionCatalog = require('../docs/production-assets.json');
 // A 3000 ms global assertion timeout leaves only 50 ms for frame scheduling.
 const livingDisplayTimeout = 6000;
 const drawings = [
- {id:'first',title:'نقاشی اول',classic:'./',scene:'[data-game-scene]',control:'[data-tool-id="tool-01"]',art:'[data-tool-id="tool-01"] [data-illustration="ring"]',count:'[data-tool-id]',n:10},
+ {id:'first',title:'نقاشی اول',classic:'./',scene:'[data-game-scene]',control:'[data-tool-id="tool-01"]',art:'[data-tool-id="tool-01"] [data-tool-svg="ring"]',count:'[data-tool-id]',n:10},
  {id:'second',title:'نقاشی دوم',classic:'./new-version/',scene:'[data-new-game]',control:'[data-special="water"]',art:'[data-special="water"] [data-illustration="water"]',count:'[data-special]',n:3},
  {id:'third',title:'نقاشی سوم',classic:'./third-version/',scene:'[data-third-game]',control:'[data-panel="rotor"]',art:'[data-panel="rotor"] [data-illustration="rotor"]',count:'[data-panel]',n:11}
 ];
@@ -46,7 +46,8 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
    await expect(page.locator(drawing.art)).toBeVisible();
    await expect(page.locator(drawing.count)).toHaveCount(drawing.n);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
-   const decoded=await page.locator('.edition-sprite image').evaluateAll(async images=>{
+   const assetSelector=drawing.id==='first'?'[data-production-art] image':'.edition-sprite image';
+   const decoded=await page.locator(assetSelector).evaluateAll(async images=>{
     const urls=[...new Set(images.map(el=>el.getAttribute('href')))];
     return Promise.all(urls.map(async url=>{const img=new Image();img.src=url;await img.decode();return {url,width:img.naturalWidth,height:img.naturalHeight}}));
    });
@@ -65,7 +66,7 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
    await expect(page.locator(drawing.scene)).toHaveAttribute('data-action-state','active');
    if(drawing.id==='first'){
     const preview=page.locator('[data-flight-art]');
-    await expect(preview.locator('[data-illustration="ring"]')).toHaveCount(1);
+    await expect(preview.locator('[data-tool-svg="ring"]')).toHaveCount(1);
     expect(await preview.innerHTML()).toBe(await page.locator(drawing.control+' .tool-art').innerHTML());
     await expect(page.locator('[data-flight]')).toHaveCSS('animation-name','none');
    }
@@ -135,7 +136,7 @@ test('captures all illustrated editions and collection @screenshots',async({page
    await page.goto('./illustrated/'+drawing.id+'/');
    await expect(page.locator(drawing.art)).toBeVisible();
    await page.evaluate(()=>document.fonts.ready);
-   await page.locator('.edition-sprite image').evaluateAll(async images=>{for(const url of new Set(images.map(el=>el.getAttribute('href')))){const img=new Image();img.src=url;await img.decode()}});
+   await page.locator(drawing.id==='first'?'[data-production-art] image':'.edition-sprite image').evaluateAll(async images=>{for(const url of new Set(images.map(el=>el.getAttribute('href')))){const img=new Image();img.src=url;await img.decode()}});
    await page.screenshot({path:resolve(out,drawing.id+'-'+name+'.png'),fullPage:true,animations:'disabled'});
   }
  }
