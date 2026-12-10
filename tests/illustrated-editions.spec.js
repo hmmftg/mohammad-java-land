@@ -52,6 +52,7 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
     return Promise.all(urls.map(async url=>{const img=new Image();img.src=url;await img.decode();return {url,width:img.naturalWidth,height:img.naturalHeight}}));
    });
    expect(decoded.length).toBeGreaterThan(0);
+   if(drawing.id==='first')await expect(page.locator('[data-living-scene] image,[data-living-scene] foreignObject')).toHaveCount(0);
    for(const image of decoded){
      const path=new URL(image.url).pathname;
      expect(path).toContain('/assets/production/');

@@ -84,6 +84,57 @@ test('all vector objects have shared paint definitions and independently animate
  await page.emulateMedia({reducedMotion:'reduce'});
  await expect(wheel).toHaveCSS('animation-name','none');
 });
+for(const width of [320,1280]){
+ test('all living scenery is visible native SVG with no bitmap requests at '+width,async({page})=>{
+  await page.setViewportSize({width,height:800});
+  const requests=[];page.on('request',req=>requests.push(req.url()));
+  await page.goto(route);
+  const scene=page.locator('[data-living-scene]');
+  const names=['forest-left','forest-center','forest-right','tree-cluster','tree-cluster','village','lighthouse','harbour','boat'];
+  await expect(scene.locator('[data-vector-scenery]')).toHaveCount(names.length);
+  expect(await scene.locator('[data-vector-scenery]').evaluateAll(els=>els.map(e=>e.dataset.vectorScenery))).toEqual(names);
+  for(const item of await scene.locator('[data-vector-scenery]').all()){
+   await expect(item).toBeVisible();
+   const box=await item.boundingBox();expect(box.width).toBeGreaterThan(5);expect(box.height).toBeGreaterThan(5);
+   await expect(item).toHaveCSS('pointer-events','none');
+  }
+  await expect(scene.locator('[data-vector-house]')).toHaveCount(4);
+  await expect(scene.locator('[data-vector-tree]')).toHaveCount(21);
+  await expect(scene.locator('.vector-lighthouse-beam')).toHaveCount(1);
+  await expect(scene.locator('.vector-boat-body')).toHaveCount(1);
+  await expect(scene.locator('image,foreignObject')).toHaveCount(0);
+  expect(requests.filter(url=>/\/assets\/production\/(scenery|stickers|objects|parts)\.webp(?:\?|$)/.test(url))).toEqual([]);
+  const references=await scene.evaluate(el=>{
+   const ids=[...el.querySelectorAll('[id^="g1-scene-"]')].map(e=>e.id);
+   const refs=[...el.querySelectorAll('[data-vector-scenery] [fill],[data-vector-scenery] [stroke]')].flatMap(n=>[n.getAttribute('fill'),n.getAttribute('stroke')].filter(v=>v?.startsWith('url(#g1-scene-')).map(v=>v.slice(5,-1)));
+   return {unique:ids.length===new Set(ids).size,count:refs.length,missing:refs.filter(id=>!document.getElementById(id))};
+  });
+  expect(references.unique).toBeTruthy();expect(references.count).toBeGreaterThan(25);expect(references.missing).toEqual([]);
+ });
+}
+test('scenery effects have fixed pivots and obey pause, resume and reduced motion',async({page})=>{
+ await page.goto(route);
+ const scene=page.locator('[data-living-scene]');
+ const selectors=['.vector-tree-sway','.vector-window-glow','.vector-chimney-smoke','.vector-lighthouse-beam','.vector-wake','.vector-buoy','.vector-sail-flag','.ambient-boat'];
+ const parts=selectors.map(s=>scene.locator(s).first());
+ for(const part of parts){await expect(part).toBeVisible();await expect(part).not.toHaveCSS('animation-name','none');}
+ const beam=scene.locator('.vector-lighthouse-beam');
+ const pivot=await beam.evaluate(el=>{
+  const animation=el.getAnimations()[0];animation.pause();
+  const point=()=>new DOMPoint(0,0).matrixTransform(el.getScreenCTM());
+  animation.currentTime=0;const a=point(),first=getComputedStyle(el).transform;
+  animation.currentTime=2000;const b=point(),second=getComputedStyle(el).transform;
+  animation.play();return {distance:Math.hypot(a.x-b.x,a.y-b.y),changed:first!==second};
+ });
+ expect(pivot.changed).toBeTruthy();expect(pivot.distance).toBeLessThan(.5);
+ await page.locator('[data-pause]').click();
+ for(const part of parts)await expect(part).toHaveCSS('animation-play-state','paused');
+ await page.locator('[data-pause]').click();
+ for(const part of parts)await expect(part).toHaveCSS('animation-play-state','running');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const part of parts)await expect(part).toHaveCSS('animation-name','none');
+ await expect(scene.locator('[data-vector-scenery]')).toHaveCount(9);
+});
 test('living first screenshots @screenshots',async({page})=>{
  const out=resolve('docs/screenshots/living-first');await mkdir(out,{recursive:true});
  for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
@@ -91,6 +142,7 @@ test('living first screenshots @screenshots',async({page})=>{
   await page.evaluate(()=>document.fonts.ready);
   await page.locator('[data-production-art] image').evaluateAll(async images=>{for(const url of new Set(images.map(el=>el.getAttribute('href')))){const image=new Image();image.src=url;await image.decode()}});
   await page.screenshot({path:resolve(out,name+'-idle.png'),fullPage:true,animations:'disabled'});
+  await page.locator('[data-living-scene]').screenshot({path:resolve(out,name+'-vector-scenery.png'),animations:'disabled'});
   await page.locator('[data-start]').click();
   // The full-motion scene needs scheduling headroom on shared CI runners.
   await expect(page.locator(root)).toHaveAttribute('data-action-state','resolving',{timeout:6000});
