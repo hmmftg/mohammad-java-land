@@ -4,6 +4,9 @@ const { resolve } = require('node:path');
 // Read the source asset manifest as JSON in the CommonJS Playwright runner.
 // The release suite asserts that it matches the browser module's catalogue.
 const productionCatalog = require('../docs/production-assets.json');
+// Game 1 uses a 2100 ms display and an 850 ms resolution phase.
+// A 3000 ms global assertion timeout leaves only 50 ms for frame scheduling.
+const livingDisplayTimeout = 6000;
 const drawings = [
  {id:'first',title:'نقاشی اول',classic:'./',scene:'[data-game-scene]',control:'[data-tool-id="tool-01"]',art:'[data-tool-id="tool-01"] [data-illustration="ring"]',count:'[data-tool-id]',n:10},
  {id:'second',title:'نقاشی دوم',classic:'./new-version/',scene:'[data-new-game]',control:'[data-special="water"]',art:'[data-special="water"] [data-illustration="water"]',count:'[data-special]',n:3},
@@ -58,14 +61,25 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
    if(drawing.id==='third')await expect(page.locator('[data-object]')).toHaveCount(5);
    if(drawing.id==='second')await expect(page.locator('[data-family] > g')).toHaveCount(8);
    await page.locator(drawing.control).click();
+   if(drawing.id==='first')await page.locator('[data-start]').click();
    await expect(page.locator(drawing.scene)).toHaveAttribute('data-action-state','active');
    if(drawing.id==='first'){
-    const preview=page.locator('.action-tool-preview');
+    const preview=page.locator('[data-flight-art]');
     await expect(preview.locator('[data-illustration="ring"]')).toHaveCount(1);
     expect(await preview.innerHTML()).toBe(await page.locator(drawing.control+' .tool-art').innerHTML());
-    await expect(page.locator('[data-action-effect]')).toHaveCSS('animation-name','none');
+    await expect(page.locator('[data-flight]')).toHaveCSS('animation-name','none');
    }
-   await expect(page.locator(drawing.scene)).toHaveAttribute('data-action-state','idle');
+   if(drawing.id==='first'){
+    await expect(page.locator(drawing.scene)).toHaveAttribute('data-action-state','idle',{timeout:livingDisplayTimeout});
+    await expect(page.locator('[data-flight]')).toHaveAttribute('visibility','hidden');
+    await expect(page.locator('[data-source-art]')).toHaveAttribute('visibility','visible');
+    await expect(page.locator('[data-arrival] > *,[data-trail] > *')).toHaveCount(0);
+    await expect(page.locator('[data-start]')).toBeEnabled();
+    await expect(page.locator('[data-replay]')).toBeEnabled();
+    await expect(page.locator('[data-status]')).toHaveText('آفرین! نمایش کامل شد');
+   }else{
+    await expect(page.locator(drawing.scene)).toHaveAttribute('data-action-state','idle');
+   }
   }
   expect(errors).toEqual([]);expect(bad).toEqual([]);
  });
@@ -95,21 +109,18 @@ test('illustrated local parts rotate without moving the sprite anchor and reduce
  await expect(page.locator('[data-third-game]')).toHaveAttribute('data-action-state','idle');
 });
 
-test('illustrated first game retains exact reduced-motion destination',async({page})=>{
- await page.emulateMedia({reducedMotion:'reduce'});
+test('illustrated first game keeps the selected artwork and exact destination in the new scene',async({page})=>{
  await page.goto('./illustrated/first/');
  await page.locator('[data-territory-id="territory-east"]').click();
- const actual=await page.evaluate(()=>{
-  document.querySelector('[data-tool-id="tool-01"]').click();
-  const effect=document.querySelector('[data-action-effect]');
-  const flight=effect.querySelector('[data-action-flight]');
-  const marker=document.querySelector('[data-source-id="upper-crosshair"]');
-  const board=effect.ownerSVGElement;
-  const point=node=>{const p=new DOMPoint(0,0).matrixTransform(node.getScreenCTM()).matrixTransform(board.getScreenCTM().inverse());return [p.x,p.y]};
-  return [point(effect),point(flight),point(marker)];
- });
- for(const p of actual){expect(p[0]).toBeCloseTo(710,1);expect(p[1]).toBeCloseTo(210,1);}
- await expect(page.locator('[data-game-scene]')).toHaveAttribute('data-action-state','idle');
+ await page.locator('[data-tool-id="tool-01"]').click();
+ await page.locator('[data-start]').click();
+ await expect(page.locator('[data-flight]')).toHaveAttribute('visibility','visible');
+ await expect(page.locator('[data-game-scene]')).toHaveAttribute('data-action-state','resolving',{timeout:livingDisplayTimeout});
+ const actual=await page.locator('[data-flight]').evaluate(el=>{const m=el.transform.baseVal.consolidate().matrix;return [m.e,m.f]});
+ expect(actual).toEqual([594,235]);
+ await expect(page.locator('[data-game-scene]')).toHaveAttribute('data-action-state','idle',{timeout:livingDisplayTimeout});
+ await expect(page.locator('[data-flight]')).toHaveAttribute('visibility','hidden');
+ await expect(page.locator('[data-arrival] > *')).toHaveCount(0);
 });
 
 test('captures all illustrated editions and collection @screenshots',async({page})=>{
