@@ -18,6 +18,18 @@ test('HUD selection does not start a display, flags and ten tools remain visible
 for(const width of [320,1280]){
  test('all ten tools preserve the selected artwork and complete with reduced motion at '+width,async({page})=>{
   test.setTimeout(30000);await page.setViewportSize({width,height:800});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(route);
+  // CSS URL tokens in custom properties resolve in the consuming stylesheet.
+  // This route's stylesheet lives two levels below public/, unlike production.css.
+  const frame=await page.locator('.edition-heading').evaluate(async el=>{
+   const expected=new URL('../../assets/production/frame-purple.webp',document.baseURI).href;
+   const source=getComputedStyle(el).borderImageSource;
+   const actual=source.match(/^url\(["']?(.*?)["']?\)$/)?.[1];
+   const image=new Image();image.src=actual;await image.decode();
+   return {actual,expected,width:image.naturalWidth,height:image.naturalHeight};
+  });
+  expect(frame.actual).toBe(frame.expected);
+  expect(frame.width).toBeGreaterThan(0);
+  expect(frame.height).toBeGreaterThan(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
   for(const tool of await page.locator('[data-tool-id]').all()){
    await tool.click();
