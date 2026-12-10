@@ -2,10 +2,7 @@
 body.illustrated {
   --edition-paper:#fff4dc; --edition-gold:#e1ae4e;
   --edition-edge:#bd9b64; --edition-ink:#443a50;
-  background:
-    radial-gradient(ellipse at 30% 0%,#fffdf3 0%,transparent 65%),
-    repeating-linear-gradient(5deg,#b3956911 0 1px,transparent 1px 5px),
-    repeating-linear-gradient(90deg,#fffcf540 0 1px,transparent 1px 7px),#f0dfc0;
+  background:#fffaf1;
   color:var(--edition-ink);
 }
 .illustrated .game-shell,.illustrated .new-game,.illustrated .third-game {
@@ -24,7 +21,7 @@ body.illustrated {
 }
 .illustrated .edition-heading::before {
   content:"";position:absolute;inset:0 8px auto;height:9px;border-radius:12px;
-  background:repeating-linear-gradient(90deg,transparent 0 20px,#9c7547 20px 24px,#f9e3b4 24px 27px,#9c7547 27px 30px,transparent 30px 42px);
+  background:none;
   pointer-events:none;opacity:.65;
 }
 .illustrated .edition-heading h1 {margin:0;color:var(--ui-deep);font:700 clamp(1.45rem,4vw,2.4rem)/1.4 Vazirmatn,Tahoma,sans-serif}
@@ -93,7 +90,7 @@ body.illustrated {
 }
 .illustrated .ship-controls .gun {min-height:88px;padding:3px}
 .illustrated .edition-hidden-art {visibility:hidden!important;pointer-events:none!important}
-.illustrated .notebook {background:repeating-linear-gradient(0deg,#fff4dc 0 29px,#dfc79b42 29px 30px)}
+.illustrated .notebook {background:#fffaf1}
 /* A deliberately different, roomy sticker-gallery layout for drawing three.
    DOM order, existing object identities and interaction counts are unchanged. */
 .illustrated .upper-layout,.illustrated .lower-layout {

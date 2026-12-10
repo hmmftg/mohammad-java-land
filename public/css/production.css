@@ -16,9 +16,7 @@ body[data-drawing="collection"] {
   --production-frame:url("../assets/production/frame-collection.webp");
 }
 body.illustrated,body[data-drawing="collection"] {
-  background-image:radial-gradient(ellipse at 42% 0%,#fffdf4b8,transparent 65%),url("../assets/production/paper.webp");
-  background-color:#f5e5c7;
-  background-repeat:no-repeat,repeat;
+  background:#fffaf1;
 }
 .illustrated .edition-heading,.illustrated .game-header,.illustrated .third-header,
 .illustrated .game-board,.illustrated .page,.illustrated .notebook,
@@ -34,18 +32,18 @@ body[data-drawing="collection"] .drawing-card {
 }
 .illustrated .edition-heading,.collection-intro {
   position:relative;overflow:hidden;
-  background:#fff6e2 url("../assets/production/paper.webp") repeat;
+  background:#fffdf7;
 }
 .illustrated .edition-heading {min-height:112px;padding:20px 82px 16px}
 .illustrated .edition-heading>div {position:relative;z-index:1;min-width:0}
 .illustrated .edition-heading h1 {font-size:clamp(1.65rem,4vw,2.7rem);text-shadow:0 1px #fff}
 .illustrated .edition-heading::before {
-  background:url("../assets/production/binding.webp") repeat-x center top/auto 100%;
-  inset:0 10px auto;height:19px;opacity:1;border-radius:0;
+  content:none;
+  background:none;
 }
 .illustrated .binding {
-  background:url("../assets/production/binding.webp") repeat-x center/auto 100%;
-  height:24px;opacity:1;margin-inline:8px;
+  background:none;
+  height:12px;opacity:1;margin-inline:8px;
 }
 .production-ornament {position:absolute;display:block;pointer-events:none;user-select:none;line-height:0}
 .production-ornament>svg {display:block;width:100%;height:auto;max-width:100%}
@@ -74,13 +72,12 @@ body[data-drawing="collection"] .drawing-card {
 .illustrated .drawing-links a:focus-visible,.illustrated .third-links a:focus-visible,
 .collection .edition-link:focus-visible {outline:3px solid #164e91;outline-offset:2px}
 .illustrated .game-toolbar,.illustrated .ship-controls,.illustrated .notebook {
-  background-color:#fff1d2;
-  background-image:url("../assets/production/paper.webp");
+  background:#fffaf1;
 }
 .illustrated .game-toolbar .tool,.illustrated .ship-controls .gun,.illustrated .object,.illustrated .panel {
   border-image-source:var(--production-frame);border-image-slice:18;
   border-image-width:7px;border-image-repeat:round;
-  background:#fff7e6 url("../assets/production/paper.webp") repeat;
+  background:#fffdf7;
 }
 .illustrated .game-toolbar .tool {min-height:116px;padding:6px;grid-template-rows:minmax(0,1fr) auto}
 .illustrated .game-toolbar .tool>svg {height:93px;max-height:93px}
@@ -129,7 +126,7 @@ body[data-drawing="collection"] .drawing-card {
 .collection-crayon-right-art {right:3px;bottom:3px;width:26px}
 .collection-flower-art {right:48px;top:70px;width:30px}
 .collection .drawing-cover .production-crop {width:100%;height:auto;max-height:180px;padding:0;filter:none}
-.collection .drawing-card {background:#fff7e4 url("../assets/production/paper.webp") repeat}
+.collection .drawing-card {background:#fffdf7}
 .collection .edition-link {min-height:48px}
 .collection .play-label {min-height:44px}
 @media(max-width:760px) {
