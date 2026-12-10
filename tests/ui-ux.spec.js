@@ -10,7 +10,7 @@ const viewports = [
 for (const viewport of viewports) {
   test('Phase 3 controls remain usable at ' + viewport.width + '×' + viewport.height, async ({ page }) => {
     await page.setViewportSize(viewport);
-    for (const [url, selector, count] of [['./', '[data-tool-id]', 10], ['./new-version/', '[data-gun]', 3]]) {
+    for (const [url, selector, count] of [['./classic/first/', '[data-tool-id]', 10], ['./new-version/', '[data-gun]', 3]]) {
       await page.goto(url);
       const controls = page.locator(selector);
       await expect(controls).toHaveCount(count);
@@ -40,7 +40,7 @@ for (const viewport of viewports) {
 }
 
 test('busy input gives Persian feedback without starting another action', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./classic/first/');
   await page.locator('[data-tool-id="tool-01"]').click();
   await page.locator('[data-tool-id="tool-02"]').dispatchEvent('click');
   await expect(page.getByRole('status')).toHaveText('کمی صبر کن');

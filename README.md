@@ -180,3 +180,18 @@ Run `npm run sync:illustrated` after editing a canonical HTML page. The release 
 
 
 نسخهٔ جدید نقاشی سوم اکنون شامل ۱۷ تصویر برداری دست‌ساز است: پنج شیء، یازده قاب و پنگوئن. جزئیات فلزی، شیشه، چرخ‌ها، ملخ‌ها و جلوه‌های نور و آب به‌صورت SVG مستقل طراحی شده‌اند؛ انتخاب‌ها و رفتار اصلی بازی بدون تغییر باقی مانده‌اند.
+
+
+## دفتر نقاشی‌ها و مسیرهای بازی (مرحلهٔ ۲۵)
+
+صفحهٔ اصلی سایت اکنون دفتر نقاشی‌هاست؛ هر کارت نسخهٔ جدید را باز می‌کند. نسخه‌های کلاسیک و نسخهٔ تصویری نقاشی دوم همچنان در دسترس هستند.
+
+| نقاشی | نسخهٔ جدید | نسخهٔ کلاسیک |
+|---|---|---|
+| اول | [بازی](https://hmmftg.github.io/mohammad-java-land/illustrated/first/) | [کلاسیک](https://hmmftg.github.io/mohammad-java-land/classic/first/) |
+| دوم | [بازی](https://hmmftg.github.io/mohammad-java-land/illustrated/second/) | [کلاسیک](https://hmmftg.github.io/mohammad-java-land/new-version/) |
+| سوم | [بازی](https://hmmftg.github.io/mohammad-java-land/illustrated/third/) | [کلاسیک](https://hmmftg.github.io/mohammad-java-land/third-version/) |
+
+[نسخهٔ تصویری نقاشی دوم](https://hmmftg.github.io/mohammad-java-land/illustrated/sea-picture/)
+
+The former root game now lives at `classic/first/`; the root and `collection/` share the collection UI. All other published paths remain unchanged. `scripts/navigation.mjs` defines the static navigation catalogue; `npm run sync:illustrated` keeps the generated entrance and illustrated pages synchronized. Navigation does not require JavaScript.

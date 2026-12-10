@@ -15,7 +15,7 @@ test('captures Phase 4 original drawing idle, action, and detail views @screensh
       hasTouch: viewport.isMobile
     });
     const page = await context.newPage();
-    const response = await page.goto('./');
+    const response = await page.goto('./classic/first/');
     await page.evaluate(() => document.fonts.ready);
 
     expect(response && response.status()).toBe(200);
@@ -95,7 +95,7 @@ test('captures the new drawing version at desktop and mobile sizes @screenshots'
 
 test('captures selected, focus and reduced-motion review states @screenshots', async ({ page }) => {
   for (const [url, folder, marker, control] of [
-    ['./', 'original', '[data-territory-id="territory-center"]', '[data-tool-id="tool-01"]'],
+    ['./classic/first/', 'original', '[data-territory-id="territory-center"]', '[data-tool-id="tool-01"]'],
     ['./new-version/', 'second-drawing', '[data-location="usa-1"]', '[data-gun="gun-1"]']
   ]) {
     const directory = resolve(process.cwd(), 'docs', 'screenshots', 'phase-4', folder);
