@@ -12,7 +12,7 @@ export function renderNavigation(id,edition,prefix){
  const link=(href,label,attrs='')=>'<a href="'+prefix+href+'"'+attrs+'>'+label+'</a>';
  const tabs=games.map(g=>link(g[edition]||g.new,g.label,' data-nav-game="'+g.id+'"'+(id===g.id?' aria-current="true"':''))).join('');
  const editions=Object.keys(editionLabels).filter(key=>game[key]).map(key=>link(game[key],editionLabels[key],' data-nav-edition="'+key+'"'+(edition===key?' aria-current="page"':''))).join('');
- return start+'<nav class="game-nav" aria-label="انتخاب نقاشی و نسخه" data-nav-current="'+id+'" data-nav-current-edition="'+edition+'"><div class="game-nav-games">'+link('collection/','دفتر نقاشی‌ها',' class="nav-home" data-nav-home')+tabs+'</div><div class="game-nav-editions" aria-label="نسخه‌های همین نقاشی">'+editions+'</div></nav>'+end;
+ return start+'<nav class="game-nav" aria-label="انتخاب نقاشی و نسخه" data-nav-current="'+id+'" data-nav-current-edition="'+edition+'"><div class="game-nav-games" role="group" aria-label="نقاشی‌ها">'+link('collection/','دفتر نقاشی‌ها',' class="nav-home" data-nav-home')+tabs+'</div><div class="game-nav-editions" role="group" aria-label="نسخه‌های همین نقاشی">'+editions+'</div></nav>'+end;
 }
 export function replaceNavigation(html,id,edition,prefix){
  const marker=/<!-- game-nav:start -->[\s\S]*?<!-- game-nav:end -->/;

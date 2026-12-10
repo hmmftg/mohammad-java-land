@@ -45,6 +45,20 @@ export async function syncIllustrated({ root = resolve('public'), check = false 
   const entry=resolve(root,'index.html');
   if(check){if(await readFile(entry,'utf8')!==entrance)throw Error('Main entrance is stale: run npm run sync:illustrated')}
   else await writeFile(entry,entrance);
+  // Refresh canonical static navigation too, not only generated editions.
+  const canonical=[
+    [resolve(root,'classic/first/index.html'),'first','classic','./'],
+    [resolve(root,'new-version/index.html'),'second','classic','../'],
+    [resolve(root,'third-version/index.html'),'third','classic','../'],
+    [new URL('./templates/first-illustrated.html',import.meta.url),'first','new','../../'],
+    [resolve(root,'illustrated/sea-picture/index.html'),'second','picture','../../']
+  ];
+  for(const [path,id,edition,prefix] of canonical){
+    const source=await readFile(path,'utf8');
+    const expected=replaceNavigation(source,id,edition,prefix);
+    if(check){if(source!==expected)throw Error('Navigation is stale: '+id+'/'+edition)}
+    else if(source!==expected)await writeFile(path,expected);
+  }
   for (const edition of editions) {
     const source = await readFile(resolve(root, edition.source), 'utf8');
     const target = resolve(root, 'illustrated', edition.id, 'index.html');
