@@ -115,3 +115,5 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 - The illustrated edition has its own scene coordinates; the classic coordinate regression suite is unchanged. Check visibility, replay, reset, reduced motion and cleanup before approving.
 
 - Owner requested replacement of all cropped interactive Game 1 stickers with authored SVG. `tool-svg.js` is the canonical art source. Install paint definitions once; all instances share the same vector geometry. Keep local rotation pivots independent from placement, and keep raster scenery and other game editions unchanged. Tests must reject image/foreignObject within Game 1 tool artwork, and retain asset integrity checks for static scenery.
+
+- Living Game 1 scenery is authored in `scenery-svg.js`: no cropped AI image, raster trace, image element or foreignObject inside the results scene. Preserve all nine placements, original landmark coordinates and controller behavior. Decorative foliage, windows, smoke, lighthouse beam, boat and harbour effects must obey ambient pause and reduced-motion preferences. Retain the notebook atlas outside the scene and all assets used by other editions.

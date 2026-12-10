@@ -30,7 +30,15 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
        const urls=[...new Set(images.map(el=>el.getAttribute('href')))];
        await Promise.all(urls.map(async url=>{const img=new Image();img.src=url;await img.decode()}));return urls;
      });
-     expect(loaded.length).toBeGreaterThanOrEqual(2);
+     if(id==='first'){
+       // Only the notebook ornaments retain their original image atlas.
+       // The entire living landscape is now authored SVG.
+       expect(loaded.length).toBe(1);
+       expect(loaded[0]).toMatch(/\/notebook\.webp$/);
+       await expect(page.locator('[data-living-scene] image,[data-living-scene] foreignObject')).toHaveCount(0);
+     }else{
+       expect(loaded.length).toBeGreaterThanOrEqual(2);
+     }
      expect(loaded.every(url=>url.includes('/assets/production/'))).toBeTruthy();
    }
    expect(failures).toEqual([]);
