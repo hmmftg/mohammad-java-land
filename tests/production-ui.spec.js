@@ -42,7 +42,9 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
        expect(loaded[0]).toMatch(/\/notebook\.webp$/);
        await expectVectorMaritime(page);
      }else{
+       // The header still has notebook/guide ornaments; the actual objects are all vector.
        expect(loaded.length).toBeGreaterThanOrEqual(2);
+       await expect(page.locator('[data-upper] image,[data-lower] image,[data-upper] foreignObject,[data-lower] foreignObject')).toHaveCount(0);
      }
      expect(loaded.every(url=>url.includes('/assets/production/'))).toBeTruthy();
    }
@@ -91,18 +93,18 @@ test('maritime illustration retains all original family figures and actual smoke
 });
 test('third-game native isolated hubs and ornament animate locally and respect reduced motion',async({page})=>{
  await page.goto('./illustrated/third/');
- await expect(page.locator('[data-panel="wheels"] [data-production-part]')).toHaveCount(4);
- await expect(page.locator('[data-panel="tracked"] [data-production-part]')).toHaveCount(5);
- await expect(page.locator('[data-object="keyring"] [data-production-part]')).toHaveCount(0); // ID remains ring, not an invented keyring control.
- await expect(page.locator('[data-object="ring"] [data-production-part="keyring-loop"]')).toHaveCount(1);
- await expect(page.locator('[data-object="pilot"] [data-production-part="pilot-spinner"]')).toHaveCount(1);
+ await expect(page.locator('[data-panel="wheels"] .workshop-wheel')).toHaveCount(4);
+ await expect(page.locator('[data-panel="tracked"] .workshop-wheel')).toHaveCount(5);
+ await expect(page.locator('[data-object="keyring"]')).toHaveCount(0);
+ await expect(page.locator('[data-object="ring"] .workshop-turn')).toHaveCount(1);
+ await expect(page.locator('[data-object="pilot"] .workshop-propeller')).toHaveCount(1);
  const wheel=page.locator('[data-panel="wheels"]');
  await wheel.click();
- await expect(wheel.locator('.edition-part-turn').first()).toHaveCSS('animation-name','edition-local-turn');
- await expect(page.locator('[data-effects] [data-production-part]')).toHaveCount(4);
+ await expect(wheel.locator('.workshop-wheel').first()).toHaveCSS('animation-name','workshop-spin');
+ await expect(page.locator('[data-effects] .workshop-wheel')).toHaveCount(4);
  await expect(page.locator('[data-third-game]')).toHaveAttribute('data-action-state','idle');
  await page.emulateMedia({reducedMotion:'reduce'});await wheel.click();
- await expect(wheel.locator('.edition-part-turn').first()).toHaveCSS('animation-name','none');
+ await expect(wheel.locator('.workshop-wheel').first()).toHaveCSS('animation-name','none');
  await expect(page.locator('[data-third-game]')).toHaveAttribute('data-action-state','idle');
 });
 test('captures production illustrated notebook at desktop and mobile @screenshots',async({page})=>{

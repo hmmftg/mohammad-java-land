@@ -1,0 +1,82 @@
+const {test,expect}=require('@playwright/test');
+const {mkdir}=require('node:fs/promises');
+const {resolve}=require('node:path');
+const route='./illustrated/third/';
+const upper=['ring','shrine','block','vials','pilot'],lower=['window','round','figure','boat','wheels','tracked','tile','family','large','wing','rotor'];
+for(const width of [320,390,768,1280]){
+ test('all seventeen native third-drawing illustrations and original control order at '+width,async({page})=>{
+  test.setTimeout(30000);
+  await page.setViewportSize({width,height:800});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const errors=[],requests=[];
+  page.on('pageerror',err=>errors.push(err.message));
+  page.on('request',req=>requests.push(req.url()));
+  await page.goto(route);
+  const scene=page.locator('[data-third-game]');
+  await expect(scene.locator('[data-upper] [data-workshop-art]')).toHaveCount(6);
+  await expect(scene.locator('[data-lower] [data-workshop-art]')).toHaveCount(11);
+  await expect(scene.locator('[data-upper] [data-object]')).toHaveCount(5);
+  await expect(scene.locator('[data-lower] [data-panel]')).toHaveCount(11);
+  expect(await scene.locator('[data-object]').evaluateAll(nodes=>nodes.map(n=>n.dataset.object))).toEqual(upper);
+  expect(await scene.locator('[data-panel]').evaluateAll(nodes=>nodes.map(n=>n.dataset.panel))).toEqual(lower);
+  expect(await scene.locator('[data-workshop-art]').evaluateAll(nodes=>nodes.map(n=>n.dataset.workshopArt))).toEqual([...upper,'penguin',...lower]);
+  await expect(scene.locator('[data-upper] image,[data-lower] image,[data-upper] foreignObject,[data-lower] foreignObject')).toHaveCount(0);
+  await expect(scene.locator('.penguin')).toHaveAttribute('aria-hidden','true');
+  await expect(scene.locator('.penguin .workshop-eyes')).toHaveCSS('animation-name','none');
+  for(const item of await scene.locator('[data-workshop-art]').all()){
+   await expect(item).toBeVisible();const box=await item.boundingBox();expect(box.width).toBeGreaterThan(5);expect(box.height).toBeGreaterThan(5);
+  }
+  const refs=await scene.evaluate(el=>{
+   const ids=[...el.querySelectorAll('[id^="g3-workshop-"]')].map(e=>e.id);
+   const attrs=[...el.querySelectorAll('.workshop-vector [fill],.workshop-vector [stroke]')].flatMap(n=>[n.getAttribute('fill'),n.getAttribute('stroke')]).filter(v=>v?.startsWith('url(#')).map(v=>v.slice(5,-1));
+   return {unique:ids.length===new Set(ids).size,count:attrs.length,missing:attrs.filter(id=>!document.getElementById(id))};
+  });
+  expect(refs.unique).toBeTruthy();expect(refs.count).toBeGreaterThan(40);expect(refs.missing).toEqual([]);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
+  await scene.locator('[data-object="ring"]').click();
+  await expect(scene.locator('[data-object="ring"]')).toHaveAttribute('aria-pressed','true');
+  await expect(scene.locator('.workshop-turn')).toHaveCSS('animation-name','none');
+  for(const id of lower){
+   const button=scene.locator('[data-panel="'+id+'"]');
+   const original=await button.locator('svg').innerHTML();
+   await button.click();
+   const copy=scene.locator('[data-effects] [data-workshop-art="'+id+'"]');
+   await expect.poll(()=>copy.evaluateAll(nodes=>nodes.length===1?nodes[0].ownerSVGElement.innerHTML:null)).toBe(original);
+   await expect(scene).toHaveAttribute('data-action-state','idle');
+   await expect(scene.locator('[data-effects] > *')).toHaveCount(0);
+   await expect(scene.locator('[data-object="ring"]')).toHaveAttribute('aria-pressed','true');
+  }
+  expect(requests.filter(url=>/\/assets\/production\/(stickers|objects|parts)\.webp(?:\?|$)/.test(url))).toEqual([]);
+  expect(errors).toEqual([]);
+ });
+}
+test('local decorative effects, selection and animation cleanup',async({page})=>{
+ await page.goto(route);
+ const scene=page.locator('[data-third-game]');
+ await expect(scene.locator('.penguin .workshop-eyes')).toHaveCSS('animation-name','workshop-blink');
+ for(const [id,part,name] of [['ring','.workshop-turn','workshop-spin'],['pilot','.workshop-propeller','workshop-spin'],['vials','.workshop-liquid','workshop-ripple']]){
+  await scene.locator('[data-object="'+id+'"]').click();
+  await expect(scene.locator('[data-object="'+id+'"] '+part).first()).toHaveCSS('animation-name',name);
+ }
+ const panel=scene.locator('[data-panel="rotor"]');
+ await expect(panel.locator('.workshop-rotor')).toHaveCount(4);
+ await panel.click();
+ await expect(scene.locator('[data-effects] .workshop-rotor')).toHaveCount(4);
+ await expect(scene).toHaveAttribute('data-action-state','idle');
+ await expect(panel.locator('.workshop-rotor').first()).toHaveCSS('animation-name','none');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await expect(scene.locator('.penguin .workshop-eyes')).toHaveCSS('animation-name','none');
+});
+test('capture third edition vector workshop @screenshots',async({page})=>{
+ test.setTimeout(60000);
+ const out=resolve('docs/screenshots/vector-workshop');await mkdir(out,{recursive:true});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
+  await page.setViewportSize({width,height});await page.goto(route);
+  await page.evaluate(()=>document.fonts.ready);
+  await expect(page.locator('[data-workshop-art]')).toHaveCount(17);
+  await page.locator('[data-upper]').screenshot({path:resolve(out,name+'-objects.png'),animations:'disabled'});
+  await page.locator('[data-lower]').screenshot({path:resolve(out,name+'-panels.png'),animations:'disabled'});
+  await page.screenshot({path:resolve(out,name+'-full.png'),fullPage:true,animations:'disabled'});
+ }
+});
