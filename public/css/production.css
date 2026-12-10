@@ -149,3 +149,29 @@ body[data-drawing="collection"] .drawing-card {
  .collection-sun-art,.collection-cloud-art,.collection-leaves-art,.collection-pencils-art,.collection-crayon-left-art,.collection-crayon-right-art,.collection-flower-art {display:none}
  .collection .drawing-cover .production-crop {max-height:100px}
 }
+
+
+/* Native vector artwork, scoped exclusively to the second illustrated route. */
+body.illustrated[data-drawing="second"] .sea-definitions{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+body.illustrated[data-drawing="second"] :is(.sea-vector,.sea-vector *,.sea-control-art,.sea-control-art *){pointer-events:none}
+body.illustrated[data-drawing="second"] .sea-vector{stroke-linejoin:round;stroke-linecap:round}
+@media(prefers-reduced-motion:no-preference){
+ body.illustrated[data-drawing="second"] .sea-ripple{animation:sea-ripple 3.2s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] .sea-bubble{animation:sea-bubble 2.8s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] .sea-sprout,body.illustrated[data-drawing="second"] .sea-leaves{animation:sea-sway 3.6s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] .sea-glint,body.illustrated[data-drawing="second"] .sea-window{animation:sea-glow 2.4s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] .sea-wake{animation:sea-ripple 4s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] .sea-bird{animation:sea-ripple 4.8s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] .sea-pennant{animation:sea-pennant 2.5s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] .gun.is-active :is(.vector-rotor,.vector-propeller){animation:sea-spin 1.4s linear infinite}
+ body.illustrated[data-drawing="second"] .gun.is-active :is(.vector-glint,.vector-reflection){animation:sea-glow 800ms ease-in-out infinite alternate}
+}
+@keyframes sea-spin{to{transform:rotate(360deg)}}
+@keyframes sea-ripple{from{transform:translateX(-1px)}to{transform:translateX(2px)}}
+@keyframes sea-bubble{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+@keyframes sea-sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes sea-glow{from{opacity:.45}to{opacity:.9}}
+@keyframes sea-pennant{from{transform:skewY(-3deg)}to{transform:skewY(3deg)}}
+@media(prefers-reduced-motion:reduce){
+ body.illustrated[data-drawing="second"] :is(.sea-vector *, .sea-control-art *){animation:none!important;transition:none!important}
+}
