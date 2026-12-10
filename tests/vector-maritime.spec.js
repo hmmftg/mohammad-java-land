@@ -1,0 +1,75 @@
+const {expectVectorMaritime}=require('./helpers/vector-maritime');
+const {test,expect}=require('@playwright/test');
+const {mkdir}=require('node:fs/promises');
+const {resolve}=require('node:path');
+const route='./illustrated/second/';
+for(const width of [320,390,768,1280]){
+ test('second edition vector artwork, controls and original family at '+width,async({page})=>{
+  test.setTimeout(30000);
+  await page.setViewportSize({width,height:800});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const requests=[],errors=[];
+  page.on('request',req=>requests.push(req.url()));
+  page.on('pageerror',err=>errors.push(err.message));
+  await page.goto(route);
+  const scene=page.locator('[data-new-game]');
+  await expect(scene.locator('.pages [data-sea-vector]')).toHaveCount(5);
+  await expectVectorMaritime(page);
+  await expect(scene.locator('[data-special]')).toHaveCount(3);
+  await expect(scene.locator('[data-gun]')).toHaveCount(3);
+  await expect(scene.locator('[data-map] .map-place')).toHaveCount(7);
+  await expect(scene.locator('[data-location]')).toHaveCount(4);
+  await expect(scene.locator('[data-map] .iran-place:not([data-location])')).toHaveCount(3);
+  expect(await scene.locator('[data-location]').evaluateAll(nodes=>nodes.map(node=>node.dataset.location))).toEqual(['usa-1','usa-2','israel-1','israel-2']);
+  await expect(scene.locator('[data-family] > g')).toHaveCount(8);
+  expect(await scene.locator('[data-gun] [data-tool-svg]').evaluateAll(els=>els.map(e=>e.dataset.toolSvg))).toEqual(['quadcopter','delta','cartoon-rocket']);
+  const refs=await scene.evaluate(el=>{
+   const ids=[...el.querySelectorAll('[id^="g2-sea-"],[id^="g1-tool-"]')].map(e=>e.id);
+   const attrs=[...el.querySelectorAll('.sea-vector [fill],.sea-vector [stroke],.sea-control-art [fill],.sea-control-art [stroke]')].flatMap(n=>[n.getAttribute('fill'),n.getAttribute('stroke')]).filter(v=>v?.startsWith('url(#')).map(v=>v.slice(5,-1));
+   return {unique:ids.length===new Set(ids).size,count:attrs.length,missing:attrs.filter(id=>!document.getElementById(id))};
+  });
+  expect(refs.unique).toBeTruthy();expect(refs.count).toBeGreaterThan(25);expect(refs.missing).toEqual([]);
+  for(const name of ['water','soil','shrine','ship','shore']){
+   const item=scene.locator('[data-sea-vector="'+name+'"]');
+   await expect(item).toBeVisible();await expect(item).toHaveCSS('pointer-events','none');
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
+  await expect(scene.locator('.sea-bubble').first()).toHaveCSS('animation-name','none');
+  await expect(scene.locator('.sea-sprout')).toHaveCSS('animation-name','none');
+  await expect(scene.locator('.sea-pennant')).toHaveCSS('animation-name','none');
+  await scene.locator('[data-special="soil"]').click();
+  await expect(scene).toHaveAttribute('data-action-state','idle',{timeout:5000});
+  await expect(scene.locator('[data-special="soil"]')).not.toHaveAttribute('aria-busy','true');
+  expect(requests.filter(url=>/\/assets\/production\/(scenery|stickers|objects|parts)\.webp(?:\?|$)/.test(url))).toEqual([]);
+  expect(errors).toEqual([]);
+ });
+}
+test('maritime local decorative animations and controls respond without changing original interactions',async({page})=>{
+ await page.goto(route);
+ const scene=page.locator('[data-new-game]');
+ for(const [selector,name] of [['.sea-bubble','sea-bubble'],['.sea-sprout','sea-sway'],['.sea-pennant','sea-pennant'],['.sea-wake','sea-ripple'],['.sea-window','sea-glow']]){
+  await expect(scene.locator(selector).first()).toHaveCSS('animation-name',name);
+ }
+ const first=scene.locator('[data-gun="gun-1"]');
+ await expect(first.locator('.vector-rotor')).toHaveCount(4);
+ await first.click();
+ await expect(first.locator('.vector-rotor').first()).toHaveCSS('animation-name','sea-spin');
+ await expect(scene).toHaveAttribute('data-action-state','idle',{timeout:5000});
+ await expect(first.locator('.vector-rotor').first()).toHaveCSS('animation-name','none');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await expect(scene.locator('.sea-pennant')).toHaveCSS('animation-name','none');
+});
+test('capture second edition vector close-ups @screenshots',async({page})=>{
+ test.setTimeout(60000);
+ const out=resolve('docs/screenshots/vector-maritime');await mkdir(out,{recursive:true});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
+  await page.setViewportSize({width,height});await page.goto(route);
+  await page.evaluate(()=>document.fonts.ready);
+  await expect(page.locator('[data-sea-vector="ship"]')).toBeVisible();
+  await page.locator('[data-page="upper"]').screenshot({path:resolve(out,name+'-specials.png'),animations:'disabled'});
+  await page.locator('.ship-controls').screenshot({path:resolve(out,name+'-controls.png'),animations:'disabled'});
+  await page.locator('[data-page="lower"]').screenshot({path:resolve(out,name+'-maritime.png'),animations:'disabled'});
+  await page.screenshot({path:resolve(out,name+'-full.png'),fullPage:true,animations:'disabled'});
+ }
+});
