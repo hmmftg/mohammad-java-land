@@ -58,12 +58,13 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
    if(drawing.id==='third')await expect(page.locator('[data-object]')).toHaveCount(5);
    if(drawing.id==='second')await expect(page.locator('[data-family] > g')).toHaveCount(8);
    await page.locator(drawing.control).click();
+   if(drawing.id==='first')await page.locator('[data-start]').click();
    await expect(page.locator(drawing.scene)).toHaveAttribute('data-action-state','active');
    if(drawing.id==='first'){
-    const preview=page.locator('.action-tool-preview');
+    const preview=page.locator('[data-flight-art]');
     await expect(preview.locator('[data-illustration="ring"]')).toHaveCount(1);
     expect(await preview.innerHTML()).toBe(await page.locator(drawing.control+' .tool-art').innerHTML());
-    await expect(page.locator('[data-action-effect]')).toHaveCSS('animation-name','none');
+    await expect(page.locator('[data-flight]')).toHaveCSS('animation-name','none');
    }
    await expect(page.locator(drawing.scene)).toHaveAttribute('data-action-state','idle');
   }
@@ -95,21 +96,18 @@ test('illustrated local parts rotate without moving the sprite anchor and reduce
  await expect(page.locator('[data-third-game]')).toHaveAttribute('data-action-state','idle');
 });
 
-test('illustrated first game retains exact reduced-motion destination',async({page})=>{
- await page.emulateMedia({reducedMotion:'reduce'});
+test('illustrated first game keeps the selected artwork and exact destination in the new scene',async({page})=>{
  await page.goto('./illustrated/first/');
  await page.locator('[data-territory-id="territory-east"]').click();
- const actual=await page.evaluate(()=>{
-  document.querySelector('[data-tool-id="tool-01"]').click();
-  const effect=document.querySelector('[data-action-effect]');
-  const flight=effect.querySelector('[data-action-flight]');
-  const marker=document.querySelector('[data-source-id="upper-crosshair"]');
-  const board=effect.ownerSVGElement;
-  const point=node=>{const p=new DOMPoint(0,0).matrixTransform(node.getScreenCTM()).matrixTransform(board.getScreenCTM().inverse());return [p.x,p.y]};
-  return [point(effect),point(flight),point(marker)];
- });
- for(const p of actual){expect(p[0]).toBeCloseTo(710,1);expect(p[1]).toBeCloseTo(210,1);}
+ await page.locator('[data-tool-id="tool-01"]').click();
+ await page.locator('[data-start]').click();
+ await expect(page.locator('[data-flight]')).toHaveAttribute('visibility','visible');
+ await expect(page.locator('[data-game-scene]')).toHaveAttribute('data-action-state','resolving');
+ const actual=await page.locator('[data-flight]').evaluate(el=>{const m=el.transform.baseVal.consolidate().matrix;return [m.e,m.f]});
+ expect(actual).toEqual([594,235]);
  await expect(page.locator('[data-game-scene]')).toHaveAttribute('data-action-state','idle');
+ await expect(page.locator('[data-flight]')).toHaveAttribute('visibility','hidden');
+ await expect(page.locator('[data-arrival] > *')).toHaveCount(0);
 });
 
 test('captures all illustrated editions and collection @screenshots',async({page})=>{

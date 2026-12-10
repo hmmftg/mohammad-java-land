@@ -107,3 +107,9 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 ## Picture edition of drawing two
 - Owner requested the exact generated UI as a clickable picture. This independent optional edition is a visual interaction prototype, not a replacement for the original seven-marker gameplay. The base image is a local full-size WebP; hit rectangles are relative to its unchanged 4:3 view. Keep real native buttons, Persian accessible names, live feedback and keyboard focus.
 - The image contains a single castle and a printed action trail; those are static picture details, not live target state. Local effects are decorative only. Preserve all earlier routes and controllers; do not infer missing map targets or modify their mechanics. Keep the 1.5 MB release budget.
+
+
+## Living first edition
+- Owner approved the two-section HUD/results preview as the replacement for illustrated drawing one. Classic game stays unchanged. `scripts/templates/first-illustrated.html` is now the canonical source for that illustrated route; the other two still derive from classic pages.
+- Preserve the ten decorative tool choices, four fictional landmarks, native controls, Persian feedback and separate ambient/motion transforms. Flags are visual identifiers only. No destructive outcomes, scoring, or new combat mechanics. Reuse actual extracted art where it matches, keep clean gradient paper without repeated background lines.
+- The illustrated edition has its own scene coordinates; the classic coordinate regression suite is unchanged. Check visibility, replay, reset, reduced motion and cleanup before approving.

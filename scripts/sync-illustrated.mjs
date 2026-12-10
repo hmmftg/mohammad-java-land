@@ -46,7 +46,9 @@ export async function syncIllustrated({ root = resolve('public'), check = false 
   for (const edition of editions) {
     const source = await readFile(resolve(root, edition.source), 'utf8');
     const target = resolve(root, 'illustrated', edition.id, 'index.html');
-    const expected = buildIllustratedPage(source, edition);
+    const expected = edition.id === 'first'
+      ? await readFile(new URL('./templates/first-illustrated.html', import.meta.url), 'utf8')
+      : buildIllustratedPage(source, edition);
     if (check) {
       const actual = await readFile(target, 'utf8');
       if (actual !== expected) throw new Error('Illustrated page is stale: ' + edition.id + '; run npm run sync:illustrated');

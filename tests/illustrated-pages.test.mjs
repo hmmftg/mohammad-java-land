@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { syncIllustrated, editions } from '../scripts/sync-illustrated.mjs';
 
-test('illustrated pages are reproducibly derived from the original pages', async () => {
+test('illustrated pages match their canonical sources and living HUD template', async () => {
   await syncIllustrated({check:true});
   assert.equal(editions.length,3);
 });
