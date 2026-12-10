@@ -38,10 +38,16 @@ for(const width of [320,390,768,1280]){
   await expect(scene.locator('.workshop-turn')).toHaveCSS('animation-name','none');
   for(const id of lower){
    const button=scene.locator('[data-panel="'+id+'"]');
-   const original=await button.locator('svg').innerHTML();
-   await button.click();
-   const copy=scene.locator('[data-effects] [data-workshop-art="'+id+'"]');
-   await expect.poll(()=>copy.evaluateAll(nodes=>nodes.length===1?nodes[0].ownerSVGElement.innerHTML:null)).toBe(original);
+   // Capture the short reduced-motion effect synchronously with activation,
+   // so a delayed CI assertion cannot miss its legitimate 180ms lifetime.
+   const parity=await button.evaluate(el=>{
+    const original=el.querySelector('svg').innerHTML;
+    el.click();
+    const copied=el.closest('[data-third-game]').querySelector('[data-effects] [data-workshop-art]');
+    return {original,copy:copied?.ownerSVGElement.innerHTML,kind:copied?.dataset.workshopArt};
+   });
+   expect(parity.kind).toBe(id);
+   expect(parity.copy).toBe(parity.original);
    await expect(scene).toHaveAttribute('data-action-state','idle');
    await expect(scene.locator('[data-effects] > *')).toHaveCount(0);
    await expect(scene.locator('[data-object="ring"]')).toHaveAttribute('aria-pressed','true');
