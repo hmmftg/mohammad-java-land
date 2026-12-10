@@ -56,4 +56,22 @@ button:focus-visible,a:focus-visible{outline:3px solid #2e75b7;outline-offset:2p
 @keyframes living-boat{to{transform:translateY(3px) rotate(2deg)}}
 @media(min-width:1050px){.living-game{grid-template-columns:minmax(0, .9fr) minmax(0,1.2fr);align-items:start}.edition-heading,.living-nav{grid-column:1/-1}.living-tools{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:390px){.living-game{padding:6px;gap:8px}.living-panel{padding:7px}.living-tools{gap:4px}.living-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.living-first .edition-heading{padding:15px 48px}.living-tool{min-height:67px}}
+
+/* Stationary placement groups enclose independently animated SVG details.
+   Ambient controls apply to all scenery motion; no animation moves a landmark. */
+.vector-scenery-item{pointer-events:none;stroke-linejoin:round;stroke-linecap:round}
+.vector-tree-sway{animation:scenery-tree-sway 3.8s ease-in-out infinite alternate}
+.vector-window-glow{animation:scenery-window-glow 4.5s ease-in-out infinite alternate}
+.vector-chimney-smoke{animation:scenery-chimney-smoke 5s ease-in-out infinite alternate}
+.vector-lighthouse-beam{animation:scenery-lighthouse-beam 5.2s ease-in-out infinite alternate}
+.vector-wake{animation:scenery-wake 3.6s ease-in-out infinite alternate}
+.vector-buoy{animation:scenery-buoy 3.2s ease-in-out infinite alternate}
+.vector-sail-flag{animation:living-flag 2.4s ease-in-out infinite alternate}
+@keyframes scenery-tree-sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+@keyframes scenery-window-glow{from{opacity:.52}to{opacity:.92}}
+@keyframes scenery-chimney-smoke{from{transform:translate(0,0);opacity:.58}to{transform:translate(4px,-5px);opacity:.28}}
+@keyframes scenery-lighthouse-beam{from{transform:rotate(-8deg);opacity:.72}to{transform:rotate(8deg);opacity:1}}
+@keyframes scenery-wake{from{transform:translateX(-2px);opacity:.6}to{transform:translateX(3px);opacity:1}}
+@keyframes scenery-buoy{from{transform:translateY(-1px) rotate(-3deg)}to{transform:translateY(2px) rotate(3deg)}}
+
 @media(prefers-reduced-motion:reduce){.living-first *{animation:none!important;transition:none!important}}

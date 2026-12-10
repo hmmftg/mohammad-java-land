@@ -1,4 +1,4 @@
-import {cropMarkup} from '../../js/production-assets.js';
+import {scenerySvgDefs,sceneryItemMarkup,boatMarkup} from './scenery-svg.js';
 export const sourcePoint=Object.freeze([118,366]);
 export const regions=Object.freeze([
  {id:'territory-west-01',name:'قلعهٔ شمالی',flag:'us',country:'آمریکا',x:130,y:201,scale:.8},
@@ -13,7 +13,7 @@ export function flagMarkup(flag){
  return rect+Array.from({length:7},(_,i)=>'<rect y="'+i*84/13+'" width="72" height="'+42/13+'" fill="#b31942"/>').join('')+'<rect width="29" height="22.62" fill="#0a3161"/><g fill="#fff">'+Array.from({length:9},(_,r)=>Array.from({length:r%2?5:6},(_,c)=>'<path d="M0-1.05L.25-.3L1.05-.3L.4.17L.65.95L0 .48L-.65.95L-.4.17L-1.05-.3L-.25-.3Z" transform="translate('+ (r%2?4.8+c*4.85:2.4+c*4.85)+' '+(1.25+r*2.5)+')"/>').join('')).join('')+'</g>';
 }
 export function renderLandscape(){
- return '<defs>'+
+ return '<defs>'+scenerySvgDefs()+
  '<linearGradient id="living-sky" x2="0" y2="1"><stop stop-color="#84caed"/><stop offset="1" stop-color="#fff3cd"/></linearGradient>'+
  '<linearGradient id="living-sea" x2="0" y2="1"><stop stop-color="#5dc8e0"/><stop offset="1" stop-color="#277cac"/></linearGradient>'+
  '<linearGradient id="living-grass" x2=".3" y2="1"><stop stop-color="#c9e795"/><stop offset="1" stop-color="#6ca44e"/></linearGradient>'+
@@ -29,10 +29,10 @@ export function renderLandscape(){
  '<path d="M0 188Q100 163 204 181T411 186T618 174L720 191V339L680 359L617 348L556 376L486 361L420 384L350 369L283 389L208 355L144 374L78 349L0 358Z" fill="#aa9582" stroke="#8b806e" stroke-width="3"/>'+
  '<path d="M0 182Q100 157 204 175T411 180T618 168L720 185V321L680 341L617 330L556 358L486 343L420 366L350 351L283 371L208 337L144 356L78 331L0 340Z" fill="url(#living-grass)" stroke="#4e8d49" stroke-width="3"/>'+
  '<path d="M130 228Q210 250 302 201Q378 190 420 252T594 262M302 201Q334 259 340 311" stroke="#fff1cd" stroke-width="10" stroke-linecap="round" fill="none"/>'+
- [['forest-left',4,170,86,86],['forest-center',185,170,82,80],['forest-right',650,160,68,85],['tree-cluster',425,205,85,90],['tree-cluster',45,265,80,80],['village',455,285,88,68],['lighthouse',655,253,48,100],['harbour',205,335,78,56]].map(([name,x,y,width,height])=>cropMarkup('scenery',name,{x,y,width,height})).join('')+
+ [['forest-left',4,170,86,86],['forest-center',185,170,82,80],['forest-right',650,160,68,85],['tree-cluster',425,205,85,90],['tree-cluster',45,265,80,80],['village',455,285,88,68],['lighthouse',655,253,48,100],['harbour',205,335,78,56]].map(([name,x,y,width,height])=>sceneryItemMarkup(name,{x,y,width,height})).join('')+
  regions.map(({id,name,flag,x,y,scale:s})=>'<g data-landmark="'+id+'" data-flag="'+flag+'" transform="translate('+x+' '+y+')"><use href="#living-castle" transform="scale('+s+')"/><g transform="translate(0 '+(-80*s)+')"><path d="M0 0V-40" stroke="#805b38" stroke-width="3"/><g transform="translate(2 -38)"><g class="ambient ambient-flag"><g transform="scale(.7)">'+flagMarkup(flag)+'</g></g></g></g><g transform="translate(0 '+(37*s+15)+')"><rect x="-55" y="-12" width="110" height="24" rx="8" fill="#fff1d3" stroke="#b79763"/><text y="4" text-anchor="middle" fill="#6a4c34" font-size="12" font-weight="bold">'+name+'</text></g></g>').join('')+
  '<g data-selection pointer-events="none"><ellipse rx="66" ry="48" fill="url(#living-halo)" opacity=".55"/><ellipse rx="58" ry="40" fill="none" stroke="#fff7be" stroke-width="3" stroke-dasharray="6 5"/></g>'+
- '<g transform="translate(480 375)"><g class="ambient ambient-boat">'+cropMarkup('scenery','boat',{width:120,height:80})+'</g></g>'+
+ boatMarkup({x:480,y:375,width:120,height:80})+
  '<g data-source-platform data-flag="ir" transform="translate(118 404)"><ellipse cy="20" rx="84" ry="17" fill="#286d9c55"/><path d="M-78 3Q0-22 78 3L65 22Q0 39-65 22Z" fill="#b58d5d" stroke="#896a45" stroke-width="2"/><ellipse cy="3" rx="78" ry="20" fill="#efc264" stroke="#b2813f" stroke-width="2"/><ellipse cy="3" rx="61" ry="12" fill="#fff3bb" stroke="#cda557" stroke-width="2"/><path d="M-64 4V-84" stroke="#8d6940" stroke-width="4"/><g transform="translate(-61 -80)"><g class="ambient ambient-flag"><g transform="scale(.8)">'+flagMarkup('ir')+'</g></g></g><rect x="-66" y="32" width="132" height="24" rx="9" fill="#eff3db" stroke="#608e4c"/><text y="49" text-anchor="middle" fill="#346a3c" font-size="13" font-weight="bold">پایگاه ایران</text></g>'+
  '<g transform="translate(118 366)"><g data-source-art transform="translate(-36 -36) scale(.9)"></g></g>'+
  '<g data-trail pointer-events="none"></g><g data-arrival pointer-events="none"></g><g data-flight visibility="hidden" pointer-events="none"><ellipse rx="55" ry="48" fill="url(#living-halo)" opacity=".55"/><g data-flight-art transform="translate(-44 -44) scale(1.1)"></g></g>';
