@@ -1,3 +1,4 @@
+const {expectVectorMaritime}=require('./helpers/vector-maritime');
 const {test,expect}=require('@playwright/test');
 const {mkdir}=require('node:fs/promises');
 const {resolve}=require('node:path');
@@ -13,10 +14,13 @@ for(const width of [320,390,768,1280]){
   await page.goto(route);
   const scene=page.locator('[data-new-game]');
   await expect(scene.locator('.pages [data-sea-vector]')).toHaveCount(5);
-  await expect(scene.locator('.pages image,.pages foreignObject')).toHaveCount(0);
+  await expectVectorMaritime(page);
   await expect(scene.locator('[data-special]')).toHaveCount(3);
   await expect(scene.locator('[data-gun]')).toHaveCount(3);
-  await expect(scene.locator('[data-location]')).toHaveCount(7);
+  await expect(scene.locator('[data-map] .map-place')).toHaveCount(7);
+  await expect(scene.locator('[data-location]')).toHaveCount(4);
+  await expect(scene.locator('[data-map] .iran-place:not([data-location])')).toHaveCount(3);
+  expect(await scene.locator('[data-location]').evaluateAll(nodes=>nodes.map(node=>node.dataset.location))).toEqual(['usa-1','usa-2','israel-1','israel-2']);
   await expect(scene.locator('[data-family] > g')).toHaveCount(8);
   expect(await scene.locator('[data-gun] [data-tool-svg]').evaluateAll(els=>els.map(e=>e.dataset.toolSvg))).toEqual(['quadcopter','delta','cartoon-rocket']);
   const refs=await scene.evaluate(el=>{

@@ -1,3 +1,4 @@
+const {expectVectorMaritime}=require('./helpers/vector-maritime');
 const { test, expect } = require('@playwright/test');
 const { mkdir } = require('node:fs/promises');
 const { resolve } = require('node:path');
@@ -39,7 +40,7 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
      }else if(id==='second'){
        expect(loaded.length).toBe(1);
        expect(loaded[0]).toMatch(/\/notebook\.webp$/);
-       await expect(page.locator('[data-new-game] .pages image,[data-new-game] .pages foreignObject')).toHaveCount(0);
+       await expectVectorMaritime(page);
      }else{
        expect(loaded.length).toBeGreaterThanOrEqual(2);
      }
