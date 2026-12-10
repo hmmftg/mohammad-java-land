@@ -13,7 +13,9 @@ permissions:
 jobs:
   validate:
     name: Browser validation
-    runs-on: ubuntu-latest
+    # Pin the tested OS: ubuntu-latest moved to 26.04, where Playwright
+    # dependency installation failed on missing apt font packages.
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -49,7 +51,8 @@ jobs:
     name: Publish GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: validate
-    runs-on: ubuntu-latest
+    # Keep release tooling on the same stable runner image.
+    runs-on: ubuntu-24.04
     concurrency:
       group: github-pages
       cancel-in-progress: false

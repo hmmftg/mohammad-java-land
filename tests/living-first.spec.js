@@ -33,9 +33,13 @@ for(const width of [320,1280]){
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
   for(const tool of await page.locator('[data-tool-id]').all()){
    await tool.click();
+   await expect(tool.locator('[data-tool-svg]')).toHaveCount(1);
+   await expect(tool.locator('image,foreignObject')).toHaveCount(0);
    const art=await tool.locator('.tool-art').innerHTML();
+   expect(await page.locator('[data-source-art]').innerHTML()).toBe(art);
    await page.locator('[data-start]').click();
    expect(await page.locator('[data-flight-art]').innerHTML()).toBe(art);
+   await expect(page.locator('[data-source-art] image,[data-flight-art] image,[data-source-art] foreignObject,[data-flight-art] foreignObject')).toHaveCount(0);
    await expect(page.locator(root)).toHaveAttribute('data-action-state','idle');
    await expect(page.locator('[data-flight]')).toHaveAttribute('visibility','hidden');
    await expect(page.locator('[data-arrival] > *,[data-trail] > *')).toHaveCount(0);
@@ -55,6 +59,30 @@ test('visible object moves, action is locked and reset clears all transient laye
  await expect(flight).toHaveAttribute('visibility','hidden');
  await expect(page.locator('[data-arrival] > *,[data-trail] > *')).toHaveCount(0);
  await expect(page.locator('[data-source-art]')).toHaveAttribute('visibility','visible');
+});
+test('all vector objects have shared paint definitions and independently animated local parts',async({page})=>{
+ await page.goto(route);
+ await expect(page.locator('[data-tool-bar] [data-tool-svg]')).toHaveCount(10);
+ const check=await page.evaluate(()=>{
+  const ids=[...document.querySelectorAll('[id^="g1-tool-"]')].map(e=>e.id);
+  const objects=[...document.querySelectorAll('[data-tool-bar] [data-tool-svg]')];
+  const refs=objects.flatMap(el=>[...el.querySelectorAll('[fill],[stroke]')].flatMap(n=>[n.getAttribute('fill'),n.getAttribute('stroke')].filter(v=>v?.startsWith('url(#')).map(v=>v.slice(5,-1))));
+  return {unique:new Set(ids).size===ids.length,missing:refs.filter(id=>!document.getElementById(id)),count:new Set(objects.map(e=>e.dataset.toolSvg)).size,bitmaps:document.querySelectorAll('[data-tool-bar] image,[data-tool-bar] foreignObject').length};
+ });
+ expect(check).toEqual({unique:true,missing:[],count:10,bitmaps:0});
+ await page.locator('[data-tool-id="tool-05"]').click();
+ const wheel=page.locator('[data-tool-id="tool-05"] .vector-wheel').first();
+ await expect(wheel).toHaveCSS('animation-name','living-spin');
+ const pivot=await wheel.evaluate(el=>{
+  const animation=el.getAnimations()[0];animation.pause();
+  const center=()=>new DOMPoint(0,0).matrixTransform(el.getScreenCTM());
+  animation.currentTime=0;const a=center(),first=getComputedStyle(el).transform;
+  animation.currentTime=250;const b=center(),second=getComputedStyle(el).transform;
+  animation.play();return {distance:Math.hypot(a.x-b.x,a.y-b.y),changed:first!==second};
+ });
+ expect(pivot.changed).toBeTruthy();expect(pivot.distance).toBeLessThan(.5);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await expect(wheel).toHaveCSS('animation-name','none');
 });
 test('living first screenshots @screenshots',async({page})=>{
  const out=resolve('docs/screenshots/living-first');await mkdir(out,{recursive:true});

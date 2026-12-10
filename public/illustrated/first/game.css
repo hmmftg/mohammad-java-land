@@ -33,10 +33,15 @@ button:focus-visible,a:focus-visible{outline:3px solid #2e75b7;outline-offset:2p
 .living-progress{height:6px;border-radius:4px;overflow:hidden;background:#e4d3ae}
 .living-progress div{height:100%;width:0;background:linear-gradient(90deg,#d9ba4e,#79ac56)}
 .living-first .production-ornament{z-index:0}
-.living-first .edition-glints{fill:#fff6a2;stroke:#d9aa48;opacity:0}
-.living-tool[aria-pressed=true] .edition-glints,[data-flight-art] .edition-glints{opacity:.9;animation:living-glow 1s ease-in-out infinite alternate}
-.living-tool[aria-pressed=true] .edition-part-turn,[data-flight-art] .edition-part-turn,.living-tool[aria-pressed=true] .local-spin,[data-flight-art] .local-spin{animation:living-spin 2.8s linear infinite}
-.local-spin{transform-box:fill-box;transform-origin:center}
+.vector-definitions{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.ui-object-svg{pointer-events:none;stroke-linejoin:round;stroke-linecap:round}
+:is(.living-tool[aria-pressed=true],[data-source-art],[data-flight-art]) .vector-spin{animation:living-spin 2.8s linear infinite}
+:is(.living-tool[aria-pressed=true],[data-source-art],[data-flight-art]) .vector-wheel{animation:living-spin 1s linear infinite}
+:is(.living-tool[aria-pressed=true],[data-source-art],[data-flight-art]) .vector-sway{animation:living-sway 1.4s ease-in-out infinite alternate}
+:is(.living-tool[aria-pressed=true],[data-source-art],[data-flight-art]) .vector-flag{animation:living-flag 2.5s ease-in-out infinite alternate}
+:is(.living-tool[aria-pressed=true],[data-source-art],[data-flight-art]) .vector-glint{animation:living-glow 1.4s ease-in-out infinite alternate}
+[data-flight][visibility="hidden"] .vector-part,[data-flight][visibility="hidden"] .vector-glint,[data-source-art][visibility="hidden"] .vector-part,[data-source-art][visibility="hidden"] .vector-glint{animation-play-state:paused}
+@keyframes living-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 .ambient-water{animation:living-water 4s ease-in-out infinite alternate}
 .ambient-cloud{animation:living-cloud 15s ease-in-out infinite alternate}
 .ambient-flag{transform-origin:0 0;animation:living-flag 2.5s ease-in-out infinite alternate}
