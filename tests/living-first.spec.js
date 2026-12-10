@@ -135,7 +135,66 @@ test('scenery effects have fixed pivots and obey pause, resume and reduced motio
  for(const part of parts)await expect(part).toHaveCSS('animation-name','none');
  await expect(scene.locator('[data-vector-scenery]')).toHaveCount(9);
 });
+test('cartoon landmark result begins only on arrival and remains until replay or reset',async({page})=>{
+ test.setTimeout(30000);
+ await page.goto(route);
+ const scene=page.locator('[data-living-scene]');
+ const castle=scene.locator('[data-landmark="territory-east"]');
+ const intact=castle.locator('[data-castle-intact]'),rubble=castle.locator('[data-castle-collapse]'),flames=castle.locator('[data-flag-flames]');
+ await expect(scene.locator('[data-landmark-state="intact"]')).toHaveCount(4);
+ await expect(rubble).toBeHidden();await expect(flames).toBeHidden();
+ await page.locator('[data-start]').click();
+ await expect(page.locator(root)).toHaveAttribute('data-action-state','active');
+ await expect(castle).toHaveAttribute('data-landmark-state','intact');
+ await expect(flames).toBeHidden();
+ await expect(page.locator(root)).toHaveAttribute('data-action-state','resolving',{timeout:6000});
+ await expect(castle).toHaveAttribute('data-landmark-state','collapsing');
+ await expect(rubble).toBeVisible();await expect(flames).toBeVisible();
+ await expect(castle.locator('.castle-fallen-block').first()).toHaveCSS('animation-name','castle-block-tumble');
+ await expect(page.locator(root)).toHaveAttribute('data-action-state','idle',{timeout:6000});
+ await expect(castle).toHaveAttribute('data-landmark-state','collapsed');
+ await expect(intact).toBeHidden();await expect(rubble).toBeVisible();await expect(flames).toBeVisible();
+ await expect(scene.locator('[data-landmark-state="intact"]')).toHaveCount(3);
+ await expect(scene.locator('[data-source-platform] [data-flag-flames]')).toHaveCount(0);
+ await expect(scene.locator('[data-trail] > *,[data-arrival] > *')).toHaveCount(0);
+ await expect(page.locator('[data-start]')).toBeEnabled();
+ await page.locator('[data-pause]').click();
+ await expect(castle.locator('.castle-flames')).toHaveCSS('animation-play-state','paused');
+ await page.locator('[data-pause]').click();
+ await expect(castle.locator('.castle-flames')).toHaveCSS('animation-play-state','running');
+ await page.locator('[data-replay]').click();
+ await expect(castle).toHaveAttribute('data-landmark-state','intact');
+ await expect(flames).toBeHidden();
+ await expect(page.locator(root)).toHaveAttribute('data-action-state','resolving',{timeout:6000});
+ await page.locator('[data-reset]').click();
+ await expect(page.locator(root)).toHaveAttribute('data-action-state','idle');
+ await expect(scene.locator('[data-landmark-state="intact"]')).toHaveCount(4);
+ await expect(scene.locator('[data-flag-flames][visibility="visible"]')).toHaveCount(0);
+ await expect(scene.locator('[data-castle-collapse][visibility="visible"]')).toHaveCount(0);
+ await expect(scene.locator('[data-flight]')).toHaveAttribute('visibility','hidden');
+});
+test('all four fictional landmarks support static result with reduced motion and clean reset',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto(route);
+ const scene=page.locator('[data-living-scene]');
+ for(const id of ['territory-west-01','territory-west-02','territory-center','territory-east']){
+  await page.locator('[data-territory-id="'+id+'"]').click();
+  await page.locator('[data-start]').click();
+  const castle=scene.locator('[data-landmark="'+id+'"]');
+  await expect(page.locator(root)).toHaveAttribute('data-action-state','idle');
+  await expect(castle).toHaveAttribute('data-landmark-state','collapsed');
+  await expect(scene.locator('[data-landmark-state="collapsed"]')).toHaveCount(1);
+  await expect(castle.locator('[data-flag-flames]')).toBeVisible();
+  await expect(castle.locator('.castle-flames')).toHaveCSS('animation-name','none');
+  await expect(castle.locator('.castle-fallen-block').first()).toHaveCSS('animation-name','none');
+  await expect(castle.locator('[data-landmark-flag]')).not.toHaveCSS('transform','none');
+ }
+ await page.locator('[data-reset]').click();
+ await expect(scene.locator('[data-landmark-state="intact"]')).toHaveCount(4);
+ await expect(scene.locator('[data-flag-flames][visibility="visible"]')).toHaveCount(0);
+});
 test('living first screenshots @screenshots',async({page})=>{
+ test.setTimeout(60000);
  const out=resolve('docs/screenshots/living-first');await mkdir(out,{recursive:true});
  for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
   await page.setViewportSize({width,height});await page.goto(route);
@@ -147,5 +206,7 @@ test('living first screenshots @screenshots',async({page})=>{
   // The full-motion scene needs scheduling headroom on shared CI runners.
   await expect(page.locator(root)).toHaveAttribute('data-action-state','resolving',{timeout:6000});
   await page.screenshot({path:resolve(out,name+'-result.png'),fullPage:true,animations:'disabled'});
+  await expect(page.locator(root)).toHaveAttribute('data-action-state','idle',{timeout:6000});
+  await page.locator('[data-living-scene]').screenshot({path:resolve(out,name+'-castle-result.png'),animations:'disabled'});
  }
 });
