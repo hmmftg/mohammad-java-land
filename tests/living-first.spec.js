@@ -15,7 +15,7 @@ test('HUD selection does not start a display, flags and ten tools remain visible
  await expect(page.locator(root)).toHaveAttribute('data-action-state','idle');
  await expect(page.locator('[data-flight]')).toHaveAttribute('visibility','hidden');
 });
-for(const width of [320,1280]){
+for(const width of [320,390,768,1280]){
  test('all ten tools preserve the selected artwork and complete with reduced motion at '+width,async({page})=>{
   test.setTimeout(30000);await page.setViewportSize({width,height:800});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(route);
   // CSS URL tokens in custom properties resolve in the consuming stylesheet.
@@ -70,8 +70,14 @@ test('all vector objects have shared paint definitions and independently animate
   return {unique:new Set(ids).size===ids.length,missing:refs.filter(id=>!document.getElementById(id)),count:new Set(objects.map(e=>e.dataset.toolSvg)).size,bitmaps:document.querySelectorAll('[data-tool-bar] image,[data-tool-bar] foreignObject').length};
  });
  expect(check).toEqual({unique:true,missing:[],count:10,bitmaps:0});
- await page.locator('[data-tool-id="tool-05"]').click();
- const wheel=page.locator('[data-tool-id="tool-05"] .vector-wheel').first();
+ const actual=await page.locator('[data-tool-bar] [data-tool-svg]').evaluateAll(els=>els.map(e=>e.dataset.toolSvg));
+ expect(actual).toEqual(['delta','long-wing','twin-boom','quadcopter','flying-wing','cartoon-rocket','space-rocket','jet','iran-flag','helicopter']);
+ expect(await page.locator('[data-tool-bar] button span').allTextContents()).toEqual(['پهپاد بال‌دلتا','پهپاد بال‌بلند','پهپاد دوموتوره','پهپاد چهارملخه','پهپاد بال‌پرنده','موشک کارتونی','موشک فضایی','هواپیمای جت','پرچم ایران','بالگرد']);
+ await expect(page.locator('[data-tool-id="tool-03"] .vector-propeller')).toHaveCount(2);
+ await expect(page.locator('[data-tool-id="tool-04"] .vector-rotor')).toHaveCount(4);
+ await expect(page.locator('[data-tool-id="tool-10"] .vector-rotor')).toHaveCount(2);
+ await page.locator('[data-tool-id="tool-04"]').click();
+ const wheel=page.locator('[data-tool-id="tool-04"] .vector-rotor').first();
  await expect(wheel).toHaveCSS('animation-name','living-spin');
  const pivot=await wheel.evaluate(el=>{
   const animation=el.getAnimations()[0];animation.pause();
@@ -202,6 +208,7 @@ test('living first screenshots @screenshots',async({page})=>{
   await page.locator('[data-production-art] image').evaluateAll(async images=>{for(const url of new Set(images.map(el=>el.getAttribute('href')))){const image=new Image();image.src=url;await image.decode()}});
   await page.screenshot({path:resolve(out,name+'-idle.png'),fullPage:true,animations:'disabled'});
   await page.locator('[data-living-scene]').screenshot({path:resolve(out,name+'-vector-scenery.png'),animations:'disabled'});
+  await page.locator('[data-tool-bar]').screenshot({path:resolve(out,name+'-aircraft-catalogue.png'),animations:'disabled'});
   await page.locator('[data-start]').click();
   // The full-motion scene needs scheduling headroom on shared CI runners.
   await expect(page.locator(root)).toHaveAttribute('data-action-state','resolving',{timeout:6000});

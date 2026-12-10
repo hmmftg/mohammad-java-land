@@ -8,7 +8,7 @@ const productionCatalog = require('../docs/production-assets.json');
 // A 3000 ms global assertion timeout leaves only 50 ms for frame scheduling.
 const livingDisplayTimeout = 6000;
 const drawings = [
- {id:'first',title:'نقاشی اول',classic:'./',scene:'[data-game-scene]',control:'[data-tool-id="tool-01"]',art:'[data-tool-id="tool-01"] [data-tool-svg="ring"]',count:'[data-tool-id]',n:10},
+ {id:'first',title:'نقاشی اول',classic:'./',scene:'[data-game-scene]',control:'[data-tool-id="tool-01"]',art:'[data-tool-id="tool-01"] [data-tool-svg="delta"]',count:'[data-tool-id]',n:10},
  {id:'second',title:'نقاشی دوم',classic:'./new-version/',scene:'[data-new-game]',control:'[data-special="water"]',art:'[data-special="water"] [data-illustration="water"]',count:'[data-special]',n:3},
  {id:'third',title:'نقاشی سوم',classic:'./third-version/',scene:'[data-third-game]',control:'[data-panel="rotor"]',art:'[data-panel="rotor"] [data-illustration="rotor"]',count:'[data-panel]',n:11}
 ];
@@ -67,7 +67,7 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
    await expect(page.locator(drawing.scene)).toHaveAttribute('data-action-state','active');
    if(drawing.id==='first'){
     const preview=page.locator('[data-flight-art]');
-    await expect(preview.locator('[data-tool-svg="ring"]')).toHaveCount(1);
+    await expect(preview.locator('[data-tool-svg="delta"]')).toHaveCount(1);
     expect(await preview.innerHTML()).toBe(await page.locator(drawing.control+' .tool-art').innerHTML());
     await expect(page.locator('[data-flight]')).toHaveCSS('animation-name','none');
    }

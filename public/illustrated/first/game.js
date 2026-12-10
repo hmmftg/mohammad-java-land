@@ -1,19 +1,19 @@
 import {toolIds,toolSvgDefs,toolSvgMarkup} from './tool-svg.js';
+import {toolCatalog} from './tool-catalog.js';
 import {decorateNotebook} from '../../js/production-ui.js';
 import {renderLandscape,flagMarkup,regions,sourcePoint} from './scene.js';
 
 const root=document.querySelector('[data-game-scene]'),q=s=>root.querySelector(s);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const palette=['#e9b64d','#75c8e6','#de8380','#b18bd8','#89bc71','#edb465','#80cbe7','#e8c26a','#d5aa64','#f4c559'];
-const names=['حلقهٔ طلایی','قطب‌نما','روبان','گل چرخان','ماشین کوچک','بادبادک','مربع درخشان','هواپیمای کاغذی','پرچم ایران','فانوس نور'];
-const tools=toolIds.map((id,i)=>[names[i],id]);
+const palette=toolCatalog.map(t=>t.color);
+const tools=toolCatalog.map(t=>[t.label,t.id]);
 const markup=toolIds.map(toolSvgMarkup);
 // Install paint servers exactly once. Reused object instances have no IDs.
 const defs=document.createElementNS('http://www.w3.org/2000/svg','svg');
 defs.setAttribute('width','0');defs.setAttribute('height','0');defs.setAttribute('aria-hidden','true');
 defs.setAttribute('focusable','false');defs.setAttribute('class','vector-definitions');
 defs.innerHTML=toolSvgDefs();root.prepend(defs);
-q('[data-tool-bar]').innerHTML=tools.map(([name],i)=>'<button type="button" class="living-tool" data-tool-id="tool-'+String(i+1).padStart(2,'0')+'" data-index="'+i+'" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><g class="tool-art">'+markup[i]+'</g></svg><span>'+name+'</span></button>').join('');
+q('[data-tool-bar]').innerHTML=tools.map(([name],i)=>'<button type="button" class="living-tool" data-tool-id="tool-'+toolCatalog[i].controlId.slice(5)+'" data-index="'+i+'" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><g class="tool-art">'+markup[i]+'</g></svg><span>'+name+'</span></button>').join('');
 q('[data-region-list]').innerHTML=regions.map(({id,name,flag,country},i)=>'<button type="button" class="living-region" data-territory-id="'+id+'" data-index="'+i+'" aria-pressed="false"><svg viewBox="0 0 72 42" aria-hidden="true">'+flagMarkup(flag)+'</svg><span>'+name+'<br>'+country+'</span></button>').join('');
 q('[data-living-scene]').innerHTML=renderLandscape();
 decorateNotebook();
