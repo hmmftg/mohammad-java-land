@@ -10,7 +10,7 @@ const livingDisplayTimeout = 6000;
 const drawings = [
  {id:'first',title:'نقاشی اول',classic:'./',scene:'[data-game-scene]',control:'[data-tool-id="tool-01"]',art:'[data-tool-id="tool-01"] [data-tool-svg="delta"]',count:'[data-tool-id]',n:10},
  {id:'second',title:'نقاشی دوم',classic:'./new-version/',scene:'[data-new-game]',control:'[data-special="water"]',art:'[data-special="water"] [data-sea-vector="water"]',count:'[data-special]',n:3},
- {id:'third',title:'نقاشی سوم',classic:'./third-version/',scene:'[data-third-game]',control:'[data-panel="rotor"]',art:'[data-panel="rotor"] [data-illustration="rotor"]',count:'[data-panel]',n:11}
+ {id:'third',title:'نقاشی سوم',classic:'./third-version/',scene:'[data-third-game]',control:'[data-panel="rotor"]',art:'[data-panel="rotor"] [data-workshop-art="rotor"]',count:'[data-panel]',n:11}
 ];
 
 test('collection offers classic and new editions with independent links',async({page})=>{
@@ -28,7 +28,7 @@ test('collection offers classic and new editions with independent links',async({
     await page.getByRole('link',{name:'نسخهٔ قبلی',exact:true}).click();
     await expect(page.locator(drawing.scene)).toBeVisible();
     await expect(page.locator('body')).not.toHaveAttribute('data-edition','illustrated');
-    await expect(page.locator('[data-illustration]')).toHaveCount(0);
+    await expect(page.locator('[data-illustration],[data-workshop-art]')).toHaveCount(0);
   }
 });
 
@@ -46,7 +46,7 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
    await expect(page.locator(drawing.art)).toBeVisible();
    await expect(page.locator(drawing.count)).toHaveCount(drawing.n);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
-   const assetSelector=drawing.id!=='third'?'[data-production-art] image':'.edition-sprite image';
+   const assetSelector='[data-production-art] image';
    const decoded=await page.locator(assetSelector).evaluateAll(async images=>{
     const urls=[...new Set(images.map(el=>el.getAttribute('href')))];
     return Promise.all(urls.map(async url=>{const img=new Image();img.src=url;await img.decode();return {url,width:img.naturalWidth,height:img.naturalHeight}}));
@@ -90,13 +90,12 @@ for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
 test('illustrated local parts rotate without moving the sprite anchor and reduce motion works',async({page})=>{
  await page.goto('./illustrated/third/');
  await page.locator('[data-panel="rotor"]').click();
- const part=page.locator('[data-panel="rotor"] .edition-part-turn');
- await expect(part).toHaveCSS('animation-name','edition-local-turn');
+ const part=page.locator('[data-panel="rotor"] .workshop-rotor').first();
+ await expect(part).toHaveCSS('animation-name','workshop-spin');
  const measured=await part.evaluate(el=>{
-  const animation=el.getAnimations().find(a=>a.animationName==='edition-local-turn');
+  const animation=el.getAnimations().find(a=>a.animationName==='workshop-spin');
   animation.pause();
-  const view=el.ownerSVGElement.viewBox.baseVal;
-  const center=()=>{const p=new DOMPoint(view.width/2,view.height/2).matrixTransform(el.getScreenCTM());return [p.x,p.y]};
+  const center=()=>{const p=new DOMPoint(0,0).matrixTransform(el.getScreenCTM());return [p.x,p.y]};
   animation.currentTime=0;const before=center(),a=getComputedStyle(el).transform;
   animation.currentTime=180;const after=center(),b=getComputedStyle(el).transform;
   animation.play();return {before,after,a,b};
@@ -137,7 +136,7 @@ test('captures all illustrated editions and collection @screenshots',async({page
    await page.goto('./illustrated/'+drawing.id+'/');
    await expect(page.locator(drawing.art)).toBeVisible();
    await page.evaluate(()=>document.fonts.ready);
-   await page.locator(drawing.id!=='third'?'[data-production-art] image':'.edition-sprite image').evaluateAll(async images=>{for(const url of new Set(images.map(el=>el.getAttribute('href')))){const img=new Image();img.src=url;await img.decode()}});
+   await page.locator('[data-production-art] image').evaluateAll(async images=>{for(const url of new Set(images.map(el=>el.getAttribute('href')))){const img=new Image();img.src=url;await img.decode()}});
    await page.screenshot({path:resolve(out,drawing.id+'-'+name+'.png'),fullPage:true,animations:'disabled'});
   }
  }

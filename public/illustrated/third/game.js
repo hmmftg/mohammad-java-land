@@ -1,18 +1,19 @@
-import { replaceSvgArt } from '../../js/illustrated-art.js';
-import { decorateNotebook } from '../../js/production-ui.js';
+import {workshopDefs,workshopMarkup,workshopIds} from './workshop-svg.js';
+import {decorateNotebook} from '../../js/production-ui.js';
 await import('../../third-version/game.js');
 decorateNotebook();
-
-// Match the generated artwork only to existing objects. Unmatched/ambiguous
-// elements keep their canonical artwork instead of inventing new identities.
-const objects={ring:'keyring',shrine:'box',vials:'vials',pilot:'pilot'};
-const panels={window:'square',round:'round',boat:'boat',wheels:'wheels',tracked:'tracked',family:'figures',wing:'wing',rotor:'rotor'};
-for(const [selector,skins] of [['object',objects],['panel',panels]]){
-  for(const [id,name] of Object.entries(skins)){
-    const svg=document.querySelector('[data-'+selector+'="'+id+'"] svg');
-    if(!svg)throw new Error('Missing illustrated '+selector+': '+id);
-    replaceSvgArt(svg,name);
-  }
+const root=document.querySelector('[data-third-game]');
+const defs=document.createElementNS('http://www.w3.org/2000/svg','svg');
+defs.setAttribute('width','0');defs.setAttribute('height','0');defs.setAttribute('class','workshop-definitions');
+defs.setAttribute('aria-hidden','true');defs.setAttribute('focusable','false');defs.innerHTML=workshopDefs();root.prepend(defs);
+const controls=[...root.querySelectorAll('[data-object],[data-panel]')];
+const ids=controls.map(el=>el.dataset.object||el.dataset.panel).concat('penguin');
+if(ids.length!==workshopIds.length||ids.some(id=>!workshopIds.includes(id)))throw Error('Third drawing artwork does not match canonical controls');
+for(const el of [...controls,root.querySelector('.penguin')]){
+ const id=el.dataset.object||el.dataset.panel||'penguin';
+ const svg=el.querySelector('svg');
+ svg.setAttribute('viewBox','0 0 160 108');
+ svg.innerHTML=workshopMarkup(id);
 }
-// The original controller clones each lower panel SVG for its effect; the
-// same sticker and local animated parts are therefore used during actions.
+// The existing controller clones the panel SVG for its local display effect.
+// Reuse exactly the same geometry; keep the original selection and timing.
