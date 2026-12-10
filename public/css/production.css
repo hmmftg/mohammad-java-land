@@ -178,3 +178,25 @@ body.illustrated[data-drawing="second"] .sea-vector{stroke-linejoin:round;stroke
 body.illustrated[data-drawing="second"] .sea-display-art {
   pointer-events:none;stroke:none;stroke-width:1;fill:none;
 }
+
+
+/* Third notebook: native vector artwork, shared definitions and local parts. */
+body.illustrated[data-drawing="third"] .workshop-definitions{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+body.illustrated[data-drawing="third"] .workshop-vector{stroke:none;stroke-width:1;pointer-events:none;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){
+ body.illustrated[data-drawing="third"] :is(.is-active,.is-selected,.effect) :is(.workshop-turn,.workshop-dial,.workshop-wheel,.workshop-rotor,.workshop-propeller){animation:workshop-spin 720ms linear infinite}
+ body.illustrated[data-drawing="third"] :is(.is-active,.is-selected,.effect) :is(.workshop-glint,.workshop-reflect){animation:workshop-glow 520ms ease-in-out infinite alternate}
+ body.illustrated[data-drawing="third"] :is(.is-active,.is-selected,.effect) :is(.workshop-liquid,.workshop-wave){animation:workshop-ripple 650ms ease-in-out infinite alternate}
+ body.illustrated[data-drawing="third"] :is(.is-active,.is-selected,.effect) .workshop-bubble{animation:workshop-bubble 800ms ease-in-out infinite alternate}
+ body.illustrated[data-drawing="third"] :is(.is-active,.effect,.penguin) .workshop-limb{animation:workshop-sway 650ms ease-in-out infinite alternate}
+ body.illustrated[data-drawing="third"] .workshop-pennant{transform-box:fill-box;transform-origin:left center;animation:workshop-pennant 2.4s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="third"] .workshop-eyes{transform-box:fill-box;transform-origin:center;animation:workshop-blink 6s ease-in-out infinite}
+}
+@keyframes workshop-spin{to{transform:rotate(360deg)}}
+@keyframes workshop-glow{from{opacity:.35}to{opacity:1}}
+@keyframes workshop-ripple{from{transform:translateX(-1px)}to{transform:translateX(2px)}}
+@keyframes workshop-bubble{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes workshop-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes workshop-pennant{from{transform:skewY(-3deg)}to{transform:skewY(3deg)}}
+@keyframes workshop-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.14)}}
+@media(prefers-reduced-motion:reduce){body.illustrated[data-drawing="third"] .workshop-vector *{animation:none!important;transition:none!important}}
