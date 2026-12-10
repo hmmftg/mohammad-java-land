@@ -27,7 +27,7 @@ export const requiredFiles = [
   'assets/production/stickers.webp',
   'assets/production/objects.webp',
   'assets/production/parts.webp',
-  'illustrated/first/index.html', 'illustrated/first/game.js', 'illustrated/first/game.css', 'illustrated/first/scene.js', 'illustrated/first/tool-svg.js', 'illustrated/first/scenery-svg.js',
+  'illustrated/first/index.html', 'illustrated/first/game.js', 'illustrated/first/game.css', 'illustrated/first/scene.js', 'illustrated/first/tool-svg.js', 'illustrated/first/scenery-svg.js', 'illustrated/first/tool-catalog.js',
   'illustrated/second/index.html', 'illustrated/second/game.js',
   'illustrated/sea-picture/index.html', 'illustrated/sea-picture/game.css', 'illustrated/sea-picture/game.js', 'illustrated/sea-picture/board.webp',
   'illustrated/third/index.html', 'illustrated/third/game.js',
