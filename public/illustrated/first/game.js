@@ -26,6 +26,17 @@ function setState(s){
  root.dataset.actionState=s;
  root.querySelectorAll('[data-tool-id],[data-territory-id],[data-start],[data-replay]').forEach(b=>b.disabled=s!=='idle');
 }
+// One completed scene result remains visible until the next display or reset.
+function setLandmarkState(landmark,value){
+ landmark.dataset.landmarkState=value;
+ const intact=value==='intact';
+ landmark.querySelector('[data-castle-intact]').setAttribute('visibility',intact?'visible':'hidden');
+ landmark.querySelector('[data-castle-collapse]').setAttribute('visibility',intact?'hidden':'visible');
+ landmark.querySelector('[data-flag-flames]').setAttribute('visibility',intact?'hidden':'visible');
+}
+function restoreLandmarks(){
+ root.querySelectorAll('[data-landmark]').forEach(landmark=>setLandmarkState(landmark,'intact'));
+}
 function clear(){
  serial++;cancelAnimationFrame(frame);frame=0;
  q('[data-flight]').setAttribute('visibility','hidden');
@@ -44,8 +55,9 @@ function render(){
 }
 function display(i=selected,r=region){
  if(state()!=='idle')return;
- clear();selected=i;region=r;last={i,r};render();setState('active');
+ clear();restoreLandmarks();selected=i;region=r;last={i,r};render();setState('active');
  const run=serial,p=regions[r],flight=q('[data-flight]'),trail=q('[data-trail]'),arrival=q('[data-arrival]');
+ const landmark=q('[data-landmark="'+p.id+'"]');
  const [sx,sy]=sourcePoint;
  q('[data-flight-art]').innerHTML=markup[i];
  q('[data-source-art]').setAttribute('visibility','hidden');
@@ -59,11 +71,14 @@ function display(i=selected,r=region){
  const stars=Array.from({length:10},()=>{const el=document.createElementNS('http://www.w3.org/2000/svg','circle');el.setAttribute('r','3');el.setAttribute('fill',palette[i]);trail.append(el);return el});
  function finish(){
   if(run!==serial)return;
-  clear();progress(100);status('آفرین! نمایش کامل شد',tools[i][0]+' — '+p.name);
+  setLandmarkState(landmark,'collapsed');
+  clear();progress(100);status('آفرین! نمایش کامل شد',tools[i][0]+' — '+p.name+' — قلعه فروریخت');
  }
  function arrive(now){
   if(run!==serial)return;
-  translate(flight,p.x,p.y);setState('resolving');status('جلوهٔ نور و رنگ',p.name);
+  translate(flight,p.x,p.y);setState('resolving');
+  setLandmarkState(landmark,reduced.matches?'collapsed':'collapsing');
+  status('فروریختن قلعهٔ کارتونی',p.name);
   const mark=document.createElementNS('http://www.w3.org/2000/svg','g');
   translate(mark,p.x,p.y);
   mark.innerHTML='<circle r="80" fill="url(#living-halo)"/><circle r="44" fill="none" stroke="#fff0a2" stroke-width="3"/><g fill="#fff6bb">'+Array.from({length:10},(_,k)=>'<use href="#living-star" transform="rotate('+k*36+') translate(0 -53) scale(.6)"/>').join('')+'</g>';
@@ -92,9 +107,9 @@ q('[data-tool-bar]').addEventListener('click',e=>{const b=e.target.closest('[dat
 q('[data-region-list]').addEventListener('click',e=>{const b=e.target.closest('[data-territory-id]');if(!b||state()!=='idle')return;clear();region=Number(b.dataset.index);render()});
 q('[data-start]').addEventListener('click',()=>display());
 q('[data-replay]').addEventListener('click',()=>last?display(last.i,last.r):display());
-q('[data-reset]').addEventListener('click',()=>{clear();selected=0;region=3;last=null;render()});
+q('[data-reset]').addEventListener('click',()=>{clear();restoreLandmarks();selected=0;region=3;last=null;render()});
 q('[data-pause]').addEventListener('click',e=>{const paused=root.dataset.ambientPaused!=='true';root.dataset.ambientPaused=String(paused);e.currentTarget.setAttribute('aria-pressed',String(paused));e.currentTarget.textContent=paused?'ادامهٔ حرکت محیط':'توقف حرکت محیط'});
-function cancel(){clear();render()}
+function cancel(){if(state()!=='idle')restoreLandmarks();clear();render()}
 reduced.addEventListener('change',cancel);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
 window.addEventListener('pagehide',cancel);

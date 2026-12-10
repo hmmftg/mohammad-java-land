@@ -74,4 +74,24 @@ button:focus-visible,a:focus-visible{outline:3px solid #2e75b7;outline-offset:2p
 @keyframes scenery-wake{from{transform:translateX(-2px);opacity:.6}to{transform:translateX(3px);opacity:1}}
 @keyframes scenery-buoy{from{transform:translateY(-1px) rotate(-3deg)}to{transform:translateY(2px) rotate(3deg)}}
 
+
+/* Toy castle result: independent local parts; the landmark and flight
+   placement transforms stay fixed. End-state transforms are explicit so
+   reduced motion and screenshots do not depend on CSS animation fill. */
+.castle-fallen-block,[data-landmark-flag]{transform-box:view-box;transform-origin:0 0}
+:is([data-landmark-state=collapsing],[data-landmark-state=collapsed]) .castle-fallen-block{transform:translate(var(--fall-x),var(--fall-y)) rotate(var(--fall-angle))}
+[data-landmark-state=collapsing] .castle-fallen-block{animation:castle-block-tumble 720ms ease-in both}
+:is([data-landmark-state=collapsing],[data-landmark-state=collapsed]) [data-landmark-flag]{transform:translateY(var(--flag-drop)) rotate(55deg)}
+[data-landmark-state=collapsing] [data-landmark-flag]{animation:castle-flag-tumble 720ms ease-in-out both}
+.castle-dust{opacity:0}
+[data-landmark-state=collapsing] .castle-dust{animation:castle-dust-puff 800ms ease-out both}
+.castle-flames,.castle-smoke{transform-box:fill-box;transform-origin:center bottom}
+[data-landmark-state=collapsing] .castle-flames,[data-landmark-state=collapsed] .castle-flames{animation:castle-flame-sway 1.2s ease-in-out infinite alternate}
+[data-landmark-state=collapsing] .castle-smoke,[data-landmark-state=collapsed] .castle-smoke{animation:castle-smoke-rise 2.2s ease-in-out infinite alternate}
+@keyframes castle-block-tumble{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--fall-x),var(--fall-y)) rotate(var(--fall-angle))}}
+@keyframes castle-flag-tumble{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(var(--flag-drop)) rotate(55deg)}}
+@keyframes castle-dust-puff{0%{opacity:0}30%{opacity:.9}100%{opacity:0}}
+@keyframes castle-flame-sway{from{transform:scale(.94,.9)}to{transform:scale(1.03,1.08)}}
+@keyframes castle-smoke-rise{from{transform:translateY(0);opacity:.6}to{transform:translateY(-7px);opacity:.28}}
+
 @media(prefers-reduced-motion:reduce){.living-first *{animation:none!important;transition:none!important}}
