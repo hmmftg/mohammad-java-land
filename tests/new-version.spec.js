@@ -7,12 +7,12 @@ test('links between both versions under the repository prefix and opens the new 
   page.on('pageerror', (error) => failures.push(error.message));
   page.on('requestfailed', (request) => failures.push(request.url()));
   page.on('request', (request) => { if (new URL(request.url()).origin !== origin) external.push(request.url()); });
-  await page.goto('./');
-  await page.getByRole('link', { name: 'نقاشی جدید' }).click();
+  await page.goto('./classic/first/');
+  await page.getByRole('link', { name: 'نقاشی دوم' }).click();
   await expect(page).toHaveURL(/\/mohammad-java-land\/new-version\/$/);
   await expect(page.locator('[data-page="upper"]')).toBeVisible();
   await expect(page.locator('[data-page="lower"]')).toBeVisible();
-  await page.getByRole('link', { name: 'بازگشت به نقاشی قبلی' }).click();
+  await page.getByRole('link', { name: 'نقاشی اول' }).click();
   await expect(page.locator('[data-panel="lower"]')).toBeVisible();
 
   const response = await page.goto('./new-version/');

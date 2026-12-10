@@ -2,9 +2,9 @@ const { test, expect } = require('@playwright/test');
 const { mkdir } = require('node:fs/promises');
 const { resolve } = require('node:path');
 const drawings = [
- {path:'./',label:'بازی نقاشی اول',scene:'[data-game-scene]',control:'[data-tool-id="tool-01"]',selected:'[data-territory-id="territory-center"]'},
- {path:'./new-version/',label:'بازی نقاشی دوم',scene:'[data-new-game]',control:'[data-gun="gun-1"]',selected:'[data-location="usa-1"]'},
- {path:'./third-version/',label:'بازی نقاشی سوم',scene:'[data-third-game]',control:'[data-panel="boat"]',selected:'[data-object="ring"]'}
+ {path:'./classic/first/',label:'نسخهٔ کلاسیک نقاشی اول',scene:'[data-game-scene]',control:'[data-tool-id="tool-01"]',selected:'[data-territory-id="territory-center"]'},
+ {path:'./new-version/',label:'نسخهٔ کلاسیک نقاشی دوم',scene:'[data-new-game]',control:'[data-gun="gun-1"]',selected:'[data-location="usa-1"]'},
+ {path:'./third-version/',label:'نسخهٔ کلاسیک نقاشی سوم',scene:'[data-third-game]',control:'[data-panel="boat"]',selected:'[data-object="ring"]'}
 ];
 test('collection opens every drawing and each drawing returns to the collection',async({page})=>{
  const errors=[],external=[];const origin=new URL(test.info().project.use.baseURL).origin;
@@ -17,13 +17,13 @@ for(const viewport of [{width:320,height:568},{width:360,height:800},{width:390,
   test.setTimeout(30000);await page.setViewportSize(viewport);await page.emulateMedia({reducedMotion:'reduce'});
   for(const d of drawings){
    await page.goto(d.path);await page.evaluate(()=>document.fonts.ready);
-   const links=page.locator('.drawing-links a,.third-links a');await expect(links).toHaveCount(3);
+   const links=page.locator('.game-nav a');await expect(links).toHaveCount(d.path.includes('new-version')?7:6);
    for(const link of await links.all()){const b=await link.boundingBox();expect(b.height).toBeGreaterThanOrEqual(44);expect(b.width).toBeGreaterThanOrEqual(44);expect(b.x).toBeGreaterThanOrEqual(0);expect(b.x+b.width).toBeLessThanOrEqual(viewport.width+1)}
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
    const selected=page.locator(d.selected);await selected.scrollIntoViewIfNeeded();const before=await selected.boundingBox();await selected.click();await expect(selected).toHaveAttribute('aria-pressed','true');const after=await selected.boundingBox();expect(Math.abs(after.x-before.x)).toBeLessThan(1);expect(Math.abs(after.y-before.y)).toBeLessThan(1);
    await page.locator(d.control).click();await expect(page.locator(d.scene)).toHaveAttribute('data-action-state','idle');
   }
-  await page.goto('./collection/');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'بازی نقاشی اول'})).toBeFocused();
+  await page.goto('./collection/');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'نسخهٔ جدید نقاشی اول'})).toBeFocused();
  });
 }
 test('captures Phase 7 collection and all three drawings @screenshots',async({page})=>{

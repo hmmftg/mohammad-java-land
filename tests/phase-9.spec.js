@@ -3,7 +3,7 @@ const { mkdir } = require('node:fs/promises');
 const { resolve } = require('node:path');
 
 for (const [route,first] of [
- ['./','[data-tool-id="tool-01"]'],
+ ['./classic/first/','[data-tool-id="tool-01"]'],
  ['./new-version/','[data-special="water"]'],
  ['./third-version/','[data-object="ring"]']
 ]) {
@@ -12,7 +12,7 @@ for (const [route,first] of [
   await page.goto(route);await page.evaluate(()=>document.fonts.ready);
   await expect(page.locator('.ui-guide')).toHaveAttribute('tabindex','-1');
   await expect(page.getByRole('status',{includeHidden:true})).toHaveAttribute('tabindex','-1');
-  const links=page.locator('.drawing-links a,.third-links a');
+  const links=page.locator('.game-nav a');
   for(const link of await links.all()){await page.keyboard.press('Tab');await expect(link).toBeFocused()}
   await page.keyboard.press('Tab');
   await expect(page.locator(first)).toBeFocused();
@@ -20,7 +20,7 @@ for (const [route,first] of [
  });
 }
 test('first-game decorative moving parts reuse the exact existing art and leave placement stationary',async({page})=>{
- await page.goto('./');
+ await page.goto('./classic/first/');
  const tool=page.locator('[data-tool-id="tool-05"]');
  await expect(tool.locator('.detail-wheel-spokes')).toHaveCount(4);
  await tool.click();
@@ -62,7 +62,7 @@ test('captures Phase 9 object artwork and local active effects @screenshots',asy
  for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
   await page.setViewportSize({width,height});
   for(const [id,route,control,area] of [
-   ['first','./','[data-tool-id="tool-05"]','.game-toolbar'],
+   ['first','./classic/first/','[data-tool-id="tool-05"]','.game-toolbar'],
    ['second','./new-version/','[data-special="water"]','.page.upper'],
    ['third','./third-version/','[data-panel="wheels"]','.lower-page']
   ]){
