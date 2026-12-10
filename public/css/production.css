@@ -172,3 +172,9 @@ body.illustrated[data-drawing="second"] .sea-vector{stroke-linejoin:round;stroke
 @media(prefers-reduced-motion:reduce){
  body.illustrated[data-drawing="second"] :is(.sea-vector *, .sea-control-art *){animation:none!important;transition:none!important}
 }
+
+/* Keep the copied illustration pointer-inert and prevent the legacy
+   effect stroke width from leaking into the authored SVG geometry. */
+body.illustrated[data-drawing="second"] .sea-display-art {
+  pointer-events:none;stroke:none;stroke-width:1;fill:none;
+}

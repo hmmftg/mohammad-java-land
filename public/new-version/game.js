@@ -77,6 +77,14 @@ function flightFor(gun, targetPoint, reduced) {
   return { path, duration };
 }
 
+function displayArtwork(gun) {
+  // The illustrated edition installs its own native SVG thumbnail. Use that
+  // same decorative artwork rather than a second unrelated silhouette.
+  const artwork = game.querySelector(`[data-gun="${gun.id}"] .sea-control-art`);
+  if (!artwork) return projectileShape(gun.motif);
+  return '<g class="sea-display-art" transform="rotate(90) scale(.6) translate(-40 -40)" aria-hidden="true">' + artwork.innerHTML + '</g>';
+}
+
 function projectileShape(motif) {
   if (motif === 'quadcopter') {
     return '<path d="M-18 0H18M0-11V11"/><rect class="projectile-core" x="-6" y="-4" width="12" height="8" rx="3"/><circle cx="-18" cy="0" r="4"/><circle cx="18" cy="0" r="4"/><circle cx="0" cy="-11" r="4"/><circle cx="0" cy="11" r="4"/>';
@@ -102,7 +110,7 @@ function effectForGun(gun, targets, launchDelay, targetStagger, reduced) {
       point,
       duration,
       arrival: startDelay + duration,
-      markup: `<path class="contrail ${gun.motif}" d="${path}" pathLength="1000" stroke-dashoffset="1000"><animate attributeName="stroke-dashoffset" from="1000" to="0" begin="${startDelay}ms" dur="${duration}ms" fill="freeze"/></path><g class="projectile ${gun.motif}" data-projectile="${gun.id}-${id}"><animateMotion path="${path}" begin="${startDelay}ms" dur="${duration}ms" rotate="auto" calcMode="paced" fill="freeze"/>${projectileShape(gun.motif)}</g>`
+      markup: `<path class="contrail ${gun.motif}" d="${path}" pathLength="1000" stroke-dashoffset="1000"><animate attributeName="stroke-dashoffset" from="1000" to="0" begin="${startDelay}ms" dur="${duration}ms" fill="freeze"/></path><g class="projectile ${gun.motif}" data-projectile="${gun.id}-${id}"><animateMotion path="${path}" begin="${startDelay}ms" dur="${duration}ms" rotate="auto" calcMode="paced" fill="freeze"/>${displayArtwork(gun)}</g>`
     };
   });
   effect.innerHTML = `<circle class="launch-flash" cx="${x}" cy="${y}" r="15" style="animation-delay:${actualLaunchDelay}ms"/>` + flights.map(({ markup }) => markup).join('');
