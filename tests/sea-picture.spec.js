@@ -24,6 +24,16 @@ for(const width of [320,390,1280]){
   await page.goto(route);await page.locator('.base').evaluate(img=>img.decode());
   const controls=page.locator('.hit');
   await expect(controls).toHaveCount(10);
+  const ambient=page.locator('[data-picture-ambient]');
+  await expect(ambient).toHaveCount(1);
+  await expect(ambient).toHaveAttribute('aria-hidden','true');
+  await expect(ambient).toHaveAttribute('focusable','false');
+  await expect(ambient).toHaveCSS('pointer-events','none');
+  await expect(ambient.locator('.picture-glint')).toHaveCount(4);
+  await expect(ambient.locator('.picture-wave')).toHaveCount(3);
+  await expect(ambient.locator('.picture-glint').first()).toHaveCSS('animation-name','none');
+  await expect(ambient.locator('.picture-wave').first()).toHaveCSS('animation-name','none');
+  await expect(ambient.locator('.picture-wave').first()).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
   for(const button of await controls.all()){
    await button.scrollIntoViewIfNeeded();
@@ -37,7 +47,15 @@ for(const width of [320,390,1280]){
    await button.click();await expect(button).toHaveAttribute('aria-pressed','true');await idle(page);
   }
   for(const name of ['family','ship','castle']){
-   await page.locator('[data-scene="'+name+'"]').click();await idle(page);
+   const scene=page.locator('[data-scene="'+name+'"]');
+   await scene.click();
+   if(name==='family') {
+    // Capture the active effect synchronously with a real selection in the
+    // normal-motion test below; reduced motion still completes and cleans up.
+    await expect(scene).toBeVisible();
+   }
+   await idle(page);
+   await expect(ambient).toHaveCount(1);
   }
   for(const name of ['light','rocket','ring']){
    const button=page.locator('[data-tool="'+name+'"]');
@@ -49,6 +67,21 @@ for(const width of [320,390,1280]){
 }
 test('keyboard focus and action lock work without duplicating effects', {tag:'@fast'}, async ({page})=>{
  await page.goto(route);
+ const ambient=page.locator('[data-picture-ambient]');
+ const glint=ambient.locator('.picture-glint').first(),wave=ambient.locator('.picture-wave').first();
+ await expect(glint).toHaveCSS('animation-name','picture-glint-breathe');
+ await expect(wave).toHaveCSS('animation-name','picture-wave-drift');
+ const sample=await wave.evaluate(el=>{
+  const animation=el.getAnimations().find(a=>a.animationName==='picture-wave-drift');
+  const matrix=()=>{const m=el.parentElement.getCTM();return [m.a,m.b,m.c,m.d,m.e,m.f]};
+  animation.pause();animation.currentTime=0;
+  const before=matrix(),start=getComputedStyle(el).transform;
+  animation.currentTime=animation.effect.getTiming().duration;
+  const after=matrix(),end=getComputedStyle(el).transform;
+  animation.play();return {before,after,start,end};
+ });
+ expect(sample.before).toEqual(sample.after);
+ expect(sample.start).not.toBe(sample.end);
  for(const link of await page.locator('.game-nav a').all()){await page.keyboard.press('Tab');await expect(link).toBeFocused()}
  await page.keyboard.press('Tab');
  const water=page.locator('[data-item="water"]');await expect(water).toBeFocused();
@@ -59,7 +92,15 @@ test('keyboard focus and action lock work without duplicating effects', {tag:'@f
  await page.keyboard.press('Enter');
  await expect(page.locator('.bubble')).toHaveCount(6);
  await idle(page);await expect(water).toBeFocused();
+ const family=page.locator('[data-scene="family"]');
+ await family.click();
+ await expect(page.locator('.effects .heart')).toHaveCount(2);
+ await expect(page.locator('.effects .heart').first()).toHaveCSS('animation-name','picture-family-heart');
+ await idle(page);
+ await expect(ambient).toHaveCount(1);
  await page.emulateMedia({reducedMotion:'reduce'});
+ await expect(glint).toHaveCSS('animation-name','none');
+ await expect(wave).toHaveCSS('animation-name','none');
  await water.click();
  expect(await page.locator('.bubble').first().evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
  await idle(page);

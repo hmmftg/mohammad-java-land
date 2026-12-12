@@ -2,6 +2,22 @@
 'use strict';
 const game=document.querySelector('[data-picture-game]');
 const effects=game.querySelector('.effects');
+// A lightweight picture-book decoration layer. Percent-based board coordinates
+// stay aligned with the original 4:3 image; this layer never receives input,
+// enters the transient effects container, or participates in game state.
+const ambient=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ambient.setAttribute('class','picture-ambient');
+ambient.setAttribute('data-picture-ambient','');
+ambient.setAttribute('viewBox','0 0 1000 750');
+ambient.setAttribute('preserveAspectRatio','none');
+ambient.setAttribute('aria-hidden','true');
+ambient.setAttribute('focusable','false');
+ambient.innerHTML=
+ '<g data-picture-glints aria-hidden="true">'+[[190,115,'#fff5b3'],[315,232,'#dcfaff'],[430,114,'#e9f4bd'],[575,232,'#fff2c6']].map(([x,y,color],i)=>
+ '<g transform="translate('+x+' '+y+')"><g class="picture-glint" style="animation-delay:'+(-i*850)+'ms"><path d="M0-9L2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" fill="'+color+'" stroke="#fff9e6" stroke-width="1.2"/><circle cx="10" cy="-7" r="2" fill="#fffdf3"/></g></g>').join('')+'</g>'+
+ '<g data-picture-waves aria-hidden="true" fill="none" stroke-linecap="round">'+[[110,516,46],[225,527,54],[345,518,45]].map(([x,y,w],i)=>
+ '<g transform="translate('+x+' '+y+')"><g class="picture-wave" style="animation-delay:'+(-i*950)+'ms"><path d="M-'+w/2+' 0Q0-8 '+w/2+' 0" stroke="#dcfbff" stroke-width="3"/><path d="M-9 6Q0 3 9 6" stroke="#a9e3ed" stroke-width="2"/></g></g>').join('')+'</g>';
+effects.before(ambient);
 const status=game.querySelector('[role=status]');
 const items=[...game.querySelectorAll('[data-item]')],tools=[...game.querySelectorAll('[data-tool]')];
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
