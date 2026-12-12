@@ -108,7 +108,6 @@ q('[data-region-list]').addEventListener('click',e=>{const b=e.target.closest('[
 q('[data-start]').addEventListener('click',()=>display());
 q('[data-replay]').addEventListener('click',()=>last?display(last.i,last.r):display());
 q('[data-reset]').addEventListener('click',()=>{clear();restoreLandmarks();selected=0;region=3;last=null;render()});
-q('[data-pause]').addEventListener('click',e=>{const paused=root.dataset.ambientPaused!=='true';root.dataset.ambientPaused=String(paused);e.currentTarget.setAttribute('aria-pressed',String(paused));e.currentTarget.textContent=paused?'ادامهٔ حرکت محیط':'توقف حرکت محیط'});
 function cancel(){if(state()!=='idle')restoreLandmarks();clear();render()}
 reduced.addEventListener('change',cancel);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});

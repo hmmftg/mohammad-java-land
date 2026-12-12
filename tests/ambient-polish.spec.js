@@ -43,7 +43,11 @@ for(const width of [320,390,768,1280]){
 }
 test('paused background does not block ordinary workshop or special-object interactions',async({page})=>{
  await page.goto('./illustrated/third/');
- await page.locator('[data-ambient-toggle]').click();
+ const toggle=page.locator('[data-ambient-toggle]');
+ await expect(toggle).toHaveAttribute('aria-pressed','false');
+ await toggle.click();
+ await expect(toggle).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('.workshop-snow').first()).toHaveCSS('animation-play-state','paused');
  await page.locator('[data-object="ring"]').click();
  await expect(page.locator('[data-object="ring"]')).toHaveAttribute('aria-pressed','true');
  await page.locator('[data-panel="round"]').click();
@@ -54,11 +58,19 @@ test('paused background does not block ordinary workshop or special-object inter
  await expect(page.locator('[data-effects] .effect')).toHaveCount(0);
  await expect(page.locator('.workshop-snow').first()).toHaveCSS('animation-play-state','paused');
  await page.goto('./illustrated/second/');
- await page.locator('[data-ambient-toggle]').click();
+ // Phase 37 carries the paused preference across illustrated editions.
+ // Assert the inherited state rather than toggling it back to running.
+ await expect(toggle).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('body')).toHaveAttribute('data-decorative-paused','true');
+ await expect(page.locator('.sea-flower').first()).toHaveCSS('animation-play-state','paused');
  await page.locator('[data-special="soil"]').click();
  await expect(page.locator('[data-new-game]')).toHaveAttribute('data-action-state','active');
  await expect(page.locator('[data-new-game]')).toHaveAttribute('data-action-state','idle',{timeout:5000});
  await expect(page.locator('.sea-flower').first()).toHaveCSS('animation-play-state','paused');
+ await expect(toggle).toHaveAttribute('aria-pressed','true');
+ await toggle.click();
+ await expect(toggle).toHaveAttribute('aria-pressed','false');
+ await expect(page.locator('.sea-flower').first()).toHaveCSS('animation-play-state','running');
 });
 test('ambient settings remain exclusive to the illustrated editions',async({page})=>{
  for(const route of ['./','./collection/','./classic/first/','./new-version/','./third-version/','./illustrated/sea-picture/']){
