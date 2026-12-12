@@ -725,3 +725,43 @@ body.illustrated .living-game[data-ambient-paused=true] .notebook-motif-light {
     animation:none!important;transition-property:none!important;
   }
 }
+
+/* Phase 38: the living picture book, not another settings panel.
+   Friendly expressions and playful details are always visible in static mode. */
+body.illustrated :is([data-sun-smile],[data-sprout-color],[data-penguin-eye-shine],[data-snow-crystal]) {
+  pointer-events:none;
+}
+body.illustrated .playful-leaf-dew {opacity:.9}
+body.illustrated .playful-snow-twirl {transform-box:view-box;transform-origin:0 0}
+body.illustrated .edition-heading h1 {
+  text-shadow:0 1px 0 #fff,0 3px 0 #b89a7629;
+}
+body.illustrated .edition-heading .production-header-star {
+  filter:drop-shadow(0 2px 1px #b58b4830);
+}
+@media(prefers-reduced-motion:no-preference) {
+  body.illustrated .playful-sun-eyes {
+    animation:playful-sun-blink 5.6s ease-in-out infinite;
+  }
+  body.illustrated .playful-leaf-dew {
+    animation:playful-dew-glow 3.4s ease-in-out infinite alternate;
+  }
+  body.illustrated .playful-snow-twirl {
+    animation:playful-snow-spin 9s linear infinite;
+  }
+}
+@keyframes playful-sun-blink {
+  0%,43%,49%,100%{transform:scaleY(1)}
+  46%{transform:scaleY(.12)}
+}
+@keyframes playful-dew-glow {from{opacity:.52}to{opacity:1}}
+@keyframes playful-snow-spin {from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+body.illustrated .living-game[data-ambient-paused=true] .playful-sun-eyes,
+body.illustrated[data-decorative-paused=true] :is(.playful-leaf-dew,.playful-snow-twirl) {
+  animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.illustrated :is(.playful-sun-eyes,.playful-leaf-dew,.playful-snow-twirl) {
+    animation:none!important;transition-property:none!important;
+  }
+}

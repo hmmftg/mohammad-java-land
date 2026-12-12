@@ -137,3 +137,7 @@ See [THIRD-DRAWING.md](THIRD-DRAWING.md) for the separate source interpretation 
 
 ## Phase 7 presentation exception
 Owner requested a separate collection screen and richer shared 2D presentation across all three games. Existing routes, drawing geometry, element identity, gameplay and flags stay unchanged. Collection previews are schematic artwork; original drawings remain authoritative. No new in-game mechanics or objects are authorized.
+
+## Phase 38 — playful presentation
+
+The owner emphasizes a children's game with attraction through animation, detail and UI/UX rather than additional switches. The sun face is a reversible illustrative expression applied to the already-existing illustrated sun, not a new character, control or gameplay object. Leaf highlights and dew elaborate the existing illustrated sprout; eye highlights and rotating inner snow-crystal details elaborate the existing penguin environment. The scrapbook ribbon and dotted paper are decorative card treatments, not game objects. These presentation interpretations do not assert new evidence in the source drawings.

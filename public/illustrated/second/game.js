@@ -17,6 +17,11 @@ for(const [id,x] of [['water',76],['soil',396],['shrine',718]]){
  const hit=card.querySelector('.hit'),left=Number(hit.getAttribute('x'));
  hit.insertAdjacentHTML('afterend','<g data-handmade-rim aria-hidden="true" pointer-events="none"><rect x="'+(left+12)+'" y="74" width="216" height="298" rx="17" fill="none" stroke="#fff9e6" stroke-width="2.5"/><g class="handmade-rim-light" stroke="#a8c9a8" stroke-width="3" stroke-linecap="round" fill="none"><path d="M'+(left+26)+' 92h17m-17 0v17M'+(left+214)+' 92h-17m17 0v17M'+(left+26)+' 354v-13M'+(left+214)+' 354v-13"/></g></g>');
  card.querySelector('text').insertAdjacentHTML('beforebegin',specialMarkup(id,x));
+ if(id==='soil'){
+  // Enhance the existing sprout, inside its original stationary pivot.
+  const sprout=card.querySelector('.sea-sprout');
+  sprout.insertAdjacentHTML('beforeend','<g data-sprout-color aria-hidden="true" pointer-events="none"><path d="M-20-15Q-11-18-3-12M3-24Q11-33 20-31" fill="none" stroke="#eaf7bd" stroke-width="1.5" stroke-linecap="round"/><g class="playful-leaf-dew"><ellipse cx="-13" cy="-16" rx="3.1" ry="2.2" fill="#bdf1e8" stroke="#5b9e8d" stroke-width=".6"/><ellipse cx="-14" cy="-17" rx=".9" ry=".7" fill="#fff"/><ellipse cx="14" cy="-30" rx="2.5" ry="1.7" fill="#d2f6ec" stroke="#5b9e8d" stroke-width=".6"/><path d="M13-31h1" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></g></g>');
+ }
  if(id==='water'){
   const glass=card.querySelector('[data-sea-vector="water"]');
   glass.insertAdjacentHTML('beforeend','<g data-glass-condensation aria-hidden="true" pointer-events="none">'+[[36,33,1],[63,36,.85],[58,52,.65],[41,62,.7]].map(([x,y,s],i)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><g class="storybook-glass-drop" style="animation-delay:'+(-i*710)+'ms"><path d="M0-4Q-4 1-3 3Q0 6 3 3Q4 1 0-4Z" fill="#eaffff" fill-opacity=".72" stroke="#66a9bd" stroke-width=".65"/><path d="M-1-1L-2 1" stroke="#fff" stroke-width=".9" stroke-linecap="round"/></g></g>').join('')+'</g>');

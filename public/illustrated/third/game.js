@@ -23,6 +23,18 @@ for(const el of [...controls,root.querySelector('.penguin')]){
   // Keep the new expression layer independent of the existing blinking eyes.
   const eyes=svg.querySelector('.workshop-eyes');
   eyes.insertAdjacentHTML('afterend','<g data-penguin-expression aria-hidden="true" pointer-events="none"><g class="storybook-penguin-blush"><ellipse cx="64" cy="39" rx="4" ry="2.2" fill="#f3b3a5" fill-opacity=".75"/><ellipse cx="96" cy="39" rx="4" ry="2.2" fill="#f3b3a5" fill-opacity=".75"/></g><path d="M63 18Q70 12 77 13" fill="none" stroke="#b8d5df" stroke-width="1.6" stroke-linecap="round"/></g>');
+  eyes.insertAdjacentHTML('beforeend','<g data-penguin-eye-shine aria-hidden="true" pointer-events="none" fill="#fffaf0"><circle cx="71.2" cy="30.9" r="1"/><circle cx="87.2" cy="30.9" r="1"/></g>');
+  // Decorate the four existing snow crystals; spin the inner artwork only.
+  for(const [i,snow] of [...svg.querySelectorAll('.workshop-snow')].entries()){
+   const spin=document.createElementNS('http://www.w3.org/2000/svg','g');
+   spin.setAttribute('class','playful-snow-twirl');
+   spin.setAttribute('data-snow-crystal','');
+   spin.setAttribute('aria-hidden','true');
+   spin.setAttribute('pointer-events','none');
+   spin.style.animationDelay=(-i*1100)+'ms';
+   snow.before(spin);spin.append(snow);
+   spin.insertAdjacentHTML('beforeend','<circle r="2" fill="#e1faff" stroke="#85c3d4" stroke-width=".7"/><path d="M0-3L-2-4M0-3L2-4M0 3L-2 4M0 3L2 4" fill="none" stroke="#85c3d4" stroke-width=".8" stroke-linecap="round"/>');
+  }
   const scarf=svg.querySelector('.workshop-scarf');
   scarf.insertAdjacentHTML('beforeend','<g data-scarf-stitch aria-hidden="true" pointer-events="none"><path class="handmade-knit" d="M-2 4l4 2-4 2 4 2-4 2 4 2" fill="none" stroke="#fff1d2" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><path d="M-5 23v3M-1 24v3M3 24v3" fill="none" stroke="#ca7565" stroke-width="1.1" stroke-linecap="round"/></g>');
  }
