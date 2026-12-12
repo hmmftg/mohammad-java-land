@@ -161,3 +161,7 @@ The owner explicitly requests replacing the first new edition's straight sliding
 ## Phase 43 — cartoon motion choreography
 
 The owner requests richer animations such as arcing, rotating motion rather than simple translation. A paper toy in the existing picture edition performs a short illustrative swoop strictly within its original tool card; the curve is hand-authored and has no physical or targeting meaning. The three existing meadow butterflies make small local looping movements with banking and independent wing motion. Selected picture controls receive a stitched outline. These are reversible visual interpretations, not new gameplay objects or outcomes; existing map interactions are unchanged.
+
+## Phase 44 — playful paper particles
+
+Warm pastel paper confetti follows the existing non-physical toy demonstration inside its own picture card. These are stylized decorative stars, not simulated fire or exhaust, and are unrelated to any map or action outcome. Six small frost-dust marks elaborate the original penguin's snowy surroundings. Bubble and steam paint and feedback shading elaborate existing elements without changes to identities, timing or controls.

@@ -882,3 +882,27 @@ body.illustrated .living-game[data-ambient-paused=true] .picture-book-butterfly{
     animation:none!important;transform:none!important;transition-property:none!important;
   }
 }
+
+/* Phase 44: softly drifting snow dust, separate from the penguin's
+   original snow crystals, head and scarf pivots. */
+body.illustrated [data-penguin-frost-dust] {pointer-events:none}
+body.illustrated .storybook-frost-mote {
+  transform-box:view-box;transform-origin:0 0;opacity:.8;
+}
+@media(prefers-reduced-motion:no-preference) {
+  body.illustrated .storybook-frost-mote {
+    animation:storybook-frost-drift 4.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes storybook-frost-drift {
+  from{opacity:.48;transform:translate(-1px,-3px)}
+  to{opacity:.96;transform:translate(2px,4px)}
+}
+body.illustrated[data-decorative-paused=true] .storybook-frost-mote {
+  animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.illustrated .storybook-frost-mote {
+    animation:none!important;transform:none!important;transition-property:none!important;
+  }
+}
