@@ -25,6 +25,9 @@ for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
    await page.evaluate(()=>document.fonts.ready);
    await page.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(img=>img.decode())));
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
+   // Preserve the single maintained screenshot suite; the picture edition
+   // gets a current static view of the new ambient layer, not a phase suite.
+   if(route.name==='sea-picture')await expect(page.locator('[data-picture-ambient]')).toHaveCount(1);
    await page.screenshot({path:resolve(out,route.name+'-'+name+'.png'),fullPage:true,animations:'disabled'});
   }
  });

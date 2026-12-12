@@ -145,3 +145,7 @@ The owner emphasizes a children's game with attraction through animation, detail
 ## Phase 39 — cheerful character and paper detail
 
 Reversible presentation-only interpretations on existing artwork: pastel butterfly wing markings, painted hull trim, family eye highlights and a decorative scarf pin. Four small paper stars emphasize selection of existing upper workshop objects. They do not signify a score, victory, target, or completed action. The existing gallery buttons receive a paper-sticker finish. No additional settings, actors, routes or game outcomes.
+
+## Phase 41 — living picture edition
+
+The original sea-picture board remains unchanged. Four small paper-like reflections near the existing water and soil cards and three water highlights inside the ship area are reversible decorative interpretations, not new objects or interactions. The existing family hearts receive gentle color and motion; existing feedback gets a softer picture-book surface. The original ten hit regions and outcomes remain authoritative.
