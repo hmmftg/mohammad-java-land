@@ -153,3 +153,7 @@ The original sea-picture board remains unchanged. Four small paper-like reflecti
 ## Phase 42 — characterful scenery
 
 The four existing illustrated cottages receive small curtains and flower boxes as reversible decorative detail inside their original local coordinates. Existing maritime smoke and wake receive pale brush-stroke highlights. The penguin's original head, eyes, cheeks and beak gently tilt together around the neck; the scarf and body remain in place. These are presentation interpretations, not new objects, identities or mechanics. No visual effect is tied to conflict outcomes.
+
+## Phase 43 — cartoon motion choreography
+
+The owner requests richer animations such as arcing, rotating motion rather than simple translation. A paper toy in the existing picture edition performs a short illustrative swoop strictly within its original tool card; the curve is hand-authored and has no physical or targeting meaning. The three existing meadow butterflies make small local looping movements with banking and independent wing motion. Selected picture controls receive a stitched outline. These are reversible visual interpretations, not new gameplay objects or outcomes; existing map interactions are unchanged.

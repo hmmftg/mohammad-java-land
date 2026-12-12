@@ -856,3 +856,29 @@ body.illustrated[data-decorative-paused=true] :is(.storybook-smoke-light,.storyb
     animation:none!important;transition-property:none!important;transform:none!important;
   }
 }
+
+/* Phase 43: curved butterfly dancing, independent of all game actions.
+   Fixed original placement, local body banking, existing wing movement. */
+body.illustrated .picture-book-butterfly {
+  transform-box:view-box;transform-origin:0 0;pointer-events:none;
+}
+@media(prefers-reduced-motion:no-preference) {
+  body.illustrated .picture-book-butterfly {
+    animation:picture-book-butterfly-dance 8s ease-in-out infinite;
+  }
+}
+@keyframes picture-book-butterfly-dance {
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  18%{transform:translate(7px,-9px) rotate(8deg)}
+  38%{transform:translate(14px,-14px) rotate(2deg)}
+  57%{transform:translate(5px,-19px) rotate(-8deg)}
+  78%{transform:translate(-6px,-9px) rotate(-4deg)}
+}
+body.illustrated .living-game[data-ambient-paused=true] .picture-book-butterfly{
+  animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.illustrated .picture-book-butterfly {
+    animation:none!important;transform:none!important;transition-property:none!important;
+  }
+}
