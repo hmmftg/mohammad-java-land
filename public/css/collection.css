@@ -28,3 +28,110 @@ body[data-drawing="collection"]{min-height:100svh;background:#fffaf1;color:#293d
 @media(hover:hover){.drawing-card:hover{border-color:var(--card-accent);box-shadow:0 5px 18px #634d3220}.edition-link:hover{background:#f4ead8}}
 @media(max-width:760px){.collection-grid{grid-template-columns:1fr;max-width:560px;margin:auto;gap:18px}.collection-intro{margin-bottom:14px;padding:6px 6px 12px}.notebook-emblem{width:60px;height:48px}.drawing-card{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr)}.drawing-card-body{min-height:0;padding:10px;gap:4px}.drawing-cover img{width:100%;height:100%;object-fit:contain}.drawing-title{font-size:1.02rem}.drawing-card p{font-size:.78rem;margin-bottom:3px}.drawing-number{width:24px;height:24px;font-size:.82rem}.play-label{font-size:.75rem;padding:5px 7px}.collection-credit{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){.drawing-card,.edition-link{transition:none}}
+
+/* Phase 32: the entrance remains fully static, with comfortable preview
+   proportions at every breakpoint. Only existing decorative art moves. */
+.collection-intro {
+  position:relative;
+  border:1px solid #e4d4b8;
+  border-radius:22px;
+  background:linear-gradient(145deg,#fffefa,#f9eed6);
+  box-shadow:0 4px 0 #e7d8bd,0 8px 20px #795d3910;
+  padding:clamp(16px,3vw,26px);
+}
+.collection-intro .notebook-emblem {
+  filter:drop-shadow(0 3px 1px #8a674521);
+}
+.collection .edition-choice {
+  --card-tint:#eee6fa;
+  --card-edge:#b49ace;
+}
+.collection .edition-choice:has(.card-second) {
+  --card-tint:#e4f1e4;
+  --card-edge:#9abc9e;
+}
+.collection .edition-choice:has(.card-third) {
+  --card-tint:#faebdd;
+  --card-edge:#d6ad91;
+}
+.collection .drawing-card {
+  border-color:var(--card-edge);
+  box-shadow:0 3px 0 var(--card-tint),0 6px 12px #69523a12;
+}
+.collection .drawing-cover {
+  position:relative;
+  isolation:isolate;
+  background:var(--card-tint);
+}
+.collection .drawing-cover::after {
+  content:"";
+  position:absolute;inset:0;
+  pointer-events:none;
+  background:linear-gradient(135deg,#fff6 0%,transparent 34%,transparent 80%,#fff3);
+  opacity:.75;
+}
+.collection .drawing-card-body {
+  background:linear-gradient(155deg,#fffefa 42%,var(--card-tint));
+}
+.collection .drawing-number {
+  box-shadow:inset 0 0 0 1px #fff5,0 2px 0 #55402c20;
+}
+.collection .play-label {
+  box-shadow:inset 0 -3px 0 #0002;
+}
+.collection .edition-link:not(.picture-edition-link) {
+  border-color:var(--card-edge);
+  color:#473b31;
+  background:#fffefa;
+}
+.collection .play-label>span,.collection .edition-link>span:last-child {
+  display:inline-block;
+}
+.collection .drawing-card:focus-visible,
+.collection .edition-link:focus-visible {
+  outline:3px solid #164e91;outline-offset:3px;
+  border-color:#164e91;
+}
+.collection .drawing-card:focus-visible .play-label {
+  text-decoration:underline;text-underline-offset:3px;
+}
+.collection .drawing-card:active .play-label {
+  box-shadow:inset 0 0 0 2px #fff9;
+}
+@media(min-width:761px) and (max-width:1000px) {
+  .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .collection-grid>.edition-choice:last-child{grid-column:1/-1;width:calc((100% - 20px)/2);justify-self:center}
+}
+@media(max-width:440px) {
+  .collection{padding-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
+  .collection .drawing-card{display:flex;flex-direction:column}
+  .collection .drawing-cover img{height:auto;aspect-ratio:16/9}
+  .collection .drawing-card-body{padding:12px;gap:6px}
+  .collection .drawing-card p{font-size:.87rem;line-height:1.6}
+  .collection .drawing-title{font-size:1.12rem}
+  .collection .play-label{font-size:.89rem;min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .collection .drawing-cover img{transition:transform 300ms ease-out}
+  .collection .play-label>span,.collection .edition-link>span:last-child {
+    transition:transform 200ms ease-out;
+  }
+  .collection .drawing-card:focus-visible .drawing-cover img{transform:scale(1.035)}
+  .collection .drawing-card:focus-visible .play-label>span,
+  .collection .edition-link:focus-visible>span:last-child{transform:translateX(-4px)}
+  @media(hover:hover) {
+    .collection .drawing-card:hover .drawing-cover img{transform:scale(1.035)}
+    .collection .drawing-card:hover .play-label>span,
+    .collection .edition-link:hover>span:last-child{transform:translateX(-4px)}
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .collection .drawing-cover img,.collection .play-label>span,.collection .edition-link>span:last-child {
+    transition:none!important;transform:none!important;
+  }
+}
+@media(prefers-contrast:more) {
+  .collection .drawing-card,.collection .edition-link,.collection .collection-intro {
+    border-color:#51473d;
+  }
+}
