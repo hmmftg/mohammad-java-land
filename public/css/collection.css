@@ -135,3 +135,53 @@ body[data-drawing="collection"]{min-height:100svh;background:#fffaf1;color:#293d
     border-color:#51473d;
   }
 }
+
+/* Phase 38: colorful scrapbook covers, without new links or runtime scripts.
+   The paper ribbon is a decoration rather than a score or reward. */
+.collection .edition-choice {
+  --scrapbook-ribbon:#bc9ddf;
+  --scrapbook-dots:#e9d8fa;
+}
+.collection .edition-choice:has(.card-second) {
+  --scrapbook-ribbon:#85c1a8;
+  --scrapbook-dots:#d9f0e2;
+}
+.collection .edition-choice:has(.card-third) {
+  --scrapbook-ribbon:#e4a77d;
+  --scrapbook-dots:#fae3cb;
+}
+.collection .drawing-cover::before {
+  content:"";position:absolute;inset:0 auto auto 0;
+  width:36px;height:36px;z-index:2;pointer-events:none;
+  background:linear-gradient(135deg,var(--scrapbook-ribbon) 0 48%,transparent 49%);
+  filter:drop-shadow(1px 2px 1px #65492a22);
+}
+.collection .drawing-card-body {
+  background-image:radial-gradient(circle at 95% 95%,var(--scrapbook-dots) 0 2px,transparent 2.5px),
+    linear-gradient(155deg,#fffefa 42%,var(--card-tint));
+  background-size:12px 12px,100% 100%;
+}
+.collection .drawing-number {
+  background-image:linear-gradient(145deg,#fff3,transparent);
+  border-radius:12px 8px 12px 8px;
+}
+.collection .play-label {
+  background-image:linear-gradient(155deg,#fff2,transparent 55%);
+}
+@media(prefers-reduced-motion:no-preference) {
+  .collection .drawing-card:focus-visible .drawing-cover::before {
+    animation:scrapbook-ribbon-wave 650ms ease-out 1;
+  }
+  @media(hover:hover) {
+    .collection .drawing-card:hover .drawing-cover::before {
+      animation:scrapbook-ribbon-wave 650ms ease-out 1;
+    }
+  }
+}
+@keyframes scrapbook-ribbon-wave {
+  0%,100%{opacity:1}
+  45%{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce) {
+  .collection .drawing-cover::before {animation:none!important}
+}
