@@ -505,3 +505,53 @@ body.illustrated.phase7 .ambient-options .ambient-caption {
     animation:none!important;
   }
 }
+
+/* Phase 34: layered storybook scenery and display surfaces. Local opacity
+   animations are optional; no interactive wrapper or artwork origin moves. */
+body.illustrated :is([data-mountain-facets],[data-snow-reflections],[data-cabin-reflections],[data-display-platform]) {
+  pointer-events:none;
+}
+body.illustrated :is(.storybook-snowlight,.storybook-porthole-light,.storybook-platform-light) {
+  opacity:.86;
+}
+body.illustrated .edition-heading {
+  background-image:linear-gradient(145deg,#fffefa 15%,var(--interaction-tint) 100%);
+}
+body.illustrated .edition-heading h1 {
+  text-shadow:0 1px 0 #fff;
+}
+body.illustrated .game-nav .nav-home {
+  background-image:linear-gradient(145deg,#fffaf0,#eee5d3);
+}
+body.illustrated .game-nav a[aria-current] {
+  background-image:linear-gradient(145deg,#ffffff18,transparent 70%);
+}
+body.illustrated[data-drawing="third"] :is(.upper-layout,.lower-layout) :is(.object,.panel):not(.is-active):not([aria-pressed=true]) {
+  background-image:radial-gradient(ellipse at 50% 35%,#fffdfa 25%,#f3eadb 100%);
+}
+body.illustrated[data-drawing="third"] :is(.upper-layout,.lower-layout) :is(.object,.panel):not(.is-active):not([aria-pressed=true]):focus-visible {
+  border-color:#164e91;
+}
+body.illustrated .ambient-options .ambient-caption {
+  text-decoration:underline;
+  text-decoration-color:#c8b9a2;
+  text-underline-offset:3px;
+}
+@media(prefers-reduced-motion:no-preference) {
+  body.illustrated .storybook-snowlight {animation:storybook-reflection 5.2s ease-in-out infinite alternate}
+  body.illustrated .storybook-porthole-light {animation:storybook-reflection 4.4s ease-in-out infinite alternate}
+  body.illustrated .storybook-platform-light {animation:storybook-reflection 4.8s ease-in-out infinite alternate}
+}
+@keyframes storybook-reflection {
+  from{opacity:.32}
+  to{opacity:1}
+}
+body.illustrated .living-game[data-ambient-paused=true] .storybook-snowlight,
+body.illustrated[data-decorative-paused=true] :is(.storybook-porthole-light,.storybook-platform-light) {
+  animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.illustrated :is(.storybook-snowlight,.storybook-porthole-light,.storybook-platform-light) {
+    animation:none!important;
+  }
+}
