@@ -679,3 +679,49 @@ body.illustrated[data-decorative-paused=true] :is(.storybook-glass-drop,.storybo
     animation:none!important;transition-property:none!important;
   }
 }
+
+/* Phase 37: shared ambient preference and a stable visual motion cue.
+   No additional interactive element or layout-affecting animated transform. */
+body.illustrated .notebook-motion-control {
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+body.illustrated .notebook-motion-label {min-width:0;overflow-wrap:anywhere}
+body.illustrated .notebook-motion-icon {
+  display:inline-flex;align-items:center;justify-content:center;gap:2px;
+  width:16px;height:16px;flex:0 0 16px;pointer-events:none;
+}
+body.illustrated .notebook-motion-icon i {
+  display:block;width:3px;height:10px;border-radius:3px;
+  background:currentColor;transform-origin:center;
+}
+body.illustrated .notebook-motion-icon i:nth-child(2) {height:14px}
+body.illustrated .notebook-motion-control[aria-pressed=true] .notebook-motion-icon i {
+  height:12px;animation:none!important;
+}
+body.illustrated .notebook-motion-control[aria-pressed=true] .notebook-motion-icon i:nth-child(3) {display:none}
+body.illustrated .edition-heading .notebook-motif {
+  position:absolute;inset:auto 0 2px;margin-inline:auto;
+  width:44px;height:15px;pointer-events:none;z-index:0;
+}
+body.illustrated .notebook-motif-light {opacity:.85}
+@media(prefers-reduced-motion:no-preference) {
+  body.illustrated .notebook-motion-control[aria-pressed=false] .notebook-motion-icon i {
+    animation:notebook-motion-meter 1.7s ease-in-out infinite alternate;
+  }
+  body.illustrated .notebook-motion-icon i:nth-child(2) {animation-delay:-.6s}
+  body.illustrated .notebook-motion-icon i:nth-child(3) {animation-delay:-1.2s}
+  body.illustrated .notebook-motif-light {
+    animation:notebook-motif-shine 5.2s ease-in-out infinite alternate;
+  }
+}
+@keyframes notebook-motion-meter {from{transform:scaleY(.5)}to{transform:scaleY(1)}}
+@keyframes notebook-motif-shine {from{opacity:.5}to{opacity:1}}
+body.illustrated[data-decorative-paused=true] .notebook-motif-light,
+body.illustrated .living-game[data-ambient-paused=true] .notebook-motif-light {
+  animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.illustrated :is(.notebook-motion-icon i,.notebook-motif-light) {
+    animation:none!important;transition-property:none!important;
+  }
+}
