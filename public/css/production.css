@@ -200,3 +200,33 @@ body.illustrated[data-drawing="third"] .workshop-vector{stroke:none;stroke-width
 @keyframes workshop-pennant{from{transform:skewY(-3deg)}to{transform:skewY(3deg)}}
 @keyframes workshop-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.14)}}
 @media(prefers-reduced-motion:reduce){body.illustrated[data-drawing="third"] .workshop-vector *{animation:none!important;transition:none!important}}
+
+/* Phase 27: quiet, readable surfaces and optional decorative motion.
+   All placement groups, gameplay effects and interaction bounds stay intact. */
+.illustrated .ambient-options{box-sizing:border-box;width:min(100%,1000px);display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:4px 9px;border:1px solid #d7cbb7;border-radius:12px;background:#fffdf7;color:#50483f;font:700 .82rem/1.5 Vazirmatn,Tahoma,sans-serif}
+.illustrated .ambient-options button{min-height:44px;min-width:44px;padding:5px 12px;border:1px solid #b8c7b6;border-radius:9px;background:#e8f2e7;color:#315d3d;font:inherit;cursor:pointer}
+.illustrated .ambient-options button[aria-pressed=true]{background:#f1ece2;color:#635443;border-color:#c8b9a2}
+.illustrated .ambient-options button:focus-visible{outline:3px solid #164e91;outline-offset:2px}
+.illustrated[data-drawing="third"] .ambient-options button{background:#f7ecdf;color:#80482d;border-color:#dfc4a8}
+.illustrated[data-drawing="third"] .ambient-options button[aria-pressed=true]{background:#f1ece2;color:#635443}
+.illustrated .ship-controls .gun,.illustrated .upper-layout .object,.illustrated .lower-layout .panel{border-image:none;border:1.5px solid #c9bba4;background:#fffdf7;box-shadow:0 2px 4px #6b543515}
+.illustrated .upper-layout .object[aria-pressed=true]{background:#eff5eb;outline:3px solid #3978a8;outline-offset:-3px}
+.illustrated :is(.gun,.panel,.object).is-active{border-color:#b98835;background:#fff2c7;box-shadow:inset 0 0 0 1px #e6b458}
+.illustrated :is(.gun,.object,.panel,.living-tool,.living-region):focus-visible{outline:3px solid #164e91;outline-offset:-3px}
+.illustrated .upper-layout .penguin{background:radial-gradient(ellipse at center,#e6f4f4,transparent 70%)}
+.illustrated [data-sky-details],.illustrated [data-shore-details],.illustrated [data-workshop-detail]{pointer-events:none}
+@media(hover:hover){
+ .illustrated :is(.gun,.object,.panel,.living-tool,.living-region):not(:disabled):hover{border-color:#8b9d8a;box-shadow:inset 0 0 0 1px #8b9d8a}
+}
+@media(prefers-reduced-motion:no-preference){
+ .illustrated .sky-rays{animation:ambient-shine 4s ease-in-out infinite alternate}
+ .illustrated .sky-bird{animation:ambient-bird 2.6s ease-in-out infinite alternate}
+ .illustrated .sea-flower{animation:sea-sway 3s ease-in-out infinite alternate}
+ .illustrated .workshop-snow{animation:ambient-shine 3.2s ease-in-out infinite alternate}
+}
+@keyframes ambient-shine{from{opacity:.5}to{opacity:1}}
+@keyframes ambient-bird{from{transform:scaleY(.65)}to{transform:scaleY(1.1)}}
+body.illustrated[data-decorative-paused=true] :is(.sea-ripple,.sea-bubble,.sea-sprout,.sea-leaves,.sea-glint,.sea-window,.sea-wake,.sea-bird,.sea-pennant,.sea-flower),
+body.illustrated[data-decorative-paused=true] :is(.upper-layout,.lower-layout) :is(.workshop-pennant,.workshop-eyes,.workshop-snow),
+body.illustrated[data-decorative-paused=true] .penguin .workshop-limb{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.illustrated :is(.sky-rays,.sky-bird,.sea-flower,.workshop-snow){animation:none!important}}
