@@ -195,3 +195,8 @@ Run `npm run sync:illustrated` after editing a canonical HTML page. The release 
 [نسخهٔ تصویری نقاشی دوم](https://hmmftg.github.io/mohammad-java-land/illustrated/sea-picture/)
 
 The former root game now lives at `classic/first/`; the root and `collection/` share the collection UI. All other published paths remain unchanged. `scripts/navigation.mjs` defines the static navigation catalogue; `npm run sync:illustrated` keeps the generated entrance and illustrated pages synchronized. Navigation does not require JavaScript.
+
+
+### مرحلهٔ ۲۶ — دفتر نقاشی‌های برداری
+
+صفحهٔ اصلی و دفتر نقاشی‌ها اکنون گالری سه بازی است. پیش‌نمایش‌ها از همان آثار برداری بازی‌ها ساخته می‌شوند: منظره، کشتی و اشیای کارگاه. صفحه بدون جاوااسکریپت کار می‌کند و همهٔ هفت نسخه در دسترس هستند. برای بازسازی پیش‌نمایش‌ها و صفحهٔ اصلی از `npm run sync:illustrated` استفاده کنید.

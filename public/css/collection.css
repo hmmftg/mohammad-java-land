@@ -1,67 +1,30 @@
 @import url("./design-tokens.css");
-@import url("./ui-shell.css");
-@import url("./ui-painted-notebook.css");
-*{box-sizing:border-box}html,body{margin:0;min-height:100%}body.phase7{min-height:100svh}
-.collection{width:min(100%,1100px);margin-inline:auto;padding:clamp(14px,4vw,48px) max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
-.collection-intro{text-align:center;margin:0 auto 28px;max-width:620px}.notebook-emblem{width:82px;height:68px;display:block;margin:0 auto 8px}
-.collection-kicker{color:#306c6f;font-size:.94rem;font-weight:700;margin:0 0 4px}.collection h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.35;letter-spacing:-.02em;margin:0;color:#203d51}.collection-description{font-size:clamp(.95rem,2.8vw,1.12rem);color:#415e6a;margin:10px 0 0}
-.collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.drawing-card{--card-accent:#216f6e;display:block;overflow:hidden;min-width:0;text-decoration:none;color:#203d51;border:1px solid #b0c9bd;border-radius:22px;background:#fffaf0;box-shadow:0 4px 0 #8ba9a5,0 10px 24px #26495e19;transition:box-shadow 180ms var(--ui-ease),transform 180ms var(--ui-ease)}
-.card-second{--card-accent:#2a6390}.card-third{--card-accent:#985846}
-.drawing-cover{background:linear-gradient(150deg,#d9eee1,#fff0cf);padding:12px}.card-second .drawing-cover{background:linear-gradient(150deg,#e1f0fa,#fff0ce)}.card-third .drawing-cover{background:linear-gradient(150deg,#f3e0df,#ffefce)}
-.drawing-cover svg{display:block;width:100%;height:auto}.drawing-card-body{padding:18px}.drawing-number{display:grid;place-items:center;background:#e9f1e7;color:var(--card-accent);font-weight:700;width:36px;height:36px;border-radius:12px;float:inline-start;margin-inline-end:8px}.drawing-card h2{font-size:1.25rem;line-height:36px;margin:0}.drawing-card p{color:#4e6873;font-size:.94rem;line-height:1.65;min-height:3.3em;margin:12px 0}.play-label{display:flex;align-items:center;justify-content:space-between;min-height:44px;border-radius:12px;background:var(--card-accent);color:#fff;font-weight:700;padding:8px 14px}.drawing-card:focus-visible{outline:3px solid #164e91;outline-offset:4px}.collection-credit{color:#4e6873;text-align:center;margin:25px 0 0;font-size:.9rem}
-@media(hover:hover){.drawing-card:hover{transform:translateY(-3px);box-shadow:0 6px 0 #8ba9a5,0 16px 30px #26495e26}}
-@media(max-width:760px){.collection-grid{grid-template-columns:1fr;gap:14px;max-width:470px;margin:auto}.drawing-card-body{padding:14px}.drawing-card p{min-height:0}.drawing-cover{padding:8px 20px}.drawing-cover svg{max-height:150px}}
-
-/* Phase 8: more compact, illustrated collection cards on small screens. */
-.collection-intro {padding:14px 12px;border:1px solid #ffffffbd;border-radius:22px;background:linear-gradient(155deg,#fff9e6d9,#e2f0e2b3);box-shadow:0 3px 0 #739c9329}
-.collection .drawing-card {border-top:5px solid var(--card-accent)}
-.collection .drawing-cover {position:relative;background-image:linear-gradient(145deg,#fff7df,#d9eee1)}
-.collection .card-second .drawing-cover {background-image:linear-gradient(145deg,#fff7df,#e1f0fa)}
-.collection .card-third .drawing-cover {background-image:linear-gradient(145deg,#fff7df,#f3e0df)}
-.collection .drawing-cover svg {filter:drop-shadow(0 3px 2px #31596920)}
-.collection .drawing-number {background:var(--card-accent);color:#fff}
-.collection .play-label {box-shadow:inset 0 1px 0 #ffffff35,0 2px 0 #183a4a40}
-@media(max-width:760px) {
- .collection-intro {margin-bottom:14px;padding:10px 8px}
- .collection .notebook-emblem {width:64px;height:52px;margin-bottom:4px}
- .collection-grid {gap:12px}
- .collection .drawing-card {display:grid;grid-template-columns:minmax(0, 38%) minmax(0,1fr);align-items:stretch;border-top:1px solid #b0c9bd;border-inline-start:4px solid var(--card-accent)}
- .collection .drawing-cover {display:grid;align-content:center;padding:5px}
- .collection .drawing-card-body {padding:10px}
- .collection .drawing-number {width:25px;height:25px;border-radius:8px;font-size:.8rem;margin-inline-end:5px}
- .collection .drawing-card h2 {font-size:1rem;line-height:25px}
- .collection .drawing-card p {margin:5px 0 7px;font-size:.8rem;line-height:1.5}
- .collection .play-label {min-height:44px;font-size:.85rem;padding:5px 9px}
- .collection-credit {margin-top:16px}
-}
-
-/* Concept-board palette: purple, green and warm orange notebook tabs. */
-.collection .card-first {--card-accent:#68479a}
-.collection .card-second {--card-accent:#35784e}
-.collection .card-third {--card-accent:#a95832}
-.collection-intro {background:linear-gradient(155deg,#fff9e6,#f3e7d3);border-color:#d5c3a5}
-.collection .drawing-card {outline:1px dashed #b29d7c70;outline-offset:-5px}
-.collection .card-first .drawing-cover {background-image:linear-gradient(145deg,#fff7df,#eee0f3)}
-.collection .card-second .drawing-cover {background-image:linear-gradient(145deg,#fff7df,#e3efd9)}
-.collection .card-third .drawing-cover {background-image:linear-gradient(145deg,#fff7df,#f5dfc8)}
-
-/* Phase 11 — two explicit choices per drawing, without nested links. */
-.edition-choice {display:grid;grid-template-rows:1fr auto;min-width:0;gap:7px;--edition-accent:#68479a}
-.edition-choice:has(.edition-second) {--edition-accent:#35784e}
-.edition-choice:has(.edition-third) {--edition-accent:#a95832}
-.edition-link {
- display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;
- padding:7px 10px;border:2px solid #c89b48;border-radius:13px;
- background:linear-gradient(180deg,var(--edition-accent),color-mix(in srgb,var(--edition-accent) 75%,#2b2838));
- box-shadow:inset 0 1px 0 #ffffff70,0 3px 0 #b2966f;color:#fff;
- text-decoration:none;font-weight:700;text-align:center
-}
-.edition-link-star {color:#ffdc81}
-.edition-link:focus-visible {outline:3px solid #164e91;outline-offset:3px}
-.edition-choice .drawing-card {height:100%}
-@media(max-width:760px) {.edition-choice {gap:5px}.edition-link {min-height:44px;font-size:.88rem}}
-
-/* Optional picture edition of the second drawing. */
-.edition-choice:has(.picture-edition-link){grid-template-rows:1fr auto auto}
-.picture-edition-link{--edition-accent:#315b9a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body[data-drawing="collection"]{min-height:100svh;background:#fffaf1;color:#293d49;font-family:Vazirmatn,Tahoma,sans-serif}
+.collection{width:min(100%,1120px);margin:auto;padding:clamp(14px,4vw,36px) max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+.collection-intro{text-align:center;margin:0 auto 24px;max-width:680px;padding:12px 10px 20px}
+.notebook-emblem{display:block;width:76px;height:60px;margin:0 auto 6px}
+.collection-kicker{color:#73614b;font-size:.95rem;font-weight:700;margin:0}
+.collection h1{color:#263f50;font-size:clamp(2rem,6vw,3.2rem);line-height:1.35;margin:5px 0}
+.collection-description{color:#54646b;font-size:clamp(.9rem,2.4vw,1.08rem);line-height:1.7;margin:5px 0}
+.collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.edition-choice{display:grid;min-width:0;gap:7px;--card-accent:#68479a}
+.edition-choice:has(.card-second){--card-accent:#35784e}
+.edition-choice:has(.card-third){--card-accent:#a95832}
+.drawing-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;text-decoration:none;color:#293d49;background:#fffdf9;border:1px solid #dcd0bc;border-radius:16px;box-shadow:0 3px 12px #634d3210;transition:box-shadow 180ms ease,border-color 180ms ease}
+.drawing-cover{display:grid;align-content:center;overflow:hidden;min-width:0;background:#e6eee6}
+.drawing-cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.drawing-card-body{display:flex;flex-direction:column;gap:5px;padding:14px;min-width:0;min-height:182px}
+.drawing-number{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#fff;background:var(--card-accent);font-weight:700;align-self:start}
+.drawing-card h2{font-size:.86rem;color:var(--card-accent);margin:0;line-height:1.5}
+.drawing-title{font-size:clamp(1rem,2vw,1.3rem);font-weight:700;line-height:1.4}
+.drawing-card p{color:#54646b;font-size:.89rem;line-height:1.65;margin:0 0 5px}
+.play-label{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:44px;background:var(--card-accent);color:#fff;border-radius:10px;padding:7px 10px;font-weight:700;font-size:.9rem;line-height:1.4;margin-top:auto}
+.edition-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:7px 10px;border:1px solid #d6c9b5;border-radius:10px;background:#fffdf9;color:#51473d;font-weight:700;text-decoration:none;text-align:center;font-size:.88rem;line-height:1.4}
+.picture-edition-link{background:#edf4fc;color:#315b9a;border-color:#a7bdd5}
+.collection a:focus-visible{outline:3px solid #164e91;outline-offset:3px}
+.collection-credit{text-align:center;color:#6b6257;font-size:.9rem;margin:24px 0 0}
+@media(hover:hover){.drawing-card:hover{border-color:var(--card-accent);box-shadow:0 5px 18px #634d3220}.edition-link:hover{background:#f4ead8}}
+@media(max-width:760px){.collection-grid{grid-template-columns:1fr;max-width:560px;margin:auto;gap:18px}.collection-intro{margin-bottom:14px;padding:6px 6px 12px}.notebook-emblem{width:60px;height:48px}.drawing-card{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr)}.drawing-card-body{min-height:0;padding:10px;gap:4px}.drawing-cover img{width:100%;height:100%;object-fit:contain}.drawing-title{font-size:1.02rem}.drawing-card p{font-size:.78rem;margin-bottom:3px}.drawing-number{width:24px;height:24px;font-size:.82rem}.play-label{font-size:.75rem;padding:5px 7px}.collection-credit{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.drawing-card,.edition-link{transition:none}}

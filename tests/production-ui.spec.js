@@ -4,12 +4,13 @@ const { mkdir } = require('node:fs/promises');
 const { resolve } = require('node:path');
 const routes=[['first','[data-game-scene]'],['second','[data-new-game]'],['third','[data-third-game]']];
 
-test('collection uses actual source illustrations and source button skins without adding focus stops',async({page})=>{
+test('collection uses three native vector previews without adding focus stops',async({page})=>{
   await page.setViewportSize({width:320,height:568});
   await page.goto('./collection/');
-  await expect(page.locator('body')).toHaveAttribute('data-production-ui','true');
-  await expect(page.locator('.drawing-cover [data-production-art]')).toHaveCount(3);
-  await expect(page.locator('.collection-boy-art [data-production-art="notebook/collection-boy"]')).toHaveCount(1);
+  await expect(page.locator('body')).toHaveAttribute('data-gallery','vector');
+  await expect(page.locator('.drawing-cover img')).toHaveCount(3);
+  await expect(page.locator('.notebook-emblem')).toBeVisible();
+  await expect(page.locator('[data-production-art],.production-ornament')).toHaveCount(0);
   await expect(page.getByRole('link')).toHaveCount(7);
   await expect(page.locator('.edition-first')).toHaveCSS('border-image-source','none');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
@@ -114,7 +115,11 @@ test('captures production illustrated notebook at desktop and mobile @screenshot
  for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
    await page.setViewportSize({width,height});
    for(const [id,route] of [['collection','./collection/'],...routes.map(([id])=>[id,'./illustrated/'+id+'/'])]){
-     await page.goto(route);await expect(page.locator('body')).toHaveAttribute('data-production-ui','true');
+     await page.goto(route);
+     if(id==='collection'){
+       await expect(page.locator('body')).toHaveAttribute('data-gallery','vector');
+       await page.locator('.drawing-cover img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+     }else await expect(page.locator('body')).toHaveAttribute('data-production-ui','true');
      await page.evaluate(()=>document.fonts.ready);
      await page.locator('[data-production-art] image').evaluateAll(async images=>{for(const url of new Set(images.map(e=>e.getAttribute('href')))){const image=new Image();image.src=url;await image.decode()}});
      await page.screenshot({path:resolve(out,id+'-'+name+'.png'),fullPage:true,animations:'disabled'});

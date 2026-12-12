@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { replaceNavigation, renderEntrance } from './navigation.mjs';
+import { collectionCovers } from './collection-covers.mjs';
 
 export const editions = [
   {
@@ -40,6 +41,13 @@ export function buildIllustratedPage(source, edition) {
 }
 
 export async function syncIllustrated({ root = resolve('public'), check = false } = {}) {
+  const coverDirectory=resolve(root,'assets/gallery');
+  if(!check)await mkdir(coverDirectory,{recursive:true});
+  for(const [name,expected] of Object.entries(collectionCovers())){
+    const path=resolve(coverDirectory,name);
+    if(check){if(await readFile(path,'utf8')!==expected)throw Error('Gallery cover is stale: '+name)}
+    else await writeFile(path,expected);
+  }
   const collection=await readFile(resolve(root,'collection/index.html'),'utf8');
   const entrance=renderEntrance(collection);
   const entry=resolve(root,'index.html');
