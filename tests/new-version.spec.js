@@ -80,6 +80,8 @@ test('each gun animates from its paired Iranian origin toward selected markers',
 test('projectiles launch from the paired origin and move along a curved path to the selected marker', async ({ page }) => {
   await page.goto('./new-version/');
   await page.locator('[data-location="usa-1"]').click();
+  // Simulate an already-open page without an arbitrary sleep.
+  await page.locator('[data-page="lower"]').evaluate(svg => svg.setCurrentTime(60));
   await page.locator('[data-gun="gun-1"]').click();
 
   const projectile = page.locator('[data-projectile="gun-1-usa-1"]');
@@ -89,6 +91,13 @@ test('projectiles launch from the paired origin and move along a curved path to 
   expect(Number(await trail.evaluate((element) => getComputedStyle(element).opacity))).toBeLessThan(0.15);
   const motion = projectile.locator('animateMotion');
   await expect(motion).toHaveCount(1);
+  await expect(motion).toHaveAttribute('begin', 'indefinite');
+  const start = await motion.evaluate(element => ({
+    start: element.getStartTime(),
+    current: element.getCurrentTime()
+  }));
+  expect(start.start).toBeGreaterThanOrEqual(59.99);
+  expect(start.current).toBeGreaterThanOrEqual(start.start);
   const positions = await projectile.evaluate((element) => new Promise((resolve) => {
     const samples = [];
     const startTime = performance.now();

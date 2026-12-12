@@ -110,11 +110,17 @@ function effectForGun(gun, targets, launchDelay, targetStagger, reduced) {
       point,
       duration,
       arrival: startDelay + duration,
-      markup: `<path class="contrail ${gun.motif}" d="${path}" pathLength="1000" stroke-dashoffset="1000"><animate attributeName="stroke-dashoffset" from="1000" to="0" begin="${startDelay}ms" dur="${duration}ms" fill="freeze"/></path><g class="projectile ${gun.motif}" data-projectile="${gun.id}-${id}"><animateMotion path="${path}" begin="${startDelay}ms" dur="${duration}ms" rotate="auto" calcMode="paced" fill="freeze"/>${displayArtwork(gun)}</g>`
+      markup: `<path class="contrail ${gun.motif}" d="${path}" pathLength="1000" stroke-dashoffset="1000"><animate attributeName="stroke-dashoffset" from="1000" to="0" begin="indefinite" data-animation-delay-ms="${startDelay}" dur="${duration}ms" fill="freeze"/></path><g class="projectile ${gun.motif}" data-projectile="${gun.id}-${id}"><animateMotion path="${path}" begin="indefinite" data-animation-delay-ms="${startDelay}" dur="${duration}ms" rotate="auto" calcMode="paced" fill="freeze"/>${displayArtwork(gun)}</g>`
     };
   });
   effect.innerHTML = `<circle class="launch-flash" cx="${x}" cy="${y}" r="15" style="animation-delay:${actualLaunchDelay}ms"/>` + flights.map(({ markup }) => markup).join('');
   effects.append(effect);
+  // Dynamic SMIL animations must start relative to insertion/activation,
+  // not the SVG document's original clock. Preserve existing artwork,
+  // offsets, durations and geometry.
+  for (const animation of effect.querySelectorAll('[data-animation-delay-ms]')) {
+    animation.beginElementAt(Number(animation.dataset.animationDelayMs) / 1000);
+  }
   return {
     duration: Math.max(actualLaunchDelay + 320, ...flights.map(({ arrival }) => arrival)),
     arrivals: flights.map(({ id, point, arrival }) => ({ id, point, arrival }))
