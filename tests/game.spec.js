@@ -150,7 +150,15 @@ test('keeps the ten Persian-named icons and four map regions as the only buttons
   await page.goto('./classic/first/');
 
   await expect(page.locator('button[data-tool-id]')).toHaveCount(10);
-  await expect(page.locator('button:not([data-tool-id]), input, textarea, select, nav, aside, header, footer, h1, h2')).toHaveCount(0);
+  // Phase 25 intentionally introduces one shared navigation landmark.
+  // Keep the original restriction on all other navigation and game controls.
+  const navigation = page.locator('nav.game-nav');
+  await expect(navigation).toHaveCount(1);
+  await expect(navigation).toHaveAttribute('data-nav-current', 'first');
+  await expect(navigation).toHaveAttribute('data-nav-current-edition', 'classic');
+  await expect(navigation.getByRole('link')).toHaveCount(6);
+  await expect(navigation.getByRole('button')).toHaveCount(0);
+  await expect(page.locator('button:not([data-tool-id]), input, textarea, select, nav:not(.game-nav), aside, header, footer, h1, h2')).toHaveCount(0);
   await expect(page.getByRole('button')).toHaveCount(14);
   const labels = await page.getByRole('button').evaluateAll((elements) =>
     elements.map((element) => element.getAttribute('aria-label') || '')
