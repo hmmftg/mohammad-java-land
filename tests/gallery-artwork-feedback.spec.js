@@ -13,7 +13,7 @@ for(const width of [320,390,768,1280]){
    const cover=card.locator('.drawing-cover img');
    const columns=await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
    expect(columns).toBe(width<=440?1:width===768?2:3);
-   const b=await card.boundingBox(),image=await cover.boundingBox();
+   const b=await card.boundingBox(),image=await cover.boundingBox(),layout=await layoutBox(card);
    expect(image.width).toBeGreaterThan(b.width*.9);
    if(width<=440) {
     const content=await card.locator('.drawing-card-body').boundingBox();
@@ -23,8 +23,7 @@ for(const width of [320,390,768,1280]){
    await expect(card).toBeFocused();
    await expect(card).toHaveCSS('outline-width','3px');
    await expect(cover).not.toHaveCSS('transform','none');
-   const focused=await card.boundingBox();
-   expect(focused).toEqual(b);
+   expect(await layoutBox(card)).toEqual(layout);
    await page.emulateMedia({reducedMotion:'reduce'});
    await expect(cover).toHaveCSS('transform','none');
    await expect(cover).toHaveCSS('transition-duration','0s');
@@ -34,6 +33,7 @@ for(const width of [320,390,768,1280]){
   }
  });
 }
+const layoutBox=el=>el.evaluate(node=>{const r=node.getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height}});
 const games=[
  {id:'first',control:'.living-tool'},
  {id:'second',control:'.ship-controls .gun'},
@@ -46,11 +46,11 @@ test('illustrated control artwork emphasis leaves native controls stationary',as
   await page.goto('./illustrated/'+g.id+'/');
   const control=page.locator(g.control).first(),svg=control.locator(':scope > svg');
   await expect(svg).toHaveCSS('pointer-events','none');
-  const b=await control.boundingBox();
+  const b=await layoutBox(control);
   await control.hover();
   await expect(svg).toHaveCSS('animation-name','notebook-art-emphasis');
   await expect(svg).not.toHaveCSS('filter','none');
-  expect(await control.boundingBox()).toEqual(b);
+  expect(await layoutBox(control)).toEqual(b);
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(svg).toHaveCSS('animation-name','none');
   await expect(svg).not.toHaveCSS('filter','none');
