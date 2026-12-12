@@ -23,6 +23,14 @@ for(const width of [320,390,768,1280]){
   await expect(scene.locator('[data-upper] image,[data-lower] image,[data-upper] foreignObject,[data-lower] foreignObject')).toHaveCount(0);
   await expect(scene.locator('.penguin')).toHaveAttribute('aria-hidden','true');
   await expect(scene.locator('.penguin .workshop-eyes')).toHaveCSS('animation-name','none');
+  await expect(scene.locator('[data-object="vials"] [data-jar-bubbles]')).toHaveCount(2);
+  await expect(scene.locator('[data-object="vials"] .workshop-joy-bubble')).toHaveCount(6);
+  await expect(scene.locator('[data-panel="window"] .workshop-window-shimmer')).toHaveCount(2);
+  await expect(scene.locator('.penguin [data-penguin-wave]')).toHaveCount(2);
+  for(const selector of ['.workshop-joy-bubble','.workshop-window-shimmer','[data-penguin-wave]']){
+   await expect(scene.locator(selector).first()).toHaveCSS('animation-name','none');
+   await expect(scene.locator(selector).first()).toBeVisible();
+  }
   for(const item of await scene.locator('[data-workshop-art]').all()){
    await expect(item).toBeVisible();const box=await item.boundingBox();expect(box.width).toBeGreaterThan(5);expect(box.height).toBeGreaterThan(5);
   }
@@ -60,6 +68,21 @@ test('local decorative effects, selection and animation cleanup', {tag:'@fast'},
  await page.goto(route);
  const scene=page.locator('[data-third-game]');
  await expect(scene.locator('.penguin .workshop-eyes')).toHaveCSS('animation-name','workshop-blink');
+ const flippers=scene.locator('.penguin [data-penguin-wave]');
+ await expect(flippers).toHaveCount(2);
+ await expect(flippers.first()).toHaveCSS('animation-name','workshop-friendly-wave');
+ expect(await flippers.evaluateAll(els=>els.map(el=>getComputedStyle(el).animationDelay))).toEqual(['0s','-2.4s']);
+ const motion=await flippers.first().evaluate(el=>{
+  const animation=el.getAnimations().find(a=>a.animationName==='workshop-friendly-wave');
+  const matrix=()=>{const m=el.parentElement.getCTM();return [m.a,m.b,m.c,m.d,m.e,m.f]};
+  animation.pause();animation.currentTime=0;
+  const before=matrix(),start=getComputedStyle(el).transform;
+  animation.currentTime=animation.effect.getTiming().duration*.13;
+  const after=matrix(),end=getComputedStyle(el).transform;
+  animation.play();return {before,after,start,end};
+ });
+ expect(motion.before).toEqual(motion.after);
+ expect(motion.start).not.toBe(motion.end);
  for(const [id,part,name] of [['ring','.workshop-turn','workshop-spin'],['pilot','.workshop-propeller','workshop-spin'],['vials','.workshop-liquid','workshop-ripple']]){
   await scene.locator('[data-object="'+id+'"]').click();
   await expect(scene.locator('[data-object="'+id+'"] '+part).first()).toHaveCSS('animation-name',name);

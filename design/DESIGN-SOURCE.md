@@ -165,3 +165,7 @@ The owner requests richer animations such as arcing, rotating motion rather than
 ## Phase 44 — playful paper particles
 
 Warm pastel paper confetti follows the existing non-physical toy demonstration inside its own picture card. These are stylized decorative stars, not simulated fire or exhaust, and are unrelated to any map or action outcome. Six small frost-dust marks elaborate the original penguin's snowy surroundings. Bubble and steam paint and feedback shading elaborate existing elements without changes to identities, timing or controls.
+
+## Phase 46 — living workshop
+
+Six miniature bubbles elaborate the existing two illustrated glass jars; pastel curtains and two small reflections elaborate the existing framed window. The existing penguin flippers wave at different times around their original pivots. These are reversible decorative interpretations of the existing artwork. The original game objects, routes, hit regions, outcomes and controller timing remain unchanged.

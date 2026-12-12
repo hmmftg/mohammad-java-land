@@ -906,3 +906,45 @@ body.illustrated[data-decorative-paused=true] .storybook-frost-mote {
     animation:none!important;transform:none!important;transition-property:none!important;
   }
 }
+
+/* Phase 46: living workshop details. No layout or controller changes. */
+body.illustrated :is([data-jar-bubbles],[data-workshop-window-detail]){pointer-events:none}
+body.illustrated :is(.workshop-joy-bubble,.workshop-window-shimmer) {
+  transform-box:view-box;transform-origin:0 0;opacity:.88;
+}
+body.illustrated[data-drawing="third"] .upper-layout .object[aria-pressed=true] {
+  outline-color:#3978a8;box-shadow:inset 0 0 0 5px #fff9dc,0 3px 0 #b6cba6;
+}
+body.illustrated[data-drawing="third"] :is(.upper-layout .object,.lower-layout .panel):not(:disabled):active {
+  box-shadow:inset 0 2px 0 #ac92694d,inset 0 0 0 2px #fff9dd;
+}
+@media(prefers-reduced-motion:no-preference) {
+  body.illustrated .workshop-joy-bubble {animation:workshop-joy-rise 2.8s ease-in-out infinite alternate}
+  body.illustrated .workshop-window-shimmer {animation:workshop-window-twinkle 4.2s ease-in-out infinite alternate}
+  body.illustrated[data-drawing="third"] .penguin [data-penguin-wave] {
+    animation:workshop-friendly-wave 4.8s ease-in-out infinite;
+    animation-delay:var(--penguin-wave-delay,0s);
+  }
+}
+@keyframes workshop-joy-rise {
+  from{transform:translateY(0) scale(.8);opacity:.55}
+  to{transform:translateY(-8px) scale(1.05);opacity:.95}
+}
+@keyframes workshop-window-twinkle {
+  from{transform:scale(.7);opacity:.4}
+  to{transform:scale(1.1);opacity:1}
+}
+@keyframes workshop-friendly-wave {
+  0%,32%,64%,100%{transform:rotate(0deg)}
+  13%{transform:rotate(12deg)}
+  22%{transform:rotate(-5deg)}
+  46%{transform:rotate(9deg)}
+}
+body.illustrated[data-decorative-paused=true] :is(.workshop-joy-bubble,.workshop-window-shimmer,[data-penguin-wave]) {
+  animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.illustrated :is(.workshop-joy-bubble,.workshop-window-shimmer,[data-penguin-wave]) {
+    animation:none!important;transform:none!important;transition-property:none!important;
+  }
+}

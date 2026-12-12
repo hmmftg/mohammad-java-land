@@ -18,6 +18,18 @@ for(const el of [...controls,root.querySelector('.penguin')]){
  // The existing controller clones this exact SVG including its decoration.
  const platform=id==='penguin'?'':'<g data-display-platform aria-hidden="true" pointer-events="none"><ellipse cx="80" cy="96" rx="60" ry="6" fill="#c6ad8540"/><path d="M27 92Q80 86 133 92V96Q80 104 27 96Z" fill="#e7d5b5" stroke="#c4aa80" stroke-width="1"/><ellipse cx="80" cy="92" rx="53" ry="5" fill="#f8e9ca" stroke="#d4b992" stroke-width="1"/><g class="storybook-platform-light" fill="none" stroke="#fffaf0" stroke-width="1.4" stroke-linecap="round"><path d="M38 92Q52 89 66 90M94 90Q109 89 122 92"/></g></g>';
  svg.innerHTML=platform+displayLight+(id==='penguin'?'<g data-workshop-detail aria-hidden="true" pointer-events="none"><ellipse cx="80" cy="99" rx="52" ry="5" fill="#c6e8ed"/><path d="M22 84L38 79 46 86 31 90Z M116 90L129 84 141 88 132 95Z" fill="#d9f1f3" stroke="#a9d2db" stroke-width="1"/><g data-ice-polish aria-hidden="true" pointer-events="none"><path d="M26 84L38 81 42 85M119 90L129 86 137 88M36 99Q80 102 124 99" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/><g class="notebook-ice-light" fill="none" stroke="#f5ffff" stroke-width="1.7" stroke-linecap="round"><path d="M30 86H36M124 92H131M45 99H57M104 99H116"/><path d="M31 70V76M28 73H34M134 72V78M131 75H137" stroke="#9bd1e0"/></g></g>'+[[26,33],[134,28],[21,61],[140,59]].map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><path class="workshop-snow" style="animation-delay:'+(-i*300)+'ms" d="M0-5V5M-4-3L4 3M-4 3L4-3" stroke="#85c3d4" stroke-width="1.3" stroke-linecap="round"/></g>').join('')+'</g>':'')+workshopMarkup(id);
+ // Colorful glass bubbles inside the two existing illustrated jars.
+ if(id==='vials'){
+  for(const [j,bubble] of [...svg.querySelectorAll('.workshop-bubble')].entries()){
+   bubble.insertAdjacentHTML('afterend','<g data-jar-bubbles aria-hidden="true" pointer-events="none">'+[[-9,61,2.4],[0,59,1.8],[11,64,2.1]].map(([x,y,r],i)=>
+    '<g transform="translate('+x+' '+y+')"><g class="workshop-joy-bubble" style="animation-delay:'+(-(j*3+i)*410)+'ms"><circle r="'+r+'" fill="'+(j?'#d9faff':'#fff0b6')+'" fill-opacity=".72" stroke="#fff9e7" stroke-width=".6"/><circle cx="'+(-r*.3)+'" cy="'+(-r*.4)+'" r=".65" fill="#fff"/></g></g>').join('')+'</g>');
+  }
+ }
+ // Decorate the existing window inside its frame; preserve exact clone parity.
+ if(id==='window'){
+  const art=svg.querySelector('[data-workshop-art]');
+  art.insertAdjacentHTML('beforeend','<g data-workshop-window-detail aria-hidden="true" pointer-events="none"><g fill="#e9b7a3" stroke="#b37c68" stroke-width=".6"><path d="M56 16H76Q73 25 56 34Z"/><path d="M104 16H84Q87 25 104 34Z"/></g><path d="M56 17H104" stroke="#fff0cb" stroke-width="1.3"/>'+[[65,62],[94,72]].map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><g class="workshop-window-shimmer" style="animation-delay:'+(-i*850)+'ms"><path d="M0-5L1-1 5 0 1 1 0 5-1 1-5 0-1-1Z" fill="#fff6ce" stroke="#9fc6d7" stroke-width=".65"/><circle cx="5" cy="-4" r="1" fill="#fff"/></g></g>').join('')+'</g>');
+ }
  if(id!=='penguin'&&el.matches('[data-object]')){
   // The selection cue is part of the five harmless upper workshop objects.
   // Never add it to cloned lower panels or conflict-related controls.
@@ -58,6 +70,11 @@ for(const el of [...controls,root.querySelector('.penguin')]){
   head.setAttribute('class','storybook-head-tilt');
   character.insertBefore(outer,headParts[0]);
   outer.append(head);head.append(...headParts);
+  // Offset the original flippers so the penguin waves one at a time.
+  for(const [i,flipper] of [...character.querySelectorAll('.workshop-limb')].entries()){
+   flipper.setAttribute('data-penguin-wave','');
+   flipper.style.setProperty('--penguin-wave-delay',i?'-2.4s':'0s');
+  }
   const scarf=svg.querySelector('.workshop-scarf');
   scarf.insertAdjacentHTML('beforeend','<g data-scarf-stitch aria-hidden="true" pointer-events="none"><path class="handmade-knit" d="M-2 4l4 2-4 2 4 2-4 2 4 2" fill="none" stroke="#fff1d2" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><path d="M-5 23v3M-1 24v3M3 24v3" fill="none" stroke="#ca7565" stroke-width="1.1" stroke-linecap="round"/></g>');
  }
