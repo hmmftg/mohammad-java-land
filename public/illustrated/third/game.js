@@ -13,7 +13,7 @@ for(const el of [...controls,root.querySelector('.penguin')]){
  const id=el.dataset.object||el.dataset.panel||'penguin';
  const svg=el.querySelector('svg');
  svg.setAttribute('viewBox','0 0 160 108');
- svg.innerHTML=workshopMarkup(id);
+ svg.innerHTML=(id==='penguin'?'<g data-workshop-detail aria-hidden="true" pointer-events="none"><ellipse cx="80" cy="99" rx="52" ry="5" fill="#c6e8ed"/><path d="M22 84L38 79 46 86 31 90Z M116 90L129 84 141 88 132 95Z" fill="#d9f1f3" stroke="#a9d2db" stroke-width="1"/>'+[[26,33],[134,28],[21,61],[140,59]].map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><path class="workshop-snow" style="animation-delay:'+(-i*300)+'ms" d="M0-5V5M-4-3L4 3M-4 3L4-3" stroke="#85c3d4" stroke-width="1.3" stroke-linecap="round"/></g>').join('')+'</g>':'')+workshopMarkup(id);
 }
 // The existing controller clones the panel SVG for its local display effect.
 // Reuse exactly the same geometry; keep the original selection and timing.

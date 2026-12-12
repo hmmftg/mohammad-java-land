@@ -2,6 +2,24 @@ import { cropMarkup } from './production-assets.js';
 
 const themes={first:'purple',second:'green',third:'orange',collection:'collection'};
 const ornament=(group,name,className)=>'<span class="production-ornament '+className+'" aria-hidden="true">'+cropMarkup(group,name,{fluid:true})+'</span>';
+// Ambient motion is optional; the control never pauses gameplay or timers.
+function installAmbientControl(drawing) {
+  if(!['second','third'].includes(drawing))return;
+  const header=document.querySelector('.game-header,.third-header');
+  if(!header||document.querySelector('[data-ambient-toggle]'))return;
+  const bar=document.createElement('div');
+  bar.className='ambient-options';
+  bar.innerHTML='<span class="ambient-caption">حرکت‌های محیطی</span><button type="button" data-ambient-toggle aria-pressed="false">توقف حرکت محیط</button>';
+  const button=bar.querySelector('button');
+  button.addEventListener('click',()=>{
+    const paused=document.body.dataset.decorativePaused!=='true';
+    document.body.dataset.decorativePaused=String(paused);
+    button.setAttribute('aria-pressed',String(paused));
+    button.textContent=paused?'ادامهٔ حرکت محیط':'توقف حرکت محیط';
+  });
+  document.body.dataset.decorativePaused='false';
+  header.insertAdjacentElement('afterend',bar);
+}
 export function decorateNotebook() {
   const drawing=document.body.dataset.drawing;
   const heading=document.querySelector('.edition-heading');
@@ -24,6 +42,7 @@ export function decorateNotebook() {
     const match=link.getAttribute('href')?.match(/illustrated\/(first|second|third)\//);
     if(match)link.dataset.productionTheme=themes[match[1]];
   }
+  installAmbientControl(drawing);
   document.body.dataset.productionUi='true';
 }
 
