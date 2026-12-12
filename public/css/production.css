@@ -396,3 +396,63 @@ body.illustrated .living-game[data-ambient-paused=true] .production-header-star 
     border-color:var(--interaction-ink);
   }
 }
+
+/* Phase 31: small native-vector surface details and quiet active-control paint.
+   No changes to layout, scene placement, SVG hit regions or game timing. */
+.illustrated :is([data-cloud-detail],[data-shore-polish],[data-ice-polish]) {
+  pointer-events:none;
+}
+.illustrated :is(.notebook-cloud-light,.notebook-shore-light,.notebook-ice-light) {
+  pointer-events:none;
+  opacity:.88;
+}
+body.illustrated .living-game .living-tool[aria-pressed=true]:not(:disabled) {
+  background-image:linear-gradient(145deg,#fffdf0 15%,#ffe4a0 82%);
+}
+body.illustrated .living-game .living-region[aria-pressed=true]:not(:disabled) {
+  background-image:linear-gradient(145deg,#f9fff1,#dceccf);
+}
+body.illustrated[data-drawing="second"] .ship-controls .gun.is-active,
+body.illustrated[data-drawing="third"] :is(.object,.panel).is-active {
+  background-image:linear-gradient(120deg,#fff0c1 10%,#fffdf3 48%,#ffe5a0 90%);
+  background-size:200% 100%;
+  border-color:#a77224;
+}
+body.illustrated[data-drawing="second"] .ship-controls .gun.is-active .ui-control-label,
+body.illustrated[data-drawing="third"] :is(.object,.panel).is-active:not([aria-pressed=true]) .label {
+  color:#66420b;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:2px;
+}
+body.illustrated[data-drawing="third"] :is(.object,.panel) .label {
+  box-shadow:inset 0 1px 0 #fff;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .illustrated .notebook-cloud-light {animation:notebook-surface-light 5.4s ease-in-out infinite alternate}
+  .illustrated .notebook-shore-light {animation:notebook-surface-light 4.2s ease-in-out infinite alternate}
+  .illustrated .notebook-ice-light {animation:notebook-surface-light 3.8s ease-in-out infinite alternate}
+  body.illustrated[data-drawing="second"] .ship-controls .gun.is-active,
+  body.illustrated[data-drawing="third"] :is(.object,.panel).is-active {
+    animation:notebook-active-paint 900ms ease-in-out 1;
+  }
+}
+@keyframes notebook-surface-light {
+  from{opacity:.42}
+  to{opacity:1}
+}
+@keyframes notebook-active-paint {
+  0%,100%{background-position:0 0}
+  50%{background-position:100% 0}
+}
+body.illustrated[data-decorative-paused=true] :is(.notebook-shore-light,.notebook-ice-light),
+body.illustrated .living-game[data-ambient-paused=true] .notebook-cloud-light {
+  animation-play-state:paused!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  .illustrated :is(.notebook-cloud-light,.notebook-shore-light,.notebook-ice-light),
+  body.illustrated[data-drawing="second"] .ship-controls .gun.is-active,
+  body.illustrated[data-drawing="third"] :is(.object,.panel).is-active {
+    animation:none!important;
+  }
+}
