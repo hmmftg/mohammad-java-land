@@ -9,8 +9,13 @@ test('browser production catalogue matches the independently recorded source man
   const dimensionsAndCells = atlases => Object.fromEntries(Object.entries(atlases).map(([name, asset]) => [
     name, {file:asset.file,width:asset.width,height:asset.height,bytes:asset.bytes,sha256:asset.sha256,cells:asset.cells||{}}
   ]));
-  assert.deepEqual(dimensionsAndCells(productionCatalog.atlases),dimensionsAndCells(source.atlases));
-  assert.deepEqual(productionCatalog.rigs,source.rigs);
+  const archived = ['stickers','objects','parts','paper','binding'];
+  const active = Object.fromEntries(Object.entries(source.atlases).filter(([key])=>!archived.includes(key)));
+  assert.deepEqual(dimensionsAndCells(productionCatalog.atlases),dimensionsAndCells(active));
+  assert.deepEqual(productionCatalog.rigs,{});
+  const archive = await import('../docs/archive/js/production-assets.js');
+  assert.deepEqual(dimensionsAndCells(archive.productionCatalog.atlases),dimensionsAndCells(source.atlases));
+  assert.deepEqual(archive.productionCatalog.rigs,source.rigs);
 });
 
 function webpDimensions(bytes){
@@ -28,8 +33,10 @@ function webpDimensions(bytes){
 }
 test('production assets are native-size verified WebP files within the artwork budget',async()=>{
   let total=0,cells=0;
-  for(const asset of Object.values(productionCatalog.atlases)){
-    const bytes=await readFile('public/assets/production/'+asset.file);
+  const {productionCatalog:historical}=await import('../docs/archive/js/production-assets.js');
+  for(const [key,asset] of Object.entries(historical.atlases)){
+    const base=Object.hasOwn(productionCatalog.atlases,key)?'public':'docs/archive';
+    const bytes=await readFile(base+'/assets/production/'+asset.file);
     assert.equal(bytes.length,asset.bytes);
     assert.equal(createHash('sha256').update(bytes).digest('hex'),asset.sha256);
     assert.deepEqual(webpDimensions(bytes),[asset.width,asset.height]);
@@ -41,14 +48,15 @@ test('production assets are native-size verified WebP files within the artwork b
   }
   assert.equal(cells,78);
   assert.ok(total<500000);
-  assert.ok(productionCatalog.atlases.stickers.cells.ring[2]>150);
+  assert.ok(historical.atlases.stickers.cells.ring[2]>150);
 });
-test('rig parts use actual isolated asset cells and explicit stationary pivots',()=>{
+test('archived rig parts retain original isolated cells and explicit stationary pivots',async()=>{
+  const {productionCatalog:historical}=await import('../docs/archive/js/production-assets.js');
   let count=0;
-  for(const [owner,parts] of Object.entries(productionCatalog.rigs)){
-    assert.ok(productionCatalog.atlases.objects.cells[owner]);
+  for(const [owner,parts] of Object.entries(historical.rigs)){
+    assert.ok(historical.atlases.objects.cells[owner]);
     for(const part of parts){
-      const cell=productionCatalog.atlases.parts.cells[part.name];
+      const cell=historical.atlases.parts.cells[part.name];
       assert.deepEqual(cell.slice(2),[part.w,part.h]);
       assert.deepEqual([part.x+part.w/2,part.y+part.h/2],part.pivot);
       count++;
