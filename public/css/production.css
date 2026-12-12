@@ -456,3 +456,52 @@ body.illustrated .living-game[data-ambient-paused=true] .notebook-cloud-light {
     animation:none!important;
   }
 }
+
+/* Phase 32: focus the existing illustrations, not their placement wrappers.
+   Only pointer-inert SVG inside native HTML controls receives these effects. */
+body.illustrated :is(.living-tool,.living-region,.ship-controls .gun,.upper-layout .object,.lower-layout .panel)>svg {
+  pointer-events:none;
+}
+body.illustrated :is(.living-tool,.living-region,.ship-controls .gun,.upper-layout .object,.lower-layout .panel):focus-visible>svg {
+  filter:drop-shadow(0 2px 2px #745b422e);
+}
+body.illustrated :is(.living-tool,.living-region,.ship-controls .gun,.upper-layout .object,.lower-layout .panel):focus-visible {
+  border-color:#164e91;
+}
+body.illustrated .living-game .living-panel h2 {
+  box-shadow:inset 0 1px 0 #fff6,inset 0 -3px 0 #37265225;
+}
+body.illustrated .living-game .living-panel .hint {
+  color:#624b70;
+  line-height:1.6;
+}
+body.illustrated.phase7 .ambient-options {
+  background:linear-gradient(150deg,#fffefa,var(--interaction-tint));
+}
+body.illustrated.phase7 .ambient-options .ambient-caption {
+  color:var(--interaction-ink);
+}
+@media(hover:hover) {
+  body.illustrated :is(.living-tool,.living-region,.ship-controls .gun,.upper-layout .object,.lower-layout .panel):not(:disabled):hover>svg {
+    filter:drop-shadow(0 2px 2px #745b422e);
+  }
+}
+@media(prefers-reduced-motion:no-preference) {
+  body.illustrated :is(.living-tool,.living-region,.ship-controls .gun,.upper-layout .object,.lower-layout .panel):not(:disabled):focus-visible>svg {
+    animation:notebook-art-emphasis 480ms ease-out 1;
+  }
+  @media(hover:hover) {
+    body.illustrated :is(.living-tool,.living-region,.ship-controls .gun,.upper-layout .object,.lower-layout .panel):not(:disabled):hover>svg {
+      animation:notebook-art-emphasis 480ms ease-out 1;
+    }
+  }
+}
+@keyframes notebook-art-emphasis {
+  0%,100%{opacity:1}
+  40%{opacity:.82}
+}
+@media(prefers-reduced-motion:reduce) {
+  body.illustrated :is(.living-tool,.living-region,.ship-controls .gun,.upper-layout .object,.lower-layout .panel)>svg {
+    animation:none!important;
+  }
+}
