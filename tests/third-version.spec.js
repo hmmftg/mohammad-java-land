@@ -11,12 +11,12 @@ test('third drawing loads under the Pages prefix and preserves its original obje
   await expect(page.locator('[data-third-game]')).toHaveAttribute('data-action-state', 'idle');
   expect(errors).toEqual([]);
   expect(remote).toEqual([]);
-  await expect(page.getByRole('link', {name:'نقاشی اول'})).toHaveAttribute('href', '../');
+  await expect(page.getByRole('link', {name:'نقاشی اول'})).toHaveAttribute('href', '../classic/first/');
   await expect(page.getByRole('link', {name:'نقاشی دوم'})).toHaveAttribute('href', '../new-version/');
 });
 
 test('existing drawings link to the third drawing', async ({page}) => {
-  for (const route of ['./','./new-version/']) {
+  for (const route of ['./classic/first/','./new-version/']) {
     await page.goto(route);
     await page.getByRole('link', {name:'نقاشی سوم', exact:true}).click();
     await expect(page.locator('[data-third-game]')).toBeVisible();

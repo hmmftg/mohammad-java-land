@@ -18,7 +18,7 @@ test('records mobile browser performance and cleanup diagnostics', async ({ brow
     }
   });
   for (const [url, scene, selector] of [
-    ['./', '[data-game-scene]', '[data-tool-id="tool-01"]'],
+    ['./classic/first/', '[data-game-scene]', '[data-tool-id="tool-01"]'],
     ['./new-version/', '[data-new-game]', '[data-gun="gun-1"]']
   ]) {
     const remote = [];

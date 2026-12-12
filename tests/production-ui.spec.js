@@ -11,7 +11,7 @@ test('collection uses actual source illustrations and source button skins withou
   await expect(page.locator('.drawing-cover [data-production-art]')).toHaveCount(3);
   await expect(page.locator('.collection-boy-art [data-production-art="notebook/collection-boy"]')).toHaveCount(1);
   await expect(page.getByRole('link')).toHaveCount(7);
-  await expect(page.locator('.edition-first')).toHaveCSS('border-image-source',/button-purple\.webp/);
+  await expect(page.locator('.edition-first')).toHaveCSS('border-image-source','none');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
 });
 for(const viewport of [{width:320,height:568},{width:1280,height:800}]){
@@ -128,7 +128,7 @@ for(const width of [320,1280]){
   await page.setViewportSize({width,height:800});
   const textureRequests=[];
   page.on('request',req=>{if(/\/(paper|binding)\.webp(?:\?|$)/.test(req.url()))textureRequests.push(req.url())});
-  for(const route of ['./collection/','./illustrated/first/','./illustrated/second/','./illustrated/third/','./illustrated/sea-picture/']){
+  for(const route of ['./','./collection/','./illustrated/first/','./illustrated/second/','./illustrated/third/','./illustrated/sea-picture/']){
    await page.goto(route);
    await expect(page.locator('body')).toHaveCSS('background-image','none');
    await expect(page.locator('body')).toHaveCSS('background-color','rgb(255, 250, 241)');

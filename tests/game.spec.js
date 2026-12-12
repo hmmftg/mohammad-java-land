@@ -45,19 +45,22 @@ test('opens both playable panels under the GitHub Pages prefix without errors or
     if (new URL(request.url()).origin !== siteOrigin) externalRequests.push(request.url());
   });
 
-  const response = await page.goto('./');
+  const response = await page.goto('./classic/first/');
 
   expect(response && response.status()).toBe(200);
   await expect(page.locator('[data-game-scene]')).toBeVisible();
   await expect(page.locator('svg[data-panel="upper"]')).toBeVisible();
   await expect(page.locator('svg[data-panel="lower"]')).toBeVisible();
   expect(page.url()).toContain('/mohammad-java-land/');
-  expect(await page.title()).toBe('سرزمین محمد');
+  expect(await page.title()).toBe('سرزمین محمد — نقاشی اول (نسخهٔ کلاسیک)');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   const navigation = [
-    { label: 'نقاشی جدید', href: './new-version/' },
+    { label: 'دفتر نقاشی‌ها', href: './collection/' },
+    { label: 'نقاشی اول', href: './classic/first/' },
+    { label: 'نقاشی دوم', href: './new-version/' },
     { label: 'نقاشی سوم', href: './third-version/' },
-    { label: 'دفتر نقاشی‌ها', href: './collection/' }
+    { label: 'نسخهٔ جدید', href: './illustrated/first/' },
+    { label: 'نسخهٔ کلاسیک', href: './classic/first/' }
   ];
   await expect(page.getByRole('link')).toHaveCount(navigation.length);
   for (const { label, href } of navigation) {
@@ -88,10 +91,10 @@ test('uses relative page, script, stylesheet, and image paths under the reposito
     }
   });
 
-  await page.goto('./');
+  await page.goto('./classic/first/');
   await page.waitForLoadState('networkidle');
 
-  await expect(page.locator('link[rel="stylesheet"]')).toHaveCount(2);
+  await expect(page.locator('link[rel="stylesheet"]')).toHaveCount(3);
   await expect(page.locator('link[rel="stylesheet"][href="./css/game.css"]')).toHaveCount(1);
   await expect(page.locator('link[rel="stylesheet"][href="./css/third-navigation.css"]')).toHaveCount(1);
   await expect(page.locator('script[type="module"]')).toHaveAttribute('src', './js/game.js');
@@ -100,7 +103,7 @@ test('uses relative page, script, stylesheet, and image paths under the reposito
 });
 
 test('renders every documented element from both notebook pages exactly once', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./classic/first/');
 
   const actualIds = await page.locator('[data-source-id]').evaluateAll((elements) =>
     elements.map((element) => element.getAttribute('data-source-id')).sort()
@@ -115,7 +118,7 @@ test('renders every documented element from both notebook pages exactly once', a
 });
 
 test('renders the owner-identified flags accurately and keeps unidentified flags neutral', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./classic/first/');
   await page.waitForLoadState('networkidle');
 
   await expect(page.locator('[data-source-id="iran-flag"]')).toHaveAttribute('aria-label', 'پرچم ایران با نشان الله');
@@ -144,10 +147,18 @@ test('renders the owner-identified flags accurately and keeps unidentified flags
 });
 
 test('keeps the ten Persian-named icons and four map regions as the only buttons', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./classic/first/');
 
   await expect(page.locator('button[data-tool-id]')).toHaveCount(10);
-  await expect(page.locator('button:not([data-tool-id]), input, textarea, select, nav, aside, header, footer, h1, h2')).toHaveCount(0);
+  // Phase 25 intentionally introduces one shared navigation landmark.
+  // Keep the original restriction on all other navigation and game controls.
+  const navigation = page.locator('nav.game-nav');
+  await expect(navigation).toHaveCount(1);
+  await expect(navigation).toHaveAttribute('data-nav-current', 'first');
+  await expect(navigation).toHaveAttribute('data-nav-current-edition', 'classic');
+  await expect(navigation.getByRole('link')).toHaveCount(6);
+  await expect(navigation.getByRole('button')).toHaveCount(0);
+  await expect(page.locator('button:not([data-tool-id]), input, textarea, select, nav:not(.game-nav), aside, header, footer, h1, h2')).toHaveCount(0);
   await expect(page.getByRole('button')).toHaveCount(14);
   const labels = await page.getByRole('button').evaluateAll((elements) =>
     elements.map((element) => element.getAttribute('aria-label') || '')
@@ -157,7 +168,7 @@ test('keeps the ten Persian-named icons and four map regions as the only buttons
 });
 
 test('keeps the lower character clear of the first toolbar icon', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./classic/first/');
 
   const [character, firstTool] = await Promise.all([
     page.locator('[data-source-id="character-lower"]').boundingBox(),
@@ -173,7 +184,7 @@ test('keeps the lower character clear of the first toolbar icon', async ({ page 
 });
 
 test('selecting a lower territory moves its marker but does not start an action', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./classic/first/');
   const territory = page.locator('[data-territory-id="territory-center"]');
   const marker = page.locator('[data-source-id="crosshair"]');
   const upper = page.locator('[data-panel="upper"]');
@@ -190,7 +201,7 @@ test('selecting a lower territory moves its marker but does not start an action'
 
 test('each equipment icon immediately runs its own action and safely updates its mapped region', async ({ page }) => {
   test.setTimeout(60_000);
-  await page.goto('./');
+  await page.goto('./classic/first/');
   const scene = page.locator('[data-game-scene]');
   const upper = page.locator('[data-panel="upper"]');
   const safeTerritory = page.locator('[data-territory-id="territory-east"]');
@@ -226,7 +237,7 @@ test('each equipment icon immediately runs its own action and safely updates its
 });
 
 test('uses the selected territory target and the crosshair remains aligned with that territory', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./classic/first/');
   const territory = page.locator('[data-territory-id="territory-center"]');
   const lowerMarker = page.locator('[data-source-id="crosshair"]');
   const upper = page.locator('[data-panel="upper"]');
@@ -265,7 +276,7 @@ test('uses the selected territory target and the crosshair remains aligned with 
 });
 
 test('uses the deterministic east target when no territory has been selected', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./classic/first/');
   await page.locator('[data-tool-id="tool-01"]').click();
 
   const upper = page.locator('[data-panel="upper"]');
@@ -274,7 +285,7 @@ test('uses the deterministic east target when no territory has been selected', a
 });
 
 test('prevents overlapping actions and allows tools to be reused', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./classic/first/');
   const first = page.locator('[data-tool-id="tool-01"]');
   const second = page.locator('[data-tool-id="tool-02"]');
   const scene = page.locator('[data-game-scene]');
@@ -294,7 +305,7 @@ test('prevents overlapping actions and allows tools to be reused', async ({ page
 });
 
 test('automatically dismisses temporary Persian action feedback', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./classic/first/');
   await page.locator('[data-tool-id="tool-05"]').click();
 
   const notice = page.getByRole('status');
@@ -304,16 +315,14 @@ test('automatically dismisses temporary Persian action feedback', async ({ page 
 });
 
 test('supports keyboard activation of equipment and territory selection', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./classic/first/');
   const firstTool = page.locator('[data-tool-id="tool-01"]');
   const territory = page.locator('[data-territory-id="territory-west-01"]');
 
-  await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'نقاشی جدید' })).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'نقاشی سوم', exact: true })).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'دفتر نقاشی‌ها', exact: true })).toBeFocused();
+  for (const link of await page.locator('.game-nav a').all()) {
+    await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+  }
   await page.keyboard.press('Tab');
   await expect(firstTool).toBeFocused();
   await page.keyboard.press('Enter');
@@ -336,7 +345,7 @@ test('supports touchscreen equipment activation on mobile', async ({ browser }) 
   });
   const page = await context.newPage();
 
-  await page.goto('./');
+  await page.goto('./classic/first/');
   await page.locator('[data-tool-id="tool-08"]').tap();
   await expect(page.locator('[data-panel="upper"] [data-action-effect]')).toHaveAttribute('data-animation-id', 'glide');
   await expect(page.locator('[data-territory-id="territory-east"]')).toHaveAttribute('data-state', 'safe', { timeout: 2_000 });
@@ -358,7 +367,7 @@ test('fits both panels on desktop and mobile portrait and keeps mobile landscape
       hasTouch: viewport.isMobile
     });
     const page = await context.newPage();
-    await page.goto('./');
+    await page.goto('./classic/first/');
 
     const dimensions = await page.evaluate(() => {
       const upper = document.querySelector('[data-panel="upper"]').getBoundingClientRect();
@@ -381,7 +390,7 @@ test('fits both panels on desktop and mobile portrait and keeps mobile landscape
 
 test('respects reduced motion while keeping actions usable', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('./');
+  await page.goto('./classic/first/');
 
   const flagDuration = await page.locator('[data-source-id="iran-flag"]').evaluate((element) => {
     const duration = getComputedStyle(element).animationDuration.split(',')[0].trim();

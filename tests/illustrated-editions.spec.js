@@ -8,7 +8,7 @@ const productionCatalog = require('../docs/production-assets.json');
 // A 3000 ms global assertion timeout leaves only 50 ms for frame scheduling.
 const livingDisplayTimeout = 6000;
 const drawings = [
- {id:'first',title:'نقاشی اول',classic:'./',scene:'[data-game-scene]',control:'[data-tool-id="tool-01"]',art:'[data-tool-id="tool-01"] [data-tool-svg="delta"]',count:'[data-tool-id]',n:10},
+ {id:'first',title:'نقاشی اول',classic:'./classic/first/',scene:'[data-game-scene]',control:'[data-tool-id="tool-01"]',art:'[data-tool-id="tool-01"] [data-tool-svg="delta"]',count:'[data-tool-id]',n:10},
  {id:'second',title:'نقاشی دوم',classic:'./new-version/',scene:'[data-new-game]',control:'[data-special="water"]',art:'[data-special="water"] [data-sea-vector="water"]',count:'[data-special]',n:3},
  {id:'third',title:'نقاشی سوم',classic:'./third-version/',scene:'[data-third-game]',control:'[data-panel="rotor"]',art:'[data-panel="rotor"] [data-workshop-art="rotor"]',count:'[data-panel]',n:11}
 ];
@@ -25,7 +25,7 @@ test('collection offers classic and new editions with independent links',async({
     await expect(page.locator('body')).toHaveAttribute('data-edition','illustrated');
     await expect(page.locator(drawing.scene)).toBeVisible();
     await expect(page.locator(drawing.art)).toBeVisible();
-    await page.getByRole('link',{name:'نسخهٔ قبلی',exact:true}).click();
+    await page.getByRole('link',{name:'نسخهٔ کلاسیک',exact:true}).click();
     await expect(page.locator(drawing.scene)).toBeVisible();
     await expect(page.locator('body')).not.toHaveAttribute('data-edition','illustrated');
     await expect(page.locator('[data-illustration],[data-workshop-art]')).toHaveCount(0);

@@ -3,7 +3,7 @@ const { mkdir } = require('node:fs/promises');
 const { resolve } = require('node:path');
 
 test('painted artwork is present on every existing first-game tool and reused exactly', async ({page}) => {
-  await page.goto('./');
+  await page.goto('./classic/first/');
   const tools=page.locator('[data-tool-id]');
   await expect(tools).toHaveCount(10);
   for(const tool of await tools.all()){
@@ -66,7 +66,7 @@ test('third drawing local dial and pilot spin around their explicit anchors',asy
 });
 
 test('concept-board accents and paper texture override baseline shell styles',async({page})=>{
-  for(const [route,color] of [['./','#68479a'],['./new-version/','#35784e'],['./third-version/','#a95832']]){
+  for(const [route,color] of [['./classic/first/','#68479a'],['./new-version/','#35784e'],['./third-version/','#a95832']]){
     await page.goto(route);
     expect(await page.locator('body').evaluate(el=>getComputedStyle(el).getPropertyValue('--ui-accent').trim())).toBe(color);
     expect(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundImage)).toContain('5deg');
@@ -75,9 +75,9 @@ test('concept-board accents and paper texture override baseline shell styles',as
 
 test('painted notebook details do not introduce new focus stops or overflow',async({page})=>{
   await page.setViewportSize({width:320,height:568});
-  for(const [route,first] of [['./','[data-tool-id="tool-01"]'],['./new-version/','[data-special="water"]'],['./third-version/','[data-object="ring"]']]){
+  for(const [route,first] of [['./classic/first/','[data-tool-id="tool-01"]'],['./new-version/','[data-special="water"]'],['./third-version/','[data-object="ring"]']]){
     await page.goto(route);await page.evaluate(()=>document.fonts.ready);
-    for(const link of await page.locator('.drawing-links a,.third-links a').all()){await page.keyboard.press('Tab');await expect(link).toBeFocused()}
+    for(const link of await page.locator('.game-nav a').all()){await page.keyboard.press('Tab');await expect(link).toBeFocused()}
     await page.keyboard.press('Tab');await expect(page.locator(first)).toBeFocused();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
   }
@@ -90,7 +90,7 @@ test('captures painted notebook and all three illustrated games @screenshots',as
     await page.setViewportSize({width,height});
     for(const [id,route,control,area] of [
       ['collection','./collection/',null,null],
-      ['first','./','[data-tool-id="tool-01"]','.game-toolbar'],
+      ['first','./classic/first/','[data-tool-id="tool-01"]','.game-toolbar'],
       ['second','./new-version/','[data-special="water"]','.page.upper'],
       ['third','./third-version/','[data-panel="rotor"]','.lower-page']
     ]){

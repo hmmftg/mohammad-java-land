@@ -12,7 +12,7 @@ for (const [territory, target, x, y] of targets) {
     test.setTimeout(60_000);
     await page.setViewportSize(territory === 'territory-east' ? { width: 390, height: 844 } : { width: 1280, height: 800 });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto('./');
+    await page.goto('./classic/first/');
     await page.evaluate(() => document.fonts.ready);
     await page.locator('[data-territory-id="' + territory + '"]').click();
 
@@ -83,7 +83,7 @@ for (const [territory, target, x, y] of targets) {
 
 test('reduced motion and the default destination never translate the artwork away', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('./');
+  await page.goto('./classic/first/');
   const actual = await page.evaluate(() => {
     document.querySelector('[data-tool-id="tool-03"]').click();
     const effect = document.querySelector('[data-action-effect]');

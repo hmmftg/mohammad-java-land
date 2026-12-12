@@ -16,3 +16,19 @@ test('illustrated artwork contains five valid 480x80 WebP rows', async () => {
     assert.ok(bytes.length>1000);
   }
 });
+
+test('static navigation matches the shared route catalogue and main entrance',async()=>{
+ const {games,renderNavigation,renderEntrance}=await import('../scripts/navigation.mjs');
+ const collection=await readFile('public/collection/index.html','utf8');
+ assert.equal(await readFile('public/index.html','utf8'),renderEntrance(collection));
+ for(const game of games){
+  for(const edition of ['classic','new','picture']){
+   if(!game[edition])continue;
+   const prefix=game.id==='first'&&edition==='classic'?'./':(edition==='picture'||game.id==='first'?'../../':'../');
+   const page=await readFile('public/'+game[edition]+'index.html','utf8');
+   assert.ok(page.includes(renderNavigation(game.id,edition,prefix)),game[edition]);
+   assert.equal((page.match(/class="game-nav"/g)||[]).length,1);
+   assert.ok(page.includes('css/navigation.css'),game[edition]);
+  }
+ }
+});

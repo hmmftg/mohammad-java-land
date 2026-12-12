@@ -12,7 +12,7 @@ test('collection opens the optional picture edition without replacing earlier ve
  await expect(page.locator(root)).toBeVisible();
  await expect(page.locator('.base')).toBeVisible();
  expect(await page.locator('.base').evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight]})).toEqual([1448,1086]);
- await page.getByRole('link',{name:'نسخهٔ قبلی',exact:true}).click();
+ await page.getByRole('link',{name:'نسخهٔ جدید',exact:true}).click();
  await expect(page.locator('[data-new-game]')).toBeVisible();
 });
 for(const width of [320,390,1280]){
@@ -49,7 +49,7 @@ for(const width of [320,390,1280]){
 }
 test('keyboard focus and action lock work without duplicating effects',async({page})=>{
  await page.goto(route);
- for(const link of await page.locator('.navigation a').all()){await page.keyboard.press('Tab');await expect(link).toBeFocused()}
+ for(const link of await page.locator('.game-nav a').all()){await page.keyboard.press('Tab');await expect(link).toBeFocused()}
  await page.keyboard.press('Tab');
  const water=page.locator('[data-item="water"]');await expect(water).toBeFocused();
  await page.keyboard.press('Enter');

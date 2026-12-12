@@ -1,8 +1,8 @@
 const { test, expect } = require('@playwright/test');
 
 for (const [url, scene, control, effect, link] of [
-  ['./', '[data-game-scene]', '[data-tool-id="tool-01"]', '[data-action-effect]', 'نقاشی جدید'],
-  ['./new-version/', '[data-new-game]', '[data-gun="gun-1"]', '[data-effect]', 'بازگشت به نقاشی قبلی']
+  ['./classic/first/', '[data-game-scene]', '[data-tool-id="tool-01"]', '[data-action-effect]', 'نقاشی دوم'],
+  ['./new-version/', '[data-new-game]', '[data-gun="gun-1"]', '[data-effect]', 'نقاشی اول']
 ]) {
   test('navigation cancels transient visuals and allows activation after return: ' + url, async ({ page }) => {
     await page.goto(url);
@@ -37,7 +37,7 @@ for (const width of [320, 360, 390]) {
   test('touch selects each existing map object at width ' + width, async ({ browser }) => {
     const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
     const page = await context.newPage();
-    for (const [url, selector] of [['./', '[data-territory-id]'], ['./new-version/', '[data-location]']]) {
+    for (const [url, selector] of [['./classic/first/', '[data-territory-id]'], ['./new-version/', '[data-location]']]) {
       await page.goto(url);
       await page.evaluate(() => document.fonts.ready);
       const objects = page.locator(selector);
@@ -84,7 +84,7 @@ test('family walks with individual limbs and reduced motion disables idle moveme
 });
 
 test('tool artwork is reused during symbolic action', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./classic/first/');
   const tool = page.locator('[data-tool-id="tool-01"]');
   await tool.click();
   const preview = page.locator('[data-action-effect] .action-tool-preview');

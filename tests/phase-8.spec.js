@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 const { mkdir } = require('node:fs/promises');
 const { resolve } = require('node:path');
 const drawings = [
- {route:'./',selection:'[data-territory-id="territory-center"]',control:'[data-tool-id="tool-01"]',labels:10,scene:'[data-game-scene]'},
+ {route:'./classic/first/',selection:'[data-territory-id="territory-center"]',control:'[data-tool-id="tool-01"]',labels:10,scene:'[data-game-scene]'},
  {route:'./new-version/',selection:'[data-location="usa-1"]',control:'[data-gun="gun-1"]',labels:3,scene:'[data-new-game]'},
  {route:'./third-version/',selection:'[data-object="ring"]',control:'[data-panel="boat"]',labels:16,scene:'[data-third-game]'}
 ];
