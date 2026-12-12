@@ -41,7 +41,7 @@ for(const width of [320,390,768,1280]){
   expect(errors).toEqual([]);
  });
 }
-test('paused background does not block ordinary workshop or special-object interactions',async({page})=>{
+test('paused background does not block ordinary workshop or special-object interactions', {tag:'@fast'}, async ({page})=>{
  await page.goto('./illustrated/third/');
  const toggle=page.locator('[data-ambient-toggle]');
  await expect(toggle).toHaveAttribute('aria-pressed','false');

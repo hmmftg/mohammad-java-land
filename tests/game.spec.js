@@ -29,7 +29,7 @@ const animationByTool = {
   'tool-10': 'light-sweep'
 };
 
-test('opens both playable panels under the GitHub Pages prefix without errors or external requests', async ({ page }) => {
+test('opens both playable panels under the GitHub Pages prefix without errors or external requests', {tag:'@fast'}, async ({ page }) => {
   test.setTimeout(30_000);
   const browserErrors = [];
   const failedRequests = [];
@@ -146,7 +146,7 @@ test('renders the owner-identified flags accurately and keeps unidentified flags
   expect(israel).toContain('viewBox="0 0 1100 800"');
 });
 
-test('keeps the ten Persian-named icons and four map regions as the only buttons', async ({ page }) => {
+test('keeps the ten Persian-named icons and four map regions as the only buttons', {tag:'@fast'}, async ({ page }) => {
   await page.goto('./classic/first/');
 
   await expect(page.locator('button[data-tool-id]')).toHaveCount(10);
@@ -183,7 +183,7 @@ test('keeps the lower character clear of the first toolbar icon', async ({ page 
   expect(overlaps).toBeFalsy();
 });
 
-test('selecting a lower territory moves its marker but does not start an action', async ({ page }) => {
+test('selecting a lower territory moves its marker but does not start an action', {tag:'@fast'}, async ({ page }) => {
   await page.goto('./classic/first/');
   const territory = page.locator('[data-territory-id="territory-center"]');
   const marker = page.locator('[data-source-id="crosshair"]');
@@ -284,7 +284,7 @@ test('uses the deterministic east target when no territory has been selected', a
   await expect(page.locator('[data-territory-id="territory-east"]')).toHaveAttribute('data-state', 'safe', { timeout: 2_000 });
 });
 
-test('prevents overlapping actions and allows tools to be reused', async ({ page }) => {
+test('prevents overlapping actions and allows tools to be reused', {tag:'@fast'}, async ({ page }) => {
   await page.goto('./classic/first/');
   const first = page.locator('[data-tool-id="tool-01"]');
   const second = page.locator('[data-tool-id="tool-02"]');
@@ -336,7 +336,7 @@ test('supports keyboard activation of equipment and territory selection', async 
   await expect(territory).toHaveAttribute('data-state', 'ready');
 });
 
-test('supports touchscreen equipment activation on mobile', async ({ browser }) => {
+test('supports touchscreen equipment activation on mobile', {tag:'@fast'}, async ({ browser }) => {
   const context = await browser.newContext({
     baseURL: test.info().project.use.baseURL,
     viewport: { width: 390, height: 844 },
@@ -388,7 +388,7 @@ test('fits both panels on desktop and mobile portrait and keeps mobile landscape
   }
 });
 
-test('respects reduced motion while keeping actions usable', async ({ page }) => {
+test('respects reduced motion while keeping actions usable', {tag:'@fast'}, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./classic/first/');
 

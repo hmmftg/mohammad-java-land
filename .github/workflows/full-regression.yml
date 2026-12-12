@@ -1,0 +1,55 @@
+name: Full game regression
+
+on:
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: Playwright worker count (benchmark 2 versus 4)
+        type: choice
+        options:
+          - '2'
+          - '4'
+        default: '2'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full-regression-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  regression:
+    name: Historical regression and screenshots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PLAYWRIGHT_WORKERS: ${{ inputs.workers || '2' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install --with-deps chromium
+      - name: Run every historical and current test
+        run: npm run verify:full
+      - name: Upload screenshots and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: full-regression
+          path: |
+            playwright-report/
+            test-results/
+            docs/screenshots/
+          if-no-files-found: warn
+          retention-days: 7

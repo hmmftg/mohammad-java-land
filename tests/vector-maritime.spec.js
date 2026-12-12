@@ -4,7 +4,7 @@ const {mkdir}=require('node:fs/promises');
 const {resolve}=require('node:path');
 const route='./illustrated/second/';
 for(const width of [320,390,768,1280]){
- test('second edition vector artwork, controls and original family at '+width,async({page})=>{
+ test('second edition vector artwork, controls and original family at '+width, {tag:width===390?['@fast']:[]}, async ({page})=>{
   test.setTimeout(30000);
   await page.setViewportSize({width,height:800});
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -44,7 +44,7 @@ for(const width of [320,390,768,1280]){
   expect(errors).toEqual([]);
  });
 }
-test('maritime local decorative animations and controls respond without changing original interactions',async({page})=>{
+test('maritime local decorative animations and controls respond without changing original interactions', {tag:'@fast'}, async ({page})=>{
  await page.goto(route);
  const scene=page.locator('[data-new-game]');
  for(const [selector,name] of [['.sea-bubble','sea-bubble'],['.sea-sprout','sea-sway'],['.sea-pennant','sea-pennant'],['.sea-wake','sea-ripple'],['.sea-window','sea-glow']]){

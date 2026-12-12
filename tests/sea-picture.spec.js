@@ -4,7 +4,7 @@ const {resolve}=require('node:path');
 const route='./illustrated/sea-picture/';
 const root='[data-picture-game]';
 async function idle(page){await expect(page.locator(root)).toHaveAttribute('data-state','idle');await expect(page.locator('.effect')).toHaveCount(0)}
-test('collection opens the optional picture edition without replacing earlier versions',async({page})=>{
+test('collection opens the optional picture edition without replacing earlier versions', {tag:'@fast'}, async ({page})=>{
  await page.goto('./collection/');
  const link=page.getByRole('link',{name:'نسخهٔ تصویری نقاشی دوم',exact:true});
  await expect(link).toHaveAttribute('href','../illustrated/sea-picture/');
@@ -16,7 +16,7 @@ test('collection opens the optional picture edition without replacing earlier ve
  await expect(page.locator('[data-new-game]')).toBeVisible();
 });
 for(const width of [320,390,1280]){
- test('all ten picture controls are aligned and usable at '+width,async({page})=>{
+ test('all ten picture controls are aligned and usable at '+width, {tag:width===390?['@fast']:[]}, async ({page})=>{
   test.setTimeout(30000);
   await page.setViewportSize({width,height:width===1280?900:844});
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -47,7 +47,7 @@ for(const width of [320,390,1280]){
   expect(errors).toEqual([]);
  });
 }
-test('keyboard focus and action lock work without duplicating effects',async({page})=>{
+test('keyboard focus and action lock work without duplicating effects', {tag:'@fast'}, async ({page})=>{
  await page.goto(route);
  for(const link of await page.locator('.game-nav a').all()){await page.keyboard.press('Tab');await expect(link).toBeFocused()}
  await page.keyboard.press('Tab');

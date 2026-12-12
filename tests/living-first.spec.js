@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test');
 const {mkdir}=require('node:fs/promises');
 const {resolve}=require('node:path');
 const route='./illustrated/first/',root='[data-game-scene]';
-test('HUD selection does not start a display, flags and ten tools remain visible',async({page})=>{
+test('HUD selection does not start a display, flags and ten tools remain visible', {tag:'@fast'}, async ({page})=>{
  await page.goto(route);
  await expect(page.locator('[data-hud]')).toBeVisible();
  await expect(page.locator('[data-results]')).toBeVisible();
@@ -16,7 +16,7 @@ test('HUD selection does not start a display, flags and ten tools remain visible
  await expect(page.locator('[data-flight]')).toHaveAttribute('visibility','hidden');
 });
 for(const width of [320,390,768,1280]){
- test('all ten tools preserve the selected artwork and complete with reduced motion at '+width,async({page})=>{
+ test('all ten tools preserve the selected artwork and complete with reduced motion at '+width, {tag:width===390?['@fast']:[]}, async ({page})=>{
   test.setTimeout(30000);await page.setViewportSize({width,height:800});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(route);
   // CSS URL tokens in custom properties resolve in the consuming stylesheet.
   // This route's stylesheet lives two levels below public/, unlike production.css.
@@ -46,7 +46,7 @@ for(const width of [320,390,768,1280]){
   }
  });
 }
-test('visible object moves, action is locked and reset clears all transient layers',async({page})=>{
+test('visible object moves, action is locked and reset clears all transient layers', {tag:'@fast'}, async ({page})=>{
  await page.goto(route);
  await page.locator('[data-start]').click();
  await expect(page.locator('[data-flight]')).toHaveAttribute('visibility','visible');
@@ -179,7 +179,7 @@ test('cartoon landmark result begins only on arrival and remains until replay or
  await expect(scene.locator('[data-castle-collapse][visibility="visible"]')).toHaveCount(0);
  await expect(scene.locator('[data-flight]')).toHaveAttribute('visibility','hidden');
 });
-test('all four fictional landmarks support static result with reduced motion and clean reset',async({page})=>{
+test('all four fictional landmarks support static result with reduced motion and clean reset', {tag:'@fast'}, async ({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto(route);
  const scene=page.locator('[data-living-scene]');

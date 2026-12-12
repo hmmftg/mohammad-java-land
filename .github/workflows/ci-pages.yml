@@ -16,9 +16,17 @@ jobs:
     # Pin the tested OS: ubuntu-latest moved to 26.04, where Playwright
     # dependency installation failed on missing apt font packages.
     runs-on: ubuntu-24.04
+    concurrency:
+      group: validate-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    env:
+      PLAYWRIGHT_WORKERS: 4
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          # Need the PR base to detect visual changes.
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -29,21 +37,56 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
-      - name: Install Playwright Chromium
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright Chromium and system dependencies
         run: npx playwright install --with-deps chromium
 
-      - name: Run browser tests and capture review screenshots
-        run: npm run verify
+      - name: Determine whether to capture visual review screenshots
+        id: visual
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          visual=false
+          if [[ "$EVENT" == workflow_dispatch ]]; then
+            visual=true
+          elif [[ "$EVENT" == pull_request ]]; then
+            if ! git diff --quiet "$BASE_SHA" HEAD -- public/ tests/latest-screenshots.spec.js .github/workflows/ci-pages.yml; then
+              visual=true
+            fi
+          fi
+          echo "enabled=$visual" >> "$GITHUB_OUTPUT"
 
-      - name: Upload test reports and screenshots
-        if: always()
+      - name: Run release and fast browser validation
+        if: steps.visual.outputs.enabled != 'true'
+        run: npm run verify:fast
+
+      - name: Run fast browser validation and current screenshots
+        if: steps.visual.outputs.enabled == 'true'
+        run: npm run verify:fast:visual
+
+      - name: Upload current visual review screenshots
+        if: always() && steps.visual.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: current-visual-review
+          path: docs/screenshots/latest/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload browser failure diagnostics
+        if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: browser-validation
           path: |
             playwright-report/
             test-results/
-            docs/screenshots/
           if-no-files-found: warn
           retention-days: 14
 

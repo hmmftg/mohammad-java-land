@@ -1,0 +1,31 @@
+const {test,expect}=require('@playwright/test');
+const {mkdir}=require('node:fs/promises');
+const {resolve}=require('node:path');
+
+// One maintained set of current game views. Historical captures stay in
+// the full suite, but are never regenerated on ordinary pull requests.
+const routes=[
+ {name:'gallery',url:'./collection/',ready:'.drawing-card'},
+ {name:'first',url:'./illustrated/first/',ready:'[data-tool-id]'},
+ {name:'second',url:'./illustrated/second/',ready:'[data-sea-vector="ship"]'},
+ {name:'third',url:'./illustrated/third/',ready:'[data-object]'},
+ {name:'sea-picture',url:'./illustrated/sea-picture/',ready:'.base'}
+];
+for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
+ test('capture current editions at '+name,{tag:['@screenshots','@latest']},async({page})=>{
+  test.setTimeout(60000);
+  const out=resolve('docs/screenshots/latest');
+  await mkdir(out,{recursive:true});
+  await page.setViewportSize({width,height});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const route of routes){
+   const response=await page.goto(route.url);
+   expect(response?.ok()).toBeTruthy();
+   await expect(page.locator(route.ready).first()).toBeVisible();
+   await page.evaluate(()=>document.fonts.ready);
+   await page.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(img=>img.decode())));
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
+   await page.screenshot({path:resolve(out,route.name+'-'+name+'.png'),fullPage:true,animations:'disabled'});
+  }
+ });
+}

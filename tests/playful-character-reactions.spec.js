@@ -7,7 +7,7 @@ const games=[
  {id:'third',toggle:'[data-ambient-toggle]',detail:'[data-penguin-scarf-pin]',part:'.playful-pin-light',count:1}
 ];
 for(const width of [320,390,768,1280]){
- test('painted character details and workshop feedback at '+width,async({page})=>{
+ test('painted character details and workshop feedback at '+width, {tag:width===390?['@fast']:[]}, async ({page})=>{
   test.setTimeout(45000);
   await page.setViewportSize({width,height:800});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -57,7 +57,7 @@ for(const width of [320,390,768,1280]){
   expect(errors).toEqual([]);
  });
 }
-test('new details stay on illustrated routes and gallery stays static',async({page})=>{
+test('new details stay on illustrated routes and gallery stays static', {tag:'@fast'}, async ({page})=>{
  for(const route of ['./','./collection/','./classic/first/','./new-version/','./third-version/','./illustrated/sea-picture/']){
   await page.goto(route);
   await expect(page.locator('[data-wing-jewels],[data-ship-paint],[data-penguin-scarf-pin],[data-workshop-selection-sparks]')).toHaveCount(0);

@@ -22,7 +22,7 @@ test('links between both versions under the repository prefix and opens the new 
   expect(external).toEqual([]);
 });
 
-test('shows seven ordered map locations with three fixed Iranian gun origins', async ({ page }) => {
+test('shows seven ordered map locations with three fixed Iranian gun origins', {tag:'@fast'}, async ({ page }) => {
   await page.goto('./new-version/');
   await expect(page.locator('[data-location]')).toHaveCount(4);
   await expect(page.locator('[data-country="iran"]')).toHaveCount(3);
@@ -42,7 +42,7 @@ test('shows seven ordered map locations with three fixed Iranian gun origins', a
   expect(order).toEqual(['usa-1', 'usa-2', 'israel-1', 'israel-2']);
 });
 
-test('allows at most three selected opposing locations and supports deselection', async ({ page }) => {
+test('allows at most three selected opposing locations and supports deselection', {tag:'@fast'}, async ({ page }) => {
   await page.goto('./new-version/');
   const places = page.locator('[data-location]');
   for (let i = 0; i < 3; i += 1) await places.nth(i).click();
@@ -196,7 +196,7 @@ test('empty selection animates the ship without changing map markers; keyboard a
   await context.close();
 });
 
-test('reduced motion keeps actions usable and cleans up short-lived projectiles', async ({ browser }) => {
+test('reduced motion keeps actions usable and cleans up short-lived projectiles', {tag:'@fast'}, async ({ browser }) => {
   const context = await browser.newContext({
     baseURL: test.info().project.use.baseURL,
     reducedMotion: 'reduce'

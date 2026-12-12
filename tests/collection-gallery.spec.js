@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test');
 const {mkdir}=require('node:fs/promises');
 const {resolve}=require('node:path');
 for(const width of [320,390,768,1280]){
- test('vector gallery loads all previews and links without JavaScript at '+width,async({browser},testInfo)=>{
+ test('vector gallery loads all previews and links without JavaScript at '+width, {tag:[320,1280].includes(width)?['@fast']:[]}, async ({browser},testInfo)=>{
   test.setTimeout(30000);
   const context=await browser.newContext({baseURL:testInfo.project.use.baseURL,javaScriptEnabled:false,viewport:{width,height:800}});
   const page=await context.newPage();
@@ -36,7 +36,7 @@ for(const width of [320,390,768,1280]){
   }finally{await context.close()}
  });
 }
-test('cover SVGs are genuine vector art with valid paint references',async({page})=>{
+test('cover SVGs are genuine vector art with valid paint references', {tag:'@fast'}, async ({page})=>{
  await page.goto('./');
  const report=await page.locator('.drawing-cover img').evaluateAll(async nodes=>Promise.all(nodes.map(async img=>{
   const response=await fetch(img.src);const xml=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
