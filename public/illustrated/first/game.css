@@ -146,3 +146,21 @@ button:focus-visible,a:focus-visible{outline:3px solid #2e75b7;outline-offset:2p
 @media(prefers-reduced-motion:reduce) {
  .living-first .handmade-petals {animation:none!important}
 }
+
+/* Phase 45 — crisp paper-card selection and touch feedback.
+   The original tool icons, controls, labels and hit rectangles stay fixed. */
+.living-first .living-tool[aria-pressed=true] {
+  outline:2px solid #d5ab59;outline-offset:-3px;
+  background:linear-gradient(145deg,#fffdfa,#ffe3a2);
+}
+.living-first .living-tool[aria-pressed=true]::after {
+  box-shadow:0 0 0 1px #fff9db;
+}
+.living-first .living-tool:focus-visible {
+  outline:3px solid #684598;outline-offset:2px;
+}
+@media(hover:hover) {
+  .living-first .living-tool:not(:disabled):hover {
+    border-color:#a78bc3;
+  }
+}

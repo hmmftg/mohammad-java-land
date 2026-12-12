@@ -42,6 +42,7 @@ for(const width of [320,390,768,1280]){
    await expect(page.locator('[data-source-art] image,[data-flight-art] image,[data-source-art] foreignObject,[data-flight-art] foreignObject')).toHaveCount(0);
    await expect(page.locator(root)).toHaveAttribute('data-action-state','idle');
    await expect(page.locator('[data-flight]')).toHaveAttribute('visibility','hidden');
+   await expect(page.locator('[data-flight-art]')).toHaveAttribute('transform','translate(-44 -44) scale(1.1)');
    await expect(page.locator('[data-arrival] > *,[data-trail] > *')).toHaveCount(0);
   }
  });
@@ -59,6 +60,48 @@ test('visible object moves, action is locked and reset clears all transient laye
  await expect(flight).toHaveAttribute('visibility','hidden');
  await expect(page.locator('[data-arrival] > *,[data-trail] > *')).toHaveCount(0);
  await expect(page.locator('[data-source-art]')).toHaveAttribute('visibility','visible');
+ // Check the existing rocket illustrations in the actual first illustrated
+ // edition (not the separate sea-picture demonstration).
+ for(const id of ['tool-06','tool-07']){
+  await page.locator('[data-tool-id="'+id+'"]').click();
+  const selected=await page.locator('[data-tool-id="'+id+'"] .tool-art').innerHTML();
+  const samples=await page.locator('[data-start]').evaluate(async el=>{
+   const game=el.closest('[data-game-scene]');
+   const flight=game.querySelector('[data-flight]'),art=game.querySelector('[data-flight-art]');
+   const progress=game.querySelector('[data-progress]');
+   const landmark=game.querySelector('[data-selection]');
+   const destination=landmark.transform.baseVal.getItem(0).matrix;
+   const point=()=>{
+    const m=flight.transform.baseVal.getItem(0).matrix;
+    const a=art.transform.baseVal.getItem(0).matrix;
+    return {x:m.e,y:m.f,angle:Math.atan2(a.b,a.a),t:parseFloat(progress.style.width)/80};
+   };
+   el.click();
+   const start=point(),initial=performance.now();
+   const intermediate=await new Promise((resolve,reject)=>{
+    function frame(){
+     if(game.dataset.actionState!=='active'||performance.now()-initial>4000){
+      reject(new Error('Missing intermediate animation sample'));return;
+     }
+     const p=point();
+     if(p.t>=.42&&p.t<=.85){resolve(p);return;}
+     requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+   });
+   return {start,intermediate,destination:{x:destination.e,y:destination.f}};
+  });
+  const {start,intermediate,destination}=samples;
+  const linearY=start.y+(destination.y-start.y)*intermediate.t;
+  expect(intermediate.y).toBeLessThan(linearY-15);
+  expect(Math.abs(intermediate.angle-start.angle)).toBeGreaterThan(.1);
+  expect(await page.locator('[data-flight-art]').innerHTML()).toBe(selected);
+  await expect(page.locator('[data-start]')).toBeDisabled();
+  await page.locator('[data-reset]').click();
+  await expect(flight).toHaveAttribute('visibility','hidden');
+  await expect(page.locator('[data-flight-art]')).toHaveAttribute('transform','translate(-44 -44) scale(1.1)');
+  await expect(page.locator('[data-arrival] > *,[data-trail] > *')).toHaveCount(0);
+ }
 });
 test('all vector objects have shared paint definitions and independently animated local parts',async({page})=>{
  await page.goto(route);

@@ -44,6 +44,10 @@ const state=()=>root.dataset.actionState;
 const status=(a,b)=>{q('[data-status]').textContent=a;q('[data-detail]').textContent=b};
 const progress=p=>q('[data-progress]').style.width=p+'%';
 const translate=(el,x,y)=>el.setAttribute('transform','translate('+x+' '+y+')');
+// The artwork faces upward in its 80 × 80 drawing. Keep its center fixed
+// inside the moving group and treat its angle as a separate visual transform.
+const centeredArt='translate(-44 -44) scale(1.1)';
+const orientArt=(el,angle=0)=>el.setAttribute('transform',(angle?'rotate('+angle+') ':'')+centeredArt);
 function setState(s){
  root.dataset.actionState=s;
  root.querySelectorAll('[data-tool-id],[data-territory-id],[data-start],[data-replay]').forEach(b=>b.disabled=s!=='idle');
@@ -63,6 +67,7 @@ function clear(){
  serial++;cancelAnimationFrame(frame);frame=0;
  q('[data-flight]').setAttribute('visibility','hidden');
  q('[data-flight]').removeAttribute('opacity');
+ orientArt(q('[data-flight-art]'));
  q('[data-trail]').replaceChildren();q('[data-trail]').removeAttribute('opacity');
  q('[data-arrival]').replaceChildren();
  q('[data-source-art]').setAttribute('visibility','visible');
@@ -86,9 +91,27 @@ function display(i=selected,r=region){
  translate(flight,sx,sy);flight.setAttribute('visibility','visible');
  status('در حال نمایش ابزار…',tools[i][0]+' — '+p.name);
  if(root.clientWidth<900)q('[data-results]').scrollIntoView({block:'start',behavior:'instant'});
- // A decorative token travels in the shared scene coordinate space.
- // Placement and inner art transforms never share CSS animation properties.
- const point=t=>[sx+(p.x-sx)*t,sy+(p.y-sy)*t];
+ // A hand-drawn picture-book curve in SVG coordinates, not a physical
+ // simulation. The same decorative bend is used for every tool and region.
+ // Fixed original endpoints, duration and game result remain unchanged.
+ const cx=(sx+p.x)/2+38,cy=(sy+p.y)/2-140;
+ const point=t=>{
+  const u=1-t;
+  return [u*u*sx+2*u*t*cx+t*t*p.x,u*u*sy+2*u*t*cy+t*t*p.y];
+ };
+ const directional=['delta','long-wing','twin-boom','flying-wing','cartoon-rocket','space-rocket','jet'].includes(toolCatalog[i].id);
+ const flightArt=q('[data-flight-art]');
+ function place(t){
+  const [x,y]=point(t);
+  translate(flight,x,y);
+  // Only directional artwork turns with the local curve. Flags and
+  // rotor-based illustrations stay upright. Reduced motion stays static.
+  if(directional&&!reduced.matches){
+   const u=1-t,dx=u*(cx-sx)+t*(p.x-cx),dy=u*(cy-sy)+t*(p.y-cy);
+   orientArt(flightArt,Math.atan2(dx,-dy)*180/Math.PI);
+  }else orientArt(flightArt);
+ }
+ place(0);
  const duration=2100,settleMs=850,start=performance.now();
  const stars=Array.from({length:10},()=>{const el=document.createElementNS('http://www.w3.org/2000/svg','circle');el.setAttribute('r','3');el.setAttribute('fill',palette[i]);trail.append(el);return el});
  function finish(){
@@ -98,7 +121,7 @@ function display(i=selected,r=region){
  }
  function arrive(now){
   if(run!==serial)return;
-  translate(flight,p.x,p.y);setState('resolving');
+  place(1);setState('resolving');
   setLandmarkState(landmark,reduced.matches?'collapsed':'collapsing');
   status('فروریختن قلعهٔ کارتونی',p.name);
   const mark=document.createElementNS('http://www.w3.org/2000/svg','g');
@@ -118,7 +141,7 @@ function display(i=selected,r=region){
  function step(now){
   if(run!==serial)return;
   const t=reduced.matches?1:Math.min(1,(now-start)/duration);
-  const [x,y]=point(t);translate(flight,x,y);
+  place(t);
   stars.forEach((star,k)=>{const a=point(Math.max(0,t-(k+1)*.025));star.setAttribute('cx',a[0]);star.setAttribute('cy',a[1]);star.setAttribute('opacity',String(.9*(1-k/10)))});
   progress(t*80);
   if(t<1)frame=requestAnimationFrame(step);else arrive(now);
