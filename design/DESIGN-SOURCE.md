@@ -141,3 +141,7 @@ Owner requested a separate collection screen and richer shared 2D presentation a
 ## Phase 38 — playful presentation
 
 The owner emphasizes a children's game with attraction through animation, detail and UI/UX rather than additional switches. The sun face is a reversible illustrative expression applied to the already-existing illustrated sun, not a new character, control or gameplay object. Leaf highlights and dew elaborate the existing illustrated sprout; eye highlights and rotating inner snow-crystal details elaborate the existing penguin environment. The scrapbook ribbon and dotted paper are decorative card treatments, not game objects. These presentation interpretations do not assert new evidence in the source drawings.
+
+## Phase 39 — cheerful character and paper detail
+
+Reversible presentation-only interpretations on existing artwork: pastel butterfly wing markings, painted hull trim, family eye highlights and a decorative scarf pin. Four small paper stars emphasize selection of existing upper workshop objects. They do not signify a score, victory, target, or completed action. The existing gallery buttons receive a paper-sticker finish. No additional settings, actors, routes or game outcomes.

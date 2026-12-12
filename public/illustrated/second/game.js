@@ -32,6 +32,8 @@ ship.innerHTML=shipMarkup();
 // Add local glass reflections in the already placed ship illustration.
 const shipArt=ship.querySelector('[data-sea-vector="ship"]');
 shipArt.insertAdjacentHTML('beforeend','<g data-cabin-reflections aria-hidden="true" pointer-events="none" fill="none" stroke="#fff8d8" stroke-linecap="round" stroke-width="1.3">'+[88,148,208,268,328,388].map((x,i)=>'<g transform="translate('+x+' 128)"><path class="storybook-porthole-light" style="animation-delay:'+(-i*480)+'ms" d="M-5 1L1-5M-2 5L5-2"/><path d="M-8 9Q0 14 8 9" stroke="#fae7ad" stroke-opacity=".7"/></g>').join('')+'<path d="M55 81H113M352 81H413" stroke="#fff5c8" stroke-width="1.7" stroke-opacity=".8"/></g>');
+// Hand-painted decorative stripes on the existing hull, independent of actions.
+shipArt.insertAdjacentHTML('beforeend','<g data-ship-paint aria-hidden="true" pointer-events="none"><path d="M30 112H438" fill="none" stroke="#f4d57d" stroke-width="2" stroke-linecap="round"/><g class="playful-hull-beads">'+[118,178,238,298,358].map((x,i)=>'<g transform="translate('+x+' 112)"><path d="M0-3L3 0L0 3L-3 0Z" fill="'+['#f5c68b','#d4e9bf','#b9e8ef','#f5c8ca','#f5d88b'][i]+'" stroke="#fdf2d2" stroke-width=".8"/></g>').join('')+'</g></g>');
 ship.insertAdjacentHTML('beforebegin',shoreMarkup());
 // Three fictional display illustrations, no changes to the classic controller,
 // its timing, existing symbolic effects, origins or selection rules.
@@ -49,6 +51,16 @@ for(const [i,person] of [...root.querySelectorAll('[data-family] > g > g')].entr
  face.style.animationDelay=(-i*370)+'ms';
  const parts=[...person.children].filter(el=>el.matches('.family-head,.family-hair,.family-eye,.family-smile,.paint-cheeks,.paint-hair-light'));
  person.insertBefore(face,parts[0]);face.append(...parts);
+ // Keep eye reflections in the existing blink group and face pivot.
+ for(const eye of face.querySelectorAll('circle.family-eye')){
+  const cx=Number(eye.getAttribute('cx')),cy=Number(eye.getAttribute('cy'));
+  if(!Number.isFinite(cx)||!Number.isFinite(cy))continue;
+  const glint=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  glint.setAttribute('cx',String(cx-.65));glint.setAttribute('cy',String(cy-.75));glint.setAttribute('r','.65');
+  glint.setAttribute('fill','#fff9ec');glint.setAttribute('stroke','none');glint.setAttribute('pointer-events','none');
+  glint.setAttribute('aria-hidden','true');glint.setAttribute('data-family-eye-shine','');
+  eye.after(glint);
+ }
  person.insertAdjacentHTML('afterbegin','<ellipse class="sea-family-shadow" cx="0" cy="74" rx="24" ry="5" fill="#466973" fill-opacity=".2" stroke="none"/>');
  // Tiny textile motifs differ by figure without changing silhouettes.
  const motif=['M-13 30l4-3 4 3-4 3Z','M-14 28h9m-9 5h9','M-13 28l3 5 3-5'][i%3];

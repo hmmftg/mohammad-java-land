@@ -185,3 +185,23 @@ body[data-drawing="collection"]{min-height:100svh;background:#fffaf1;color:#293d
 @media(prefers-reduced-motion:reduce) {
   .collection .drawing-cover::before {animation:none!important}
 }
+
+/* Phase 39: the existing play button looks like a bright paper sticker.
+   Keep the hit rectangle and original Persian label unchanged. */
+.collection .play-label {
+  background-image:linear-gradient(180deg,#ffffff32 0%,transparent 55%,#00000012 100%);
+  border-radius:14px 14px 11px 11px;
+  box-shadow:inset 0 1px 0 #fff6,inset 0 -3px 0 #0002,0 2px 0 var(--card-edge);
+}
+.collection .drawing-number {
+  outline:2px solid #fff9;outline-offset:-3px;
+  box-shadow:0 2px 0 #55402c30;
+}
+.collection .drawing-card:focus-visible .play-label {
+  box-shadow:inset 0 0 0 2px #fff9,0 2px 0 var(--card-edge);
+}
+@media(hover:hover) {
+  .collection .drawing-card:hover .play-label {
+    background-image:linear-gradient(180deg,#ffffff50 0%,transparent 65%,#00000012 100%);
+  }
+}
