@@ -765,3 +765,47 @@ body.illustrated[data-decorative-paused=true] :is(.playful-leaf-dew,.playful-sno
     animation:none!important;transition-property:none!important;
   }
 }
+
+/* Phase 39: colorful painted details and gentle workshop selection feedback.
+   These are not rewards for game outcomes; no score, controller or timers. */
+body.illustrated :is([data-wing-jewels],[data-ship-paint],[data-family-eye-shine],[data-penguin-scarf-pin],[data-workshop-selection-sparks]){
+  pointer-events:none;
+}
+body.illustrated .playful-wing-jewels,
+body.illustrated .playful-hull-beads,
+body.illustrated .playful-pin-light {opacity:.9}
+body.illustrated .upper-layout .object [data-workshop-selection-sparks] {
+  visibility:hidden;transition-property:none!important;
+}
+body.illustrated .upper-layout .object[aria-pressed=true] [data-workshop-selection-sparks] {
+  visibility:visible;
+}
+body.illustrated .playful-selection-star {
+  transform-box:view-box;transform-origin:0 0;
+}
+body.illustrated .upper-layout .object[aria-pressed=true] .playful-selection-star {
+  opacity:1;
+}
+@media(prefers-reduced-motion:no-preference) {
+  body.illustrated .playful-wing-jewels {animation:playful-painted-shine 3.2s ease-in-out infinite alternate}
+  body.illustrated .playful-hull-beads {animation:playful-painted-shine 4.2s ease-in-out infinite alternate}
+  body.illustrated .playful-pin-light {animation:playful-painted-shine 3.6s ease-in-out infinite alternate}
+  body.illustrated .upper-layout .object[aria-pressed=true] .playful-selection-star {
+    animation:playful-sticker-pop 520ms cubic-bezier(.2,.8,.25,1) 1 both;
+  }
+}
+@keyframes playful-painted-shine {from{opacity:.55}to{opacity:1}}
+@keyframes playful-sticker-pop {
+  0%{transform:scale(.35);opacity:0}
+  65%{transform:scale(1.15);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+body.illustrated .living-game[data-ambient-paused=true] .playful-wing-jewels,
+body.illustrated[data-decorative-paused=true] :is(.playful-hull-beads,.playful-pin-light){
+  animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.illustrated :is(.playful-wing-jewels,.playful-hull-beads,.playful-pin-light,.playful-selection-star){
+    animation:none!important;transition-property:none!important;
+  }
+}

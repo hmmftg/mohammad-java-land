@@ -18,6 +18,11 @@ for(const el of [...controls,root.querySelector('.penguin')]){
  // The existing controller clones this exact SVG including its decoration.
  const platform=id==='penguin'?'':'<g data-display-platform aria-hidden="true" pointer-events="none"><ellipse cx="80" cy="96" rx="60" ry="6" fill="#c6ad8540"/><path d="M27 92Q80 86 133 92V96Q80 104 27 96Z" fill="#e7d5b5" stroke="#c4aa80" stroke-width="1"/><ellipse cx="80" cy="92" rx="53" ry="5" fill="#f8e9ca" stroke="#d4b992" stroke-width="1"/><g class="storybook-platform-light" fill="none" stroke="#fffaf0" stroke-width="1.4" stroke-linecap="round"><path d="M38 92Q52 89 66 90M94 90Q109 89 122 92"/></g></g>';
  svg.innerHTML=platform+displayLight+(id==='penguin'?'<g data-workshop-detail aria-hidden="true" pointer-events="none"><ellipse cx="80" cy="99" rx="52" ry="5" fill="#c6e8ed"/><path d="M22 84L38 79 46 86 31 90Z M116 90L129 84 141 88 132 95Z" fill="#d9f1f3" stroke="#a9d2db" stroke-width="1"/><g data-ice-polish aria-hidden="true" pointer-events="none"><path d="M26 84L38 81 42 85M119 90L129 86 137 88M36 99Q80 102 124 99" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/><g class="notebook-ice-light" fill="none" stroke="#f5ffff" stroke-width="1.7" stroke-linecap="round"><path d="M30 86H36M124 92H131M45 99H57M104 99H116"/><path d="M31 70V76M28 73H34M134 72V78M131 75H137" stroke="#9bd1e0"/></g></g>'+[[26,33],[134,28],[21,61],[140,59]].map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><path class="workshop-snow" style="animation-delay:'+(-i*300)+'ms" d="M0-5V5M-4-3L4 3M-4 3L4-3" stroke="#85c3d4" stroke-width="1.3" stroke-linecap="round"/></g>').join('')+'</g>':'')+workshopMarkup(id);
+ if(id!=='penguin'&&el.matches('[data-object]')){
+  // The selection cue is part of the five harmless upper workshop objects.
+  // Never add it to cloned lower panels or conflict-related controls.
+  svg.insertAdjacentHTML('beforeend','<g data-workshop-selection-sparks aria-hidden="true" pointer-events="none">'+[[15,20],[145,20],[20,79],[140,79]].map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><g class="playful-selection-star" style="animation-delay:'+(i*45)+'ms"><path d="M0-7L2-2 7 0 2 2 0 7-2 2-7 0-2-2Z" fill="'+['#e3af54','#88c0d0','#d3a9d8','#a7c87f'][i]+'" stroke="#fff9dc" stroke-width="1.2"/></g></g>').join('')+'</g>');
+ }
  if(id==='penguin'){
   // Work inside the existing scarf pivot, never the character placement.
   // Keep the new expression layer independent of the existing blinking eyes.
@@ -35,6 +40,8 @@ for(const el of [...controls,root.querySelector('.penguin')]){
    snow.before(spin);spin.append(snow);
    spin.insertAdjacentHTML('beforeend','<circle r="2" fill="#e1faff" stroke="#85c3d4" stroke-width=".7"/><path d="M0-3L-2-4M0-3L2-4M0 3L-2 4M0 3L2 4" fill="none" stroke="#85c3d4" stroke-width=".8" stroke-linecap="round"/>');
   }
+  // A soft neutral sticker glow sits on the existing scarf, not on a control.
+  svg.querySelector('[data-penguin-expression]').insertAdjacentHTML('beforeend','<g data-penguin-scarf-pin aria-hidden="true" pointer-events="none" transform="translate(80 58)"><circle r="5.2" fill="#f1ca71" stroke="#b7834b" stroke-width=".8"/><g class="playful-pin-light"><path d="M0-3L.9-.9 3 0 .9.9 0 3-.9.9-3 0-.9-.9Z" fill="#fffbe0"/></g></g>');
   const scarf=svg.querySelector('.workshop-scarf');
   scarf.insertAdjacentHTML('beforeend','<g data-scarf-stitch aria-hidden="true" pointer-events="none"><path class="handmade-knit" d="M-2 4l4 2-4 2 4 2-4 2 4 2" fill="none" stroke="#fff1d2" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><path d="M-5 23v3M-1 24v3M3 24v3" fill="none" stroke="#ca7565" stroke-width="1.1" stroke-linecap="round"/></g>');
  }
