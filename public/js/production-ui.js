@@ -27,6 +27,11 @@ export function decorateNotebook() {
   const theme=themes[drawing];
   if(!theme||theme==='collection')return;
   heading.dataset.productionReady='true';
+  // Mirror the existing root action state using CSS. Existing live regions
+  // announce feedback, so this purely visual companion adds no focus stop
+  // or duplicate screen-reader announcement.
+  heading.querySelector('div').insertAdjacentHTML('beforeend',
+    '<span class="notebook-activity" data-notebook-activity aria-hidden="true"><span class="notebook-activity-dot"></span><span class="notebook-activity-labels"><span data-activity-label="idle">آمادهٔ بازی</span><span data-activity-label="active">در حال نمایش</span><span data-activity-label="resolving">در حال پایان نمایش</span></span></span>');
   heading.insertAdjacentHTML('beforeend',
     ornament('notebook','leaf-'+theme+'-left','production-corner-left')+
     ornament('notebook','leaf-'+theme+'-right','production-corner-right'));

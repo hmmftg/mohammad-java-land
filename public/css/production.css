@@ -555,3 +555,78 @@ body.illustrated[data-decorative-paused=true] :is(.storybook-porthole-light,.sto
     animation:none!important;
   }
 }
+
+/* Phase 35: visual activity feedback reads the existing action state.
+   The labels share a grid cell so the indicator never changes its size.
+   The existing status regions remain the accessible feedback source. */
+body.illustrated .edition-heading .notebook-activity {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  max-width:100%;margin-block-start:5px;padding:3px 9px;
+  border:1px solid #a3bc9c;border-radius:20px;
+  background:#edf5e6;color:#315d3d;
+  font:700 clamp(.68rem,1.3vw,.82rem)/1.5 Vazirmatn,Tahoma,sans-serif;
+  vertical-align:middle;pointer-events:none;
+}
+body.illustrated .notebook-activity-labels {
+  display:grid;grid-template-columns:minmax(0,1fr);min-width:0;
+}
+body.illustrated .notebook-activity-labels>[data-activity-label] {
+  grid-area:1/1;visibility:hidden;overflow-wrap:anywhere;
+  /* Legacy reduced-motion rules set a nonzero duration globally. Labels
+     must switch synchronously even when that duration is inherited by
+     the default transition-property:all. */
+  transition-property:none!important;
+}
+body.illustrated .notebook-activity-dot {
+  display:block;width:9px;height:9px;flex:0 0 9px;
+  border-radius:50%;background:currentColor;
+  box-shadow:0 0 0 2px #315d3d20;
+}
+body.illustrated [data-action-state="idle"]>.edition-heading [data-activity-label="idle"],
+body.illustrated [data-action-state="active"]>.edition-heading [data-activity-label="active"],
+body.illustrated [data-action-state="resolving"]>.edition-heading [data-activity-label="resolving"] {
+  visibility:visible;
+}
+body.illustrated [data-action-state="active"]>.edition-heading .notebook-activity {
+  color:#805114;background:#fff0cd;border-color:#d6b66e;
+}
+body.illustrated [data-action-state="resolving"]>.edition-heading .notebook-activity {
+  color:#513a72;background:#f0e9fa;border-color:#bca5d2;
+}
+body.illustrated [data-action-state="active"]>.edition-heading .notebook-activity-dot,
+body.illustrated [data-action-state="resolving"]>.edition-heading .notebook-activity-dot {
+  box-shadow:0 0 0 2px #a678412b;
+}
+body.illustrated .edition-heading :is(.production-corner-left,.production-corner-right) {
+  pointer-events:none;opacity:.86;
+}
+@media(prefers-reduced-motion:no-preference) {
+  body.illustrated [data-action-state="active"]>.edition-heading .notebook-activity-dot,
+  body.illustrated [data-action-state="resolving"]>.edition-heading .notebook-activity-dot {
+    animation:notebook-activity-pulse 1.1s ease-in-out infinite alternate;
+  }
+  body.illustrated .edition-heading :is(.production-corner-left,.production-corner-right) {
+    animation:notebook-leaf-light 6s ease-in-out infinite alternate;
+  }
+  body.illustrated .edition-heading .production-corner-right {animation-delay:-3s}
+}
+@keyframes notebook-activity-pulse {
+  from{opacity:.55;transform:scale(.8)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes notebook-leaf-light {
+  from{opacity:.67}
+  to{opacity:1}
+}
+body.illustrated[data-decorative-paused=true] .edition-heading :is(.production-corner-left,.production-corner-right),
+body.illustrated .living-game[data-ambient-paused=true] .edition-heading :is(.production-corner-left,.production-corner-right) {
+  animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.illustrated :is(.notebook-activity-dot,.production-corner-left,.production-corner-right) {
+    animation:none!important;
+  }
+}
+@media(prefers-contrast:more) {
+  body.illustrated .edition-heading .notebook-activity {border-color:currentColor}
+}
