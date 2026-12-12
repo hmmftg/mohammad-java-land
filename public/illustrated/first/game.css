@@ -98,3 +98,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #2e75b7;outline-offset:2p
 @keyframes castle-smoke-rise{from{transform:translateY(0);opacity:.6}to{transform:translateY(-7px);opacity:.28}}
 
 @media(prefers-reduced-motion:reduce){.living-first *{animation:none!important;transition:none!important}}
+
+/* More room for Persian labels and touch interaction on compact screens. */
+.living-first .living-panel{background:#fffdf7;border-color:#d6c6ae;box-shadow:0 2px 6px #624a3412}
+.living-first .living-status{background:#fffdf7;border-color:#d6c6ae}
+.living-first .living-tool>span{line-height:1.55;overflow-wrap:anywhere;max-width:100%;padding-inline:3px}
+.living-first .living-tool,.living-first .living-region{min-height:44px}
+@media(max-width:560px){
+ .living-first .living-tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .living-first .living-tool{font-size:.77rem;min-height:78px}
+}
+@media(max-width:390px){
+ .living-first .living-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .living-first .living-tool{min-height:86px}
+}
