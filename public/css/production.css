@@ -230,3 +230,16 @@ body.illustrated[data-decorative-paused=true] :is(.sea-ripple,.sea-bubble,.sea-s
 body.illustrated[data-decorative-paused=true] :is(.upper-layout,.lower-layout) :is(.workshop-pennant,.workshop-eyes,.workshop-snow),
 body.illustrated[data-decorative-paused=true] .penguin .workshop-limb{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.illustrated :is(.sky-rays,.sky-bird,.sea-flower,.workshop-snow){animation:none!important}}
+
+/* Phase 28: character details, all inside the original placement groups. */
+.illustrated :is(.sea-family-face,.workshop-person-face){transform-box:fill-box;transform-origin:center bottom}
+.illustrated .workshop-person-eyes{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ .illustrated .sea-family-face,.illustrated .workshop-person-face{animation:character-nod 4.8s ease-in-out infinite alternate}
+ .illustrated .workshop-person-eyes{animation:workshop-blink 7s ease-in-out infinite}
+ .illustrated .workshop-scarf{animation:character-scarf 2.8s ease-in-out infinite alternate}
+}
+@keyframes character-nod{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes character-scarf{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+body.illustrated[data-decorative-paused=true] :is(.sea-family-face,.family-eye,.workshop-person-face,.workshop-person-eyes,.workshop-scarf){animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.illustrated :is(.sea-family-face,.workshop-person-face,.workshop-person-eyes,.workshop-scarf){animation:none!important}}
