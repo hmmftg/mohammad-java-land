@@ -32,3 +32,17 @@ test('static navigation matches the shared route catalogue and main entrance',as
   }
  }
 });
+
+test('gallery covers are reproducible from the actual game vector modules',async()=>{
+ const {collectionCovers}=await import('../scripts/collection-covers.mjs');
+ const covers=collectionCovers();
+ assert.deepEqual(Object.keys(covers),['first.svg','second.svg','third.svg']);
+ for(const [name,svg] of Object.entries(covers)){
+  assert.equal(await readFile('public/assets/gallery/'+name,'utf8'),svg);
+  assert.match(svg,/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" width="480" height="270"/);
+  assert.doesNotMatch(svg,/<(?:image|foreignObject|script)\b/);
+ }
+ assert.match(covers['first.svg'],/data-vector-scenery="village"/);
+ assert.match(covers['second.svg'],/data-sea-vector="ship"/);
+ assert.match(covers['third.svg'],/data-workshop-art="penguin"/);
+});
