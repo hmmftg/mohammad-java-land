@@ -265,3 +265,134 @@ body.illustrated[data-decorative-paused=true] :is(.sea-family-face,.family-eye,.
 @keyframes environment-grass{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 body.illustrated[data-decorative-paused=true] :is(.environment-shimmer,.environment-foam,.workshop-light-dots){animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.illustrated :is(.environment-shimmer,.environment-foam,.environment-grass,.workshop-light-dots){animation:none!important;transition:none!important}}
+
+/* Phase 30: responsive notebook controls, quiet feedback and ornamental motion.
+   Only paint changes; no scene, placement, hit-region or controller changes. */
+body.illustrated {
+  --interaction-ink:#513a72;
+  --interaction-tint:#f0e9fa;
+  --interaction-edge:#9273b4;
+}
+body.illustrated[data-drawing="second"] {
+  --interaction-ink:#27583c;
+  --interaction-tint:#e5f1e7;
+  --interaction-edge:#6d9a78;
+}
+body.illustrated[data-drawing="third"] {
+  --interaction-ink:#79462c;
+  --interaction-tint:#faebdd;
+  --interaction-edge:#bd906e;
+}
+body.illustrated .game-nav a[aria-current] {
+  box-shadow:inset 0 -3px 0 #ffffff80;
+}
+body.illustrated .game-nav a:focus-visible {
+  outline:3px solid #164e91;outline-offset:2px;
+}
+body.illustrated .game-nav a:not([aria-current]):active {
+  background:var(--interaction-tint);
+  box-shadow:inset 0 0 0 2px var(--interaction-edge);
+}
+body.illustrated .edition-heading .production-header-star {
+  pointer-events:none;
+}
+body.illustrated .living-game .living-region[aria-pressed=true] {
+  box-shadow:inset 0 0 0 2px #568a49;
+  font-weight:800;
+}
+body.illustrated .living-game .living-tool[aria-pressed=true]>span {
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;
+}
+body.illustrated :is(.living-tool,.living-region,.gun,.object,.panel):not(:disabled):active {
+  box-shadow:inset 0 0 0 2px var(--interaction-edge);
+  transform:none;
+}
+body.illustrated :is(.living-tool,.living-region,.gun,.object,.panel):focus-visible {
+  outline:3px solid #164e91;
+  outline-offset:-3px;
+}
+body.illustrated .living-actions button:focus-visible,
+body.illustrated .ambient-options button:focus-visible {
+  outline:3px solid #164e91;outline-offset:2px;
+}
+body.illustrated .living-actions button:not(:disabled):active {
+  box-shadow:inset 0 0 0 2px var(--interaction-edge);
+}
+body.illustrated .living-game .living-status {
+  border-inline-start:4px solid var(--interaction-edge);
+  background:linear-gradient(145deg,#fffefa,var(--interaction-tint));
+}
+body.illustrated .living-game .living-status strong {color:var(--interaction-ink)}
+body.illustrated .living-game .living-progress {
+  height:9px;
+  background:#e4d8c6;
+  box-shadow:inset 0 1px 2px #6b543522;
+}
+body.illustrated .living-game .living-progress [data-progress] {
+  background:linear-gradient(90deg,#6a4b99,#a284ce,#6a4b99);
+  background-size:200% 100%;
+  border-radius:inherit;
+}
+body.illustrated .living-game[data-action-state="active"] .living-status,
+body.illustrated .living-game[data-action-state="resolving"] .living-status {
+  border-inline-start-color:var(--interaction-ink);
+}
+body.illustrated.phase7 :is(.game-header,.third-header) .ui-guide {
+  border-style:solid;border-color:var(--interaction-edge);
+  background:linear-gradient(145deg,#fffefa,var(--interaction-tint));
+  color:var(--interaction-ink);
+}
+body.illustrated.phase7 :is(.game-header .feedback:not([hidden]),.third-status:not(:empty)) {
+  border-inline-start-color:var(--interaction-edge);
+  background:linear-gradient(145deg,#fffefa,var(--interaction-tint));
+  color:var(--interaction-ink);
+}
+body.illustrated .ambient-options button[aria-pressed=true],
+body.illustrated .living-actions [data-pause][aria-pressed=true] {
+  box-shadow:inset 0 0 0 2px var(--interaction-edge);
+  text-decoration:underline;text-underline-offset:3px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  body.illustrated .edition-heading .production-header-star {
+    animation:notebook-star-breathe 5s ease-in-out infinite alternate;
+  }
+  body.illustrated .edition-heading .production-header-star ~ .production-header-star {
+    animation-delay:-2.5s;
+  }
+  body.illustrated .living-game[data-action-state="active"] .living-progress [data-progress],
+  body.illustrated .living-game[data-action-state="resolving"] .living-progress [data-progress] {
+    animation:notebook-progress-light 1.8s linear infinite;
+  }
+  body.illustrated :is(.living-tool,.living-region,.gun,.object,.panel,.living-actions button,.ambient-options button) {
+    transition:background-color 140ms ease,border-color 140ms ease,box-shadow 140ms ease;
+  }
+}
+@keyframes notebook-star-breathe {
+  from{opacity:.68}
+  to{opacity:1}
+}
+@keyframes notebook-progress-light {
+  from{background-position:0 0}
+  to{background-position:200% 0}
+}
+body.illustrated[data-decorative-paused=true] .production-header-star,
+body.illustrated .living-game[data-ambient-paused=true] .production-header-star {
+  animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.illustrated :is(.production-header-star,[data-progress]) {
+    animation:none!important;
+  }
+  body.illustrated :is(.living-tool,.living-region,.gun,.object,.panel,.living-actions button,.ambient-options button) {
+    transition:none!important;
+  }
+}
+@media(prefers-contrast:more) {
+  body.illustrated :is(.living-tool,.living-region,.gun,.object,.panel,.ambient-options button) {
+    border-color:var(--interaction-ink);
+  }
+  body.illustrated .living-game .living-status,
+  body.illustrated.phase7 :is(.game-header,.third-header) .ui-guide {
+    border-color:var(--interaction-ink);
+  }
+}
