@@ -243,3 +243,25 @@ body.illustrated[data-decorative-paused=true] .penguin .workshop-limb{animation-
 @keyframes character-scarf{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
 body.illustrated[data-decorative-paused=true] :is(.sea-family-face,.family-eye,.workshop-person-face,.workshop-person-eyes,.workshop-scarf){animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.illustrated :is(.sea-family-face,.workshop-person-face,.workshop-person-eyes,.workshop-scarf){animation:none!important}}
+
+/* Phase 29: subtle depth and light, decorative only. */
+.illustrated :is([data-water-light],[data-meadow-detail],[data-workshop-light]){pointer-events:none}
+.illustrated .workshop-light-dots{opacity:.72}
+.illustrated .upper-layout .object,.illustrated .lower-layout .panel,.illustrated .ship-controls .gun{background:linear-gradient(155deg,#fffefa 25%,#f8f2e6)}
+.illustrated .upper-layout .object[aria-pressed=true]{background:linear-gradient(145deg,#f8fff6,#e2efde)}
+.illustrated :is(.gun,.panel,.object).is-active{background:linear-gradient(145deg,#fffbed,#ffedb9)}
+.illustrated .object .label,.illustrated .panel .label{border-color:transparent;background:#f5eee1;color:#4f483e;font-weight:700}
+.illustrated .object[aria-pressed=true] .label{background:#245e91;color:#fff}
+.illustrated .ambient-options{border-color:#e0d5c3;box-shadow:none}
+.illustrated .ambient-options button{min-height:44px}
+@media(prefers-reduced-motion:no-preference){
+ .illustrated .environment-shimmer{animation:environment-shimmer 3.6s ease-in-out infinite alternate}
+ .illustrated .environment-foam{animation:environment-foam 4.2s ease-in-out infinite alternate}
+ .illustrated .environment-grass{animation:environment-grass 3.8s ease-in-out infinite alternate}
+ .illustrated .workshop-light-dots{animation:ambient-shine 3.4s ease-in-out infinite alternate}
+}
+@keyframes environment-shimmer{from{opacity:.32;transform:scaleX(.72)}to{opacity:.92;transform:scaleX(1.12)}}
+@keyframes environment-foam{from{opacity:.4;transform:translateY(-1px)}to{opacity:.85;transform:translateY(2px)}}
+@keyframes environment-grass{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+body.illustrated[data-decorative-paused=true] :is(.environment-shimmer,.environment-foam,.workshop-light-dots){animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.illustrated :is(.environment-shimmer,.environment-foam,.environment-grass,.workshop-light-dots){animation:none!important;transition:none!important}}

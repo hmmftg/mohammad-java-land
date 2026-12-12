@@ -112,3 +112,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #2e75b7;outline-offset:2p
  .living-first .living-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
  .living-first .living-tool{min-height:86px}
 }
+
+.living-first .living-tool{background:linear-gradient(145deg,#fffefa,#f5eddd);border-color:#cdbda3;box-shadow:0 2px 3px #8f775220}
+.living-first .living-tool[aria-pressed=true]{background:linear-gradient(145deg,#fff9df,#ffe5a7);border-color:#bb8429;box-shadow:inset 0 0 0 1px #e2a62f}
+.living-first .living-scene{border-color:#a898b8;box-shadow:0 2px 8px #614a6c18}
+.living-first .living-status strong{color:#315d3d}
