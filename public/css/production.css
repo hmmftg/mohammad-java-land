@@ -356,7 +356,7 @@ body.illustrated .living-actions [data-pause][aria-pressed=true] {
   body.illustrated .edition-heading .production-header-star {
     animation:notebook-star-breathe 5s ease-in-out infinite alternate;
   }
-  body.illustrated .edition-heading .production-header-star:last-child {
+  body.illustrated .edition-heading .production-header-star ~ .production-header-star {
     animation-delay:-2.5s;
   }
   body.illustrated .living-game[data-action-state="active"] .living-progress [data-progress],
