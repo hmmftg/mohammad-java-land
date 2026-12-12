@@ -62,15 +62,23 @@ for(const width of [320,390,768,1280]){
    await expect(leaf).toHaveCSS('animation-play-state','running');
    await page.emulateMedia({reducedMotion:'reduce'});
    await expect(leaf).toHaveCSS('animation-name','none');
+   for(const label of await badge.locator('[data-activity-label]').all()){
+    await expect(label).toHaveCSS('transition-property','none');
+   }
    const reduced=await page.locator(g.start).evaluate(el=>{
     const root=el.closest('[data-action-state]');
     el.click();
     const badge=root.querySelector('[data-notebook-activity]');
-    return {state:root.dataset.actionState,label:getComputedStyle(badge.querySelector('[data-activity-label="active"]')).visibility,
+    const labels=[...badge.querySelectorAll('[data-activity-label]')];
+    return {state:root.dataset.actionState,
+      visibleLabels:labels.filter(label=>getComputedStyle(label).visibility==='visible').map(label=>label.dataset.activityLabel),
       animation:getComputedStyle(badge.querySelector('.notebook-activity-dot')).animationName};
    });
-   expect(reduced).toEqual({state:'active',label:'visible',animation:'none'});
+   expect(reduced,g.id+' reduced-motion state feedback').toEqual({state:'active',visibleLabels:['active'],animation:'none'});
    await expect(root).toHaveAttribute('data-action-state','idle',{timeout:10000});
+   await expect(badge.locator('[data-activity-label="idle"]')).toBeVisible();
+   await expect(badge.locator('[data-activity-label="active"]')).toBeHidden();
+   await expect(badge.locator('[data-activity-label="resolving"]')).toBeHidden();
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
   }
   expect(errors).toEqual([]);

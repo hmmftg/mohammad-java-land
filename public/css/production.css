@@ -572,6 +572,10 @@ body.illustrated .notebook-activity-labels {
 }
 body.illustrated .notebook-activity-labels>[data-activity-label] {
   grid-area:1/1;visibility:hidden;overflow-wrap:anywhere;
+  /* Legacy reduced-motion rules set a nonzero duration globally. Labels
+     must switch synchronously even when that duration is inherited by
+     the default transition-property:all. */
+  transition-property:none!important;
 }
 body.illustrated .notebook-activity-dot {
   display:block;width:9px;height:9px;flex:0 0 9px;
