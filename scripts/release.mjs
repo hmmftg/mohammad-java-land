@@ -10,7 +10,7 @@ export const maximumBytes = 1_500_000;
 export const requiredFiles = [
   'index.html', 'classic/first/index.html', 'css/navigation.css', 'new-version/index.html', 'js/game.js', 'new-version/game.js',
   'third-version/index.html', 'third-version/game.js', 'css/third-version.css', 'css/third-navigation.css',
-  'collection/index.html', 'css/collection.css', 'css/ui-shell.css', 'css/ui-components.css', 'css/ui-motion.css', 'css/ui-playability.css', 'css/ui-art-detail.css', 'css/ui-painted-notebook.css',
+  'collection/index.html', 'css/collection.css', 'assets/gallery/first.svg', 'assets/gallery/second.svg', 'assets/gallery/third.svg', 'css/ui-shell.css', 'css/ui-components.css', 'css/ui-motion.css', 'css/ui-playability.css', 'css/ui-art-detail.css', 'css/ui-painted-notebook.css',
   'css/illustrated.css', 'js/illustrated-art.js',
   'css/production.css', 'js/production-assets.js', 'js/production-ui.js',
   'assets/production/frame-purple.webp',

@@ -18,8 +18,8 @@ export function collectionCovers(){
  boatMarkup({x:230,y:183,width:140,height:85}));
  const second=svg('<defs>'+seaDefs()+'</defs>',
  '<rect width="480" height="270" fill="#e1f3f5"/><circle cx="427" cy="132" r="24" fill="#ffe3a3"/><path d="M0 167L99 115 190 162 288 125 403 172 480 142V270H0Z" fill="#a7cfb0"/>'+water+
- '<g transform="translate(-328 35) scale(.86)">'+shipMarkup()+'</g>'+
- [76,396,718].map((x,i)=>box(10+i*157,8,145,112,'#fffdf4')+'<g transform="translate('+(16+i*157-x*.46)+' -31) scale(.46)">'+specialMarkup(['water','soil','shrine'][i],x)+'</g>').join(''));
+ '<g transform="translate(-218 61) scale(.7)">'+shipMarkup()+'</g>'+
+ [76,396,718].map((x,i)=>box(10+i*157,8,145,112,'#fffdf4')+'<g transform="translate('+(36+i*157-x*.46)+' -31) scale(.46)">'+specialMarkup(['water','soil','shrine'][i],x)+'</g>').join(''));
  const third=svg(workshopDefs(),'<rect width="480" height="270" fill="#f3e5d6"/>'+
  [['ring',0,0],['vials',1,0],['penguin',2,0],['boat',0,1],['round',1,1],['family',2,1]].map(([id,col,row])=>box(8+col*157,8+row*131,150,123,'#fffdf6')+'<g transform="translate('+(12+col*157)+' '+(18+row*131)+') scale(.88)">'+workshopMarkup(id)+'</g>').join(''));
  return {'first.svg':first,'second.svg':second,'third.svg':third};
