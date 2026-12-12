@@ -630,3 +630,52 @@ body.illustrated .living-game[data-ambient-paused=true] .edition-heading :is(.pr
 @media(prefers-contrast:more) {
   body.illustrated .edition-heading .notebook-activity {border-color:currentColor}
 }
+
+/* Phase 36: expressive living details and a clearer selection treatment.
+   Local wing transforms and opacity never alter interactive placement. */
+body.illustrated :is([data-meadow-butterflies],[data-glass-condensation],[data-penguin-expression]) {
+  pointer-events:none;
+}
+body.illustrated .storybook-glass-drop {opacity:.85}
+body.illustrated .storybook-penguin-blush {opacity:.9}
+body.illustrated .living-region[aria-pressed=true]>span {
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:3px;
+  text-decoration-color:#568a49;
+}
+body.illustrated .upper-layout .object[aria-pressed=true] .label {
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:2px;
+}
+body.illustrated .special-item.is-active text {
+  text-decoration:underline;
+}
+body.illustrated .ambient-options button[aria-pressed=true],
+body.illustrated .living-actions [data-pause][aria-pressed=true] {
+  background-image:repeating-linear-gradient(135deg,#fff3 0 5px,transparent 5px 10px);
+}
+@media(prefers-reduced-motion:no-preference) {
+  body.illustrated .storybook-butterfly-wings {
+    animation:storybook-wing-fold 1.8s ease-in-out infinite alternate;
+  }
+  body.illustrated .storybook-glass-drop {
+    animation:storybook-drop-shimmer 4.2s ease-in-out infinite alternate;
+  }
+  body.illustrated .storybook-penguin-blush {
+    animation:storybook-blush-light 3.8s ease-in-out infinite alternate;
+  }
+}
+@keyframes storybook-wing-fold {from{transform:scaleX(.42)}to{transform:scaleX(1)}}
+@keyframes storybook-drop-shimmer {from{opacity:.42}to{opacity:1}}
+@keyframes storybook-blush-light {from{opacity:.55}to{opacity:1}}
+body.illustrated .living-game[data-ambient-paused=true] .storybook-butterfly-wings,
+body.illustrated[data-decorative-paused=true] :is(.storybook-glass-drop,.storybook-penguin-blush) {
+  animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.illustrated :is(.storybook-butterfly-wings,.storybook-glass-drop,.storybook-penguin-blush) {
+    animation:none!important;transition-property:none!important;
+  }
+}
