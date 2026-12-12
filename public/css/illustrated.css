@@ -151,3 +151,52 @@ body.illustrated {
  .illustrated .edition-part-turn,.illustrated .edition-glints {animation:none!important;transition:none!important}
  .illustrated .edition-glints {opacity:0}
 }
+
+/* Phase 33: handmade textile accents, paper rims and clear Persian labels.
+   All new details are pointer-inert descendants; no hit geometry changes. */
+body.illustrated :is([data-handmade-rim],[data-family-textile],[data-scarf-stitch]) {
+ pointer-events:none;
+}
+body.illustrated[data-drawing="second"] .handmade-rim-light {
+ opacity:.7;
+}
+body.illustrated[data-drawing="second"] .special-item:is(:focus-visible,.is-active) .handmade-rim-light {
+ stroke:#bc8b35;opacity:1;
+}
+body.illustrated[data-drawing="second"] .special-item:focus-visible text {
+ text-decoration:underline;
+}
+body.illustrated[data-drawing="second"] .special-item text {
+ paint-order:stroke fill;
+ stroke:#fffaf0;
+ stroke-width:2px;
+ stroke-linejoin:round;
+}
+body.illustrated[data-drawing="third"] :is(.object,.panel) .label {
+ line-height:1.45;
+ overflow-wrap:anywhere;
+}
+body.illustrated[data-drawing="third"] :is(.object,.panel):focus-visible .label {
+ text-decoration:underline;
+ text-underline-offset:2px;
+}
+body.illustrated[data-drawing="third"] .notebook {
+ background:linear-gradient(155deg,#fffdfa,#faf2e2);
+}
+body.illustrated .handmade-textile,
+body.illustrated .handmade-knit {opacity:.85}
+@media(prefers-reduced-motion:no-preference) {
+ body.illustrated .handmade-textile,
+ body.illustrated .handmade-knit {animation:handmade-thread-light 4s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] .special-item.is-active .handmade-rim-light {
+  animation:handmade-rim-reveal 600ms ease-out 1;
+ }
+}
+@keyframes handmade-thread-light {from{opacity:.48}to{opacity:.95}}
+@keyframes handmade-rim-reveal {0%,100%{opacity:1}50%{opacity:.55}}
+body.illustrated[data-decorative-paused=true] :is(.handmade-textile,.handmade-knit) {
+ animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+ body.illustrated :is(.handmade-textile,.handmade-knit,.handmade-rim-light) {animation:none!important}
+}
