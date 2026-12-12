@@ -20,6 +20,9 @@ for(const [id,x] of [['water',76],['soil',396],['shrine',718]]){
 }
 const ship=root.querySelector('[data-ship]');
 ship.innerHTML=shipMarkup();
+// Add local glass reflections in the already placed ship illustration.
+const shipArt=ship.querySelector('[data-sea-vector="ship"]');
+shipArt.insertAdjacentHTML('beforeend','<g data-cabin-reflections aria-hidden="true" pointer-events="none" fill="none" stroke="#fff8d8" stroke-linecap="round" stroke-width="1.3">'+[88,148,208,268,328,388].map((x,i)=>'<g transform="translate('+x+' 128)"><path class="storybook-porthole-light" style="animation-delay:'+(-i*480)+'ms" d="M-5 1L1-5M-2 5L5-2"/><path d="M-8 9Q0 14 8 9" stroke="#fae7ad" stroke-opacity=".7"/></g>').join('')+'<path d="M55 81H113M352 81H413" stroke="#fff5c8" stroke-width="1.7" stroke-opacity=".8"/></g>');
 ship.insertAdjacentHTML('beforebegin',shoreMarkup());
 // Three fictional display illustrations, no changes to the classic controller,
 // its timing, existing symbolic effects, origins or selection rules.
