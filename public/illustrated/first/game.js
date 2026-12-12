@@ -16,6 +16,14 @@ defs.innerHTML=toolSvgDefs();root.prepend(defs);
 q('[data-tool-bar]').innerHTML=tools.map(([name],i)=>'<button type="button" class="living-tool" data-tool-id="tool-'+toolCatalog[i].controlId.slice(5)+'" data-index="'+i+'" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><g class="tool-art">'+markup[i]+'</g></svg><span>'+name+'</span></button>').join('');
 q('[data-region-list]').innerHTML=regions.map(({id,name,flag,country},i)=>'<button type="button" class="living-region" data-territory-id="'+id+'" data-index="'+i+'" aria-pressed="false"><svg viewBox="0 0 72 42" aria-hidden="true">'+flagMarkup(flag)+'</svg><span>'+name+'<br>'+country+'</span></button>').join('');
 q('[data-living-scene]').innerHTML=renderLandscape();
+// Dress the four existing cottages at their own local coordinates.
+// The canonical vector gallery and fixed scenery placements are untouched.
+for(const [i,house] of [...root.querySelectorAll('[data-vector-house]')].entries()){
+ const colors=['#efad9a','#bcb0df','#9acdb1','#efcc79'];
+ const color=colors[i];
+ house.insertAdjacentHTML('beforeend','<g data-cottage-dress aria-hidden="true" pointer-events="none">'+[-16,8].map(x=>
+  '<g transform="translate('+x+' 7)"><g class="ambient storybook-curtain" style="animation-delay:'+(-i*720)+'ms"><path d="M.8 .8H3.9Q3 4 .8 7ZM8.2 .8H5.1Q6 4 8.2 7Z" fill="'+color+'" stroke="#fff4dd" stroke-width=".35"/></g><path d="M-.8 10.8H9.8L8.7 14.2H.3Z" fill="#b8875e" stroke="#906b4b" stroke-width=".6"/><g fill="#7cac65" stroke="#51854f" stroke-width=".35"><path d="M2 11Q-.6 8 2 7Q5 8 3 11ZM5 11Q4 7 6 6Q9 8 7 11Z"/></g><g class="ambient storybook-window-bloom" style="animation-delay:'+(-i*470)+'ms"><circle cx="2" cy="7.5" r="1.45" fill="'+color+'"/><circle cx="6.5" cy="6.8" r="1.5" fill="#fff2b0"/><circle cx="2" cy="7.5" r=".45" fill="#fff9da"/><circle cx="6.5" cy="6.8" r=".45" fill="#ce9860"/></g></g>').join('')+'</g>');
+}
 decorateNotebook();
 let selected=0,region=3,last=null,frame=0,serial=0;
 const state=()=>root.dataset.actionState;

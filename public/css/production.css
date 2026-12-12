@@ -809,3 +809,50 @@ body.illustrated[data-decorative-paused=true] :is(.playful-hull-beads,.playful-p
     animation:none!important;transition-property:none!important;
   }
 }
+
+/* Phase 42: picture-book domestic detail and curious character motion.
+   Only local decoration moves; no control, layout, or gameplay geometry. */
+body.illustrated :is([data-cottage-dress],[data-smoke-lining],[data-painted-wake],[data-penguin-head]){
+  pointer-events:none;
+}
+body.illustrated .storybook-curtain {opacity:.95}
+body.illustrated .storybook-window-bloom {opacity:.9}
+body.illustrated .storybook-smoke-light {opacity:.85}
+body.illustrated .storybook-wake-ribbon {
+  opacity:.8;transform-box:view-box;transform-origin:0 0;
+}
+body.illustrated .storybook-head-tilt {
+  transform-box:view-box;transform-origin:80px 49px;
+}
+body.illustrated[data-drawing=first] .living-panel {
+  box-shadow:inset 0 0 0 2px #f4eaf8,0 3px 0 #d9c8e4,0 8px 18px #956b4520;
+}
+body.illustrated[data-drawing=second] :is(.page,.ship-controls) {
+  box-shadow:inset 0 0 0 2px #e4f0e2,0 3px 0 #c6d8bc,0 8px 18px #956b4520;
+}
+body.illustrated[data-drawing=third] .notebook {
+  box-shadow:inset 0 0 0 2px #f9e9d8,0 3px 0 #e7c7a6,0 8px 18px #956b4520;
+}
+@media(prefers-reduced-motion:no-preference) {
+  body.illustrated .storybook-curtain {animation:storybook-curtain-glow 4.8s ease-in-out infinite alternate}
+  body.illustrated .storybook-window-bloom {animation:storybook-curtain-glow 3.9s ease-in-out infinite alternate}
+  body.illustrated .storybook-smoke-light {animation:storybook-curtain-glow 4.6s ease-in-out infinite alternate}
+  body.illustrated .storybook-wake-ribbon {animation:storybook-wake-slide 4.4s ease-in-out infinite alternate}
+  body.illustrated .storybook-head-tilt {animation:storybook-curious-tilt 7.2s ease-in-out infinite}
+}
+@keyframes storybook-curtain-glow {from{opacity:.55}to{opacity:1}}
+@keyframes storybook-wake-slide {from{opacity:.45;transform:translateX(-3px)}to{opacity:1;transform:translateX(3px)}}
+@keyframes storybook-curious-tilt {
+  0%,35%,60%,100%{transform:rotate(0deg)}
+  20%{transform:rotate(-5deg)}
+  78%{transform:rotate(5deg)}
+}
+body.illustrated .living-game[data-ambient-paused=true] :is(.storybook-curtain,.storybook-window-bloom),
+body.illustrated[data-decorative-paused=true] :is(.storybook-smoke-light,.storybook-wake-ribbon,.storybook-head-tilt) {
+  animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.illustrated :is(.storybook-curtain,.storybook-window-bloom,.storybook-smoke-light,.storybook-wake-ribbon,.storybook-head-tilt) {
+    animation:none!important;transition-property:none!important;transform:none!important;
+  }
+}

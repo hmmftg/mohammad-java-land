@@ -149,3 +149,7 @@ Reversible presentation-only interpretations on existing artwork: pastel butterf
 ## Phase 41 — living picture edition
 
 The original sea-picture board remains unchanged. Four small paper-like reflections near the existing water and soil cards and three water highlights inside the ship area are reversible decorative interpretations, not new objects or interactions. The existing family hearts receive gentle color and motion; existing feedback gets a softer picture-book surface. The original ten hit regions and outcomes remain authoritative.
+
+## Phase 42 — characterful scenery
+
+The four existing illustrated cottages receive small curtains and flower boxes as reversible decorative detail inside their original local coordinates. Existing maritime smoke and wake receive pale brush-stroke highlights. The penguin's original head, eyes, cheeks and beak gently tilt together around the neck; the scarf and body remain in place. These are presentation interpretations, not new objects, identities or mechanics. No visual effect is tied to conflict outcomes.
