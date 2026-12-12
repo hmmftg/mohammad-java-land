@@ -41,7 +41,20 @@ for(const el of [...controls,root.querySelector('.penguin')]){
    spin.insertAdjacentHTML('beforeend','<circle r="2" fill="#e1faff" stroke="#85c3d4" stroke-width=".7"/><path d="M0-3L-2-4M0-3L2-4M0 3L-2 4M0 3L2 4" fill="none" stroke="#85c3d4" stroke-width=".8" stroke-linecap="round"/>');
   }
   // A soft neutral sticker glow sits on the existing scarf, not on a control.
-  svg.querySelector('[data-penguin-expression]').insertAdjacentHTML('beforeend','<g data-penguin-scarf-pin aria-hidden="true" pointer-events="none" transform="translate(80 58)"><circle r="5.2" fill="#f1ca71" stroke="#b7834b" stroke-width=".8"/><g class="playful-pin-light"><path d="M0-3L.9-.9 3 0 .9.9 0 3-.9.9-3 0-.9-.9Z" fill="#fffbe0"/></g></g>');
+  eyes.closest('[data-workshop-art]').insertAdjacentHTML('beforeend','<g data-penguin-scarf-pin aria-hidden="true" pointer-events="none" transform="translate(80 58)"><circle r="5.2" fill="#f1ca71" stroke="#b7834b" stroke-width=".8"/><g class="playful-pin-light"><path d="M0-3L.9-.9 3 0 .9.9 0 3-.9.9-3 0-.9-.9Z" fill="#fffbe0"/></g></g>');
+  // Tilt just the original head, eye patches, eyes, cheeks and beak.
+  // Keep the scarf, pin, flippers, shadow and whole character fixed.
+  const character=eyes.parentElement;
+  const siblings=[...character.children],index=siblings.indexOf(eyes);
+  const headParts=siblings.slice(index-3,index+3);
+  const outer=document.createElementNS('http://www.w3.org/2000/svg','g');
+  const head=document.createElementNS('http://www.w3.org/2000/svg','g');
+  outer.setAttribute('data-penguin-head','');
+  outer.setAttribute('aria-hidden','true');
+  outer.setAttribute('pointer-events','none');
+  head.setAttribute('class','storybook-head-tilt');
+  character.insertBefore(outer,headParts[0]);
+  outer.append(head);head.append(...headParts);
   const scarf=svg.querySelector('.workshop-scarf');
   scarf.insertAdjacentHTML('beforeend','<g data-scarf-stitch aria-hidden="true" pointer-events="none"><path class="handmade-knit" d="M-2 4l4 2-4 2 4 2-4 2 4 2" fill="none" stroke="#fff1d2" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><path d="M-5 23v3M-1 24v3M3 24v3" fill="none" stroke="#ca7565" stroke-width="1.1" stroke-linecap="round"/></g>');
  }
