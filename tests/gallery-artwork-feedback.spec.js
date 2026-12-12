@@ -16,6 +16,8 @@ for(const width of [320,390,768,1280]){
    const b=await card.boundingBox(),image=await cover.boundingBox(),layout=await layoutBox(card);
    expect(image.width).toBeGreaterThan(b.width*.9);
    if(width<=440) {
+    await expect(card).toHaveCSS('display','grid');
+    expect(await card.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length)).toBe(1);
     const content=await card.locator('.drawing-card-body').boundingBox();
     expect(content.y).toBeGreaterThanOrEqual(image.y+image.height-1);
    }
@@ -46,16 +48,25 @@ test('illustrated control artwork emphasis leaves native controls stationary',as
   await page.goto('./illustrated/'+g.id+'/');
   const control=page.locator(g.control).first(),svg=control.locator(':scope > svg');
   await expect(svg).toHaveCSS('pointer-events','none');
+  await page.evaluate(()=>document.fonts.ready);
+  await page.mouse.move(0,0);
+  await expect(svg).toHaveCSS('animation-name','none');
+  // The workshop already uses a decorative idle shadow. Preserve it rather
+  // than assuming every edition has an unfiltered resting illustration.
+  const baseline=await svg.evaluate(el=>getComputedStyle(el).filter);
   const b=await layoutBox(control);
   await control.hover();
   await expect(svg).toHaveCSS('animation-name','notebook-art-emphasis');
-  await expect(svg).not.toHaveCSS('filter','none');
+  const hoverFilter=await svg.evaluate(el=>getComputedStyle(el).filter);
+  expect(hoverFilter).not.toBe(baseline);
+  expect(hoverFilter).toContain('drop-shadow(');
   expect(await layoutBox(control)).toEqual(b);
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(svg).toHaveCSS('animation-name','none');
-  await expect(svg).not.toHaveCSS('filter','none');
+  await expect(svg).toHaveCSS('filter',hoverFilter);
   await page.mouse.move(0,0);
-  await expect(svg).toHaveCSS('filter','none');
+  await expect(svg).toHaveCSS('filter',baseline);
+  await expect(svg).toHaveCSS('animation-name','none');
   await page.emulateMedia({reducedMotion:'no-preference'});
  }
 });

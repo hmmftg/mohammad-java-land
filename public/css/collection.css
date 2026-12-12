@@ -104,7 +104,7 @@ body[data-drawing="collection"]{min-height:100svh;background:#fffaf1;color:#293d
 }
 @media(max-width:440px) {
   .collection{padding-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
-  .collection .drawing-card{display:flex;flex-direction:column}
+  .collection .drawing-card{display:grid;grid-template-columns:minmax(0,1fr)}
   .collection .drawing-cover img{height:auto;aspect-ratio:16/9}
   .collection .drawing-card-body{padding:12px;gap:6px}
   .collection .drawing-card p{font-size:.87rem;line-height:1.6}
