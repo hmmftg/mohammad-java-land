@@ -117,3 +117,32 @@ button:focus-visible,a:focus-visible{outline:3px solid #2e75b7;outline-offset:2p
 .living-first .living-tool[aria-pressed=true]{background:linear-gradient(145deg,#fff9df,#ffe5a7);border-color:#bb8429;box-shadow:inset 0 0 0 1px #e2a62f}
 .living-first .living-scene{border-color:#a898b8;box-shadow:0 2px 8px #614a6c18}
 .living-first .living-status strong{color:#315d3d}
+
+/* Phase 33: handmade meadow details and clearer panel hierarchy.
+   Existing meadow placement and controls stay fixed. */
+.living-first [data-meadow-bloom] {pointer-events:none}
+.living-first .handmade-petals {transform-box:view-box;transform-origin:0 0}
+.living-first .living-panel h3 {
+  color:#604476;
+  padding:4px 8px;
+  border-block-end:1px solid #e5d7c7;
+}
+.living-first .living-actions button:not(.primary):not(:disabled) {
+  border-color:#bea589;
+  background:linear-gradient(155deg,#fffdfa,#eee4d3);
+}
+.living-first .living-actions [data-pause][aria-pressed=true] {
+  border-color:#9273b4;
+  background:#eee5f7;
+}
+.living-first .living-status p {
+  color:#55435d;
+  line-height:1.55;
+}
+@media(prefers-reduced-motion:no-preference) {
+ .living-first .handmade-petals {animation:handmade-petal-sway 3.8s ease-in-out infinite alternate}
+}
+@keyframes handmade-petal-sway {from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@media(prefers-reduced-motion:reduce) {
+ .living-first .handmade-petals {animation:none!important}
+}
