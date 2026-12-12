@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { productionCatalog } from '../public/js/production-assets.js';
 
@@ -63,4 +63,23 @@ test('archived rig parts retain original isolated cells and explicit stationary 
     }
   }
   assert.equal(count,13);
+});
+
+test('retired art is preserved in the archive and absent from published sources',async()=>{
+ const archived=['js/illustrated-art.js',...['stickers','objects','parts','paper','binding'].map(name=>'assets/production/'+name+'.webp'),...Array.from({length:5},(_,i)=>'assets/illustrated/row-'+i+'.webp')];
+ for(const path of archived){
+  assert.ok((await stat('docs/archive/'+path)).size>0,path);
+  await assert.rejects(stat('public/'+path),{code:'ENOENT'});
+ }
+ async function scan(directory){
+  for(const entry of await readdir(directory,{withFileTypes:true})){
+   const path=directory+'/'+entry.name;
+   if(entry.isDirectory())await scan(path);
+   else if(/\.(?:html|css|js)$/.test(path)){
+    const content=await readFile(path,'utf8');
+    assert.doesNotMatch(content,/illustrated-art\.js|assets\/illustrated\/|(?:stickers|objects|parts|paper|binding)\.webp/,path);
+   }
+  }
+ }
+ await scan('public');
 });

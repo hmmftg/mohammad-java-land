@@ -11,7 +11,7 @@ export const requiredFiles = [
   'index.html', 'classic/first/index.html', 'css/navigation.css', 'new-version/index.html', 'js/game.js', 'new-version/game.js',
   'third-version/index.html', 'third-version/game.js', 'css/third-version.css', 'css/third-navigation.css',
   'collection/index.html', 'css/collection.css', 'assets/gallery/first.svg', 'assets/gallery/second.svg', 'assets/gallery/third.svg', 'css/ui-shell.css', 'css/ui-components.css', 'css/ui-motion.css', 'css/ui-playability.css', 'css/ui-art-detail.css', 'css/ui-painted-notebook.css',
-  'css/illustrated.css', 
+  'css/illustrated.css',
   'css/production.css', 'js/production-assets.js', 'js/production-ui.js',
   'assets/production/frame-purple.webp',
   'assets/production/frame-green.webp',
@@ -20,19 +20,12 @@ export const requiredFiles = [
   'assets/production/button-purple.webp',
   'assets/production/button-green.webp',
   'assets/production/button-orange.webp',
-  
-  
   'assets/production/notebook.webp',
   'assets/production/scenery.webp',
-  
-  
-  
   'illustrated/first/index.html', 'illustrated/first/game.js', 'illustrated/first/game.css', 'illustrated/first/scene.js', 'illustrated/first/tool-svg.js', 'illustrated/first/scenery-svg.js', 'illustrated/first/tool-catalog.js',
   'illustrated/second/index.html', 'illustrated/second/game.js', 'illustrated/second/maritime-svg.js',
   'illustrated/sea-picture/index.html', 'illustrated/sea-picture/game.css', 'illustrated/sea-picture/game.js', 'illustrated/sea-picture/board.webp',
   'illustrated/third/index.html', 'illustrated/third/game.js', 'illustrated/third/workshop-svg.js',
-    
-   
   'css/game.css', 'css/new-version.css', 'css/design-tokens.css',
   'assets/fonts/Vazirmatn-Regular.woff2', 'assets/fonts/Vazirmatn-Bold.woff2',
   'assets/fonts/OFL.txt'
