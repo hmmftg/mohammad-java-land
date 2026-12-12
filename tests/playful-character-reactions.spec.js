@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test');
 const {mkdir}=require('node:fs/promises');
 const {resolve}=require('node:path');
 const games=[
- {id:'first',toggle:'[data-pause]',detail:'[data-wing-jewels]',part:'.playful-wing-jewels',count:3,extra:[{group:'[data-cottage-dress]',count:4,part:'.storybook-curtain',parts:8,animation:'storybook-curtain-glow',property:'opacity',fraction:1}]},
+ {id:'first',toggle:'[data-pause]',detail:'[data-wing-jewels]',part:'.playful-wing-jewels',count:3,extra:[{group:'[data-cottage-dress]',count:4,part:'.storybook-curtain',parts:8,animation:'storybook-curtain-glow',property:'opacity',fraction:1},{group:'[data-butterfly]',count:3,part:'[data-butterfly-dance]',parts:3,animation:'picture-book-butterfly-dance',property:'transform',fraction:.38}]},
  {id:'second',toggle:'[data-ambient-toggle]',detail:'[data-ship-paint]',part:'.playful-hull-beads',count:1,extra:[{group:'[data-smoke-lining]',count:1,part:'.storybook-smoke-light',parts:4,animation:'storybook-curtain-glow',property:'opacity',fraction:1},{group:'[data-painted-wake]',count:1,part:'.storybook-wake-ribbon',parts:4,animation:'storybook-wake-slide',property:'transform',fraction:1}]},
  {id:'third',toggle:'[data-ambient-toggle]',detail:'[data-penguin-scarf-pin]',part:'.playful-pin-light',count:1,extra:[{group:'[data-penguin-head]',count:1,part:'.storybook-head-tilt',parts:1,animation:'storybook-curious-tilt',property:'transform',fraction:.2}]}
 ];
@@ -90,7 +90,7 @@ for(const width of [320,390,768,1280]){
 test('new details stay on illustrated routes and gallery stays static', {tag:'@fast'}, async ({page})=>{
  for(const route of ['./','./collection/','./classic/first/','./new-version/','./third-version/','./illustrated/sea-picture/']){
   await page.goto(route);
-  await expect(page.locator('[data-wing-jewels],[data-ship-paint],[data-penguin-scarf-pin],[data-workshop-selection-sparks],[data-cottage-dress],[data-smoke-lining],[data-painted-wake],[data-penguin-head]')).toHaveCount(0);
+  await expect(page.locator('[data-wing-jewels],[data-ship-paint],[data-penguin-scarf-pin],[data-workshop-selection-sparks],[data-cottage-dress],[data-smoke-lining],[data-painted-wake],[data-penguin-head],[data-butterfly-dance]')).toHaveCount(0);
   if(route==='./'||route==='./collection/'){
    await expect(page.getByRole('link')).toHaveCount(7);
    await expect(page.locator('.play-label')).toHaveCount(3);

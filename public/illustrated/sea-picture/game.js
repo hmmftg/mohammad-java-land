@@ -31,7 +31,25 @@ function reset(){clearTimeout(timer);timer=0;effects.replaceChildren();game.data
 function run(button,label,draw){if(game.dataset.state==='active')return;reset();game.dataset.state='active';button.dataset.active='true';for(const b of game.querySelectorAll('.hit'))b.setAttribute('aria-disabled','true');status.textContent=label;draw();timer=setTimeout(()=>{reset();status.textContent='آفرین! دوباره یکی از اشیا یا ابزارها را انتخاب کن.'},motion.matches?180:1250)}
 const itemEffects={water:()=>{add('glow',17,15,16,15);for(let i=0;i<6;i++)add('bubble',20+i*2,22+(i%2)*2,1.5+(i%3)*.65,0,i*60);add('ripple',38,64,26,6)},soil:()=>{add('glow',42,15,17,15);sparkles(50,19)},shrine:()=>{add('glow',68,13,16,17);sparkles(75,21)}};
 const sceneEffects={family:()=>{add('heart',8,44,4,4);add('heart',15,47,3,3,90);sparkles(16,54)},ship:()=>{for(let i=0;i<4;i++)add('steam',23-i*1.6,42-i*1.2,4,4,i*70);add('ripple',9,66,33,5)},castle:()=>{add('glow',79,42,16,18);sparkles(88,46)}};
-const toolEffects={light:()=>{add('beam',21,74,17,12);sparkles(34,79)},rocket:()=>{add('glow',41,74,17,12);sparkles(51,78)},ring:()=>{add('spin',66,75,8,8);sparkles(70,80)}};
+// A paper toy performs a fixed decorative swoop INSIDE its own illustration.
+// There is no destination selection, target, impact, physical model or
+// relationship to map interactions. The existing effect cleanup removes it.
+function rocketPicture(){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('class','effect picture-toy-demo');
+ svg.setAttribute('data-picture-toy-demo','');
+ svg.setAttribute('viewBox','0 0 1000 750');
+ svg.setAttribute('aria-hidden','true');
+ svg.setAttribute('focusable','false');
+ const toy='<g data-picture-toy><path d="M-19-7Q-2-12 17 0Q-2 12-19 7Z" fill="#fff3cd" stroke="#8675a2" stroke-width="1.7"/><path d="M-19-7L-26-12-23-3M-19 7L-26 12-23 3" fill="#b4a1db" stroke="#8675a2" stroke-width="1.5" stroke-linejoin="round"/><circle cx="2" r="5" fill="#9dd8ea" stroke="#678ba7" stroke-width="1.5"/><path d="M-11-3H-4" stroke="#fffdf3" stroke-width="2" stroke-linecap="round"/><path d="M-30-4L-35 0-30 4" fill="none" stroke="#e9b86a" stroke-width="2" stroke-linecap="round"/></g>';
+ // SVG animateMotion follows an artist-authored local curve and its tangent.
+ // Reduced-motion users see the stationary illustration instead.
+ svg.innerHTML='<g data-picture-toy-carrier'+(motion.matches?' transform="translate(495 580)"':'')+'>'+toy+
+ (motion.matches?'':'<animateMotion path="M438 625 Q495 545 552 625" dur="1.05s" rotate="auto" fill="freeze" begin="indefinite"/>')+'</g>';
+ effects.append(svg);
+ svg.querySelector('animateMotion')?.beginElement();
+}
+const toolEffects={light:()=>{add('beam',21,74,17,12);sparkles(34,79)},rocket:()=>{add('glow',41,74,17,12);rocketPicture();sparkles(51,78)},ring:()=>{add('spin',66,75,8,8);sparkles(70,80)}};
 game.addEventListener('click',event=>{const b=event.target.closest('.hit');if(!b||game.dataset.state==='active')return;
  if(b.dataset.item){selectedItem=b.dataset.item;select(items,b);run(b,phrase[selectedItem],itemEffects[selectedItem]);return}
  if(b.dataset.tool){selectedTool=b.dataset.tool;select(tools,b);status.textContent='ابزار '+names[selectedTool]+' انتخاب شد؛ دکمهٔ شروع را بزن.';return}

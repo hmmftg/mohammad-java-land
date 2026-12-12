@@ -66,3 +66,28 @@ body {
 @media(prefers-contrast:more) {
   .feedback {border-color:currentColor}
 }
+
+/* Phase 43: local paper-toy demonstration and readable selection stickers.
+   The original image and all ten hit rectangles remain untouched. */
+.effects .picture-toy-demo {
+  position:absolute;inset:0;width:100%;height:100%;
+  overflow:hidden;pointer-events:none;
+}
+.picture-toy-demo * {pointer-events:none}
+.hit[aria-pressed=true]::after {
+  content:"";position:absolute;inset:5px;border:2px dashed #fff8cc;
+  border-radius:inherit;pointer-events:none;
+}
+.hit[aria-pressed=true]:focus-visible::after {border-color:#fff}
+@media(max-width:480px) {
+  .hit[aria-pressed=true]::after {inset:3px;border-width:1px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .hit[aria-pressed=true]::after {animation:picture-selection-stitch 420ms ease-out 1}
+}
+@keyframes picture-selection-stitch {
+  from{opacity:.35}to{opacity:1}
+}
+@media(prefers-reduced-motion:reduce) {
+  .hit[aria-pressed=true]::after {animation:none!important}
+}

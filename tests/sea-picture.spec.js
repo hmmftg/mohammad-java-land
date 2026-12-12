@@ -60,7 +60,18 @@ for(const width of [320,390,1280]){
   for(const name of ['light','rocket','ring']){
    const button=page.locator('[data-tool="'+name+'"]');
    await button.click();await expect(button).toHaveAttribute('aria-pressed','true');
-   await page.locator('[data-start]').click();await idle(page);
+   if(name==='rocket'){
+    // Reduced motion still shows the local toy, with no animated transform.
+    const demo=await page.locator('[data-start]').evaluate(el=>{
+     el.click();
+     const svg=el.closest('[data-picture-game]').querySelector('[data-picture-toy-demo]');
+     return {count:svg?1:0,animated:svg?.querySelectorAll('animateMotion').length,
+      position:svg?.querySelector('[data-picture-toy-carrier]').getAttribute('transform'),
+      pointer:svg?getComputedStyle(svg).pointerEvents:null};
+    });
+    expect(demo).toEqual({count:1,animated:0,position:'translate(495 580)',pointer:'none'});
+   }else await page.locator('[data-start]').click();
+   await idle(page);
   }
   expect(errors).toEqual([]);
  });
@@ -98,6 +109,38 @@ test('keyboard focus and action lock work without duplicating effects', {tag:'@f
  await expect(page.locator('.effects .heart').first()).toHaveCSS('animation-name','picture-family-heart');
  await idle(page);
  await expect(ambient).toHaveCount(1);
+ await page.locator('[data-tool="rocket"]').click();
+ const geometry=await page.locator('[data-start]').evaluate(el=>{
+  el.click();
+  const svg=el.closest('[data-picture-game]').querySelector('[data-picture-toy-demo]');
+  const carrier=svg.querySelector('[data-picture-toy-carrier]');
+  const animation=svg.querySelector('animateMotion');
+  const begin=animation.getStartTime();
+  const sample=offset=>{
+   svg.setCurrentTime(begin+offset);
+   const m=carrier.getCTM();
+   const local=m && svg.getCTM().inverse().multiply(m);
+   return [local.e,local.f,Math.atan2(local.b,local.a)];
+  };
+  svg.pauseAnimations();
+  const start=sample(.02),mid=sample(.525),end=sample(1.03);
+  svg.unpauseAnimations();
+  return {start,mid,end,pointer:getComputedStyle(svg).pointerEvents};
+ });
+ expect(geometry.pointer).toBe('none');
+ expect(geometry.mid[1]).toBeLessThan(geometry.start[1]-15);
+ expect(geometry.mid[1]).toBeLessThan(geometry.end[1]-15);
+ expect(geometry.start[2]).toBeLessThan(0);
+ expect(geometry.end[2]).toBeGreaterThan(0);
+ expect(geometry.start[0]).toBeLessThan(geometry.mid[0]);
+ expect(geometry.mid[0]).toBeLessThan(geometry.end[0]);
+ // All samples remain in the local demonstration card, not on the map.
+ for(const p of [geometry.start,geometry.mid,geometry.end]){
+  expect(p[0]).toBeGreaterThan(400);expect(p[0]).toBeLessThan(590);
+  expect(p[1]).toBeGreaterThan(550);expect(p[1]).toBeLessThan(647);
+ }
+ await idle(page);
+ await expect(page.locator('[data-picture-toy-demo]')).toHaveCount(0);
  await page.emulateMedia({reducedMotion:'reduce'});
  await expect(glint).toHaveCSS('animation-name','none');
  await expect(wave).toHaveCSS('animation-name','none');

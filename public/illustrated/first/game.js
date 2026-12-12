@@ -24,6 +24,20 @@ for(const [i,house] of [...root.querySelectorAll('[data-vector-house]')].entries
  house.insertAdjacentHTML('beforeend','<g data-cottage-dress aria-hidden="true" pointer-events="none">'+[-16,8].map(x=>
   '<g transform="translate('+x+' 7)"><g class="ambient storybook-curtain" style="animation-delay:'+(-i*720)+'ms"><path d="M.8 .8H3.9Q3 4 .8 7ZM8.2 .8H5.1Q6 4 8.2 7Z" fill="'+color+'" stroke="#fff4dd" stroke-width=".35"/></g><path d="M-.8 10.8H9.8L8.7 14.2H.3Z" fill="#b8875e" stroke="#906b4b" stroke-width=".6"/><g fill="#7cac65" stroke="#51854f" stroke-width=".35"><path d="M2 11Q-.6 8 2 7Q5 8 3 11ZM5 11Q4 7 6 6Q9 8 7 11Z"/></g><g class="ambient storybook-window-bloom" style="animation-delay:'+(-i*470)+'ms"><circle cx="2" cy="7.5" r="1.45" fill="'+color+'"/><circle cx="6.5" cy="6.8" r="1.5" fill="#fff2b0"/><circle cx="2" cy="7.5" r=".45" fill="#fff9da"/><circle cx="6.5" cy="6.8" r=".45" fill="#ce9860"/></g></g>').join('')+'</g>');
 }
+// Give the existing meadow butterflies a short, looping, hand-drawn swoop.
+// The original placement group is fixed and its wings keep their own pivot.
+for(const [i,butterfly] of [...root.querySelectorAll('[data-butterfly]')].entries()){
+ const dancer=document.createElementNS('http://www.w3.org/2000/svg','g');
+ butterfly.setAttribute('aria-hidden','true');
+ butterfly.setAttribute('pointer-events','none');
+ dancer.setAttribute('data-butterfly-dance','');
+ dancer.setAttribute('class','ambient picture-book-butterfly');
+ dancer.setAttribute('aria-hidden','true');
+ dancer.setAttribute('pointer-events','none');
+ dancer.style.animationDelay=(-i*1600)+'ms';
+ const parts=[...butterfly.childNodes];
+ butterfly.append(dancer);dancer.append(...parts);
+}
 decorateNotebook();
 let selected=0,region=3,last=null,frame=0,serial=0;
 const state=()=>root.dataset.actionState;
