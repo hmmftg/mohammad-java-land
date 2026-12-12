@@ -40,6 +40,9 @@ for(const el of [...controls,root.querySelector('.penguin')]){
    snow.before(spin);spin.append(snow);
    spin.insertAdjacentHTML('beforeend','<circle r="2" fill="#e1faff" stroke="#85c3d4" stroke-width=".7"/><path d="M0-3L-2-4M0-3L2-4M0 3L-2 4M0 3L2 4" fill="none" stroke="#85c3d4" stroke-width=".8" stroke-linecap="round"/>');
   }
+  // Small floating snow-dust accents around the existing ice and snow art.
+  // Never attach them to a selectable object or cloned panel.
+  svg.querySelector('[data-workshop-detail]').insertAdjacentHTML('beforeend','<g data-penguin-frost-dust aria-hidden="true" pointer-events="none">'+[[15,46,2.6],[37,22,2],[125,17,2.5],[150,43,2.2],[15,75,1.9],[146,78,2.4]].map(([x,y,r],i)=>'<g transform="translate('+x+' '+y+')"><g class="storybook-frost-mote" style="animation-delay:'+(-i*560)+'ms"><circle r="'+r+'" fill="'+['#d5f5f8','#fff5d8','#e0e0f6'][i%3]+'" stroke="#a3cbd6" stroke-width=".6"/><path d="M-1 0H1M0-1V1" stroke="#fff" stroke-width=".7" stroke-linecap="round"/></g></g>').join('')+'</g>');
   // A soft neutral sticker glow sits on the existing scarf, not on a control.
   eyes.closest('[data-workshop-art]').insertAdjacentHTML('beforeend','<g data-penguin-scarf-pin aria-hidden="true" pointer-events="none" transform="translate(80 58)"><circle r="5.2" fill="#f1ca71" stroke="#b7834b" stroke-width=".8"/><g class="playful-pin-light"><path d="M0-3L.9-.9 3 0 .9.9 0 3-.9.9-3 0-.9-.9Z" fill="#fffbe0"/></g></g>');
   // Tilt just the original head, eye patches, eyes, cheeks and beak.

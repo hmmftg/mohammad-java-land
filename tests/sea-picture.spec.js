@@ -67,9 +67,11 @@ for(const width of [320,390,1280]){
      const svg=el.closest('[data-picture-game]').querySelector('[data-picture-toy-demo]');
      return {count:svg?1:0,animated:svg?.querySelectorAll('animateMotion').length,
       position:svg?.querySelector('[data-picture-toy-carrier]').getAttribute('transform'),
-      pointer:svg?getComputedStyle(svg).pointerEvents:null};
+      pointer:svg?getComputedStyle(svg).pointerEvents:null,
+      particles:svg?.querySelectorAll('.picture-paper-particle').length,
+      particleAnimation:svg?getComputedStyle(svg.querySelector('.picture-paper-particle')).animationName:null};
     });
-    expect(demo).toEqual({count:1,animated:0,position:'translate(495 580)',pointer:'none'});
+    expect(demo).toEqual({count:1,animated:0,position:'translate(495 580)',pointer:'none',particles:6,particleAnimation:'none'});
    }else await page.locator('[data-start]').click();
    await idle(page);
   }
@@ -125,9 +127,23 @@ test('keyboard focus and action lock work without duplicating effects', {tag:'@f
   svg.pauseAnimations();
   const start=sample(.02),mid=sample(.525),end=sample(1.03);
   svg.unpauseAnimations();
-  return {start,mid,end,pointer:getComputedStyle(svg).pointerEvents};
+  const trail=svg.querySelector('[data-picture-paper-trail]');
+  const particles=[...trail.querySelectorAll('.picture-paper-particle')];
+  const particle=particles[0],flutter=particle.getAnimations().find(a=>a.animationName==='picture-paper-flutter');
+  flutter.pause();flutter.currentTime=0;
+  const before=getComputedStyle(particle).transform,opacityBefore=getComputedStyle(particle).opacity;
+  flutter.currentTime=flutter.effect.getTiming().duration;
+  const after=getComputedStyle(particle).transform,opacityAfter=getComputedStyle(particle).opacity;
+  flutter.play();
+  return {start,mid,end,pointer:getComputedStyle(svg).pointerEvents,
+   trail:{count:particles.length,hidden:trail.getAttribute('aria-hidden'),pointer:getComputedStyle(trail).pointerEvents,
+    local:trail.parentElement===carrier,clipped:carrier.parentElement.getAttribute('clip-path'),
+    before,after,opacityBefore,opacityAfter}};
  });
  expect(geometry.pointer).toBe('none');
+ expect(geometry.trail).toMatchObject({count:6,hidden:'true',pointer:'none',local:true,clipped:'url(#picture-toy-card-clip)'});
+ expect(geometry.trail.before).not.toBe(geometry.trail.after);
+ expect(geometry.trail.opacityBefore).not.toBe(geometry.trail.opacityAfter);
  expect(geometry.mid[1]).toBeLessThan(geometry.start[1]-15);
  expect(geometry.mid[1]).toBeLessThan(geometry.end[1]-15);
  expect(geometry.start[2]).toBeLessThan(0);
@@ -141,6 +157,7 @@ test('keyboard focus and action lock work without duplicating effects', {tag:'@f
  }
  await idle(page);
  await expect(page.locator('[data-picture-toy-demo]')).toHaveCount(0);
+ await expect(page.locator('[data-picture-paper-trail]')).toHaveCount(0);
  await page.emulateMedia({reducedMotion:'reduce'});
  await expect(glint).toHaveCSS('animation-name','none');
  await expect(wave).toHaveCSS('animation-name','none');

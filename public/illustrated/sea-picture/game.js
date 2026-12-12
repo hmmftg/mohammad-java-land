@@ -44,8 +44,14 @@ function rocketPicture(){
  const toy='<g data-picture-toy><path d="M-19-7Q-2-12 17 0Q-2 12-19 7Z" fill="#fff3cd" stroke="#8675a2" stroke-width="1.7"/><path d="M-19-7L-26-12-23-3M-19 7L-26 12-23 3" fill="#b4a1db" stroke="#8675a2" stroke-width="1.5" stroke-linejoin="round"/><circle cx="2" r="5" fill="#9dd8ea" stroke="#678ba7" stroke-width="1.5"/><path d="M-11-3H-4" stroke="#fffdf3" stroke-width="2" stroke-linecap="round"/><path d="M-30-4L-35 0-30 4" fill="none" stroke="#e9b86a" stroke-width="2" stroke-linecap="round"/></g>';
  // SVG animateMotion follows an artist-authored local curve and its tangent.
  // Reduced-motion users see the stationary illustration instead.
- svg.innerHTML='<g data-picture-toy-carrier'+(motion.matches?' transform="translate(495 580)"':'')+'>'+toy+
- (motion.matches?'':'<animateMotion path="M438 625 Q495 545 552 625" dur="1.05s" rotate="auto" fill="freeze" begin="indefinite"/>')+'</g>';
+ // A small fixed set of colorful paper confetti travels with the decorative
+ // toy. Each inner star gently fades and flutters; no emitter, simulation,
+ // additional timer, or new map-related effect. Clip the entire local demo.
+ const confetti=[[-32,-5,4,'#ffd77b'],[-38,6,3,'#efaa82'],[-43,-7,3.8,'#ffe9a4'],[-49,2,2.7,'#f3bbad'],[-55,-4,2.3,'#f1cb83'],[-59,7,2.1,'#e1bcdf']];
+ const paperTrail='<g data-picture-paper-trail aria-hidden="true" pointer-events="none">'+confetti.map(([x,y,s,color],i)=>
+ '<g transform="translate('+x+' '+y+') scale('+s/4+')"><g class="picture-paper-particle" style="animation-delay:'+(-i*95)+'ms"><path d="M0-4L1-1 4 0 1 1 0 4-1 1-4 0-1-1Z" fill="'+color+'" stroke="#fff9e8" stroke-width=".7"/><circle cx="4.5" cy="-3.5" r=".9" fill="#fffdf3"/></g></g>').join('')+'</g>';
+ svg.innerHTML='<defs><clipPath id="picture-toy-card-clip"><rect x="400" y="553.5" width="190" height="94.5" rx="8"/></clipPath></defs><g clip-path="url(#picture-toy-card-clip)"><g data-picture-toy-carrier'+(motion.matches?' transform="translate(495 580)"':'')+'>'+paperTrail+toy+
+ (motion.matches?'':'<animateMotion path="M438 625 Q495 545 552 625" dur="1.05s" rotate="auto" fill="freeze" begin="indefinite"/>')+'</g></g>';
  effects.append(svg);
  svg.querySelector('animateMotion')?.beginElement();
 }
