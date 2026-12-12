@@ -7,7 +7,7 @@ const games=[
  {id:'third',new:'illustrated/third/',classic:'third-version/'}
 ];
 const routes=games.flatMap(game=>['new','classic','picture'].filter(edition=>game[edition]).map(edition=>({game,edition,path:game[edition]})));
-test('root and collection offer the same seven edition links, with enhanced cards first',async({page})=>{
+test('root and collection offer the same seven edition links, with enhanced cards first', {tag:'@fast'}, async ({page})=>{
  for(const path of ['./','./collection/']){
   await page.goto(path);
   const links=page.locator('.collection-grid a');
@@ -24,7 +24,7 @@ test('root and collection offer the same seven edition links, with enhanced card
  }
 });
 for(const width of [320,390,768,1280]){
- test('all playable editions expose consistent navigation and fit at '+width,async({page})=>{
+ test('all playable editions expose consistent navigation and fit at '+width, {tag:'@fast'}, async ({page})=>{
   test.setTimeout(60000);
   await page.setViewportSize({width,height:800});
   const base=new URL(test.info().project.use.baseURL);
@@ -48,7 +48,7 @@ for(const width of [320,390,768,1280]){
   expect(failed).toEqual([]);
  });
 }
-test('real static links work without JavaScript, including edition switching and history',async({browser},testInfo)=>{
+test('real static links work without JavaScript, including edition switching and history', {tag:'@fast'}, async ({browser},testInfo)=>{
  test.setTimeout(60000);
  const context=await browser.newContext({baseURL:testInfo.project.use.baseURL,javaScriptEnabled:false,viewport:{width:390,height:844}});
  const page=await context.newPage();

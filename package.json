@@ -10,7 +10,13 @@
     "test:screenshots": "playwright test --grep @screenshots",
     "verify": "npm run test:release && npm test && npm run test:screenshots",
     "test:release": "node --test tests/release.test.mjs tests/pages-artifact.test.mjs tests/illustrated-pages.test.mjs tests/production-assets.test.mjs",
-    "sync:illustrated": "node scripts/sync-illustrated.mjs"
+    "sync:illustrated": "node scripts/sync-illustrated.mjs",
+    "test:fast": "playwright test --grep @fast --grep-invert @screenshots",
+    "test:screenshots:latest": "playwright test --grep @latest",
+    "test:fast:visual": "playwright test --grep \"@fast|@latest\"",
+    "verify:fast": "npm run test:release && npm run test:fast",
+    "verify:fast:visual": "npm run test:release && npm run test:fast:visual",
+    "verify:full": "npm run verify"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0"

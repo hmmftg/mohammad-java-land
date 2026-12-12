@@ -16,7 +16,7 @@ async function state(page,g,paused){
  await expect(page.locator('.notebook-motif-light')).toHaveCSS('animation-play-state',paused?'paused':'running');
 }
 for(const width of [320,390,768,1280]){
- test('ambient preference follows the illustrated notebooks at '+width,async({page})=>{
+ test('ambient preference follows the illustrated notebooks at '+width, {tag:width===390?['@fast']:[]}, async ({page})=>{
   test.setTimeout(45000);
   await page.setViewportSize({width,height:800});
   await page.emulateMedia({reducedMotion:'no-preference'});
@@ -45,7 +45,7 @@ for(const width of [320,390,768,1280]){
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
  });
 }
-test('ambient controls work even when session storage is denied',async({page})=>{
+test('ambient controls work even when session storage is denied', {tag:'@fast'}, async ({page})=>{
  await page.addInitScript(()=>{
   Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Denied','SecurityError')}});
  });

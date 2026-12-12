@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-test('third drawing loads under the Pages prefix and preserves its original objects', async ({ page }) => {
+test('third drawing loads under the Pages prefix and preserves its original objects', {tag:'@fast'}, async ({ page }) => {
   const errors = [];
   const remote = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -64,7 +64,7 @@ for (const [width,height] of [[320,568],[390,844],[844,390],[1280,800]]) {
   });
 }
 
-test('third drawing rejects overlapping actions and clears transient state on return', async ({page}) => {
+test('third drawing rejects overlapping actions and clears transient state on return', {tag:'@fast'}, async ({page}) => {
   await page.goto('./third-version/');
   await page.locator('[data-panel="boat"]').click();
   await page.locator('[data-panel="wheels"]').dispatchEvent('click');

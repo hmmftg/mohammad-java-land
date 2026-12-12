@@ -4,7 +4,7 @@ const {resolve}=require('node:path');
 const route='./illustrated/third/';
 const upper=['ring','shrine','block','vials','pilot'],lower=['window','round','figure','boat','wheels','tracked','tile','family','large','wing','rotor'];
 for(const width of [320,390,768,1280]){
- test('all seventeen native third-drawing illustrations and original control order at '+width,async({page})=>{
+ test('all seventeen native third-drawing illustrations and original control order at '+width, {tag:width===390?['@fast']:[]}, async ({page})=>{
   test.setTimeout(30000);
   await page.setViewportSize({width,height:800});
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -56,7 +56,7 @@ for(const width of [320,390,768,1280]){
   expect(errors).toEqual([]);
  });
 }
-test('local decorative effects, selection and animation cleanup',async({page})=>{
+test('local decorative effects, selection and animation cleanup', {tag:'@fast'}, async ({page})=>{
  await page.goto(route);
  const scene=page.locator('[data-third-game]');
  await expect(scene.locator('.penguin .workshop-eyes')).toHaveCSS('animation-name','workshop-blink');
