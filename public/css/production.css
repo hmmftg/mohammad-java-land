@@ -1053,3 +1053,18 @@ body.illustrated[data-drawing="third"][data-decorative-paused=true] :is(.materia
 @media(prefers-reduced-motion:reduce) {
  body.illustrated[data-drawing="third"] :is(.material-liquid-shimmer,.material-glass-sheen,.material-window-glow,.material-round-sheen,.material-ring-sheen,.material-block-sheen,.material-tile-sheen) {animation:none!important;transform:none!important;opacity:.94}
 }
+
+/* Phase 57: painted maritime material depth. Original shapes, placement,
+   cabin curtains, water light and family motion stay independent. */
+body.illustrated[data-drawing="second"] :is(.maritime-material-cabin-light,.maritime-material-hull-sheen,.maritime-material-deck-light,.maritime-material-porthole-light,.maritime-material-water-sheen,.maritime-material-planter-light,.maritime-material-leaf-light,.maritime-material-wave-ribbon) {opacity:.94}
+body.illustrated[data-drawing="second"] :is([data-maritime-material-cabin-room],[data-maritime-material-hull-paneling],[data-maritime-material-deck-grain],[data-maritime-material-porthole],[data-maritime-material-glass-depth],[data-maritime-material-planter],[data-maritime-material-leaf-veins],[data-maritime-material-water-ribbons]) {pointer-events:none}
+@media(prefers-reduced-motion:no-preference) {
+ body.illustrated[data-drawing="second"] :is(.maritime-material-cabin-light,.maritime-material-hull-sheen,.maritime-material-deck-light,.maritime-material-porthole-light,.maritime-material-water-sheen,.maritime-material-planter-light,.maritime-material-leaf-light) {animation:maritime-material-shine 4.6s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] .maritime-material-wave-ribbon {animation:maritime-material-water-drift 4.1s ease-in-out infinite alternate;transform-box:view-box;transform-origin:0 0}
+}
+@keyframes maritime-material-shine {from{opacity:.64}to{opacity:1}}
+@keyframes maritime-material-water-drift {from{opacity:.54;transform:translateX(-2px)}to{opacity:1;transform:translateX(2px)}}
+body.illustrated[data-drawing="second"][data-decorative-paused=true] :is(.maritime-material-cabin-light,.maritime-material-hull-sheen,.maritime-material-deck-light,.maritime-material-porthole-light,.maritime-material-water-sheen,.maritime-material-planter-light,.maritime-material-leaf-light,.maritime-material-wave-ribbon) {animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce) {
+ body.illustrated[data-drawing="second"] :is(.maritime-material-cabin-light,.maritime-material-hull-sheen,.maritime-material-deck-light,.maritime-material-porthole-light,.maritime-material-water-sheen,.maritime-material-planter-light,.maritime-material-leaf-light,.maritime-material-wave-ribbon) {animation:none!important;transform:none!important;opacity:.94}
+}

@@ -31,6 +31,13 @@ for(const width of [320,390,1280]){
   await expect(ambient).toHaveCSS('pointer-events','none');
   await expect(ambient.locator('.picture-glint')).toHaveCount(4);
   await expect(ambient.locator('.picture-wave')).toHaveCount(3);
+  await expect(ambient.locator('[data-picture-material-water] .picture-material-glass')).toHaveCount(4);
+  await expect(ambient.locator('[data-picture-material-sea] .picture-material-ribbon')).toHaveCount(6);
+  for(const selector of ['.picture-material-glass','.picture-material-ribbon']){
+   await expect(ambient.locator(selector).first()).toHaveCSS('animation-name','none');
+   await expect(ambient.locator(selector).first()).toHaveCSS('pointer-events','none');
+   await expect(ambient.locator(selector).first()).toBeVisible();
+  }
   await expect(ambient.locator('.picture-glint').first()).toHaveCSS('animation-name','none');
   await expect(ambient.locator('.picture-wave').first()).toHaveCSS('animation-name','none');
   await expect(ambient.locator('.picture-wave').first()).toBeVisible();
@@ -90,6 +97,20 @@ test('keyboard focus and action lock work without duplicating effects', {tag:'@f
  const glint=ambient.locator('.picture-glint').first(),wave=ambient.locator('.picture-wave').first();
  await expect(glint).toHaveCSS('animation-name','picture-glint-breathe');
  await expect(wave).toHaveCSS('animation-name','picture-wave-drift');
+ await expect(ambient.locator('.picture-material-glass').first()).toHaveCSS('animation-name','picture-material-shine');
+ const ribbon=ambient.locator('.picture-material-ribbon').first();
+ await expect(ribbon).toHaveCSS('animation-name','picture-material-drift');
+ const ribbonMotion=await ribbon.evaluate(el=>{
+  const a=el.getAnimations().find(x=>x.animationName==='picture-material-drift'),t=a.effect.getTiming();
+  const pivot=()=>{const m=el.parentElement.getCTM();return [m.a,m.b,m.c,m.d,m.e,m.f]};
+  a.pause();a.currentTime=t.delay;
+  const before=pivot(),start=getComputedStyle(el).transform;
+  a.currentTime=t.delay+t.duration;
+  const after=pivot(),end=getComputedStyle(el).transform;
+  a.play();return {before,after,start,end};
+ });
+ expect(ribbonMotion.before).toEqual(ribbonMotion.after);
+ expect(ribbonMotion.start).not.toBe(ribbonMotion.end);
  const sample=await wave.evaluate(el=>{
   const animation=el.getAnimations().find(a=>a.animationName==='picture-wave-drift');
   const matrix=()=>{const m=el.parentElement.getCTM();return [m.a,m.b,m.c,m.d,m.e,m.f]};

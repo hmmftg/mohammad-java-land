@@ -2,6 +2,7 @@ import {toolSvgDefs,toolSvgMarkup} from '../first/tool-svg.js';
 import {seaDefs,specialMarkup,shipMarkup,shoreMarkup} from './maritime-svg.js';
 import {decorateNotebook} from '../../js/production-ui.js';
 import {maritimeCharacterDefs,paintMaritimePerson,paintMaritimeBird} from './character-art.js';
+import {maritimeMaterialDefs,paintShipMaterials,paintMaritimeSpecials,paintShoreWater} from './material-art.js';
 
 decorateNotebook();
 const root=document.querySelector('[data-new-game]');
@@ -9,7 +10,7 @@ const root=document.querySelector('[data-new-game]');
 const defs=document.createElementNS('http://www.w3.org/2000/svg','svg');
 defs.setAttribute('width','0');defs.setAttribute('height','0');defs.setAttribute('aria-hidden','true');
 defs.setAttribute('focusable','false');defs.setAttribute('class','sea-definitions');
-defs.innerHTML=toolSvgDefs()+'<defs>'+seaDefs()+maritimeCharacterDefs()+'</defs>';root.prepend(defs);
+defs.innerHTML=toolSvgDefs()+'<defs>'+seaDefs()+maritimeCharacterDefs()+maritimeMaterialDefs()+'</defs>';root.prepend(defs);
 for(const [id,x] of [['water',76],['soil',396],['shrine',718]]){
  const card=root.querySelector('[data-special="'+id+'"]');
  // Retain original hit and Persian label, remove only superseded artwork.
@@ -28,10 +29,12 @@ for(const [id,x] of [['water',76],['soil',396],['shrine',718]]){
   glass.insertAdjacentHTML('beforeend','<g data-glass-condensation aria-hidden="true" pointer-events="none">'+[[36,33,1],[63,36,.85],[58,52,.65],[41,62,.7]].map(([x,y,s],i)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><g class="storybook-glass-drop" style="animation-delay:'+(-i*710)+'ms"><path d="M0-4Q-4 1-3 3Q0 6 3 3Q4 1 0-4Z" fill="#eaffff" fill-opacity=".72" stroke="#66a9bd" stroke-width=".65"/><path d="M-1-1L-2 1" stroke="#fff" stroke-width=".9" stroke-linecap="round"/></g></g>').join('')+'</g>');
  }
 }
+paintMaritimeSpecials(root);
 const ship=root.querySelector('[data-ship]');
 ship.innerHTML=shipMarkup();
 // Add local glass reflections in the already placed ship illustration.
 const shipArt=ship.querySelector('[data-sea-vector="ship"]');
+paintShipMaterials(shipArt);
 shipArt.insertAdjacentHTML('beforeend','<g data-cabin-reflections aria-hidden="true" pointer-events="none" fill="none" stroke="#fff8d8" stroke-linecap="round" stroke-width="1.3">'+[88,148,208,268,328,388].map((x,i)=>'<g transform="translate('+x+' 128)"><path class="storybook-porthole-light" style="animation-delay:'+(-i*480)+'ms" d="M-5 1L1-5M-2 5L5-2"/><path d="M-8 9Q0 14 8 9" stroke="#fae7ad" stroke-opacity=".7"/></g>').join('')+'<path d="M55 81H113M352 81H413" stroke="#fff5c8" stroke-width="1.7" stroke-opacity=".8"/></g>');
 // Hand-painted decorative stripes on the existing hull, independent of actions.
 shipArt.insertAdjacentHTML('beforeend','<g data-ship-paint aria-hidden="true" pointer-events="none"><path d="M30 112H438" fill="none" stroke="#f4d57d" stroke-width="2" stroke-linecap="round"/><g class="playful-hull-beads">'+[118,178,238,298,358].map((x,i)=>'<g transform="translate('+x+' 112)"><path d="M0-3L3 0L0 3L-3 0Z" fill="'+['#f5c68b','#d4e9bf','#b9e8ef','#f5c8ca','#f5d88b'][i]+'" stroke="#fdf2d2" stroke-width=".8"/></g>').join('')+'</g></g>');
@@ -51,6 +54,7 @@ ship.insertAdjacentHTML('beforebegin',shoreMarkup());
 // Preserve each shore bird's original coordinates and its existing sideways
 // drift; independently animate the inner wing silhouette and highlight.
 const shore=root.querySelector('[data-sea-vector="shore"]');
+paintShoreWater(shore);
 for(const [i,bird] of [...shore.querySelectorAll('.sea-bird')].entries()){
  const outer=document.createElementNS('http://www.w3.org/2000/svg','g');
  outer.setAttribute('data-seabird-wings','');

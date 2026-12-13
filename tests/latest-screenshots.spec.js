@@ -27,7 +27,11 @@ for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
    // Preserve the single maintained screenshot suite; the picture edition
    // gets a current static view of the new ambient layer, not a phase suite.
-   if(route.name==='sea-picture')await expect(page.locator('[data-picture-ambient]')).toHaveCount(1);
+   if(route.name==='sea-picture'){
+    await expect(page.locator('[data-picture-ambient]')).toHaveCount(1);
+    await expect(page.locator('.picture-material-glass')).toHaveCount(4);
+    await expect(page.locator('.picture-material-ribbon')).toHaveCount(6);
+   }
    if(route.name==='first'){
     await expect(page.locator('[data-cottage-dress]')).toHaveCount(4);
     await expect(page.locator('[data-nature-butterfly-face]')).toHaveCount(3);
@@ -39,6 +43,9 @@ for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
     await expect(page.locator('[data-painted-wake]')).toHaveCount(1);
     await expect(page.locator('[data-maritime-portrait]')).toHaveCount(8);
     await expect(page.locator('[data-maritime-bird-feathers]')).toHaveCount(3);
+    await expect(page.locator('[data-maritime-material-cabin-room]')).toHaveCount(7);
+    await expect(page.locator('[data-maritime-material-porthole]')).toHaveCount(6);
+    await expect(page.locator('.maritime-material-wave-ribbon')).toHaveCount(13);
    }
    if(route.name==='third'){
     await expect(page.locator('[data-penguin-head]')).toHaveCount(1);
