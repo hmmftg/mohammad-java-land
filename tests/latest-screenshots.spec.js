@@ -27,6 +27,10 @@ for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
    // Preserve the single maintained screenshot suite; the picture edition
    // gets a current static view of the new ambient layer, not a phase suite.
+   if(route.name==='gallery'){
+    await expect(page.locator('.collection-hero-art .hero-paper-star')).toHaveCount(10);
+    await expect(page.locator('.cover-mote')).toHaveCount(18);
+   }
    if(route.name==='sea-picture'){
     await expect(page.locator('[data-picture-ambient]')).toHaveCount(1);
     await expect(page.locator('.picture-material-glass')).toHaveCount(4);

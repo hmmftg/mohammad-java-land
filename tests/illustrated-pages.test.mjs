@@ -45,4 +45,9 @@ test('gallery covers are reproducible from the actual game vector modules',async
  assert.match(covers['first.svg'],/data-vector-scenery="village"/);
  assert.match(covers['second.svg'],/data-sea-vector="ship"/);
  assert.match(covers['third.svg'],/data-workshop-art="penguin"/);
+ assert.match(covers['first.svg'],/data-cover-paint="sun-face"/);
+ assert.equal((covers['second.svg'].match(/data-cover-paint="cabin-\d+"/g)||[]).length,7);
+ assert.match(covers['third.svg'],/data-cover-paint="penguin-feathers"/);
+ assert.equal((covers['third.svg'].match(/data-cover-paint="display-\d+"/g)||[]).length,6);
+ assert.equal((covers['third.svg'].match(/data-cover-paint="jar-\d+"/g)||[]).length,2);
 });

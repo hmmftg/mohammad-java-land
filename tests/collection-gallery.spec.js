@@ -20,6 +20,13 @@ for(const width of [320,390,768,1280]){
     await expect(page.locator('body')).toHaveCSS('background-image','none');
     await expect(page.locator('[data-notebook-gilding]')).toHaveCount(1);
     await expect(page.locator('[data-chapter-stamp]')).toHaveCount(3);
+    await expect(page.locator('.collection-hero-art .hero-paper-star')).toHaveCount(10);
+    await expect(page.locator('[data-cover-atmosphere]')).toHaveCount(3);
+    await expect(page.locator('.cover-mote')).toHaveCount(18);
+    for(const overlay of await page.locator('[data-cover-atmosphere],.collection-hero-art').all()){
+     await expect(overlay).toHaveAttribute('aria-hidden','true');
+     await expect(overlay).toHaveCSS('pointer-events','none');
+    }
     expect(await page.locator('[data-chapter-stamp]').evaluateAll(nodes=>nodes.map(el=>el.dataset.chapterStamp))).toEqual(['first','second','third']);
     for(const stamp of await page.locator('[data-chapter-stamp]').all()){
      await expect(stamp).toHaveAttribute('aria-hidden','true');
@@ -75,6 +82,9 @@ test('cover SVGs are genuine vector art with valid paint references', {tag:'@fas
  expect(sample.start).not.toBe(sample.end);
  await page.emulateMedia({reducedMotion:'reduce'});
  await expect(stamp).toHaveCSS('animation-name','none');
+ await expect(first.locator('.cover-mote').first()).toHaveCSS('animation-name','none');
+ await expect(page.locator('.hero-paper-star').first()).toHaveCSS('animation-name','none');
+ await expect(first.locator('[data-cover-atmosphere]')).toBeVisible();
  await expect(page.locator('.notebook-spark-motion').first()).toHaveCSS('animation-name','none');
  await expect(first.locator('.chapter-stamp')).toBeVisible();
  await expect(page.getByRole('link')).toHaveCount(7);
@@ -82,10 +92,10 @@ test('cover SVGs are genuine vector art with valid paint references', {tag:'@fas
   const response=await fetch(img.src);const xml=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
   const ids=[...xml.querySelectorAll('[id]')].map(e=>e.id);
   const refs=[...xml.querySelectorAll('[fill],[stroke]')].flatMap(el=>[el.getAttribute('fill'),el.getAttribute('stroke')]).filter(v=>v?.startsWith('url(#')).map(v=>v.slice(5,-1));
-  return {ok:response.ok&&response.headers.get('content-type').includes('image/svg+xml'),valid:xml.documentElement.localName==='svg'&&!xml.querySelector('parsererror,image,foreignObject,script'),ids:ids.length===new Set(ids).size,missing:refs.filter(id=>!ids.includes(id)),geometry:xml.querySelectorAll('path,rect,circle,ellipse,polygon').length};
+  return {ok:response.ok&&response.headers.get('content-type').includes('image/svg+xml'),valid:xml.documentElement.localName==='svg'&&!xml.querySelector('parsererror,image,foreignObject,script'),ids:ids.length===new Set(ids).size,missing:refs.filter(id=>!ids.includes(id)),geometry:xml.querySelectorAll('path,rect,circle,ellipse,polygon').length,paint:xml.querySelectorAll('[data-cover-paint]').length};
  })));
  expect(report).toHaveLength(3);
- for(const item of report){expect(item.ok&&item.valid&&item.ids).toBeTruthy();expect(item.missing).toEqual([]);expect(item.geometry).toBeGreaterThan(60)}
+ for(const item of report){expect(item.ok&&item.valid&&item.ids).toBeTruthy();expect(item.missing).toEqual([]);expect(item.geometry).toBeGreaterThan(60);expect(item.paint).toBeGreaterThanOrEqual(4)}
 });
 test('capture redesigned gallery @screenshots',async({page})=>{
  const out=resolve('docs/screenshots/vector-gallery');await mkdir(out,{recursive:true});

@@ -209,3 +209,6 @@ Seven original object illustrations gain dimensional cartoon glass and liquid hi
 
 ## Phase 57 — Maritime material depth
 The existing ship receives seven furnished cabin-window illustrations, six layered portholes, dimensional hull paneling and wooden deck grain. Water and soil cards receive layered material paint and the existing decorative water strip gains thirteen ribbons. The picture edition preserves its original bitmap and controls with ten small translucent ambient highlights. No new gameplay objects or settings.
+
+## Phase 58 — Premium storybook gallery
+The original three reproducible vector covers retain their game-source illustrations and receive an additive painting pass. Larger mobile covers, illuminated display frames, decorative header stars and cover motes create a unified storybook entrance. The four illustrated editions share chapter-colored navigation without altering original labels, controls, routes, or classic layouts. No new settings or runtime scripts.
