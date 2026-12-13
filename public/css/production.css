@@ -1002,7 +1002,7 @@ body.illustrated[data-drawing="third"][data-decorative-paused=true] :is(.charact
 /* Two larger illustrations deserve a whole row on phones. Their original
    DOM/tab order, controls, aspect ratio and existing artwork are preserved. */
 @media(max-width:760px) {
- body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .lower-layout :is([data-panel="figure"],[data-panel="family"]) {
+ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .lower-layout .panel:is([data-panel="figure"],[data-panel="family"]) {
   grid-column:1/-1;
   height:clamp(210px,67vw,320px);min-height:210px;
  }
