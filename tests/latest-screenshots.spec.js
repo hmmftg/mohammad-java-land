@@ -11,7 +11,7 @@ const routes=[
  {name:'third',url:'./illustrated/third/',ready:'[data-object]'},
  {name:'sea-picture',url:'./illustrated/sea-picture/',ready:'.base'}
 ];
-for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
+for(const [name,width,height] of [['desktop',1280,800],['tablet',768,1024],['mobile',390,844],['small-mobile',320,568]]){
  test('capture current editions at '+name,{tag:['@screenshots','@latest']},async({page})=>{
   test.setTimeout(60000);
   const out=resolve('docs/screenshots/latest');

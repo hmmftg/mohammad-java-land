@@ -36,13 +36,14 @@ function makeLayer(root,profile,index){
  return {host,canvas,ctx,particles,w:0,h:0,dpr:1,visible:true,phase:index*.85};
 }
 function resize(layer){
- const {width:w,height:h}=layer.host.getBoundingClientRect();if(!w||!h)return false;
+ const {width:w,height:h}=layer.canvas.getBoundingClientRect();if(!w||!h)return false;
  // Favor sharp modern mobile displays while bounding allocation per surface.
  // This is a pixel budget, not an arbitrary low particle-count preset.
  const dpr=Math.min(window.devicePixelRatio||1,3,Math.sqrt(1500000/(w*h)));
  const bw=Math.max(1,Math.floor(w*dpr)),bh=Math.max(1,Math.floor(h*dpr));
+ const changed=layer.w!==w||layer.h!==h||layer.dpr!==dpr||layer.canvas.width!==bw||layer.canvas.height!==bh;
  if(layer.canvas.width!==bw||layer.canvas.height!==bh){layer.canvas.width=bw;layer.canvas.height=bh}
- layer.w=w;layer.h=h;layer.dpr=dpr;return true;
+ layer.w=w;layer.h=h;layer.dpr=dpr;return changed;
 }
 function paint(layer,t,sprites){
  const {ctx:c,w,h,dpr,particles,phase}=layer;
@@ -58,7 +59,11 @@ function paint(layer,t,sprites){
   const glow=c.createRadialGradient(x,y,0,x,y,radius);
   glow.addColorStop(0,['#f8cb7560','#9fd9e461','#d9b8ed66'][i]);
   glow.addColorStop(1,['#f8cb7500','#9fd9e400','#d9b8ed00'][i]);
-  c.fillStyle=glow;c.fillRect(0,0,w,h);
+  // Outside the radial gradient radius the source is fully transparent.
+  // Limit rasterization to its visible bounding rectangle; same paint.
+  const left=Math.max(0,x-radius),top=Math.max(0,y-radius);
+  const right=Math.min(w,x+radius),bottom=Math.min(h,y+radius);
+  c.fillStyle=glow;if(right>left&&bottom>top)c.fillRect(left,top,right-left,bottom-top);
  }
  for(let i=0;i<3;i++){
   const y=h*(.16+i*.33),drift=Math.sin(t*.25+i+phase)*12;
@@ -98,9 +103,16 @@ export function installWorkshopStage(root){
  function sync(){
   if(frame){cancelAnimationFrame(frame);frame=0}
   last=0;
-  root.dataset.workshopMotion=active()?'running':'still';
-  for(const layer of layers)if(layer.visible){resize(layer);paint(layer,elapsed,sprites)}
-  if(active())frame=requestAnimationFrame(tick);
+  const running=active();
+  root.dataset.workshopMotion=running?'running':'still';
+  // Keep backing buffers sharp even for offscreen surfaces after a resize.
+  // Static/reduced-motion full-page views must include every painted layer.
+  // Only intersecting layers receive continuous animation.
+  if(!away&&!document.hidden)for(const layer of layers){
+   const changed=resize(layer);
+   if(layer.visible||changed||media.matches)paint(layer,elapsed,sprites);
+  }
+  if(running)frame=requestAnimationFrame(tick);
  }
  function tick(now){
   frame=0;if(!active()){root.dataset.workshopMotion='still';last=0;return}

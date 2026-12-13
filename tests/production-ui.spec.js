@@ -181,6 +181,17 @@ test('immersive workshop surfaces are sharp, spacious and lifecycle-aware', {tag
  await expect(root).toHaveAttribute('data-workshop-motion','still');
  await expect(canvases).toHaveCount(3);
  await page.setViewportSize({width:1280,height:800});
+ await expect.poll(()=>canvases.evaluateAll(nodes=>nodes.every(el=>{
+  const r=el.getBoundingClientRect();
+  const scale=Math.min(devicePixelRatio||1,3,Math.sqrt(1500000/(r.width*r.height)));
+  return el.width===Math.max(1,Math.floor(r.width*scale))&&el.height===Math.max(1,Math.floor(r.height*scale));
+ }))).toBeTruthy();
+ // Off-screen reduced-motion canvases also receive a complete static paint.
+ const painted=await canvases.evaluateAll(nodes=>nodes.map(el=>{
+  const c=el.getContext('2d'),samples=[[.18,.25],[.5,.73],[.82,.25]];
+  return samples.some(([x,y])=>c.getImageData(Math.floor(el.width*x),Math.floor(el.height*y),1,1).data[3]>0);
+ }));
+ expect(painted).toEqual([true,true,true]);
  expect(await root.locator('.upper-layout').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(3);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
  await expect(root.locator('[data-object]')).toHaveCount(5);

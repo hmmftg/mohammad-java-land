@@ -212,3 +212,6 @@ The existing ship receives seven furnished cabin-window illustrations, six layer
 
 ## Phase 58 — Premium storybook gallery
 The original three reproducible vector covers retain their game-source illustrations and receive an additive painting pass. Larger mobile covers, illuminated display frames, decorative header stars and cover motes create a unified storybook entrance. The four illustrated editions share chapter-colored navigation without altering original labels, controls, routes, or classic layouts. No new settings or runtime scripts.
+
+## Phase 59 — Visual quality and measured rendering
+Reviewed the ten Phase 58 screenshots and retained all previous art and layouts. Existing static screenshot capture now covers four viewport sizes; the workshop canvas uses bounded transparent gradient fills and correct backing-buffer resizing even for offscreen reduced-motion captures. New development-only diagnostics are not game controls. No visual detail, particle count, or game functionality is removed.
