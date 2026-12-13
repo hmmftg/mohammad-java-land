@@ -41,6 +41,13 @@ function snowflake(i,x,y){
   (i%3===0?path('M0-3V3M-2.6-1.5L2.6 1.5M-2.6 1.5L2.6-1.5','none','#fffdf3',.65):'')+'</g>');
 }
 export function paintPenguinDiorama(svg){
+ const card=svg.closest('.penguin');
+ if(card&&'IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries)card.toggleAttribute('data-winter-outside',!entry.isIntersecting);
+  });
+  observer.observe(card);
+ }
  const detail=svg.querySelector('[data-workshop-detail]');
  const penguin=svg.querySelector('[data-workshop-art="penguin"]');
  if(!detail||!penguin)throw Error('Missing original penguin stage');

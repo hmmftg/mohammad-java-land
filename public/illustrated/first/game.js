@@ -3,6 +3,7 @@ import {toolCatalog} from './tool-catalog.js';
 import {decorateNotebook} from '../../js/production-ui.js';
 import {renderLandscape,flagMarkup,regions,sourcePoint} from './scene.js';
 import {enrichNature} from './nature-art.js';
+import {paintCoastalStory} from './coastal-art.js';
 
 const root=document.querySelector('[data-game-scene]'),q=s=>root.querySelector(s);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -68,6 +69,7 @@ boat.insertAdjacentHTML('beforeend','<g data-boat-glass aria-hidden="true" point
 const dock=q('.vector-scenery-harbour');
 dock.insertAdjacentHTML('beforeend','<g data-harbour-polish aria-hidden="true" pointer-events="none"><g fill="#eac88d" stroke="#8c694a" stroke-width=".45">'+[0,1,2,3,4,5,6].map(i=>'<circle cx="'+(23+i*10)+'" cy="'+(28-i*1.46)+'" r="1.25"/>').join('')+'</g><g transform="translate(101 61)"><g class="ambient landscape-buoy-ripples" fill="none" stroke="#d9f9f8" stroke-linecap="round"><ellipse rx="9" ry="3" stroke-width="1"/><ellipse rx="13" ry="4.5" stroke-width=".8" opacity=".65"/></g></g></g>');
 enrichNature(q('[data-living-scene]'));
+paintCoastalStory(q('[data-living-scene]'));
 decorateNotebook();
 let selected=0,region=3,last=null,frame=0,serial=0;
 const state=()=>root.dataset.actionState;

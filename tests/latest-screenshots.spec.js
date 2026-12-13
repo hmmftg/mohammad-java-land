@@ -38,6 +38,9 @@ for(const [name,width,height] of [['desktop',1280,800],['tablet',768,1024],['mob
    }
    if(route.name==='first'){
     await expect(page.locator('[data-cottage-dress]')).toHaveCount(4);
+    await expect(page.locator('[data-coastal-roof-tiles]')).toHaveCount(4);
+    await expect(page.locator('[data-coastal-bird-body]')).toHaveCount(3);
+    await expect(page.locator('.coastal-foam-ribbon')).toHaveCount(18);
     await expect(page.locator('[data-nature-butterfly-face]')).toHaveCount(3);
     await expect(page.locator('[data-nature-foliage]')).toHaveCount(21);
     await expect(page.locator('[data-nature-petal-layers]')).toHaveCount(9);

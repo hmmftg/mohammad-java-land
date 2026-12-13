@@ -218,3 +218,6 @@ Reviewed the ten Phase 58 screenshots and retained all previous art and layouts.
 
 ## Phase 60 — Penguin winter diorama
 The original penguin becomes a full-width painted winter scene, with six snowy evergreen trees, four crystal clusters, two mountain layers, a moon, an aurora, twenty-four drifting snow motes, and additional plumage highlights. Existing ice, frost dust, snow crystals, original character geometry and animation rig remain. Initial workshop card rows reserve their final dimensions before the module initializes. This is additive scenery and presentation, not a new game object or control.
+
+## Phase 61 — Coastal storybook
+Add three illustrated sky birds, individually painted cottage roof tiles, door carving and window accents, lighthouse glass and masonry, harbour wood highlights and eighteen local sea-foam ribbons. Preserve every original scenic placement, motion rig and gameplay object. Richer framing of the existing results panel. Winter-only decorative motion freezes outside the viewport and resumes on return; the original penguin and gameplay motion remain independent.

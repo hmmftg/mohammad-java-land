@@ -1104,3 +1104,7 @@ body.illustrated[data-drawing="third"][data-decorative-paused=true] :is(.winter-
 @media(prefers-reduced-motion:reduce) {
  body.illustrated[data-drawing="third"] :is(.winter-snowflake,.winter-aurora,.winter-ice-ripple,.winter-plumage-light) {animation:none!important;transform:none!important;opacity:.9}
 }
+
+/* Phase 61: pause only winter scenery motion outside the viewport.
+   Resume at the same phase on return; original character rig untouched. */
+body.illustrated[data-drawing="third"] .penguin[data-winter-outside] :is(.winter-snowflake,.winter-aurora,.winter-ice-ripple,.winter-plumage-light) {animation-play-state:paused!important}

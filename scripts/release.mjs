@@ -22,7 +22,7 @@ export const requiredFiles = [
   'assets/production/button-orange.webp',
   'assets/production/notebook.webp',
   'assets/production/scenery.webp',
-  'illustrated/first/index.html', 'illustrated/first/game.js', 'illustrated/first/game.css', 'illustrated/first/scene.js', 'illustrated/first/tool-svg.js', 'illustrated/first/scenery-svg.js', 'illustrated/first/nature-art.js', 'illustrated/first/tool-catalog.js',
+  'illustrated/first/index.html', 'illustrated/first/game.js', 'illustrated/first/game.css', 'illustrated/first/scene.js', 'illustrated/first/tool-svg.js', 'illustrated/first/scenery-svg.js', 'illustrated/first/nature-art.js', 'illustrated/first/coastal-art.js', 'illustrated/first/tool-catalog.js',
   'illustrated/second/index.html', 'illustrated/second/game.js', 'illustrated/second/maritime-svg.js', 'illustrated/second/character-art.js', 'illustrated/second/material-art.js',
   'illustrated/sea-picture/index.html', 'illustrated/sea-picture/game.css', 'illustrated/sea-picture/game.js', 'illustrated/sea-picture/board.webp',
   'illustrated/third/index.html', 'illustrated/third/game.js', 'illustrated/third/workshop-svg.js', 'illustrated/third/character-art.js', 'illustrated/third/material-art.js', 'illustrated/third/penguin-diorama.js',
