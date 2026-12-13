@@ -1108,3 +1108,20 @@ body.illustrated[data-drawing="third"][data-decorative-paused=true] :is(.winter-
 /* Phase 61: pause only winter scenery motion outside the viewport.
    Resume at the same phase on return; original character rig untouched. */
 body.illustrated[data-drawing="third"] .penguin[data-winter-outside] :is(.winter-snowflake,.winter-aurora,.winter-ice-ripple,.winter-plumage-light) {animation-play-state:paused!important}
+
+/* Phase 62 — illuminated seaside promenade. Existing family positions unchanged. */
+body.illustrated[data-drawing="second"] [data-promenade-scene],
+body.illustrated[data-drawing="second"] :is([data-promenade-embroidery],[data-promenade-hair-accent]) {pointer-events:none}
+body.illustrated[data-drawing="second"] :is(.promenade-water-light,.promenade-lantern-glow,.promenade-flower-sway) {opacity:.94;transform-box:view-box;transform-origin:0 0}
+@media(prefers-reduced-motion:no-preference) {
+ body.illustrated[data-drawing="second"] .promenade-water-light {animation:promenade-water-shine 4.6s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] .promenade-lantern-glow {animation:promenade-lantern-breathe 5.2s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] .promenade-flower-sway {animation:promenade-flower-breeze 4.1s ease-in-out infinite alternate}
+}
+@keyframes promenade-water-shine {from{opacity:.55}to{opacity:1}}
+@keyframes promenade-lantern-breathe {from{opacity:.62}to{opacity:1}}
+@keyframes promenade-flower-breeze {from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+body.illustrated[data-drawing="second"][data-decorative-paused=true] :is(.promenade-water-light,.promenade-lantern-glow,.promenade-flower-sway) {animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce) {
+ body.illustrated[data-drawing="second"] :is(.promenade-water-light,.promenade-lantern-glow,.promenade-flower-sway) {animation:none!important;transform:none!important;opacity:.94}
+}

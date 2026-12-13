@@ -53,6 +53,9 @@ for(const [name,width,height] of [['desktop',1280,800],['tablet',768,1024],['mob
     await expect(page.locator('[data-maritime-material-cabin-room]')).toHaveCount(7);
     await expect(page.locator('[data-maritime-material-porthole]')).toHaveCount(6);
     await expect(page.locator('.maritime-material-wave-ribbon')).toHaveCount(13);
+    await expect(page.locator('[data-promenade-scene]')).toHaveCount(1);
+    await expect(page.locator('[data-promenade-planter]')).toHaveCount(7);
+    await expect(page.locator('[data-promenade-embroidery]')).toHaveCount(8);
    }
    if(route.name==='third'){
     await expect(page.locator('[data-penguin-head]')).toHaveCount(1);

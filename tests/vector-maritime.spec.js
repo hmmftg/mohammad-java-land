@@ -22,6 +22,22 @@ for(const width of [320,390,768,1280]){
   await expect(scene.locator('[data-map] .iran-place:not([data-location])')).toHaveCount(3);
   expect(await scene.locator('[data-location]').evaluateAll(nodes=>nodes.map(node=>node.dataset.location))).toEqual(['usa-1','usa-2','israel-1','israel-2']);
   await expect(scene.locator('[data-family] > g')).toHaveCount(8);
+  const promenade=await scene.evaluate(el=>{
+   const counts=[['scene',1],['hills',1],['water',1],['paving',1],['railing',1],['lantern',4],['planter',7],['embroidery',8],['hair-accent',8]];
+   const failures=counts.flatMap(([name,count])=>{
+    const nodes=[...el.querySelectorAll('[data-promenade-'+name+']')];
+    return nodes.length!==count||nodes.some(n=>n.getAttribute('aria-hidden')!=='true'||getComputedStyle(n).pointerEvents!=='none')?[name+': '+nodes.length]:[];
+   });
+   const backdrop=el.querySelector('[data-promenade-scene]'),family=el.querySelector('[data-family]');
+   const refs=[...el.querySelectorAll('[data-promenade-scene] [fill^="url(#g2-sea-promenade-"]')].map(n=>n.getAttribute('fill').slice(5,-1));
+   const b=backdrop.getBBox();
+   return {failures,behind:Boolean(backdrop.compareDocumentPosition(family)&Node.DOCUMENT_POSITION_FOLLOWING),outsideFamily:!family.contains(backdrop),bounds:[b.y,b.y+b.height],missing:refs.filter(id=>!document.getElementById(id)),refs:refs.length,placements:[...family.children].map(n=>n.getAttribute('transform')),motion:[...el.querySelectorAll('.promenade-water-light,.promenade-lantern-glow,.promenade-flower-sway')].map(n=>getComputedStyle(n).animationName)};
+  });
+  expect(promenade.failures).toEqual([]);expect(promenade.behind).toBeTruthy();expect(promenade.outsideFamily).toBeTruthy();
+  expect(promenade.bounds[0]).toBeGreaterThanOrEqual(286);expect(promenade.bounds[1]).toBeLessThan(389);
+  expect(promenade.missing).toEqual([]);expect(promenade.refs).toBeGreaterThan(10);
+  expect(promenade.placements).toEqual([95,205,315,425,535,645,755,865].map(x=>'translate('+x+' 310)'));
+  expect(promenade.motion).toEqual(Array(23).fill('none'));
   await expect(scene.locator('[data-family-idle-wave]')).toHaveCount(8);
   const portraits=scene.locator('[data-maritime-portrait]');
   await expect(portraits).toHaveCount(8);
@@ -85,6 +101,7 @@ for(const width of [320,390,768,1280]){
  });
 }
 test('maritime local decorative animations and controls respond without changing original interactions', {tag:'@fast'}, async ({page})=>{
+ test.setTimeout(30000);
  await page.goto(route);
  const scene=page.locator('[data-new-game]');
  for(const [selector,name] of [['.sea-bubble','sea-bubble'],['.sea-sprout','sea-sway'],['.sea-pennant','sea-pennant'],['.sea-wake','sea-ripple'],['.sea-window','sea-glow']]){
@@ -100,7 +117,10 @@ test('maritime local decorative animations and controls respond without changing
   ['.maritime-feather-sheen','maritime-feather-light','opacity',1],
   ['.maritime-material-cabin-light','maritime-material-shine','opacity',1],
   ['.maritime-material-water-sheen','maritime-material-shine','opacity',1],
-  ['.maritime-material-wave-ribbon','maritime-material-water-drift','transform',1]
+  ['.maritime-material-wave-ribbon','maritime-material-water-drift','transform',1],
+  ['.promenade-water-light','promenade-water-shine','opacity',1],
+  ['.promenade-lantern-glow','promenade-lantern-breathe','opacity',1],
+  ['.promenade-flower-sway','promenade-flower-breeze','transform',1]
  ]){
   const part=scene.locator(selector).first();
   await expect(part).toHaveCSS('animation-name',name);
@@ -119,9 +139,7 @@ test('maritime local decorative animations and controls respond without changing
  }
  const toggle=page.locator('[data-ambient-toggle]');
  await toggle.click();
- for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]','.maritime-eye-paint','.maritime-hair-sheen','.maritime-fabric-light','.maritime-feather-sheen','.maritime-material-cabin-light','.maritime-material-water-sheen','.maritime-material-wave-ribbon']){
-  await expect(scene.locator(selector).first()).toHaveCSS('animation-play-state','paused');
- }
+ await expect.poll(()=>scene.evaluate((el,selectors)=>selectors.map(s=>getComputedStyle(el.querySelector(s)).animationPlayState),['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]','.maritime-eye-paint','.maritime-hair-sheen','.maritime-fabric-light','.maritime-feather-sheen','.maritime-material-cabin-light','.maritime-material-water-sheen','.maritime-material-wave-ribbon','.promenade-water-light','.promenade-lantern-glow','.promenade-flower-sway'])).toEqual(Array(13).fill('paused'));
  // Verify the CSS contract for the pre-existing walking class separately:
  // ambient pause must never stop the original walking motion.
  const walking=await scene.locator('[data-family]').evaluate(row=>{
@@ -133,9 +151,7 @@ test('maritime local decorative animations and controls respond without changing
  });
  expect(walking).toEqual({name:'family-step',state:'running'});
  await toggle.click();
- for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]','.maritime-eye-paint','.maritime-hair-sheen','.maritime-fabric-light','.maritime-feather-sheen','.maritime-material-cabin-light','.maritime-material-water-sheen','.maritime-material-wave-ribbon']){
-  await expect(scene.locator(selector).first()).toHaveCSS('animation-play-state','running');
- }
+ await expect.poll(()=>scene.evaluate((el,selectors)=>selectors.map(s=>getComputedStyle(el.querySelector(s)).animationPlayState),['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]','.maritime-eye-paint','.maritime-hair-sheen','.maritime-fabric-light','.maritime-feather-sheen','.maritime-material-cabin-light','.maritime-material-water-sheen','.maritime-material-wave-ribbon','.promenade-water-light','.promenade-lantern-glow','.promenade-flower-sway'])).toEqual(Array(13).fill('running'));
  const first=scene.locator('[data-gun="gun-1"]');
  await expect(first.locator('.vector-rotor')).toHaveCount(4);
  await first.click();
@@ -144,9 +160,7 @@ test('maritime local decorative animations and controls respond without changing
  await expect(first.locator('.vector-rotor').first()).toHaveCSS('animation-name','none');
  await page.emulateMedia({reducedMotion:'reduce'});
  await expect(scene.locator('.sea-pennant')).toHaveCSS('animation-name','none');
- for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]','.maritime-eye-paint','.maritime-hair-sheen','.maritime-fabric-light','.maritime-feather-sheen','.maritime-material-cabin-light','.maritime-material-water-sheen','.maritime-material-wave-ribbon']){
-  await expect(scene.locator(selector).first()).toHaveCSS('animation-name','none');
- }
+ await expect.poll(()=>scene.evaluate((el,selectors)=>selectors.map(s=>getComputedStyle(el.querySelector(s)).animationName),['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]','.maritime-eye-paint','.maritime-hair-sheen','.maritime-fabric-light','.maritime-feather-sheen','.maritime-material-cabin-light','.maritime-material-water-sheen','.maritime-material-wave-ribbon','.promenade-water-light','.promenade-lantern-glow','.promenade-flower-sway'])).toEqual(Array(13).fill('none'));
 });
 test('capture second edition vector close-ups @screenshots',async({page})=>{
  test.setTimeout(60000);
