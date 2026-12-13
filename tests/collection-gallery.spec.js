@@ -80,6 +80,20 @@ test('cover SVGs are genuine vector art with valid paint references', {tag:'@fas
  });
  expect(sample.before).toEqual(sample.after);
  expect(sample.start).not.toBe(sample.end);
+ const mote=page.locator('.drawing-card').nth(1).locator('.cover-mote').first();
+ await expect(mote).toHaveCSS('animation-name','gallery-cover-mote');
+ const drift=await mote.evaluate(el=>{
+  const animation=el.getAnimations().find(a=>a.animationName==='gallery-cover-mote');
+  const timing=animation.effect.getTiming();
+  const bounds=()=>{const r=el.closest('.drawing-cover').getBoundingClientRect();return [r.x,r.y,r.width,r.height]};
+  animation.pause();animation.currentTime=timing.delay;
+  const before=bounds(),start=getComputedStyle(el).transform;
+  animation.currentTime=timing.delay+timing.duration*.65;
+  const after=bounds(),end=getComputedStyle(el).transform;
+  animation.play();return {before,after,start,end};
+ });
+ expect(drift.before).toEqual(drift.after);
+ expect(drift.start).not.toBe(drift.end);
  await page.emulateMedia({reducedMotion:'reduce'});
  await expect(stamp).toHaveCSS('animation-name','none');
  await expect(first.locator('.cover-mote').first()).toHaveCSS('animation-name','none');

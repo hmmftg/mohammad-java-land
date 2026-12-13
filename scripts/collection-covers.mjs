@@ -22,9 +22,6 @@ function paintCover(svg,name){
   const ray=g('sun-rays',Array.from({length:12},(_,i)=>'<g transform="translate(420 48) rotate('+(i*30)+')">'+p('M-3-28Q-4-34 0-38Q4-34 3-28Z','#dfb25d',.65,i%2?'#fff1c6':'#f6cf77')+'</g>').join(''));
   const face=g('sun-face',dot(413,46,3.8,'#fff9e2')+dot(427,46,3.8,'#fff9e2')+dot(413,46,2,'#986d46')+dot(427,46,2,'#986d46')+dot(412.5,45.2,.7,'#fff')+dot(426.5,45.2,.7,'#fff')+p('M408 40Q412 37 416 40M424 40Q428 37 432 40','#af8150',1.25)+p('M414 54Q420 61 426 54','#a97745',1.4)+dot(408,53,2.4,'#efaa93')+dot(432,53,2.4,'#efaa93'));
   svg=svg.replace(sun,ray+sun+face);
-  // Paint tiny leaf highlights within the original canopy groups, below
-  // foreground art. Original scene shapes and positions are retained.
-  svg=svg.replace(/(<g class="ambient vector-tree-sway"[^>]*>)/g,'$1');
   svg=svg.replace('</svg>\n',g('water-light',[[34,235],[107,218],[170,253],[389,241],[442,220]].map(([x,y])=>p('M'+(x-12)+' '+y+'q12-5 24 0','#e8fafa',1.7)+p('M'+(x-6)+' '+(y+5)+'q6-2 12 0','#fff2c6',1)).join(''))+'</svg>\n');
  }else if(name==='second'){
   // Existing window pane geometry is taken from the shared ship module.
