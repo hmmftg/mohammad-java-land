@@ -34,7 +34,8 @@ for(const width of [320,390,768,1280]){
    return {failures,behind:Boolean(backdrop.compareDocumentPosition(family)&Node.DOCUMENT_POSITION_FOLLOWING),outsideFamily:!family.contains(backdrop),bounds:[b.y,b.y+b.height],missing:refs.filter(id=>!document.getElementById(id)),refs:refs.length,placements:[...family.children].map(n=>n.getAttribute('transform')),motion:[...el.querySelectorAll('.promenade-water-light,.promenade-lantern-glow,.promenade-flower-sway')].map(n=>getComputedStyle(n).animationName)};
   });
   expect(promenade.failures).toEqual([]);expect(promenade.behind).toBeTruthy();expect(promenade.outsideFamily).toBeTruthy();
-  expect(promenade.bounds[0]).toBeGreaterThanOrEqual(286);expect(promenade.bounds[1]).toBeLessThan(389);
+  expect(promenade.bounds[0],'Promenade top at '+width+'px; bounds '+promenade.bounds.join('–')).toBeGreaterThanOrEqual(286);
+  expect(promenade.bounds[1],'Promenade bottom at '+width+'px; bounds '+promenade.bounds.join('–')).toBeLessThan(389);
   expect(promenade.missing).toEqual([]);expect(promenade.refs).toBeGreaterThan(10);
   expect(promenade.placements).toEqual([95,205,315,425,535,645,755,865].map(x=>'translate('+x+' 310)'));
   expect(promenade.motion).toEqual(Array(23).fill('none'));

@@ -29,10 +29,12 @@ export function paintFamilyPromenade(root){
  const family=root.querySelector('[data-family]'),shore=root.querySelector('[data-sea-vector="shore"]');
  // Earlier shore, ship, street and family paint remain above the new
  // band. The band ends before the original street and map.
+ // Explicit quadratic controls stay inside the band. Shorthand T reflects
+ // the preceding control point and can overshoot beyond the sky rectangle.
  shore.insertAdjacentHTML('beforebegin',group('scene',
   rect(38,286,924,101,12,ref('sky'),'#adc9ce',1.4)+
-  group('hills',path('M43 327Q95 294 152 310T261 306T384 318T503 309T625 319T748 306T871 315T957 303V351H43Z',ref('hill'),'#a3c4b5',.8)+path('M43 338Q110 314 182 333T324 328T466 336T610 325T752 335T894 327L957 333V352H43Z','#d4e4c4','#b3cfb6',.8)+path('M47 336Q106 327 159 335M254 331Q310 324 366 332M671 331Q720 325 781 333M859 330Q911 321 951 331','none','#f0f3d7',1.2))+
-  group('water',path('M43 344Q137 338 231 345T419 343T607 344T795 342T957 344V356H43Z','#9dcfd8','#8fbfc9',.7)+Array.from({length:12},(_,i)=>at(70+i*78,348+(i%2)*3,motion('water-light',path('M-10 0Q0-3 10 0M-5 3H5','none','#edf9ed',1.1),i))).join(''))+
+  group('hills',path('M43 327Q95 294 152 310Q207 326 261 306Q322 286 384 318Q443 334 503 309Q564 290 625 319Q686 337 748 306Q809 290 871 315Q914 328 957 303V351H43Z',ref('hill'),'#a3c4b5',.8)+path('M43 338Q110 314 182 333Q253 346 324 328Q395 314 466 336Q538 345 610 325Q681 314 752 335Q823 344 894 327L957 333V352H43Z','#d4e4c4','#b3cfb6',.8)+path('M47 336Q106 327 159 335M254 331Q310 324 366 332M671 331Q720 325 781 333M859 330Q911 321 951 331','none','#f0f3d7',1.2))+
+  group('water',path('M43 344Q137 338 231 345Q325 350 419 343Q513 338 607 344Q701 349 795 342Q876 337 957 344V356H43Z','#9dcfd8','#8fbfc9',.7)+Array.from({length:12},(_,i)=>at(70+i*78,348+(i%2)*3,motion('water-light',path('M-10 0Q0-3 10 0M-5 3H5','none','#edf9ed',1.1),i))).join(''))+
   group('paving',path('M43 357H957V382Q957 385 952 385H48Q43 385 43 381Z',ref('paving'),'#c4ab85',.75)+path('M45 361H955M46 375H954M50 384H950','none','#c4a782',1)+Array.from({length:23},(_,i)=>path('M'+(59+i*39)+' 362l-6 13','none','#c8ae8a',.8)).join('')+Array.from({length:22},(_,i)=>path('M'+(77+i*39)+' 376l-4 7','none','#f9e8c7',.8)).join(''))+
   group('railing',path('M45 355H955M45 359H955','none','#a58b6a',1.65)+[52,150,260,370,480,590,700,810,920,948].map(x=>rect(x-1.6,345,3.2,15,1,ref('wood'),'#a68b66',.55)).join(''))+
   [150,370,590,810].map((x,i)=>lantern(x,i)).join('')+[150,260,370,480,590,700,810].map((x,i)=>planter(x,i)).join('')));
