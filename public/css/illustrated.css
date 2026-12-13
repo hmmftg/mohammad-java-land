@@ -302,7 +302,31 @@ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.
  box-shadow:inset 0 2px 0 #fff9,inset 0 -4px 0 var(--toy-shadow),0 4px 0 var(--toy-edge),0 8px 16px var(--toy-shadow);
 }
 body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)[data-workshop-palette] {
- isolation:isolate;
+ position:relative;isolation:isolate;
+}
+/* Individual miniature display sets: broad stage rings, reflected light
+   and luminous corner beads, behind all original illustration paths. */
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)[data-workshop-palette]:not(.is-active):not([aria-pressed=true])::before {
+ content:"";position:absolute;inset:8px 8px 28px;
+ border-radius:14px;z-index:-1;pointer-events:none;
+ background:
+   radial-gradient(ellipse at 50% 86%,var(--toy-shadow) 0%,transparent 55%),
+   radial-gradient(ellipse at 50% 46%,#fff5 0 42%,#fff8 43% 44%,transparent 45% 59%,#fff5 60% 61%,transparent 62%),
+   radial-gradient(circle at 12% 18%,#fffbe5 0 2%,transparent 3%),
+   radial-gradient(circle at 88% 18%,#fffbe5 0 1.5%,transparent 2.5%),
+   linear-gradient(145deg,#fff8,transparent 28%,transparent 72%,#fff5);
+}
+@media(prefers-reduced-motion:no-preference) {
+ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)[data-workshop-palette]:not(.is-active):not([aria-pressed=true])::before {
+  animation:workshop-display-light 6s ease-in-out infinite alternate;
+ }
+}
+@keyframes workshop-display-light {from{opacity:.52}to{opacity:1}}
+body.illustrated[data-drawing="third"][data-decorative-paused=true] [data-workshop-stage-ready] :is(.object,.panel,.penguin)::before {
+ animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)::before {animation:none!important}
 }
 body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)[data-workshop-palette]::after {
  content:"";position:absolute;inset:5px;border:1px solid #fff9;
