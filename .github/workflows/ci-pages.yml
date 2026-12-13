@@ -43,6 +43,9 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
 
+      - name: Disable unused Microsoft APT repository on the ephemeral runner
+        run: sudo python3 scripts/prepare-ci-apt.py
+
       - name: Install Playwright Chromium and system dependencies
         run: npx playwright install --with-deps chromium
 
