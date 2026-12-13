@@ -67,7 +67,7 @@ export function paintPenguinDiorama(svg){
  // Layer tiny plumage highlights onto the existing dark mantle, without
  // touching the head tilt, eyes, scarf, flippers, or breathing belly.
  const mantle=penguin.querySelector('[data-penguin-mantle-feathers]');
- mantle.insertAdjacentHTML('beforeend',group('plumage','<g class="winter-plumage-light">'+
+ mantle.insertAdjacentHTML('afterend',group('plumage','<g class="winter-plumage-light">'+
   [[52,60],[50,67],[53,75],[56,82],[108,60],[110,67],[107,75],[104,82]].map(([x,y],i)=>
    path('M'+(x-1.5)+' '+y+'q1.5 2.2 3 0','none',i%2?'#b8d5df':'#8cb0c6',.85)).join('')+'</g>'));
 }
