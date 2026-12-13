@@ -190,24 +190,34 @@ test('maritime opening panorama shows all eight original family figures without 
   const layout=await preview.evaluate(el=>{
    const svgs=[...el.querySelectorAll('svg')].filter(s=>getComputedStyle(s).display!=='none');
    const family=document.querySelector('[data-family]');
-   const figures=[...family.children].map(node=>{
-    const b=node.getBBox(),m=node.transform.baseVal.consolidate().matrix;
-    return {left:b.x+m.e,right:b.x+b.width+m.e,top:b.y+m.f,bottom:b.y+b.height+m.f,height:b.height};
+   // The original portraits were enlarged around their feet in Phase 62.
+   // Measure all four corners in the source family's coordinate system,
+   // including the nested portrait scale and any local transform.
+   const sourceInverse=family.getScreenCTM().inverse();
+   const figures=[...family.children].map((node,index)=>{
+    const b=node.getBBox(),m=sourceInverse.multiply(node.getScreenCTM());
+    const corners=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>new DOMPoint(x,y).matrixTransform(m));
+    const xs=corners.map(p=>p.x),ys=corners.map(p=>p.y);
+    const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+    return {index,left,right,top,bottom,height:bottom-top};
    });
    const views=svgs.map(svg=>{
     const v=svg.viewBox.baseVal,r=svg.getBoundingClientRect();
     const use=svg.querySelector('[data-panorama-source="family"]');
     const sceneUse=svg.querySelector('[data-panorama-source="scene"]');
     const b=use.getBBox(),background=sceneUse.getBBox();
-    return {count:figures.filter(f=>f.left>=v.x&&f.right<=v.x+v.width&&f.top>=v.y&&f.bottom<=v.y+v.height).length,
-     minFigurePx:Math.min(...figures.filter(f=>f.left>=v.x&&f.right<=v.x+v.width).map(f=>f.height*r.width/v.width)),
+    // Reserve a little extra space for paint strokes and idle head motion.
+    const contained=figures.filter(f=>f.left>=v.x+3&&f.right<=v.x+v.width-3&&f.top>=v.y+3&&f.bottom<=v.y+v.height-3);
+    return {count:contained.length,indices:contained.map(f=>f.index),
+     crop:[v.x,v.y,v.width,v.height],minFigurePx:Math.min(...contained.map(f=>f.height*r.width/v.width)),
      source:use.href.baseVal,rendered:b.width>800&&b.height>50&&background.width>800};
    });
-   return {views,scroll:window.scrollY,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth};
+   return {views,figures,scroll:window.scrollY,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth};
   });
   expect(layout.scroll).toBe(0);
   expect(layout.overflow).toBeFalsy();
-  expect(layout.views.map(v=>v.count)).toEqual(halves?[4,4]:[8]);
+  expect(layout.views.map(v=>v.count),JSON.stringify({viewport:[width,height],views:layout.views,figures:layout.figures})).toEqual(halves?[4,4]:[8]);
+  expect(layout.views.map(v=>v.indices)).toEqual(halves?[[0,1,2,3],[4,5,6,7]]:[[0,1,2,3,4,5,6,7]]);
   for(const view of layout.views){
    expect(view.rendered).toBeTruthy();
    expect(view.source.endsWith('#maritime-panorama-family')).toBeTruthy();
