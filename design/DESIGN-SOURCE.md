@@ -185,3 +185,7 @@ Six miniature bubbles elaborate the existing two illustrated glass jars; pastel 
 ## Phase 50 — corrected Persian designer name and living picture details
 
 The owner specifies the exact Persian name محمدجواد. Use this spelling in all current game titles, headings, credit and accessible labels, as well as canonical HTML templates and the README. Preserve existing repository and published URL identifiers. The existing picture edition receives three additional local paper wave marks, three miniature leaf marks and three pastel hearts for direct water, soil and family interactions, respectively. All existing artwork, animations and hit regions remain unchanged. No new settings or game mechanics.
+
+## Phase 51 — characterful toy workshop
+
+The original penguin's cream belly breathes softly in an isolated local group with subtle feather texture. Its original head, scarf, flippers, feet and silhouette remain unchanged; the golden feet gain small painted highlights. Seven existing workshop people receive tiny eye reflections inside their original blinking groups, and miniature stitching and illuminated pocket details on their existing clothes. The water jars, window and family labels receive differentiated pastel paper treatments. These are additive decorative interpretations, with no new objects, interactions, rewards or game mechanics.

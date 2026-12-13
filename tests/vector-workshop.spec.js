@@ -27,6 +27,18 @@ for(const width of [320,390,768,1280]){
   await expect(scene.locator('[data-object="vials"] .workshop-joy-bubble')).toHaveCount(6);
   await expect(scene.locator('[data-panel="window"] .workshop-window-shimmer')).toHaveCount(2);
   await expect(scene.locator('.penguin [data-penguin-wave]')).toHaveCount(2);
+  await expect(scene.locator('.workshop-person-face')).toHaveCount(7);
+  await expect(scene.locator('[data-workshop-eye-glints] circle')).toHaveCount(14);
+  await expect(scene.locator('[data-workshop-shirt-detail]')).toHaveCount(7);
+  await expect(scene.locator('[data-penguin-belly] .workshop-penguin-breath > ellipse')).toHaveCount(1);
+  await expect(scene.locator('[data-penguin-feather-texture]')).toHaveCount(1);
+  await expect(scene.locator('[data-penguin-foot-shine]')).toHaveCount(1);
+  for(const selector of ['.workshop-penguin-breath','.workshop-pocket-shine']){
+   await expect(scene.locator(selector).first()).toHaveCSS('animation-name','none');
+   await expect(scene.locator(selector).first()).toBeVisible();
+  }
+  await expect(scene.locator('[data-penguin-belly]')).toHaveCSS('pointer-events','none');
+  await expect(scene.locator('[data-penguin-belly] .workshop-limb,[data-penguin-belly] .workshop-scarf,[data-penguin-belly] [data-penguin-head]')).toHaveCount(0);
   for(const selector of ['.workshop-joy-bubble','.workshop-window-shimmer','[data-penguin-wave]']){
    await expect(scene.locator(selector).first()).toHaveCSS('animation-name','none');
    await expect(scene.locator(selector).first()).toBeVisible();

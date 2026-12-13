@@ -18,6 +18,14 @@ for(const el of [...controls,root.querySelector('.penguin')]){
  // The existing controller clones this exact SVG including its decoration.
  const platform=id==='penguin'?'':'<g data-display-platform aria-hidden="true" pointer-events="none"><ellipse cx="80" cy="96" rx="60" ry="6" fill="#c6ad8540"/><path d="M27 92Q80 86 133 92V96Q80 104 27 96Z" fill="#e7d5b5" stroke="#c4aa80" stroke-width="1"/><ellipse cx="80" cy="92" rx="53" ry="5" fill="#f8e9ca" stroke="#d4b992" stroke-width="1"/><g class="storybook-platform-light" fill="none" stroke="#fffaf0" stroke-width="1.4" stroke-linecap="round"><path d="M38 92Q52 89 66 90M94 90Q109 89 122 92"/></g></g>';
  svg.innerHTML=platform+displayLight+(id==='penguin'?'<g data-workshop-detail aria-hidden="true" pointer-events="none"><ellipse cx="80" cy="99" rx="52" ry="5" fill="#c6e8ed"/><path d="M22 84L38 79 46 86 31 90Z M116 90L129 84 141 88 132 95Z" fill="#d9f1f3" stroke="#a9d2db" stroke-width="1"/><g data-ice-polish aria-hidden="true" pointer-events="none"><path d="M26 84L38 81 42 85M119 90L129 86 137 88M36 99Q80 102 124 99" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/><g class="notebook-ice-light" fill="none" stroke="#f5ffff" stroke-width="1.7" stroke-linecap="round"><path d="M30 86H36M124 92H131M45 99H57M104 99H116"/><path d="M31 70V76M28 73H34M134 72V78M131 75H137" stroke="#9bd1e0"/></g></g>'+[[26,33],[134,28],[21,61],[140,59]].map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><path class="workshop-snow" style="animation-delay:'+(-i*300)+'ms" d="M0-5V5M-4-3L4 3M-4 3L4-3" stroke="#85c3d4" stroke-width="1.3" stroke-linecap="round"/></g>').join('')+'</g>':'')+workshopMarkup(id);
+ // Tiny painted eye reflections and shirt stitching on the seven existing
+ // people. Preserve every original face, blink pivot, garment and limb.
+ for(const [i,face] of [...svg.querySelectorAll('.workshop-person-face')].entries()){
+  const eyes=face.querySelector('.workshop-person-eyes');
+  eyes.insertAdjacentHTML('beforeend','<g data-workshop-eye-glints aria-hidden="true" pointer-events="none" fill="#fffdf3"><circle cx="-5.25" cy="-16.5" r=".55"/><circle cx="4.35" cy="-16.5" r=".55"/></g>');
+  const color=['#f8e3ac','#e9f4d0','#f5d0c3','#d8eaf5'][i%4];
+  face.parentElement.insertAdjacentHTML('beforeend','<g data-workshop-shirt-detail aria-hidden="true" pointer-events="none"><path d="M-12 15Q-7 18-3 17M3 17Q7 18 12 15" fill="none" stroke="#fff4d5" stroke-width=".85" stroke-linecap="round" stroke-dasharray="1.5 1.7"/><g class="workshop-pocket-shine" style="animation-delay:'+(-i*510)+'ms"><path d="M7.8 7H11.2V10L9.5 11.6L7.8 10Z" fill="'+color+'" stroke="#b49b73" stroke-width=".35"/><path d="M8.2 7.6H10.7" fill="none" stroke="#fffdf3" stroke-width=".65" stroke-linecap="round"/></g></g>');
+ }
  // Colorful glass bubbles inside the two existing illustrated jars.
  if(id==='vials'){
   for(const [j,bubble] of [...svg.querySelectorAll('.workshop-bubble')].entries()){
@@ -75,6 +83,20 @@ for(const el of [...controls,root.querySelector('.penguin')]){
    flipper.setAttribute('data-penguin-wave','');
    flipper.style.setProperty('--penguin-wave-delay',i?'-2.4s':'0s');
   }
+  // A soft breathing motion is isolated to the original cream belly.
+  // Head, feet, flippers, shadow, scarf and body silhouette stay in place.
+  const belly=character.querySelector('ellipse[cx="80"][cy="68"][rx="22"][ry="25"]');
+  if(!belly)throw Error('Missing original penguin belly');
+  const bellyFrame=document.createElementNS('http://www.w3.org/2000/svg','g');
+  const breath=document.createElementNS('http://www.w3.org/2000/svg','g');
+  bellyFrame.setAttribute('data-penguin-belly','');
+  bellyFrame.setAttribute('aria-hidden','true');
+  bellyFrame.setAttribute('pointer-events','none');
+  breath.setAttribute('class','workshop-penguin-breath');
+  belly.before(bellyFrame);bellyFrame.append(breath);breath.append(belly);
+  breath.insertAdjacentHTML('beforeend','<g data-penguin-feather-texture fill="none" stroke-linecap="round"><path d="M65 70Q63 80 70 86" stroke="#e9dcc0" stroke-width="1.7"/><path d="M71 74Q74 78 77 74M83 74Q86 78 89 74M77 82Q80 86 83 82" stroke="#e7d8be" stroke-width="1.2"/><path d="M65 65Q65 62 68 60" stroke="#fffdf7" stroke-width="1.7"/></g>');
+  // Small reflections on the two original golden feet, no new body parts.
+  character.insertAdjacentHTML('beforeend','<g data-penguin-foot-shine aria-hidden="true" pointer-events="none"><path d="M59 91.8H68M88 91.8H97" fill="none" stroke="#fff2b6" stroke-width="1.4" stroke-linecap="round"/></g>');
   const scarf=svg.querySelector('.workshop-scarf');
   scarf.insertAdjacentHTML('beforeend','<g data-scarf-stitch aria-hidden="true" pointer-events="none"><path class="handmade-knit" d="M-2 4l4 2-4 2 4 2-4 2 4 2" fill="none" stroke="#fff1d2" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><path d="M-5 23v3M-1 24v3M3 24v3" fill="none" stroke="#ca7565" stroke-width="1.1" stroke-linecap="round"/></g>');
  }

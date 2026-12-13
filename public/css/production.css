@@ -948,3 +948,35 @@ body.illustrated[data-decorative-paused=true] :is(.workshop-joy-bubble,.workshop
     animation:none!important;transform:none!important;transition-property:none!important;
   }
 }
+
+/* Phase 51: characterful toy workshop. Additive paint, local motion only.
+   Existing illustrations, hit regions, labels and gameplay are preserved. */
+body.illustrated[data-drawing="third"] :is([data-workshop-eye-glints],[data-workshop-shirt-detail],[data-penguin-belly],[data-penguin-foot-shine]) {
+ pointer-events:none;
+}
+body.illustrated[data-drawing="third"] .workshop-penguin-breath {
+ transform-box:view-box;transform-origin:80px 68px;
+}
+body.illustrated[data-drawing="third"] .workshop-pocket-shine {opacity:.95}
+body.illustrated[data-drawing="third"] [data-object="vials"] {--workshop-card-paper:#e7f5f2;--workshop-card-ink:#396b68}
+body.illustrated[data-drawing="third"] [data-panel="window"] {--workshop-card-paper:#e6eff9;--workshop-card-ink:#416887}
+body.illustrated[data-drawing="third"] [data-panel="family"] {--workshop-card-paper:#f9e9d8;--workshop-card-ink:#79503d}
+body.illustrated[data-drawing="third"] :is([data-object="vials"],[data-panel="window"],[data-panel="family"]):not(.is-active):not([aria-pressed=true]) .label {
+ background:linear-gradient(155deg,#fffdfa,var(--workshop-card-paper));
+ color:var(--workshop-card-ink);
+ box-shadow:inset 0 1px 0 #fff;
+}
+@media(prefers-reduced-motion:no-preference) {
+ body.illustrated[data-drawing="third"] .workshop-penguin-breath {animation:workshop-gentle-breath 3.6s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="third"] .workshop-pocket-shine {animation:workshop-pocket-light 4.2s ease-in-out infinite alternate}
+}
+@keyframes workshop-gentle-breath {from{transform:scale(.97,.98)}to{transform:scale(1.025,1.02)}}
+@keyframes workshop-pocket-light {from{opacity:.62}to{opacity:1}}
+body.illustrated[data-drawing="third"][data-decorative-paused=true] :is(.workshop-penguin-breath,.workshop-pocket-shine) {
+ animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+ body.illustrated[data-drawing="third"] :is(.workshop-penguin-breath,.workshop-pocket-shine) {
+  animation:none!important;transform:none!important;transition-property:none!important;
+ }
+}
