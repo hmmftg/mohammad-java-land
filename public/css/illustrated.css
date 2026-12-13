@@ -200,3 +200,55 @@ body.illustrated[data-decorative-paused=true] :is(.handmade-textile,.handmade-kn
 @media(prefers-reduced-motion:reduce) {
  body.illustrated :is(.handmade-textile,.handmade-knit,.handmade-rim-light) {animation:none!important}
 }
+
+/* Phase 47: maritime storybook — independent local scenery and idle gestures.
+   Scoped to the illustrated second edition; no classic or gameplay changes. */
+body.illustrated[data-drawing="second"] :is([data-cabin-curtain],[data-seabird-wings]) {
+ pointer-events:none;
+}
+body.illustrated[data-drawing="second"] .maritime-wing-flap {
+ transform-box:view-box;transform-origin:0 0;
+}
+body.illustrated[data-drawing="second"] .maritime-curtain-light {opacity:.92}
+body.illustrated[data-drawing="second"] [data-special="water"] {--maritime-card:#e9f8fc;--maritime-edge:#8ebfcf}
+body.illustrated[data-drawing="second"] [data-special="soil"] {--maritime-card:#eef5e0;--maritime-edge:#9ab782}
+body.illustrated[data-drawing="second"] [data-special="shrine"] {--maritime-card:#fff2db;--maritime-edge:#d6b27b}
+body.illustrated[data-drawing="second"] .special-item:not(.is-active):not(:focus-visible):not(:hover):not(:active) .hit {
+ fill:var(--maritime-card);stroke:var(--maritime-edge);
+}
+body.illustrated[data-drawing="second"] .special-item:active .hit {
+ fill:#fce4a6;
+}
+@media(prefers-reduced-motion:no-preference) {
+ body.illustrated[data-drawing="second"] .maritime-wing-flap {
+  animation:maritime-bird-flap 1.8s ease-in-out infinite;
+ }
+ body.illustrated[data-drawing="second"] .maritime-curtain-light {
+  animation:maritime-curtain-glimmer 4.1s ease-in-out infinite alternate;
+ }
+ body.illustrated[data-drawing="second"] [data-new-game][data-action-state="idle"] [data-family]:not(.is-walking) [data-family-idle-wave] {
+  animation:maritime-family-wave 6.4s ease-in-out infinite;
+  animation-delay:var(--family-wave-delay,0ms);
+ }
+}
+@keyframes maritime-bird-flap {
+ 0%,100%{transform:scaleY(1)}
+ 35%{transform:scaleY(.5)}
+ 70%{transform:scaleY(1.12)}
+}
+@keyframes maritime-curtain-glimmer {from{opacity:.6}to{opacity:1}}
+@keyframes maritime-family-wave {
+ 0%,45%,75%,100%{transform:rotate(0deg)}
+ 14%{transform:rotate(-18deg)}
+ 26%{transform:rotate(-5deg)}
+ 35%{transform:rotate(-16deg)}
+}
+body.illustrated[data-drawing="second"][data-decorative-paused=true] :is(.maritime-wing-flap,.maritime-curtain-light),
+body.illustrated[data-drawing="second"][data-decorative-paused=true] [data-new-game][data-action-state="idle"] [data-family]:not(.is-walking) [data-family-idle-wave] {
+ animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+ body.illustrated[data-drawing="second"] :is(.maritime-wing-flap,.maritime-curtain-light,[data-family-idle-wave]) {
+  animation:none!important;transition-property:none!important;transform:none!important;
+ }
+}
