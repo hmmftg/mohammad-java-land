@@ -168,3 +168,15 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .picture-detail-piece {animation:none!important;transform:none!important;opacity:.9}
 }
+
+/* Phase 57 — keep the printed bitmap and all hit regions intact. */
+.picture-ambient :is(.picture-material-glass,.picture-material-ribbon) {pointer-events:none;opacity:.74;transform-box:view-box;transform-origin:0 0}
+@media(prefers-reduced-motion:no-preference) {
+ .picture-material-glass {animation:picture-material-shine 4.6s ease-in-out infinite alternate}
+ .picture-material-ribbon {animation:picture-material-drift 4.2s ease-in-out infinite alternate}
+}
+@keyframes picture-material-shine {from{opacity:.36}to{opacity:.86}}
+@keyframes picture-material-drift {from{opacity:.42;transform:translateX(-2px)}to{opacity:.86;transform:translateX(2px)}}
+@media(prefers-reduced-motion:reduce) {
+ .picture-ambient :is(.picture-material-glass,.picture-material-ribbon) {animation:none!important;transform:none!important;opacity:.74}
+}

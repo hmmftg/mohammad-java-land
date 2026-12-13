@@ -17,6 +17,15 @@ ambient.innerHTML=
  '<g transform="translate('+x+' '+y+')"><g class="picture-glint" style="animation-delay:'+(-i*850)+'ms"><path d="M0-9L2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" fill="'+color+'" stroke="#fff9e6" stroke-width="1.2"/><circle cx="10" cy="-7" r="2" fill="#fffdf3"/></g></g>').join('')+'</g>'+
  '<g data-picture-waves aria-hidden="true" fill="none" stroke-linecap="round">'+[[110,516,46],[225,527,54],[345,518,45]].map(([x,y,w],i)=>
  '<g transform="translate('+x+' '+y+')"><g class="picture-wave" style="animation-delay:'+(-i*950)+'ms"><path d="M-'+w/2+' 0Q0-8 '+w/2+' 0" stroke="#dcfbff" stroke-width="3"/><path d="M-9 6Q0 3 9 6" stroke="#a9e3ed" stroke-width="2"/></g></g>').join('')+'</g>';
+// Phase 57: additive translucent brushstrokes on the original picture.
+// Use the same board coordinate system as the existing decorative waves.
+ambient.insertAdjacentHTML('afterbegin',
+ '<g data-picture-material-water aria-hidden="true" pointer-events="none">'+
+ [[177,198],[218,205],[263,212],[307,204]].map(([x,y],i)=>
+ '<g transform="translate('+x+' '+y+')"><g class="picture-material-glass" style="animation-delay:'+(-i*590)+'ms"><path d="M-9-5Q-3-9 5-6M-7 0Q0-3 8 0" fill="none" stroke="#e9fcfa" stroke-width="2.1" stroke-linecap="round"/><ellipse cx="9" cy="-6" rx="2.2" ry="1.25" fill="#fffdf3"/></g></g>').join('')+'</g>'+
+ '<g data-picture-material-sea aria-hidden="true" pointer-events="none">'+
+ [[92,522,24],[137,530,34],[188,518,28],[240,535,32],[294,521,26],[351,530,30]].map(([x,y,w],i)=>
+ '<g transform="translate('+x+' '+y+')"><g class="picture-material-ribbon" style="animation-delay:'+(-i*510)+'ms"><path d="M-'+w/2+' 0Q0-4 '+w/2+' 0" fill="none" stroke="#bce9ee" stroke-width="2.5" stroke-linecap="round"/><path d="M-8 5Q0 2 8 5" fill="none" stroke="#fff9db" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="3" cy="-4" rx="3" ry="1" fill="#e7fbf4"/></g></g>').join('')+'</g>');
 effects.before(ambient);
 const status=game.querySelector('[role=status]');
 const items=[...game.querySelectorAll('[data-item]')],tools=[...game.querySelectorAll('[data-tool]')];

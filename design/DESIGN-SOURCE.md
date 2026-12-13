@@ -206,3 +206,6 @@ The three existing butterflies gain individual wing palettes, veins, patterned w
 
 ## Phase 56 — Workshop material painting
 Seven original object illustrations gain dimensional cartoon glass and liquid highlights, wood grain, miniature window scenery, metallic bevels, enamel and ceramic detailing. Existing abstract objects remain abstract; no functional reinterpretation. Original outlines, moving parts, existing effects, character art and all controls remain intact. Added art is pointer-inert and cloned with the original panel artwork. No new mechanics or settings.
+
+## Phase 57 — Maritime material depth
+The existing ship receives seven furnished cabin-window illustrations, six layered portholes, dimensional hull paneling and wooden deck grain. Water and soil cards receive layered material paint and the existing decorative water strip gains thirteen ribbons. The picture edition preserves its original bitmap and controls with ten small translucent ambient highlights. No new gameplay objects or settings.
