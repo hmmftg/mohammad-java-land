@@ -213,7 +213,7 @@ body.illustrated[data-drawing="second"] .maritime-curtain-light {opacity:.92}
 body.illustrated[data-drawing="second"] [data-special="water"] {--maritime-card:#e9f8fc;--maritime-edge:#8ebfcf}
 body.illustrated[data-drawing="second"] [data-special="soil"] {--maritime-card:#eef5e0;--maritime-edge:#9ab782}
 body.illustrated[data-drawing="second"] [data-special="shrine"] {--maritime-card:#fff2db;--maritime-edge:#d6b27b}
-body.illustrated[data-drawing="second"] .special-item:not(.is-active):not(:focus-visible):not(:hover) .hit {
+body.illustrated[data-drawing="second"] .special-item:not(.is-active):not(:focus-visible):not(:hover):not(:active) .hit {
  fill:var(--maritime-card);stroke:var(--maritime-edge);
 }
 body.illustrated[data-drawing="second"] .special-item:active .hit {
@@ -243,7 +243,8 @@ body.illustrated[data-drawing="second"] .special-item:active .hit {
  26%{transform:rotate(-5deg)}
  35%{transform:rotate(-16deg)}
 }
-body.illustrated[data-drawing="second"][data-decorative-paused=true] :is(.maritime-wing-flap,.maritime-curtain-light,[data-family-idle-wave]) {
+body.illustrated[data-drawing="second"][data-decorative-paused=true] :is(.maritime-wing-flap,.maritime-curtain-light),
+body.illustrated[data-drawing="second"][data-decorative-paused=true] [data-new-game][data-action-state="idle"] [data-family]:not(.is-walking) [data-family-idle-wave] {
  animation-play-state:paused!important;
 }
 @media(prefers-reduced-motion:reduce) {

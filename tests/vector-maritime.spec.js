@@ -89,6 +89,16 @@ test('maritime local decorative animations and controls respond without changing
  for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]']){
   await expect(scene.locator(selector).first()).toHaveCSS('animation-play-state','paused');
  }
+ // Verify the CSS contract for the pre-existing walking class separately:
+ // ambient pause must never stop the original walking motion.
+ const walking=await scene.locator('[data-family]').evaluate(row=>{
+  row.classList.add('is-walking');
+  try{
+   const style=getComputedStyle(row.querySelector('[data-family-idle-wave]'));
+   return {name:style.animationName,state:style.animationPlayState};
+  }finally{row.classList.remove('is-walking')}
+ });
+ expect(walking).toEqual({name:'family-step',state:'running'});
  await toggle.click();
  for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]']){
   await expect(scene.locator(selector).first()).toHaveCSS('animation-play-state','running');
