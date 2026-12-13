@@ -19,6 +19,15 @@ for(const width of [320,390,768,1280]){
    await expect(groups.first()).toHaveAttribute('aria-hidden','true');
    await expect(groups.first()).toHaveCSS('pointer-events','none');
    await expect(part).toHaveCSS('animation-name','playful-painted-shine');
+   if(g.id==='third'){
+    const penguin=page.locator('.penguin'),snow=penguin.locator('.winter-snowflake').first();
+    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+    await expect(penguin).toHaveAttribute('data-winter-outside','');
+    await expect(snow).toHaveCSS('animation-play-state','paused');
+    await penguin.scrollIntoViewIfNeeded();
+    await expect(penguin).not.toHaveAttribute('data-winter-outside','');
+    await expect(snow).toHaveCSS('animation-play-state','running');
+   }
    for(const e of g.extra){
     const detail=page.locator(e.group),motion=detail.locator(e.part);
     await expect(detail).toHaveCount(e.count);
@@ -50,6 +59,10 @@ for(const width of [320,390,768,1280]){
    await page.locator(g.toggle).click();
    await expect(part).toHaveCSS('animation-play-state','running');
    if(g.id==='third')await expect(page.locator('[data-penguin-wave]').first()).toHaveCSS('animation-play-state','running');
+   if(g.id==='third'){
+    await page.locator('.penguin').scrollIntoViewIfNeeded();
+    await expect(page.locator('.penguin')).not.toHaveAttribute('data-winter-outside','');
+   }
    for(const e of g.extra)await expect(page.locator(e.part).first()).toHaveCSS('animation-play-state','running');
    await page.emulateMedia({reducedMotion:'reduce'});
    for(const e of g.extra){
@@ -92,7 +105,7 @@ for(const width of [320,390,768,1280]){
 test('new details stay on illustrated routes and gallery stays static', {tag:'@fast'}, async ({page})=>{
  for(const route of ['./','./collection/','./classic/first/','./new-version/','./third-version/','./illustrated/sea-picture/']){
   await page.goto(route);
-  await expect(page.locator('[data-wing-jewels],[data-ship-paint],[data-penguin-scarf-pin],[data-workshop-selection-sparks],[data-cottage-dress],[data-smoke-lining],[data-painted-wake],[data-penguin-head],[data-butterfly-dance],[data-penguin-frost-dust],[data-picture-paper-trail],[data-jar-bubbles],[data-workshop-window-detail],[data-penguin-wave],[data-workshop-eye-glints],[data-workshop-shirt-detail],[data-penguin-belly],[data-penguin-foot-shine],[data-character-profile],[data-penguin-face-model],[data-material-profile],[data-winter-diorama]')).toHaveCount(0);
+  await expect(page.locator('[data-wing-jewels],[data-ship-paint],[data-penguin-scarf-pin],[data-workshop-selection-sparks],[data-cottage-dress],[data-smoke-lining],[data-painted-wake],[data-penguin-head],[data-butterfly-dance],[data-penguin-frost-dust],[data-picture-paper-trail],[data-jar-bubbles],[data-workshop-window-detail],[data-penguin-wave],[data-workshop-eye-glints],[data-workshop-shirt-detail],[data-penguin-belly],[data-penguin-foot-shine],[data-character-profile],[data-penguin-face-model],[data-material-profile],[data-winter-diorama],[data-coastal-bird-body],[data-coastal-sea-foam]')).toHaveCount(0);
   if(route==='./'||route==='./collection/'){
    await expect(page.getByRole('link')).toHaveCount(7);
    await expect(page.locator('.play-label')).toHaveCount(3);

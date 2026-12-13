@@ -227,3 +227,21 @@ button:focus-visible,a:focus-visible{outline:3px solid #2e75b7;outline-offset:2p
 @media(prefers-reduced-motion:reduce) {
  .living-first :is(.nature-sun-rays,.nature-sun-blush,.nature-wing-satin,.nature-canopy-satin,.nature-petal-light,.nature-dew,.nature-cloud-satin) {animation:none!important;transform:none!important;opacity:.96}
 }
+
+/* Phase 61: dimensional coastal storybook, with fixed scene coordinates. */
+.living-first [data-results] {
+ background:linear-gradient(145deg,#fffdf5,#f1e7f7);
+ border-color:#c5acd6;
+ box-shadow:inset 0 0 0 2px #fffaf0,0 4px 0 #c9b3d5,0 8px 18px #684a7820;
+}
+.living-first .living-scene {border-color:#aa91c1;border-radius:17px;box-shadow:0 3px 0 #89769c40,0 7px 14px #614a6c22}
+.living-first :is(.coastal-bird-feather,.coastal-roof-light,.coastal-window-light,.coastal-lantern-light,.coastal-dock-light,.coastal-foam-ribbon) {opacity:.94;transform-box:view-box;transform-origin:0 0}
+@media(prefers-reduced-motion:no-preference) {
+ .living-first :is(.coastal-bird-feather,.coastal-roof-light,.coastal-window-light,.coastal-lantern-light,.coastal-dock-light) {animation:coastal-painted-shine 4.3s ease-in-out infinite alternate}
+ .living-first .coastal-foam-ribbon {animation:coastal-foam-drift 4.6s ease-in-out infinite alternate}
+}
+@keyframes coastal-painted-shine {from{opacity:.64}to{opacity:1}}
+@keyframes coastal-foam-drift {from{opacity:.52;transform:translateX(-1.5px)}to{opacity:1;transform:translateX(1.5px)}}
+@media(prefers-reduced-motion:reduce) {
+ .living-first :is(.coastal-bird-feather,.coastal-roof-light,.coastal-window-light,.coastal-lantern-light,.coastal-dock-light,.coastal-foam-ribbon) {animation:none!important;transform:none!important;opacity:.94}
+}

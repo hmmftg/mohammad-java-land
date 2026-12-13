@@ -20,6 +20,15 @@ test('HUD selection does not start a display, flags and ten tools remain visible
  await expect(scene.locator('[data-vector-scenery]')).toHaveCount(9);
  await expect(scene.locator('[data-vector-tree]')).toHaveCount(21);
  await expect(scene.locator('[data-vector-house]')).toHaveCount(4);
+ for(const [name,count] of [['bird-wings',3],['bird-body',3],['roof-tiles',4],['door-carving',4],['cottage-details',4],['lantern-glass',1],['lighthouse-masonry',1],['dock-grain',1],['sea-foam',1]]){
+  const art=scene.locator('[data-coastal-'+name+']');
+  await expect(art).toHaveCount(count);
+  await expect(art.first()).toHaveAttribute('aria-hidden','true');
+  await expect(art.first()).toHaveCSS('pointer-events','none');
+ }
+ await expect(scene.locator('.coastal-window-light')).toHaveCount(8);
+ await expect(scene.locator('.coastal-foam-ribbon')).toHaveCount(18);
+ expect(await scene.evaluate(el=>[...el.querySelectorAll('[fill^="url(#g1-coast-"]')].every(n=>document.getElementById(n.getAttribute('fill').slice(5,-1))))).toBeTruthy();
  await expect(scene.locator('[data-butterfly]')).toHaveCount(3);
  await expect(scene.locator('[data-canopy-lights]')).toHaveCount(21);
  await expect(scene.locator('.landscape-leaf-light')).toHaveCount(63);
@@ -54,7 +63,13 @@ test('HUD selection does not start a display, flags and ten tools remain visible
   ['.nature-wing-satin','nature-material-glow','opacity',1],
   ['.nature-canopy-satin','nature-material-glow','opacity',1],
   ['.nature-petal-light','nature-material-glow','opacity',1],
-  ['.nature-cloud-satin','nature-material-glow','opacity',1]
+  ['.nature-cloud-satin','nature-material-glow','opacity',1],
+  ['.coastal-bird-feather','coastal-painted-shine','opacity',1],
+  ['.coastal-roof-light','coastal-painted-shine','opacity',1],
+  ['.coastal-window-light','coastal-painted-shine','opacity',1],
+  ['.coastal-lantern-light','coastal-painted-shine','opacity',1],
+  ['.coastal-dock-light','coastal-painted-shine','opacity',1],
+  ['.coastal-foam-ribbon','coastal-foam-drift','transform',1]
  ];
  for(const [selector,name,property,fraction] of motions){
   const part=scene.locator(selector).first();
