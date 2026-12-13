@@ -124,3 +124,47 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .picture-paper-particle {animation:none!important;transform:none!important;opacity:.85}
 }
+
+/* Phase 50: layered paper details inside the original water, soil and
+   family illustrations. Existing effects, hit geometry and timing remain. */
+.effects .picture-detail-effect {
+  position:absolute;inset:0;width:100%;height:100%;
+  overflow:hidden;pointer-events:none;
+}
+.picture-detail-effect * {pointer-events:none}
+.picture-detail-piece {
+  transform-box:view-box;transform-origin:0 0;opacity:.9;
+}
+.hit:is([data-item],[data-tool])[aria-pressed=true]::before {
+  content:"";position:absolute;inset:4px 4px auto auto;
+  width:clamp(7px,1.35vw,15px);aspect-ratio:1;
+  background:#fff5be;border:1px solid #d5ab59;
+  border-radius:50%;box-shadow:0 1px 3px #553c5130;pointer-events:none;
+}
+.hit.start:not([aria-disabled=true]):active {
+  box-shadow:inset 0 0 0 3px #fff3bb,inset 0 4px 8px #70563c55;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .picture-detail-water {animation:picture-water-brush 1000ms ease-out both}
+  .picture-detail-soil {animation:picture-leaf-dance 1000ms ease-out both}
+  .picture-detail-family {animation:picture-heart-dance 1000ms ease-out both}
+}
+@keyframes picture-water-brush {
+  0%{opacity:0;transform:scale(.75)}
+  30%{opacity:1}
+  100%{opacity:0;transform:translateY(-8px) scale(1.12)}
+}
+@keyframes picture-leaf-dance {
+  0%{opacity:0;transform:translateY(4px) rotate(-8deg) scale(.8)}
+  35%{opacity:1}
+  70%{opacity:.9;transform:translateY(-8px) rotate(9deg) scale(1.08)}
+  100%{opacity:0;transform:translateY(-15px) rotate(-5deg)}
+}
+@keyframes picture-heart-dance {
+  0%{opacity:0;transform:scale(.75)}
+  30%{opacity:1;transform:scale(1.1)}
+  100%{opacity:0;transform:translateY(-12px) scale(.95)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .picture-detail-piece {animation:none!important;transform:none!important;opacity:.9}
+}

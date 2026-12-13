@@ -55,11 +55,32 @@ function rocketPicture(){
  effects.append(svg);
  svg.querySelector('animateMotion')?.beginElement();
 }
+// Decorative paper illustrations for direct, non-map interactions only.
+ // Reuse the board coordinate system and the existing transient cleanup.
+ // These details never change selection, action timing or outcomes.
+ function pictureDetail(kind){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','effect picture-detail-effect');
+  svg.setAttribute('data-picture-detail',kind);
+  svg.setAttribute('viewBox','0 0 1000 750');
+  svg.setAttribute('preserveAspectRatio','none');
+  svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('focusable','false');
+  const specs={
+   water:{clip:[155,102,195,150],pieces:[[181,208,-5],[244,222,2],[325,209,5]],art:i=>'<path d="M-12 0Q-6-5 0 0T12 0M-7 5Q0 1 7 5" fill="none" stroke="'+['#e1fbff','#f9f9e3','#b5edf2'][i]+'" stroke-width="2.6" stroke-linecap="round"/><circle cx="8" cy="-7" r="2" fill="#fffdf3"/>'},
+   soil:{clip:[407,98.25,196,153.75],pieces:[[428,219,-8],[500,231,0],[579,216,8]],art:i=>'<path d="M0 6Q-10 2-8-7Q0-8 3 2Q5-5 11-5Q11 3 0 6Z" fill="'+['#c4e7a5','#f2dc9b','#a8d7b4'][i]+'" stroke="#729b65" stroke-width="1.1"/><path d="M0 7L0 0M0 2L-5-4M0 3L7-2" stroke="#f4f9d1" stroke-width="1" fill="none" stroke-linecap="round"/>'},
+   family:{clip:[30,320.25,180,129],pieces:[[47,347,-4],[120,340,3],[191,350,5]],art:i=>'<path d="M0 3C-9-5-12-13-5-13Q0-13 0-8Q3-15 9-11C16-5 5 1 0 3Z" fill="'+['#f5b5c3','#f8db94','#d8c6ed'][i]+'" stroke="#fff9ee" stroke-width="1.3"/><path d="M-7-8Q-4-10-2-7" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>'}
+  };
+  const {clip,pieces,art}=specs[kind];
+  const clipId='picture-detail-'+kind+'-clip';
+  svg.innerHTML='<defs><clipPath id="'+clipId+'"><rect x="'+clip[0]+'" y="'+clip[1]+'" width="'+clip[2]+'" height="'+clip[3]+'" rx="8"/></clipPath></defs><g clip-path="url(#'+clipId+')">'+pieces.map(([x,y,angle],i)=>'<g transform="translate('+x+' '+y+') rotate('+angle+')"><g class="picture-detail-piece picture-detail-'+kind+'" style="animation-delay:'+(i*100)+'ms">'+art(i)+'</g></g>').join('')+'</g>';
+  effects.append(svg);
+ }
 const toolEffects={light:()=>{add('beam',21,74,17,12);sparkles(34,79)},rocket:()=>{add('glow',41,74,17,12);rocketPicture();sparkles(51,78)},ring:()=>{add('spin',66,75,8,8);sparkles(70,80)}};
 game.addEventListener('click',event=>{const b=event.target.closest('.hit');if(!b||game.dataset.state==='active')return;
- if(b.dataset.item){selectedItem=b.dataset.item;select(items,b);run(b,phrase[selectedItem],itemEffects[selectedItem]);return}
+ if(b.dataset.item){selectedItem=b.dataset.item;select(items,b);run(b,phrase[selectedItem],()=>{itemEffects[selectedItem]();if(selectedItem==='water'||selectedItem==='soil')pictureDetail(selectedItem)});return}
  if(b.dataset.tool){selectedTool=b.dataset.tool;select(tools,b);status.textContent='ابزار '+names[selectedTool]+' انتخاب شد؛ دکمهٔ شروع را بزن.';return}
- if(b.dataset.scene){const scene=b.dataset.scene;run(b,{family:'خانواده همراه شد',ship:'کشتی روی موج‌ها',castle:'قلعهٔ درخشان'}[scene],sceneEffects[scene]);return}
+ if(b.dataset.scene){const scene=b.dataset.scene;run(b,{family:'خانواده همراه شد',ship:'کشتی روی موج‌ها',castle:'قلعهٔ درخشان'}[scene],()=>{sceneEffects[scene]();if(scene==='family')pictureDetail('family')});return}
  if(b.hasAttribute('data-start')){if(!selectedTool){status.textContent='ابتدا یکی از سه ابزار رنگی را انتخاب کن.';tools[0].focus();return}run(b,'نمایش ابزار '+names[selectedTool],()=>{toolEffects[selectedTool]();sceneEffects.ship();if(selectedItem)itemEffects[selectedItem]();sparkles(48,64)})}
 });
 window.addEventListener('pagehide',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});motion.addEventListener('change',reset);

@@ -31,9 +31,9 @@ export const editions = [
   }
 ];
 export function buildIllustratedPage(source, edition) {
- const heading=`\n      <header class="edition-heading"><span class="edition-flourish" aria-hidden="true">✦</span><div><h1>${edition.title}</h1><p>دفتر رنگارنگ محمد — نسخهٔ جدید</p></div><span class="edition-flourish" aria-hidden="true">✦</span></header>`;
+ const heading=`\n      <header class="edition-heading"><span class="edition-flourish" aria-hidden="true">✦</span><div><h1>${edition.title}</h1><p>دفتر رنگارنگ محمدجواد — نسخهٔ جدید</p></div><span class="edition-flourish" aria-hidden="true">✦</span></header>`;
  return replaceNavigation(source,edition.id,'new',edition.prefix).replace("<head>",`<head>\n    <base href="${edition.base}">`)
- .replace(/<title>[^<]+<\/title>/,`<title>سرزمین محمد — ${edition.title} (نسخهٔ جدید)</title>`)
+ .replace(/<title>[^<]+<\/title>/,`<title>سرزمین محمدجواد — ${edition.title} (نسخهٔ جدید)</title>`)
  .replace(`<link rel="stylesheet" href="${edition.prefix}css/navigation.css">`,`<link rel="stylesheet" href="${edition.prefix}css/illustrated.css">\n<link rel="stylesheet" href="${edition.prefix}css/production.css">\n<link rel="stylesheet" href="${edition.prefix}css/navigation.css">`)
  .replace('class="phase7"','class="phase7 illustrated" data-edition="illustrated"')
  .replace(/<main\b[^>]*>/,m=>m+heading)
