@@ -199,3 +199,32 @@ test('immersive workshop surfaces are sharp, spacious and lifecycle-aware', {tag
  await page.goto('./third-version/');
  await expect(page.locator('[data-workshop-atmosphere]')).toHaveCount(0);
 });
+
+// A controlled delayed module exposes the initial CSS layout without
+// racing real network timing or enforcing a noisy global CLS threshold.
+test('workshop reserves card rows before artwork initializes',{tag:'@fast'},async({page})=>{
+ test.setTimeout(30000);
+ for(const width of [390,1280]){
+  await page.setViewportSize({width,height:800});
+  let unblock;
+  const gate=new Promise(resolve=>{unblock=resolve});
+  const pattern='**/illustrated/third/game.js';
+  const handler=async route=>{await gate;await route.continue()};
+  await page.route(pattern,handler);
+  try{
+   await page.goto('./illustrated/third/',{waitUntil:'commit'});
+   const upper=page.locator('[data-upper]'),lower=page.locator('[data-lower]');
+   await expect(upper).toBeVisible();
+   await expect.poll(()=>upper.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(width<=760?2:3);
+   await expect.poll(()=>upper.evaluate(el=>el.getBoundingClientRect().height)).toBeGreaterThan(700);
+   await expect(upper.locator('[data-object]')).toHaveCount(0);
+   const before=[(await upper.boundingBox()).height,(await lower.boundingBox()).height];
+   unblock();
+   await expect(upper.locator('[data-object]')).toHaveCount(5);
+   await expect(lower.locator('[data-panel]')).toHaveCount(11);
+   await expect(page.locator('[data-winter-diorama]')).toHaveCount(1);
+   const after=[(await upper.boundingBox()).height,(await lower.boundingBox()).height];
+   for(let i=0;i<2;i++)expect(Math.abs(after[i]-before[i])).toBeLessThanOrEqual(2);
+  }finally{unblock();await page.unroute(pattern,handler)}
+ }
+});

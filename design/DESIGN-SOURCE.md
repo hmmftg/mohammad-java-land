@@ -215,3 +215,6 @@ The original three reproducible vector covers retain their game-source illustrat
 
 ## Phase 59 — Visual quality and measured rendering
 Reviewed the ten Phase 58 screenshots and retained all previous art and layouts. Existing static screenshot capture now covers four viewport sizes; the workshop canvas uses bounded transparent gradient fills and correct backing-buffer resizing even for offscreen reduced-motion captures. New development-only diagnostics are not game controls. No visual detail, particle count, or game functionality is removed.
+
+## Phase 60 — Penguin winter diorama
+The original penguin becomes a full-width painted winter scene, with six snowy evergreen trees, four crystal clusters, two mountain layers, a moon, an aurora, twenty-four drifting snow motes, and additional plumage highlights. Existing ice, frost dust, snow crystals, original character geometry and animation rig remain. Initial workshop card rows reserve their final dimensions before the module initializes. This is additive scenery and presentation, not a new game object or control.
