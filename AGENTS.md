@@ -17,6 +17,7 @@ Read `design/DESIGN-SOURCE.md` before changing any visible game element. It reco
 13. Commit only the privacy-cropped reference; never commit the original photo or personal information.
 14. Keep the game specific to this drawing; do not turn it into a general game framework.
 15. Add features only when the project owner explicitly requests them.
+16. Owner direction (Phase 48 onward): improve visual richness, animation and child-friendly presentation additively. Do not remove existing visual details merely to simplify the code or interface, and do not add configuration switches. Preserve existing artwork, accessibility, reduced motion and gameplay. Use bounded, lightweight effects and extend existing regression coverage.
 
 ## Phase 2 interaction rules
 
