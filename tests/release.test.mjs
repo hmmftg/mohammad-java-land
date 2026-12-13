@@ -43,6 +43,16 @@ test('manifest rejects missing required assets and unexpected files', async t =>
   await assert.rejects(buildManifest(root, revision, '1.0.0'), /Missing or empty release file/);
 });
 
+test('manifest rejects a missing or empty penguin behavior module', async t => {
+  const { root } = await fixture(t);
+  const path = 'illustrated/third/penguin-behavior.js';
+  assert.ok(requiredFiles.includes(path));
+  await rm(join(root, path));
+  await assert.rejects(buildManifest(root, revision, '1.0.0'), {message:'Missing or empty release file: '+path});
+  await writeFile(join(root, path), '');
+  await assert.rejects(buildManifest(root, revision, '1.0.0'), {message:'Missing or empty release file: '+path});
+});
+
 test('manifest enforces the static payload budget', async t => {
   const { root } = await fixture(t);
   await writeFile(join(root, 'large.txt'), Buffer.alloc(maximumBytes));

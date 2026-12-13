@@ -231,10 +231,12 @@ body.illustrated[data-drawing="second"] .special-item:active .hit {
   animation-delay:var(--family-wave-delay,0ms);
  }
 }
+/* Hold an extended-wing glide after the downstroke, without touching
+   the shore bird's original flight position or feather geometry. */
 @keyframes maritime-bird-flap {
  0%,100%{transform:scaleY(1)}
  35%{transform:scaleY(.5)}
- 70%{transform:scaleY(1.12)}
+ 58%,85%{transform:scaleY(1.12)}
 }
 @keyframes maritime-curtain-glimmer {from{opacity:.6}to{opacity:1}}
 @keyframes maritime-family-wave {
