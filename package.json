@@ -16,7 +16,9 @@
     "test:fast:visual": "playwright test --grep \"@fast|@latest\"",
     "verify:fast": "npm run test:release && npm run test:fast",
     "verify:fast:visual": "npm run test:release && npm run test:fast:visual",
-    "verify:full": "npm run verify"
+    "verify:full": "npm run verify",
+    "test:quality": "playwright test tests/performance.spec.js --grep @quality --workers=1",
+    "report:quality": "node scripts/quality-summary.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0"

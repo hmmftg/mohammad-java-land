@@ -56,7 +56,7 @@ jobs:
           if [[ "$EVENT" == workflow_dispatch ]]; then
             visual=true
           elif [[ "$EVENT" == pull_request ]]; then
-            if ! git diff --quiet "$BASE_SHA" HEAD -- public/ tests/latest-screenshots.spec.js .github/workflows/ci-pages.yml; then
+            if ! git diff --quiet "$BASE_SHA" HEAD -- public/ tests/latest-screenshots.spec.js tests/performance.spec.js scripts/quality-summary.mjs package.json .github/workflows/ci-pages.yml; then
               visual=true
             fi
           fi
@@ -69,6 +69,23 @@ jobs:
       - name: Run fast browser validation and current screenshots
         if: steps.visual.outputs.enabled == 'true'
         run: npm run verify:fast:visual
+
+      - name: Measure current edition rendering and interaction diagnostics
+        if: steps.visual.outputs.enabled == 'true'
+        run: npm run test:quality
+
+      - name: Summarize quality diagnostics
+        if: always() && steps.visual.outputs.enabled == 'true'
+        run: npm run report:quality
+
+      - name: Upload quality diagnostics
+        if: always() && steps.visual.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-performance-review
+          path: docs/quality/latest/
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Upload current visual review screenshots
         if: always() && steps.visual.outputs.enabled == 'true'
