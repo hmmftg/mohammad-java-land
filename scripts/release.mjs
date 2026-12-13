@@ -12,7 +12,7 @@ export const requiredFiles = [
   'third-version/index.html', 'third-version/game.js', 'css/third-version.css', 'css/third-navigation.css',
   'collection/index.html', 'css/collection.css', 'assets/gallery/first.svg', 'assets/gallery/second.svg', 'assets/gallery/third.svg', 'css/ui-shell.css', 'css/ui-components.css', 'css/ui-motion.css', 'css/ui-playability.css', 'css/ui-art-detail.css', 'css/ui-painted-notebook.css',
   'css/illustrated.css',
-  'css/production.css', 'js/production-assets.js', 'js/production-ui.js',
+  'css/production.css', 'js/production-assets.js', 'js/production-ui.js', 'js/workshop-stage.js',
   'assets/production/frame-purple.webp',
   'assets/production/frame-green.webp',
   'assets/production/frame-orange.webp',

@@ -182,6 +182,10 @@ Warm pastel paper confetti follows the existing non-physical toy demonstration i
 
 Six miniature bubbles elaborate the existing two illustrated glass jars; pastel curtains and two small reflections elaborate the existing framed window. The existing penguin flippers wave at different times around their original pivots. These are reversible decorative interpretations of the existing artwork. The original game objects, routes, hit regions, outcomes and controller timing remain unchanged.
 
+## Phase 52 — immersive workshop
+
+The owner requests a substantial increase in visual quality and authorizes additional rendering work for modern phones. The workshop uses a luminous, layered paper theater with a larger mobile two-column card layout and three bounded atmospheric canvas surfaces. Each original SVG, illustration, ornament, interaction, Persian label and control remains present, in its existing order. The 144 decorative motes and slow colored ribbons are independent of game state and outcomes; the canvases are pointer-inert and pause automatically when hidden or when existing ambient/reduced-motion preferences require it. No additional settings or game mechanics.
+
 ## Phase 50 — corrected Persian designer name and living picture details
 
 The owner specifies the exact Persian name محمدجواد. Use this spelling in all current game titles, headings, credit and accessible labels, as well as canonical HTML templates and the README. Preserve existing repository and published URL identifiers. The existing picture edition receives three additional local paper wave marks, three miniature leaf marks and three pastel hearts for direct water, soil and family interactions, respectively. All existing artwork, animations and hit regions remain unchanged. No new settings or game mechanics.

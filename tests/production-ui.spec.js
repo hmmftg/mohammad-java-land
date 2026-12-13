@@ -147,3 +147,44 @@ for(const width of [320,1280]){
   expect(textureRequests).toEqual([]);
  });
 }
+
+test('immersive workshop surfaces are sharp, spacious and lifecycle-aware', {tag:'@fast'},async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto('./illustrated/third/');
+ const root=page.locator('[data-third-game]'),canvases=root.locator('[data-workshop-atmosphere]');
+ await expect(canvases).toHaveCount(3);
+ await expect(root).toHaveAttribute('data-workshop-stage-ready','true');
+ await expect(root).toHaveAttribute('data-workshop-motion','running');
+ await expect(root.locator('[data-workshop-palette]')).toHaveCount(17);
+ expect(await canvases.evaluateAll(nodes=>nodes.reduce((sum,n)=>sum+Number(n.dataset.particles),0))).toBe(144);
+ for(const canvas of await canvases.all()){
+  await expect(canvas).toHaveAttribute('aria-hidden','true');
+  await expect(canvas).toHaveCSS('pointer-events','none');
+  expect(await canvas.evaluate(el=>el.width*el.height<=1500000)).toBeTruthy();
+ }
+ const header=canvases.first();
+ const initial=await header.evaluate(el=>el.toDataURL());
+ await expect.poll(()=>header.evaluate(el=>el.toDataURL())).not.toBe(initial);
+ const card=root.locator('[data-object]').first();
+ const box=await card.boundingBox();expect(box.height).toBeGreaterThanOrEqual(156);
+ expect(await root.locator('.upper-layout').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(2);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
+ await page.locator('[data-ambient-toggle]').click();
+ await expect(root).toHaveAttribute('data-workshop-motion','still');
+ const frozen=await header.evaluate(el=>el.toDataURL());
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ expect(await header.evaluate(el=>el.toDataURL())).toBe(frozen);
+ await page.locator('[data-ambient-toggle]').click();
+ await expect(root).toHaveAttribute('data-workshop-motion','running');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await expect(root).toHaveAttribute('data-workshop-motion','still');
+ await expect(canvases).toHaveCount(3);
+ await page.setViewportSize({width:1280,height:800});
+ expect(await root.locator('.upper-layout').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(3);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
+ await expect(root.locator('[data-object]')).toHaveCount(5);
+ await expect(root.locator('[data-panel]')).toHaveCount(11);
+ await page.goto('./third-version/');
+ await expect(page.locator('[data-workshop-atmosphere]')).toHaveCount(0);
+});

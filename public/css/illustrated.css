@@ -252,3 +252,133 @@ body.illustrated[data-drawing="second"][data-decorative-paused=true] [data-new-g
   animation:none!important;transition-property:none!important;transform:none!important;
  }
 }
+
+/* Phase 52 — immersive toy-box presentation. Existing decorative frame,
+   original SVG artwork and all controls remain in place. */
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] {
+ width:min(100%,1080px);gap:14px;
+ --workshop-ink:#543959;
+}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.edition-heading,.notebook) {
+ isolation:isolate;position:relative;
+ background:radial-gradient(ellipse at 18% 0,#fce0a7 0,transparent 58%),
+   radial-gradient(ellipse at 90% 90%,#d1e8e4 0,transparent 62%),#fff1da;
+ box-shadow:0 5px 0 #c6a57577,0 13px 32px #9d69452e,inset 0 0 0 1px #fff9dc;
+}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .edition-heading {
+ min-height:156px;
+ background:radial-gradient(ellipse at 50% 35%,#fffef1 0,#ffe9c3 40%,#efd3e8 100%);
+}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .edition-heading h1 {
+ color:#67416e;text-shadow:0 2px 0 #fff8e4,0 3px 8px #926a8a35;
+ font-size:clamp(1.7rem,5vw,2.9rem);
+}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .edition-heading>div {z-index:2}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .edition-heading .production-ornament {z-index:1}
+body.illustrated[data-drawing="third"] .workshop-atmosphere {
+ position:absolute;inset:0;width:100%;height:100%;
+ z-index:0;pointer-events:none;user-select:none;
+}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.upper-layout,.lower-layout) {
+ position:relative;z-index:1;gap:12px;
+}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .effect-stage {z-index:3}
+body.illustrated[data-drawing="third"] [data-workshop-palette] {
+ --toy-light:#fff4ef;--toy-mid:#f2cdd8;--toy-edge:#c78ba7;--toy-shadow:#9a668b40;
+}
+body.illustrated[data-drawing="third"] [data-workshop-palette="mint"] {--toy-light:#f3fff0;--toy-mid:#b9e2cd;--toy-edge:#83b79e;--toy-shadow:#699a8240}
+body.illustrated[data-drawing="third"] [data-workshop-palette="honey"] {--toy-light:#fffbe5;--toy-mid:#f5d58b;--toy-edge:#ca9e50;--toy-shadow:#b38a4e40}
+body.illustrated[data-drawing="third"] [data-workshop-palette="sky"] {--toy-light:#f1fbff;--toy-mid:#bddfee;--toy-edge:#85adc8;--toy-shadow:#6b96b640}
+body.illustrated[data-drawing="third"] [data-workshop-palette="lavender"] {--toy-light:#fcf5ff;--toy-mid:#ddc8ee;--toy-edge:#b295cb;--toy-shadow:#9675b040}
+body.illustrated[data-drawing="third"] [data-workshop-palette="peach"] {--toy-light:#fff9ed;--toy-mid:#f5c7a6;--toy-edge:#ce9b78;--toy-shadow:#b7856040}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)[data-workshop-palette]:not(.is-active):not([aria-pressed=true]) {
+ background:radial-gradient(ellipse at 48% 31%,#ffffffcc 0,transparent 57%),
+   radial-gradient(circle at 8% 12%,#ffffffb0 0 2px,transparent 3px),
+   radial-gradient(circle at 90% 17%,#ffffffa0 0 3px,transparent 4px),
+   radial-gradient(circle at 15% 74%,#ffffff95 0 2px,transparent 3px),
+   linear-gradient(155deg,var(--toy-light),var(--toy-mid));
+ border:1.5px solid var(--toy-edge);
+ border-radius:20px;
+ box-shadow:inset 0 2px 0 #fff9,inset 0 -4px 0 var(--toy-shadow),0 4px 0 var(--toy-edge),0 8px 16px var(--toy-shadow);
+}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)[data-workshop-palette] {
+ position:relative;isolation:isolate;
+}
+/* Individual miniature display sets: broad stage rings, reflected light
+   and luminous corner beads, behind all original illustration paths. */
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)[data-workshop-palette]:not(.is-active):not([aria-pressed=true])::before {
+ content:"";position:absolute;inset:8px 8px 28px;
+ border-radius:14px;z-index:-1;pointer-events:none;
+ background:
+   radial-gradient(ellipse at 50% 86%,var(--toy-shadow) 0%,transparent 55%),
+   radial-gradient(ellipse at 50% 46%,#fff5 0 42%,#fff8 43% 44%,transparent 45% 59%,#fff5 60% 61%,transparent 62%),
+   radial-gradient(circle at 12% 18%,#fffbe5 0 2%,transparent 3%),
+   radial-gradient(circle at 88% 18%,#fffbe5 0 1.5%,transparent 2.5%),
+   linear-gradient(145deg,#fff8,transparent 28%,transparent 72%,#fff5);
+}
+@media(prefers-reduced-motion:no-preference) {
+ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)[data-workshop-palette]:not(.is-active):not([aria-pressed=true])::before {
+  animation:workshop-display-light 6s ease-in-out infinite alternate;
+ }
+}
+@keyframes workshop-display-light {from{opacity:.52}to{opacity:1}}
+body.illustrated[data-drawing="third"][data-decorative-paused=true] [data-workshop-stage-ready] :is(.object,.panel,.penguin)::before {
+ animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)::before {animation:none!important}
+}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)[data-workshop-palette]::after {
+ content:"";position:absolute;inset:5px;border:1px solid #fff9;
+ border-radius:15px;pointer-events:none;z-index:2;
+ box-shadow:inset 0 0 10px #fff5;
+}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel)>svg {
+ filter:drop-shadow(0 3px 2px #60473630);padding:4px 3px 30px;
+}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .penguin {
+ padding:3px;box-sizing:border-box;overflow:hidden;
+}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .penguin>svg {
+ width:100%;height:100%;filter:drop-shadow(0 3px 2px #517e8940);
+}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel) .label {
+ bottom:6px;inset-inline:6px;border-radius:10px;
+ padding:4px 3px;font-size:clamp(.78rem,2.6vw,1.02rem);
+}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel):not(.is-active):not([aria-pressed=true]) .label {
+ background:#fffdf0ed;color:#543959;box-shadow:0 2px 0 #6d527220;
+}
+body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel):focus-visible {
+ outline:3px solid #164e91;outline-offset:3px;
+}
+@media(min-width:761px) {
+ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.upper-layout,.lower-layout) {
+  grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(210px,auto);
+ }
+ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.upper-layout .object,.lower-layout .panel[data-panel],.upper-layout .penguin) {
+  height:clamp(210px,23vw,255px);min-height:210px;
+ }
+}
+@media(max-width:760px) {
+ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] {gap:10px}
+ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .edition-heading {min-height:136px}
+ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.upper-layout,.lower-layout) {
+  grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(156px,auto);gap:10px;
+ }
+ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.upper-layout .object,.lower-layout .panel[data-panel],.upper-layout .penguin) {
+  height:clamp(156px,45vw,238px);min-height:156px;
+ }
+}
+@media(prefers-reduced-motion:no-preference) {
+ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel):not(.is-active):not([aria-pressed=true])::after {
+  animation:workshop-frame-light 5.2s ease-in-out infinite alternate;
+ }
+}
+@keyframes workshop-frame-light {from{opacity:.48}to{opacity:1}}
+body.illustrated[data-drawing="third"][data-decorative-paused=true] [data-workshop-stage-ready] :is(.object,.panel)::after {
+ animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel)::after {animation:none!important}
+}
