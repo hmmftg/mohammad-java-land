@@ -65,6 +65,13 @@ for(const width of [320,390,768,1280]){
   await expect(scene.locator('.workshop-person-face')).toHaveCount(7);
   await expect(scene.locator('[data-character-notebook-embroidery]')).toHaveCount(7);
   await expect(scene.locator('[data-character-notebook-expression]')).toHaveCount(7);
+  await expect(scene.locator('[data-expression-rig]')).toHaveCount(7);
+  await expect(scene.locator('[data-expression-pose]')).toHaveCount(42);
+  await expect(scene.locator('[data-expression-rig]').first()).toHaveAttribute('aria-hidden','true');
+  await expect(scene.locator('[data-expression-rig]').first()).toHaveCSS('pointer-events','none');
+  await expect(scene.locator('[data-expression-pose="smile"]').first()).toHaveCSS('opacity','1');
+  await expect(scene.locator('[data-expression-pose="smile"]').first()).toHaveCSS('animation-name','none');
+  await expect(scene.locator('[data-expression-pose="delighted"]').first()).toHaveCSS('opacity','0');
   await expect(scene.locator('[data-workshop-eye-glints] circle')).toHaveCount(14);
   await expect(scene.locator('[data-workshop-shirt-detail]')).toHaveCount(7);
   await expect(scene.locator('[data-penguin-belly] .workshop-penguin-breath > ellipse')).toHaveCount(1);
@@ -161,6 +168,69 @@ test('local decorative effects, selection and animation cleanup', {tag:'@fast'},
  await expect(panel.locator('.workshop-rotor').first()).toHaveCSS('animation-name','none');
  await page.emulateMedia({reducedMotion:'reduce'});
  await expect(scene.locator('.penguin .workshop-eyes')).toHaveCSS('animation-name','none');
+});
+test('seven workshop faces coordinate six poses with selection, reaction and reduced motion',{tag:'@fast'},async({page})=>{
+ test.setTimeout(30000);
+ await page.setViewportSize({width:390,height:844});
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto(route);
+ const scene=page.locator('[data-third-game]'),pilot=scene.locator('[data-object="pilot"]');
+ const poses=pilot.locator('[data-expression-pose]');
+ await expect(poses).toHaveCount(6);
+ await pilot.scrollIntoViewIfNeeded();
+ await expect(pilot).not.toHaveAttribute('data-expression-outside','');
+ await expect(poses.first()).toHaveCSS('animation-play-state','running');
+ const sequence=await poses.evaluateAll(nodes=>{
+  const animations=nodes.map(node=>node.getAnimations().find(a=>a.animationName==='workshop-expression-pose'));
+  const outer=nodes[0].closest('[data-character-profile]');
+  const matrix=()=>{const m=outer.getCTM();return [m.a,m.b,m.c,m.d,m.e,m.f]};
+  const before=matrix(),frames=[];
+  for(const animation of animations)animation.pause();
+  for(let i=0;i<6;i++){
+   for(const animation of animations)animation.currentTime=i*3000+1500;
+   frames.push(nodes.filter(n=>getComputedStyle(n).opacity==='1').map(n=>n.getAttribute('data-expression-pose')));
+  }
+  const after=matrix();
+  for(const animation of animations)animation.play();
+  return {frames,before,after};
+ });
+ expect(sequence.frames).toEqual(['smile','curious','delighted','surprised','thoughtful','giggle'].map(v=>[v]));
+ expect(sequence.before).toEqual(sequence.after);
+ const visiblePoses=locator=>locator.locator('[data-expression-pose]').evaluateAll(nodes=>nodes.filter(n=>getComputedStyle(n).opacity==='1').map(n=>n.getAttribute('data-expression-pose')));
+ await pilot.click();
+ expect(await visiblePoses(pilot)).toEqual(['curious']);
+ // Return to idle before checking offscreen pause, without changing the
+ // original selection semantics or the original ambient control.
+ await pilot.click();
+ const family=scene.locator('[data-panel="family"]');
+ await family.evaluate(el=>{
+  const grid=el.closest('[data-lower]');
+  grid.closest('.lower-page').scrollIntoView({block:'end',inline:'nearest',behavior:'instant'});
+  const g=grid.getBoundingClientRect(),c=el.getBoundingClientRect();
+  grid.scrollTop+=c.top-g.top-(g.height-c.height)/2;
+ });
+ await expect(pilot).toHaveAttribute('data-expression-outside','');
+ await expect(poses.first()).toHaveCSS('animation-play-state','paused');
+ await expect(family).not.toHaveAttribute('data-expression-outside','');
+ // Keep the real action clock deterministic; do not mock the artwork.
+ await page.emulateMedia({reducedMotion:'reduce'});
+ expect(await visiblePoses(family)).toEqual(Array(4).fill('smile'));
+ await page.clock.install({time:new Date('2030-01-01T00:00:00Z')});
+ await page.clock.pauseAt(new Date('2030-01-01T00:00:01Z'));
+ const box=await family.boundingBox();
+ await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
+ await expect(family).toHaveAttribute('aria-busy','true');
+ await expect(scene.locator('[data-effects]')).toHaveCount(1);
+ expect(await visiblePoses(family)).toEqual(Array(4).fill('delighted'));
+ expect(await visiblePoses(scene.locator('[data-effects]'))).toEqual(Array(4).fill('delighted'));
+ await expect(scene.locator('[data-effects] [data-expression-pose]').first()).toHaveCSS('animation-name','none');
+ await page.clock.runFor(179);
+ await expect(scene).toHaveAttribute('data-action-state','active');
+ await page.clock.runFor(1);
+ await expect(scene).toHaveAttribute('data-action-state','idle');
+ await expect(scene.locator('[data-effects] > *')).toHaveCount(0);
+ expect(await visiblePoses(family)).toEqual(Array(4).fill('smile'));
+ await expect(pilot).toHaveAttribute('aria-pressed','false');
 });
 test('capture third edition vector workshop @screenshots',async({page})=>{
  test.setTimeout(60000);
