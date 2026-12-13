@@ -82,6 +82,23 @@ function paintExpressionRig(face,p){
  face.append(rig);
 }
 
+// Keep the outer placement and foot shadow stationary; nest the new
+// gestures around the already-painted face and original limb pivots.
+function addChildGestures(person,face,eyes,p){
+ const ns='http://www.w3.org/2000/svg';
+ const wrap=(nodes,name)=>{
+  const g=document.createElementNS(ns,'g');
+  g.setAttribute('data-expression-'+name,'');
+  g.setAttribute('pointer-events','none');
+  nodes[0].before(g);g.append(...nodes);return g;
+ };
+ const body=wrap([...person.children].filter(n=>n!==person.firstElementChild),'posture');
+ body.style.setProperty('--gesture-delay',(-p.pattern*2)+'s');
+ wrap([face],'head-tilt');
+ // Move the colored iris, pupil and reflection together inside fixed
+ // white sclera; the original blink group remains the outer pivot.
+ for(const node of eyes.querySelectorAll('circle'))node.setAttribute('data-expression-gaze','');
+}
 export function enrichWorkshopPerson(face,id,index){
  const p=profiles[id==='family'?3+index:({pilot:0,figure:1,boat:2}[id]??0)];
  const person=face.parentElement,eyes=face.querySelector('.workshop-person-eyes');
@@ -139,6 +156,7 @@ export function enrichWorkshopPerson(face,id,index){
   path('M'+(s*9)+' 28Q'+(s*14)+' 27 '+(s*18)+' 29L'+(s*18)+' 31H'+(s*10)+'Z','#456071','#34495d',.7)+
   path('M'+(s*10)+' 31H'+(s*18),no,p.trim,1.1)+
   path('M'+(s*12)+' 28.5l'+(s*3)+' .4',no,'#e3e7d8',.8)).join('')));
+ if(id==='figure'||id==='boat')addChildGestures(person,face,eyes,p);
 }
 export function enrichWorkshopPenguin(character,eyes,head,breath,scarf){
  character.querySelector('ellipse[cx="80"][cy="65"][rx="33"]').setAttribute('fill',ref('feathers'));

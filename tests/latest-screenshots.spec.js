@@ -119,3 +119,57 @@ for(const [name,width,height] of [['desktop',1280,800],['tablet',768,1024],['mob
   }
  });
 }
+
+// Actual CSS-pixel card scale, not a cropped or enlarged portrait mockup.
+test('capture six workshop expressions and normal-speed reaction',{tag:['@screenshots','@latest']},async({browser},testInfo)=>{
+ test.setTimeout(60000);
+ const out=resolve('docs/screenshots/latest');await mkdir(out,{recursive:true});
+ const context=await browser.newContext({baseURL:testInfo.project.use.baseURL,viewport:{width:320,height:568},deviceScaleFactor:1,reducedMotion:'no-preference',recordVideo:{dir:out,size:{width:320,height:568}}});
+ const page=await context.newPage();
+ try{
+  await page.goto('./illustrated/third/');
+  const child=page.locator('[data-panel="figure"]'),scene=page.locator('[data-third-game]');
+  await child.evaluate(el=>{
+   const grid=el.closest('[data-lower]');
+   grid.closest('.lower-page').scrollIntoView({block:'end',inline:'nearest',behavior:'instant'});
+   const g=grid.getBoundingClientRect(),c=el.getBoundingClientRect();
+   grid.scrollTop+=c.top-g.top-(g.height-c.height)/2;
+  });
+  await expect(child).toBeInViewport({ratio:1});
+  await expect(child).not.toHaveAttribute('data-expression-outside','');
+  await page.evaluate(()=>document.fonts.ready);
+  await page.waitForTimeout(600);
+  await child.click();
+  await expect(child).toHaveAttribute('aria-busy','true');
+  await expect(scene).toHaveAttribute('data-action-state','idle');
+  await page.waitForTimeout(750);
+  const clip=page.video();
+  await page.close();
+  await clip.saveAs(resolve(out,'third-expression-idle-action-idle-320.webm'));
+  await clip.delete();
+ }finally{await context.close()}
+ const still=await browser.newContext({baseURL:testInfo.project.use.baseURL,viewport:{width:320,height:568},deviceScaleFactor:1,reducedMotion:'no-preference'});
+ try{
+  const page=await still.newPage();await page.goto('./illustrated/third/');
+  const child=page.locator('[data-panel="figure"]');
+  await child.evaluate(el=>{
+   const grid=el.closest('[data-lower]');
+   grid.closest('.lower-page').scrollIntoView({block:'end',inline:'nearest',behavior:'instant'});
+   const g=grid.getBoundingClientRect(),c=el.getBoundingClientRect();
+   grid.scrollTop+=c.top-g.top-(g.height-c.height)/2;
+  });
+  await expect(child).toBeInViewport({ratio:1});
+  await expect(child).not.toHaveAttribute('data-expression-outside','');
+  await page.evaluate(()=>document.fonts.ready);
+  const names=['smile','curious','delighted','surprised','thoughtful','giggle'];
+  for(const [i,name] of names.entries()){
+   await child.evaluate((el,t)=>{
+    for(const node of el.querySelectorAll('[data-expression-pose],[data-expression-posture],[data-expression-head-tilt],[data-expression-gaze]')){
+     const a=node.getAnimations()[0];a.pause();a.currentTime=t;
+    }
+   },i*3000+1500-2000<0?i*3000+1500-2000+18000:i*3000+1500-2000);
+   await expect(child.locator('[data-expression-pose="'+name+'"]')).toHaveCSS('opacity','1');
+   await page.screenshot({path:resolve(out,'third-expression-'+name+'-320.png'),animations:'allow'});
+  }
+ }finally{await still.close()}
+});
