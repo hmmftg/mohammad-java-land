@@ -18,6 +18,21 @@ for(const width of [320,390,768,1280]){
     await expect(page.getByRole('link')).toHaveCount(7);
     await expect(page.locator('script')).toHaveCount(0);
     await expect(page.locator('body')).toHaveCSS('background-image','none');
+    await expect(page.locator('[data-notebook-gilding]')).toHaveCount(1);
+    await expect(page.locator('[data-chapter-stamp]')).toHaveCount(3);
+    expect(await page.locator('[data-chapter-stamp]').evaluateAll(nodes=>nodes.map(el=>el.dataset.chapterStamp))).toEqual(['first','second','third']);
+    for(const stamp of await page.locator('[data-chapter-stamp]').all()){
+     await expect(stamp).toHaveAttribute('aria-hidden','true');
+     await expect(stamp).toHaveCSS('pointer-events','none');
+     await expect(stamp).toBeVisible();
+     const bounds=await stamp.evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      const number=el.parentElement.querySelector('.drawing-number').getBoundingClientRect();
+      const title=el.parentElement.querySelector('h2').getBoundingClientRect();
+      return {separate:r.right<=number.left||r.left>=number.right,aboveTitle:r.bottom<=title.top+1};
+     });
+     expect(bounds).toEqual({separate:true,aboveTitle:true});
+    }
     const images=await page.locator('.drawing-cover img').evaluateAll(async nodes=>Promise.all(nodes.map(async img=>{
      await img.decode();const r=img.getBoundingClientRect();
      return {src:new URL(img.src).pathname,width:img.naturalWidth,height:img.naturalHeight,renderedWidth:r.width,renderedHeight:r.height};
@@ -37,7 +52,32 @@ for(const width of [320,390,768,1280]){
  });
 }
 test('cover SVGs are genuine vector art with valid paint references', {tag:'@fast'}, async ({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});
  await page.goto('./');
+ // Exercise the new CSS-only focus response, with a deterministic animation
+ // sample. Only the inner artwork moves; the stamp and link stay fixed.
+ await page.keyboard.press('Tab');
+ const first=page.locator('.drawing-card').first();
+ await expect(first).toBeFocused();
+ const stamp=first.locator('.chapter-stamp-art');
+ const sample=await stamp.evaluate(el=>{
+  const animation=el.getAnimations().find(a=>a.animationName==='chapter-stamp-pop');
+  if(!animation)throw Error('Missing chapter stamp focus animation');
+  const bounds=()=>{const r=el.closest('.chapter-stamp').getBoundingClientRect();return [r.x,r.y,r.width,r.height]};
+  animation.pause();animation.currentTime=0;
+  const before=bounds(),start=getComputedStyle(el).transform;
+  animation.currentTime=animation.effect.getTiming().duration*.66;
+  const after=bounds(),end=getComputedStyle(el).transform;
+  animation.play();
+  return {before,after,start,end};
+ });
+ expect(sample.before).toEqual(sample.after);
+ expect(sample.start).not.toBe(sample.end);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await expect(stamp).toHaveCSS('animation-name','none');
+ await expect(page.locator('.notebook-spark-motion').first()).toHaveCSS('animation-name','none');
+ await expect(first.locator('.chapter-stamp')).toBeVisible();
+ await expect(page.getByRole('link')).toHaveCount(7);
  const report=await page.locator('.drawing-cover img').evaluateAll(async nodes=>Promise.all(nodes.map(async img=>{
   const response=await fetch(img.src);const xml=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
   const ids=[...xml.querySelectorAll('[id]')].map(e=>e.id);
