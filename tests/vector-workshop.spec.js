@@ -245,10 +245,12 @@ test('seven workshop faces coordinate six poses with selection, reaction and red
  const toggle=scene.locator('[data-ambient-toggle]');
  await toggle.evaluate(el=>el.click());
  await expect(toggle).toHaveAttribute('aria-pressed','true');
- const frozen=await child.evaluate(el=>{
+ const frozen=await child.evaluate(async el=>{
   const nodes=[...el.querySelectorAll('[data-expression-pose],[data-expression-posture],[data-expression-head-tilt],[data-expression-gaze]')];
   const animations=nodes.map(n=>n.getAnimations()[0]);
+  await Promise.all(animations.map(a=>a.ready));
   window.__frozenExpressions=animations;
+  window.__frozenSmile=el.querySelector('[data-expression-pose="smile"]').getAnimations()[0];
   return {times:animations.map(a=>a.currentTime),pose:nodes.filter(n=>n.hasAttribute('data-expression-pose')&&getComputedStyle(n).opacity==='1').map(n=>n.dataset.expressionPose)};
  });
  await page.clock.install({time:new Date('2030-01-01T00:00:00Z')});
@@ -272,7 +274,31 @@ test('seven workshop faces coordinate six poses with selection, reaction and red
  expect(recovered.pose).toEqual(frozen.pose);
  await toggle.evaluate(el=>el.click());
  await expect(child.locator('[data-expression-posture]')).toHaveCSS('animation-play-state','running');
+ // Pause during a second, normally running reaction and verify that
+ // the same idle animations resume after clearing the action and pause.
+ const running=await child.evaluate(async el=>{
+  const a=el.querySelector('[data-expression-pose="smile"]').getAnimations()[0];
+  // Seek away from the initial profile offset to detect a restart.
+  await a.ready;a.currentTime=9200;return a.currentTime;
+ });
+ const again=await child.boundingBox();
+ await page.mouse.click(again.x+again.width/2,again.y+again.height/2);
+ await expect(child).toHaveAttribute('aria-busy','true');
+ await page.clock.runFor(280);
+ await toggle.evaluate(el=>el.click());
+ await expect(toggle).toHaveAttribute('aria-pressed','true');
+ const mid=await child.evaluate(async el=>{
+  const a=el.querySelector('[data-expression-pose="smile"]').getAnimations()[0];
+  await a.ready;return {same:a===window.__frozenSmile,time:a.currentTime};
+ });
+ expect(mid.same).toBeTruthy();
+ expect(mid.time).toBeGreaterThanOrEqual(running);
+ await page.clock.runFor(600);
+ await expect(scene).toHaveAttribute('data-action-state','idle');
+ expect(await child.evaluate(el=>el.querySelector('[data-expression-pose="smile"]').getAnimations()[0].currentTime)).toBe(mid.time);
+ await toggle.evaluate(el=>el.click());
  await page.clock.resume();
+ await expect.poll(()=>child.evaluate(el=>el.querySelector('[data-expression-pose="smile"]').getAnimations()[0].currentTime)).toBeGreaterThan(mid.time);
  await family.evaluate(el=>{
   const grid=el.closest('[data-lower]'),g=grid.getBoundingClientRect(),c=el.getBoundingClientRect();
   grid.scrollTop+=c.top-g.top-(g.height-c.height)/2;

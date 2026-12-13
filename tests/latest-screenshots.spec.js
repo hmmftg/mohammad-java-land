@@ -140,6 +140,7 @@ test('capture six workshop expressions and normal-speed reaction',{tag:['@screen
   await page.evaluate(()=>document.fonts.ready);
   await page.waitForTimeout(600);
   await child.click();
+  await expect(child).toHaveAttribute('aria-busy','true');
   await expect(scene).toHaveAttribute('data-action-state','idle');
   await page.waitForTimeout(750);
   const clip=page.video();
