@@ -35,6 +35,8 @@ for(const width of [320,390,768,1280]){
    await expect(scene.locator(selector).first()).toBeVisible();
   }
   expect(await portraits.evaluateAll(nodes=>nodes.every(el=>el.getAttribute('transform').includes('scale(1.12)')))).toBeTruthy();
+  expect(await scene.locator('[data-seabird-wings]').evaluateAll(nodes=>nodes.every(el=>el.getAttribute('transform')==='scale(1.25)'&&el.lastElementChild.hasAttribute('data-maritime-bird-body')))).toBeTruthy();
+  for(const name of ['body','feathers'])await expect(scene.locator('[data-maritime-bird-'+name+']').first()).toHaveCSS('animation-name','none');
   await expect(scene.locator('[data-cabin-curtain]')).toHaveCount(7);
   await expect(scene.locator('[data-seabird-wings]')).toHaveCount(3);
   for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]','.maritime-eye-paint','.maritime-hair-sheen','.maritime-fabric-light','.maritime-feather-sheen']){

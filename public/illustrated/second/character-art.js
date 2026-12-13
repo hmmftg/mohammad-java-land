@@ -71,7 +71,7 @@ export function paintMaritimePerson(person,face,i){
   path('M-15 24L-10 27M15 24L10 27','none',trim,1.5)+
   '<g class="maritime-fabric-light" style="animation-delay:'+(-i*530)+'ms">'+pattern(i,trim)+'</g>'+
   path('M-16 46Q0 52 16 46','none',trim,1.4)));
- // Wrap the original paths so cuffs and shoes travel with existing motion.
+ // Add local painted overlays to the original paths' motion pivots.
  for(const [j,arm] of [...person.querySelectorAll('.family-arm')].entries()){
   const s=j?1:-1,g=document.createElementNS(ns,'g');
   g.setAttribute('data-maritime-hand','');g.setAttribute('aria-hidden','true');g.setAttribute('pointer-events','none');arm.after(g);
@@ -92,9 +92,12 @@ export function paintMaritimePerson(person,face,i){
  }
 }
 export function paintMaritimeBird(outer,wings,i){
+ // A 25% larger bird silhouette makes the feather painting visible on phones.
+ // The original translated shore position is unchanged.
+ outer.setAttribute('transform','scale(1.25)');
  // Keep the original line art and existing wing flap. A body stays stable
  // while the two feathered wings flex inside the existing local wing group.
- outer.insertAdjacentHTML('afterbegin',group('maritime-bird-body',
+ outer.insertAdjacentHTML('beforeend',group('maritime-bird-body',
   path('M-4 1L-14 5L-9-1Z','#8ba9bd','#5b7d91',.7)+
   ellipse(0,0,9,4.5,ref('bird-body'))+
   ellipse(8,-2,4.8,4.8,ref('bird-body'))+
