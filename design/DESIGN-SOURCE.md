@@ -200,3 +200,6 @@ The owner requests a drastic increase in the details of humans and animals. The 
 
 ## Phase 54 — Maritime characters
 Eight differentiated family figures retain the original silhouettes and placement, with richer painted faces and clothing, independently animated textile and hair highlights and detailed cuffs and shoes. Original sizes are enlarged 12% about the foot line. Three existing shore birds gain shaded bodies and layered feathered wings within their original decorative groups. No new gameplay or settings.
+
+## Phase 55 — Painted living landscape
+The three existing butterflies gain individual wing palettes, veins, patterned wing cells, expressive eyes and body markings, retaining their original motion and jewel highlights. The sun receives twelve softly rotating rays and layered facial shading. Each of the 21 trees gains nine painted foliage accents and bark lines; each of the nine existing meadow flowers gains five petal lobes, stamens, leaves and dew. Both original clouds receive dimensional paint. These additions elaborate the original living scenery without changing the map, game objects, controls or settings.
