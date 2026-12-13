@@ -47,6 +47,10 @@ for(const [name,width,height] of [['desktop',1280,800],['tablet',768,1024],['mob
     await expect(page.locator('[data-nature-sun-corona]')).toHaveCount(1);
    }
    if(route.name==='second'){
+    const preview=page.locator('[data-maritime-preview]');
+    await expect(preview).toHaveAttribute('data-preview-ready','');
+    await expect(preview).toBeInViewport({ratio:1});
+    await page.screenshot({path:resolve(out,'second-opening-'+name+'.png'),animations:'disabled'});
     await expect(page.locator('[data-painted-wake]')).toHaveCount(1);
     await expect(page.locator('[data-maritime-portrait]')).toHaveCount(8);
     await expect(page.locator('[data-maritime-bird-feathers]')).toHaveCount(3);
