@@ -1037,3 +1037,19 @@ body.illustrated[data-drawing="second"][data-decorative-paused=true] [data-new-g
 @media(prefers-reduced-motion:reduce) {
  body.illustrated[data-drawing="second"] :is(.maritime-eye-paint,.maritime-hair-sheen,.maritime-fabric-light,.maritime-feather-sheen,.maritime-arm-paint,.maritime-leg-paint,[data-maritime-bird-body],[data-maritime-bird-feathers]) {animation:none!important;transform:none!important}
 }
+
+/* Phase 56 — layered painted workshop materials, independent of gameplay. */
+body.illustrated[data-drawing="third"] [data-material-profile] [aria-hidden=true] {pointer-events:none}
+body.illustrated[data-drawing="third"] :is(.material-liquid-shimmer,.material-glass-sheen,.material-window-glow,.material-round-sheen,.material-ring-sheen,.material-block-sheen,.material-tile-sheen) {opacity:.94}
+@media(prefers-reduced-motion:no-preference) {
+ body.illustrated[data-drawing="third"] .material-liquid-shimmer {animation:material-liquid-light 3.8s ease-in-out infinite alternate;transform-box:view-box;transform-origin:0 0}
+ body.illustrated[data-drawing="third"] .material-glass-sheen {animation:material-surface-glow 4.1s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="third"] .material-window-glow {animation:material-surface-glow 5.2s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="third"] :is(.material-round-sheen,.material-ring-sheen,.material-block-sheen,.material-tile-sheen) {animation:material-surface-glow 4.8s ease-in-out infinite alternate}
+}
+@keyframes material-liquid-light {from{opacity:.64;transform:translateY(0)}to{opacity:1;transform:translateY(-1.5px)}}
+@keyframes material-surface-glow {from{opacity:.62}to{opacity:1}}
+body.illustrated[data-drawing="third"][data-decorative-paused=true] :is(.material-liquid-shimmer,.material-glass-sheen,.material-window-glow,.material-round-sheen,.material-ring-sheen,.material-block-sheen,.material-tile-sheen) {animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce) {
+ body.illustrated[data-drawing="third"] :is(.material-liquid-shimmer,.material-glass-sheen,.material-window-glow,.material-round-sheen,.material-ring-sheen,.material-block-sheen,.material-tile-sheen) {animation:none!important;transform:none!important;opacity:.94}
+}

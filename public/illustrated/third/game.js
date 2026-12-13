@@ -1,12 +1,13 @@
 import {workshopDefs,workshopMarkup,workshopIds} from './workshop-svg.js';
 import {characterPaintDefs,enrichWorkshopPerson,enrichWorkshopPenguin} from './character-art.js';
+import {materialPaintDefs,enrichWorkshopMaterial} from './material-art.js';
 import {decorateNotebook} from '../../js/production-ui.js';
 await import('../../third-version/game.js');
 decorateNotebook();
 const root=document.querySelector('[data-third-game]');
 const defs=document.createElementNS('http://www.w3.org/2000/svg','svg');
 defs.setAttribute('width','0');defs.setAttribute('height','0');defs.setAttribute('class','workshop-definitions');
-defs.setAttribute('aria-hidden','true');defs.setAttribute('focusable','false');defs.innerHTML=workshopDefs().replace('</defs>',characterPaintDefs()+'</defs>');root.prepend(defs);
+defs.setAttribute('aria-hidden','true');defs.setAttribute('focusable','false');defs.innerHTML=workshopDefs().replace('</defs>',characterPaintDefs()+materialPaintDefs()+'</defs>');root.prepend(defs);
 const controls=[...root.querySelectorAll('[data-object],[data-panel]')];
 const ids=controls.map(el=>el.dataset.object||el.dataset.panel).concat('penguin');
 if(ids.length!==workshopIds.length||ids.some(id=>!workshopIds.includes(id)))throw Error('Third drawing artwork does not match canonical controls');
@@ -41,6 +42,7 @@ for(const el of [...controls,root.querySelector('.penguin')]){
   const art=svg.querySelector('[data-workshop-art]');
   art.insertAdjacentHTML('beforeend','<g data-workshop-window-detail aria-hidden="true" pointer-events="none"><g fill="#e9b7a3" stroke="#b37c68" stroke-width=".6"><path d="M56 16H76Q73 25 56 34Z"/><path d="M104 16H84Q87 25 104 34Z"/></g><path d="M56 17H104" stroke="#fff0cb" stroke-width="1.3"/>'+[[65,62],[94,72]].map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><g class="workshop-window-shimmer" style="animation-delay:'+(-i*850)+'ms"><path d="M0-5L1-1 5 0 1 1 0 5-1 1-5 0-1-1Z" fill="#fff6ce" stroke="#9fc6d7" stroke-width=".65"/><circle cx="5" cy="-4" r="1" fill="#fff"/></g></g>').join('')+'</g>');
  }
+ enrichWorkshopMaterial(svg.querySelector('[data-workshop-art]'),id);
  if(id!=='penguin'&&el.matches('[data-object]')){
   // The selection cue is part of the five harmless upper workshop objects.
   // Never add it to cloned lower panels or conflict-related controls.
