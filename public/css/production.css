@@ -1149,11 +1149,74 @@ body.illustrated[data-drawing="third"] [data-expression-pose="smile"] {opacity:1
 /* Real selection and action state take precedence over idle motion and
    ambient pause. These are static expressive poses, even in reduced motion. */
 body.illustrated[data-drawing="third"] :is(.is-selected,.is-active,.effect) [data-expression-pose] {
- animation:none!important;opacity:0;
+ opacity:0!important;
 }
 body.illustrated[data-drawing="third"] .is-selected [data-expression-pose="curious"],
-body.illustrated[data-drawing="third"] :is(.is-active,.effect) [data-expression-pose="delighted"] {opacity:1}
-body.illustrated[data-drawing="third"] .is-active [data-expression-pose="curious"] {opacity:0}
+body.illustrated[data-drawing="third"] :is(.is-active,.effect) [data-expression-pose="delighted"] {opacity:1!important}
+body.illustrated[data-drawing="third"] .is-active [data-expression-pose="curious"] {opacity:0!important}
+/* Only a transient clone has no idle history to preserve. */
+body.illustrated[data-drawing="third"] .effect [data-expression-pose] {animation:none!important}
 @media(prefers-reduced-motion:reduce) {
  body.illustrated[data-drawing="third"] [data-expression-pose] {animation:none!important;transition:none!important}
 }
+
+/* Phase 64 continuation: the same idle phase drives local posture, head
+   and gaze. Important transform overrides mask, never cancel, the clocks. */
+body.illustrated[data-drawing="third"] [data-expression-posture] {transform-box:view-box;transform-origin:0 31px}
+body.illustrated[data-drawing="third"] [data-expression-head-tilt] {transform-box:view-box;transform-origin:0 -4px}
+body.illustrated[data-drawing="third"] [data-expression-gaze] {transform-box:view-box;transform-origin:0 0}
+@media(prefers-reduced-motion:no-preference) {
+ body.illustrated[data-drawing="third"] [data-expression-posture] {animation:workshop-expression-posture 18s ease-in-out infinite;animation-delay:var(--gesture-delay)}
+ body.illustrated[data-drawing="third"] [data-expression-head-tilt] {animation:workshop-expression-head 18s ease-in-out infinite;animation-delay:var(--gesture-delay)}
+ body.illustrated[data-drawing="third"] [data-expression-gaze] {animation:workshop-expression-gaze 18s ease-in-out infinite;animation-delay:var(--gesture-delay)}
+ body.illustrated[data-drawing="third"] [data-expression-outside] :is([data-expression-posture],[data-expression-head-tilt],[data-expression-gaze]),
+ body.illustrated[data-drawing="third"][data-decorative-paused=true] :is([data-expression-posture],[data-expression-head-tilt],[data-expression-gaze]) {animation-play-state:paused}
+}
+@keyframes workshop-expression-posture {
+ 0%,13%,100% {transform:rotate(0deg)}
+ 19%,30% {transform:rotate(-3deg)}
+ 36%,47% {transform:scale(1,1.035)}
+ 53%,64% {transform:rotate(2deg)}
+ 70%,80% {transform:rotate(3deg)}
+ 86%,96% {transform:scale(1,1.02)}
+}
+@keyframes workshop-expression-head {
+ 0%,13%,100% {transform:rotate(0deg)}
+ 19%,30% {transform:rotate(-6deg)}
+ 36%,47% {transform:rotate(4deg) translateY(-.8px)}
+ 53%,64% {transform:translateY(-1px)}
+ 70%,80% {transform:rotate(7deg) translateY(.6px)}
+ 86%,96% {transform:rotate(-3deg)}
+}
+@keyframes workshop-expression-gaze {
+ 0%,13%,100% {transform:translate(0,0)}
+ 19%,30% {transform:translate(-.85px,-.45px)}
+ 36%,47% {transform:translate(0,-.8px)}
+ 53%,64% {transform:translate(0,-.4px)}
+ 70%,80% {transform:translate(.75px,.65px)}
+ 86%,96% {transform:translate(-.4px,-.3px)}
+}
+body.illustrated[data-drawing="third"] .is-selected [data-expression-posture] {transform:rotate(-3deg)!important}
+body.illustrated[data-drawing="third"] .is-selected [data-expression-head-tilt] {transform:rotate(-6deg)!important}
+body.illustrated[data-drawing="third"] .is-selected [data-expression-gaze] {transform:translate(-.85px,-.45px)!important}
+body.illustrated[data-drawing="third"] :is(.is-active,.effect) [data-expression-posture] {transform:scale(1,1.035)!important}
+body.illustrated[data-drawing="third"] :is(.is-active,.effect) [data-expression-head-tilt] {transform:rotate(4deg) translateY(-.8px)!important}
+body.illustrated[data-drawing="third"] :is(.is-active,.effect) [data-expression-gaze] {transform:translate(0,-.8px)!important}
+body.illustrated[data-drawing="third"] .effect :is([data-expression-posture],[data-expression-head-tilt],[data-expression-gaze]) {animation:none!important}
+
+/* An occasional conversation between two existing promenade figures.
+   Outer local groups compose with the previous blink, nod and arm wave. */
+body.illustrated[data-drawing="second"] [data-promenade-glance] {transform-box:view-box;transform-origin:0 18px}
+body.illustrated[data-drawing="second"] [data-promenade-gaze] {transform-box:view-box;transform-origin:0 0}
+body.illustrated[data-drawing="second"] [data-promenade-wave] {transform-box:view-box;transform-origin:21.5px 24px}
+@media(prefers-reduced-motion:no-preference) {
+ body.illustrated[data-drawing="second"] [data-promenade-glance] {animation:promenade-exchange-glance 12s ease-in-out infinite}
+ body.illustrated[data-drawing="second"] [data-promenade-gaze] {animation:promenade-exchange-gaze 12s ease-in-out infinite}
+ body.illustrated[data-drawing="second"] [data-promenade-wave] {animation:promenade-exchange-wave 12s ease-in-out infinite;animation-delay:var(--exchange-wave-delay)}
+ body.illustrated[data-drawing="second"][data-decorative-paused=true] :is([data-promenade-glance],[data-promenade-gaze],[data-promenade-wave]) {animation-play-state:paused!important}
+ body.illustrated[data-drawing="second"] [data-new-game]:not([data-action-state="idle"]) :is([data-promenade-glance],[data-promenade-gaze],[data-promenade-wave]),
+ body.illustrated[data-drawing="second"] [data-family].is-walking :is([data-promenade-glance],[data-promenade-gaze],[data-promenade-wave]) {transform:none!important}
+}
+@keyframes promenade-exchange-glance {0%,8%,55%,100%{transform:none}18%,42%{transform:rotate(var(--exchange-tilt))}}
+@keyframes promenade-exchange-gaze {0%,8%,55%,100%{transform:none}18%,42%{transform:translateX(var(--exchange-gaze))}}
+@keyframes promenade-exchange-wave {0%,20%,48%,100%{transform:none}27%,39%{transform:rotate(-16deg)}33%,45%{transform:rotate(-5deg)}}

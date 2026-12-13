@@ -197,11 +197,17 @@ test('seven workshop faces coordinate six poses with selection, reaction and red
  expect(sequence.frames).toEqual(['smile','curious','delighted','surprised','thoughtful','giggle'].map(v=>[v]));
  expect(sequence.before).toEqual(sequence.after);
  const visiblePoses=locator=>locator.locator('[data-expression-pose]').evaluateAll(nodes=>nodes.filter(n=>getComputedStyle(n).opacity==='1').map(n=>n.getAttribute('data-expression-pose')));
+ await pilot.evaluate(el=>{
+  const a=el.querySelector('[data-expression-pose="smile"]').getAnimations()[0];
+  window.__idleExpression=a;
+ });
  await pilot.click();
  expect(await visiblePoses(pilot)).toEqual(['curious']);
+ expect(await pilot.evaluate(el=>el.querySelector('[data-expression-pose="smile"]').getAnimations()[0]===window.__idleExpression)).toBeTruthy();
  // Return to idle before checking offscreen pause, without changing the
  // original selection semantics or the original ambient control.
  await pilot.click();
+ expect(await pilot.evaluate(el=>el.querySelector('[data-expression-pose="smile"]').getAnimations()[0]===window.__idleExpression)).toBeTruthy();
  const family=scene.locator('[data-panel="family"]');
  await family.evaluate(el=>{
   const grid=el.closest('[data-lower]');
@@ -212,11 +218,69 @@ test('seven workshop faces coordinate six poses with selection, reaction and red
  await expect(pilot).toHaveAttribute('data-expression-outside','');
  await expect(poses.first()).toHaveCSS('animation-play-state','paused');
  await expect(family).not.toHaveAttribute('data-expression-outside','');
+ // At normal motion, freeze the actual idle timeline with the existing
+ // preference and assert exact animation identity and time across action.
+ const child=scene.locator('[data-panel="figure"]');
+ await child.evaluate(el=>{
+  const grid=el.closest('[data-lower]'),g=grid.getBoundingClientRect(),c=el.getBoundingClientRect();
+  grid.scrollTop+=c.top-g.top-(g.height-c.height)/2;
+ });
+ await expect(child).not.toHaveAttribute('data-expression-outside','');
+ const gestures=await child.evaluate(el=>{
+  const nodes=[...el.querySelectorAll('[data-expression-pose],[data-expression-posture],[data-expression-head-tilt],[data-expression-gaze]')];
+  const animations=nodes.map(n=>n.getAnimations()[0]);
+  const samples=[];
+  for(const a of animations)a.pause();
+  for(const t of [4500,7500,13500]){
+   for(const a of animations)a.currentTime=t-2000;
+   samples.push({pose:nodes.filter(n=>n.hasAttribute('data-expression-pose')&&getComputedStyle(n).opacity==='1').map(n=>n.dataset.expressionPose),
+    transforms:nodes.filter(n=>!n.hasAttribute('data-expression-pose')).map(n=>getComputedStyle(n).transform)});
+  }
+  for(const a of animations)a.play();
+  return samples;
+ });
+ expect(gestures.map(x=>x.pose)).toEqual([['curious'],['delighted'],['thoughtful']]);
+ expect(new Set(gestures.map(x=>JSON.stringify(x.transforms))).size).toBe(3);
+ // Toggle via the real existing control; no test-only game state.
+ const toggle=scene.locator('[data-ambient-toggle]');
+ await toggle.evaluate(el=>el.click());
+ await expect(toggle).toHaveAttribute('aria-pressed','true');
+ const frozen=await child.evaluate(el=>{
+  const nodes=[...el.querySelectorAll('[data-expression-pose],[data-expression-posture],[data-expression-head-tilt],[data-expression-gaze]')];
+  const animations=nodes.map(n=>n.getAnimations()[0]);
+  window.__frozenExpressions=animations;
+  return {times:animations.map(a=>a.currentTime),pose:nodes.filter(n=>n.hasAttribute('data-expression-pose')&&getComputedStyle(n).opacity==='1').map(n=>n.dataset.expressionPose)};
+ });
+ await page.clock.install({time:new Date('2030-01-01T00:00:00Z')});
+ await page.clock.pauseAt(new Date('2030-01-01T00:00:01Z'));
+ const childBox=await child.boundingBox();
+ await page.mouse.click(childBox.x+childBox.width/2,childBox.y+childBox.height/2);
+ await expect(child).toHaveAttribute('aria-busy','true');
+ expect(await visiblePoses(child)).toEqual(['delighted']);
+ await expect(child.locator('[data-expression-posture]')).toHaveCSS('animation-play-state','paused');
+ await page.clock.runFor(440);
+ await expect(child).toHaveAttribute('aria-busy','true');
+ await page.clock.runFor(440);
+ await expect(scene).toHaveAttribute('data-action-state','idle');
+ const recovered=await child.evaluate(el=>{
+  const nodes=[...el.querySelectorAll('[data-expression-pose],[data-expression-posture],[data-expression-head-tilt],[data-expression-gaze]')];
+  const animations=nodes.map(n=>n.getAnimations()[0]);
+  return {same:animations.every((a,i)=>a===window.__frozenExpressions[i]),times:animations.map(a=>a.currentTime),pose:nodes.filter(n=>n.hasAttribute('data-expression-pose')&&getComputedStyle(n).opacity==='1').map(n=>n.dataset.expressionPose)};
+ });
+ expect(recovered.same).toBeTruthy();
+ expect(recovered.times).toEqual(frozen.times);
+ expect(recovered.pose).toEqual(frozen.pose);
+ await toggle.evaluate(el=>el.click());
+ await expect(child.locator('[data-expression-posture]')).toHaveCSS('animation-play-state','running');
+ await page.clock.resume();
+ await family.evaluate(el=>{
+  const grid=el.closest('[data-lower]'),g=grid.getBoundingClientRect(),c=el.getBoundingClientRect();
+  grid.scrollTop+=c.top-g.top-(g.height-c.height)/2;
+ });
  // Keep the real action clock deterministic; do not mock the artwork.
  await page.emulateMedia({reducedMotion:'reduce'});
  expect(await visiblePoses(family)).toEqual(Array(4).fill('smile'));
- await page.clock.install({time:new Date('2030-01-01T00:00:00Z')});
- await page.clock.pauseAt(new Date('2030-01-01T00:00:01Z'));
+ await page.clock.pauseAt(new Date(await page.evaluate(()=>Date.now())+250));
  const box=await family.boundingBox();
  await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
  await expect(family).toHaveAttribute('aria-busy','true');

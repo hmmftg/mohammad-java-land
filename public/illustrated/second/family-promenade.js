@@ -44,5 +44,24 @@ export function paintFamilyPromenade(root){
   const motif=i%4===0?path('M-7 32l2-2 2 2-2 2Z',trim,'#9b8b72',.4):i%4===1?dot(-5,32,1.8,trim,'#a58c77'):i%4===2?path('M-7 33q2-4 4 0q-2 2-4 0Z',trim,'#a58c77',.4):path('M-7 31h4v2h-4Z',trim,'#a58c77',.4);
   tailor.insertAdjacentHTML('beforeend',group('embroidery',path('M-14 26L-11 28M11 28L14 26M-14 44Q0 49 14 44','none',trim,.75)+motif+path('M-7 35H-3','none','#fff5d8',.6)));
   person.querySelector('.sea-family-face').insertAdjacentHTML('beforeend',group('hair-accent',path(i%2?'M-14-10Q-8-17-2-16':'M3-17Q10-17 14-10','none',trim,.65)+(i%2?dot(-12,-10,.85,trim):path('M10-13l3 2-2 2','none',trim,1.2))));
+  if(i===2||i===3)paintExchange(person,i);
  }
+}
+function paintExchange(person,i){
+ const ns='http://www.w3.org/2000/svg';
+ const wrap=(nodes,name)=>{
+  const g=document.createElementNS(ns,'g');
+  g.setAttribute('data-promenade-'+name,'');
+  g.setAttribute('aria-hidden','true');g.setAttribute('pointer-events','none');
+  nodes[0].before(g);g.append(...nodes);return g;
+ };
+ person.style.setProperty('--exchange-tilt',i===2?'5deg':'-5deg');
+ person.style.setProperty('--exchange-gaze',i===2?'1.1px':'-1.1px');
+ person.style.setProperty('--exchange-wave-delay',i===2?'0s':'1.2s');
+ const face=person.querySelector('.sea-family-face');
+ wrap([face],'glance');
+ for(const eye of face.querySelectorAll('[data-maritime-eye-paint]'))wrap([eye],'gaze');
+ const arm=person.querySelector('.family-arm.limb-right'),paint=arm.nextElementSibling;
+ if(!paint?.hasAttribute('data-maritime-hand'))throw Error('Missing promenade arm paint');
+ wrap([arm,paint],'wave');
 }
