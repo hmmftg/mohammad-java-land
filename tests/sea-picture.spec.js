@@ -44,7 +44,13 @@ for(const width of [320,390,1280]){
   }
   for(const name of ['water','soil','shrine']){
    const button=page.locator('[data-item="'+name+'"]');
-   await button.click();await expect(button).toHaveAttribute('aria-pressed','true');await idle(page);
+   const result=await button.evaluate(el=>{
+    el.click();
+    const detail=el.closest('[data-picture-game]').querySelector('[data-picture-detail]');
+    return detail?{kind:detail.dataset.pictureDetail,count:detail.querySelectorAll('.picture-detail-piece').length,animation:getComputedStyle(detail.querySelector('.picture-detail-piece')).animationName}:null;
+   });
+   expect(result).toEqual(name==='shrine'?null:{kind:name,count:3,animation:'none'});
+   await expect(button).toHaveAttribute('aria-pressed','true');await idle(page);
   }
   for(const name of ['family','ship','castle']){
    const scene=page.locator('[data-scene="'+name+'"]');
@@ -102,19 +108,49 @@ test('keyboard focus and action lock work without duplicating effects', {tag:'@f
  await expect(page.locator(root)).toHaveAttribute('data-state','active');
  await expect(page.locator('.bubble')).toHaveCount(6);
  await expect(page.locator('.bubble').first()).toHaveCSS('animation-name','float');
+ const waterDetail=page.locator('[data-picture-detail="water"]');
+ await expect(waterDetail).toHaveCount(1);
+ await expect(waterDetail).toHaveCSS('pointer-events','none');
+ await expect(waterDetail).toHaveAttribute('aria-hidden','true');
+ await expect(waterDetail.locator('.picture-detail-piece')).toHaveCount(3);
+ await expect(waterDetail.locator('.picture-detail-piece').first()).toHaveCSS('animation-name','picture-water-brush');
  await page.keyboard.press('Enter');
  await expect(page.locator('.bubble')).toHaveCount(6);
  await idle(page);await expect(water).toBeFocused();
+ await expect(page.locator('[data-picture-detail]')).toHaveCount(0);
+ const soil=page.locator('[data-item="soil"]');
+ const leafMotion=await soil.evaluate(el=>{
+  el.click();
+  const svg=el.closest('[data-picture-game]').querySelector('[data-picture-detail="soil"]');
+  const part=svg.querySelector('.picture-detail-piece');
+  const animation=part.getAnimations().find(a=>a.animationName==='picture-leaf-dance');
+  const matrix=()=>{const m=part.parentElement.getCTM();return [m.a,m.b,m.c,m.d,m.e,m.f]};
+  animation.pause();animation.currentTime=0;
+  const before=matrix(),start=getComputedStyle(part).transform;
+  animation.currentTime=700;
+  const after=matrix(),end=getComputedStyle(part).transform;
+  animation.play();
+  return {count:svg.querySelectorAll('.picture-detail-piece').length,before,after,start,end,clip:svg.querySelector('g[clip-path]').getAttribute('clip-path')};
+ });
+ expect(leafMotion.count).toBe(3);
+ expect(leafMotion.before).toEqual(leafMotion.after);
+ expect(leafMotion.start).not.toBe(leafMotion.end);
+ expect(leafMotion.clip).toBe('url(#picture-detail-soil-clip)');
+ await idle(page);
  const family=page.locator('[data-scene="family"]');
  await family.click();
  await expect(page.locator('.effects .heart')).toHaveCount(2);
  await expect(page.locator('.effects .heart').first()).toHaveCSS('animation-name','picture-family-heart');
+ await expect(page.locator('[data-picture-detail="family"] .picture-detail-piece')).toHaveCount(3);
+ await expect(page.locator('[data-picture-detail="family"] .picture-detail-piece').first()).toHaveCSS('animation-name','picture-heart-dance');
  await idle(page);
  await expect(ambient).toHaveCount(1);
  await page.locator('[data-tool="rocket"]').click();
  const geometry=await page.locator('[data-start]').evaluate(el=>{
   el.click();
-  const svg=el.closest('[data-picture-game]').querySelector('[data-picture-toy-demo]');
+  const game=el.closest('[data-picture-game]');
+  if(game.querySelector('[data-picture-detail]'))throw Error('Direct picture decorations must not run with a tool action');
+  const svg=game.querySelector('[data-picture-toy-demo]');
   const carrier=svg.querySelector('[data-picture-toy-carrier]');
   const animation=svg.querySelector('animateMotion');
   const begin=animation.getStartTime();
