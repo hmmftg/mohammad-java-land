@@ -154,6 +154,10 @@ The original sea-picture board remains unchanged. Four small paper-like reflecti
 
 The four existing illustrated cottages receive small curtains and flower boxes as reversible decorative detail inside their original local coordinates. Existing maritime smoke and wake receive pale brush-stroke highlights. The penguin's original head, eyes, cheeks and beak gently tilt together around the neck; the scarf and body remain in place. These are presentation interpretations, not new objects, identities or mechanics. No visual effect is tied to conflict outcomes.
 
+## Phase 47 — maritime storybook
+
+The seven existing cabin panes receive small pastel curtains; three existing shore birds retain their original marks and placement while their wings gently flap. The eight family figures have staggered idle gestures independent of actions; the original walking sequence remains unchanged. The three original illustrated cards receive differentiated pastel paper colors. These are reversible decorative interpretations, not new objects or interactions.
+
 ## Phase 45 — first illustrated edition motion
 
 The owner explicitly requests replacing the first new edition's straight sliding animation with a curved, rotating cartoon movement. This is a purely artistic two-dimensional SVG tween: the original artwork, endpoints, duration, selection behavior and game results remain unchanged. Directional drawings turn with the decorative curve; flags and rotor illustrations remain upright. The tool-card outline reinforces selection without changing geometry. No physical weapon model, targeting change, new objects or rewards are introduced.

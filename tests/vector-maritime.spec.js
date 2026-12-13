@@ -22,6 +22,19 @@ for(const width of [320,390,768,1280]){
   await expect(scene.locator('[data-map] .iran-place:not([data-location])')).toHaveCount(3);
   expect(await scene.locator('[data-location]').evaluateAll(nodes=>nodes.map(node=>node.dataset.location))).toEqual(['usa-1','usa-2','israel-1','israel-2']);
   await expect(scene.locator('[data-family] > g')).toHaveCount(8);
+  await expect(scene.locator('[data-family-idle-wave]')).toHaveCount(8);
+  await expect(scene.locator('[data-cabin-curtain]')).toHaveCount(7);
+  await expect(scene.locator('[data-seabird-wings]')).toHaveCount(3);
+  for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]']){
+   await expect(scene.locator(selector).first()).toHaveCSS('animation-name','none');
+   await expect(scene.locator(selector).first()).toBeVisible();
+  }
+  for(const selector of ['[data-cabin-curtain]','[data-seabird-wings]']){
+   await expect(scene.locator(selector).first()).toHaveAttribute('aria-hidden','true');
+   await expect(scene.locator(selector).first()).toHaveCSS('pointer-events','none');
+  }
+  const fills=await scene.locator('[data-special] .hit').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).fill));
+  expect(new Set(fills).size).toBe(3);
   expect(await scene.locator('[data-gun] [data-tool-svg]').evaluateAll(els=>els.map(e=>e.dataset.toolSvg))).toEqual(['quadcopter','delta','cartoon-rocket']);
   const refs=await scene.evaluate(el=>{
    const ids=[...el.querySelectorAll('[id^="g2-sea-"],[id^="g1-tool-"]')].map(e=>e.id);
@@ -50,6 +63,36 @@ test('maritime local decorative animations and controls respond without changing
  for(const [selector,name] of [['.sea-bubble','sea-bubble'],['.sea-sprout','sea-sway'],['.sea-pennant','sea-pennant'],['.sea-wake','sea-ripple'],['.sea-window','sea-glow']]){
   await expect(scene.locator(selector).first()).toHaveCSS('animation-name',name);
  }
+ // Sample local decorative motion without waiting out the animation cycles.
+ for(const [selector,name,property,fraction] of [
+  ['.maritime-wing-flap','maritime-bird-flap','transform',.35],
+  ['.maritime-curtain-light','maritime-curtain-glimmer','opacity',1],
+  ['[data-family-idle-wave]','maritime-family-wave','transform',.14]
+ ]){
+  const part=scene.locator(selector).first();
+  await expect(part).toHaveCSS('animation-name',name);
+  const sample=await part.evaluate((el,{name,property,fraction})=>{
+   const animation=el.getAnimations().find(a=>a.animationName===name);
+   const timing=animation.effect.getTiming();
+   const placement=()=>{const m=el.parentElement.getCTM();return [m.a,m.b,m.c,m.d,m.e,m.f]};
+   animation.pause();animation.currentTime=timing.delay;
+   const before=placement(),start=getComputedStyle(el)[property];
+   animation.currentTime=timing.delay+timing.duration*fraction;
+   const after=placement(),end=getComputedStyle(el)[property];
+   animation.play();return {before,after,start,end};
+  },{name,property,fraction});
+  expect(sample.before).toEqual(sample.after);
+  expect(sample.start).not.toBe(sample.end);
+ }
+ const toggle=page.locator('[data-ambient-toggle]');
+ await toggle.click();
+ for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]']){
+  await expect(scene.locator(selector).first()).toHaveCSS('animation-play-state','paused');
+ }
+ await toggle.click();
+ for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]']){
+  await expect(scene.locator(selector).first()).toHaveCSS('animation-play-state','running');
+ }
  const first=scene.locator('[data-gun="gun-1"]');
  await expect(first.locator('.vector-rotor')).toHaveCount(4);
  await first.click();
@@ -58,6 +101,9 @@ test('maritime local decorative animations and controls respond without changing
  await expect(first.locator('.vector-rotor').first()).toHaveCSS('animation-name','none');
  await page.emulateMedia({reducedMotion:'reduce'});
  await expect(scene.locator('.sea-pennant')).toHaveCSS('animation-name','none');
+ for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]']){
+  await expect(scene.locator(selector).first()).toHaveCSS('animation-name','none');
+ }
 });
 test('capture second edition vector close-ups @screenshots',async({page})=>{
  test.setTimeout(60000);

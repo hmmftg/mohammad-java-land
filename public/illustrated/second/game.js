@@ -39,7 +39,28 @@ shipArt.insertAdjacentHTML('beforeend','<g data-ship-paint aria-hidden="true" po
 const smoke=shipArt.querySelector('.production-ship-smoke');
 smoke.insertAdjacentHTML('beforeend','<g data-smoke-lining aria-hidden="true" pointer-events="none">'+[[326,20,7],[340,15,9],[356,12,10],[371,10,7]].map(([x,y,r],i)=>'<g transform="translate('+x+' '+y+')"><g class="storybook-smoke-light" style="animation-delay:'+(-i*580)+'ms"><path d="M'+(-r*.57)+' '+(-r*.1)+'Q'+(-r*.35)+' '+(-r*.7)+' '+(r*.24)+' '+(-r*.58)+'" fill="none" stroke="#fffefa" stroke-width="2" stroke-linecap="round"/><circle cx="'+(r*.35)+'" cy="'+(r*.2)+'" r="'+(r*.18)+'" fill="#dbeaf2"/></g></g>').join('')+'</g>');
 shipArt.insertAdjacentHTML('beforeend','<g data-painted-wake aria-hidden="true" pointer-events="none">'+[[48,176,24],[112,183,28],[319,180,30],[394,185,24]].map(([x,y,w],i)=>'<g transform="translate('+x+' '+y+')"><g class="storybook-wake-ribbon" style="animation-delay:'+(-i*670)+'ms"><path d="M'+(-w/2)+' 0Q0-5 '+w/2+' 0" fill="none" stroke="#c7ecf7" stroke-width="2.2" stroke-linecap="round"/><path d="M-5 4Q0 2 5 4" fill="none" stroke="#fff9d8" stroke-width="1.5" stroke-linecap="round"/></g></g>').join('')+'</g>');
+// Decorate the existing seven cabin windows inside their original frames.
+// Keep the original panes and their light animation in place.
+for(const [i,pane] of [...shipArt.querySelectorAll('.sea-window')].entries()){
+ const w=Number(pane.getAttribute('width')),h=Number(pane.getAttribute('height'));
+ const color=['#f2b6a4','#b6c8df','#b9d6a5','#edd395'][i%4];
+ pane.insertAdjacentHTML('afterend','<g data-cabin-curtain aria-hidden="true" pointer-events="none"><g class="maritime-curtain-light" style="animation-delay:'+(-i*430)+'ms"><path d="M3 3H'+(w*.46+2)+'Q'+(w*.32+2)+' '+(h*.32+2)+' 3 '+(h*.55+2)+'ZM'+(w+1)+' 3H'+(w*.54+2)+'Q'+(w*.68+2)+' '+(h*.32+2)+' '+(w+1)+' '+(h*.55+2)+'Z" fill="'+color+'" stroke="#fff1d2" stroke-width=".6"/><path d="M3 3H'+(w+1)+'" stroke="#fff6d8" stroke-width="1"/></g></g>');
+}
 ship.insertAdjacentHTML('beforebegin',shoreMarkup());
+// Preserve each shore bird's original coordinates and its existing sideways
+// drift; independently animate the inner wing silhouette and highlight.
+const shore=root.querySelector('[data-sea-vector="shore"]');
+for(const [i,bird] of [...shore.querySelectorAll('.sea-bird')].entries()){
+ const outer=document.createElementNS('http://www.w3.org/2000/svg','g');
+ outer.setAttribute('data-seabird-wings','');
+ outer.setAttribute('aria-hidden','true');
+ outer.setAttribute('pointer-events','none');
+ const wings=document.createElementNS('http://www.w3.org/2000/svg','g');
+ wings.setAttribute('class','maritime-wing-flap');
+ wings.style.animationDelay=(-i*370)+'ms';
+ bird.before(outer);outer.append(wings);wings.append(bird);
+ wings.insertAdjacentHTML('beforeend','<path d="M-13-1Q-8-7-3-2M3-2Q8-7 13-1" fill="none" stroke="#e8f9f8" stroke-width=".9" stroke-linecap="round"/>');
+}
 // Three fictional display illustrations, no changes to the classic controller,
 // its timing, existing symbolic effects, origins or selection rules.
 // The shared controller reuses the native artwork from each control.
@@ -51,6 +72,11 @@ for(const [i,name] of ['quadcopter','delta','cartoon-rocket'].entries()){
 // Preserve the eight original figures, their scales, and their placement.
 // The face and outfit details are independent of the existing limb animation.
 for(const [i,person] of [...root.querySelectorAll('[data-family] > g > g')].entries()){
+ // Wave gently during idle time only. Existing walking classes and their
+ // animation retain control during actions. No change to placement/pivots.
+ const arm=person.querySelector('.family-arm.limb-right');
+ arm.setAttribute('data-family-idle-wave','');
+ arm.style.setProperty('--family-wave-delay',(-i*730)+'ms');
  const face=document.createElementNS('http://www.w3.org/2000/svg','g');
  face.setAttribute('class','sea-family-face');
  face.style.animationDelay=(-i*370)+'ms';
