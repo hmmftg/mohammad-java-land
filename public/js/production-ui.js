@@ -1,4 +1,5 @@
 import { cropMarkup } from './production-assets.js';
+import { installWorkshopStage } from './workshop-stage.js';
 
 const themes={first:'purple',second:'green',third:'orange',collection:'collection'};
 const ornament=(group,name,className)=>'<span class="production-ornament '+className+'" aria-hidden="true">'+cropMarkup(group,name,{fluid:true})+'</span>';
@@ -91,6 +92,7 @@ export function decorateNotebook() {
   }[drawing];
   heading.insertAdjacentHTML('beforeend','<svg class="notebook-motif" data-notebook-motif aria-hidden="true" focusable="false" viewBox="-24 -10 48 20"><g class="notebook-motif-light">'+motif+'</g></svg>');
   document.body.dataset.productionUi='true';
+  if(drawing==='third')installWorkshopStage(document.querySelector('[data-third-game]'));
 }
 
 export function decorateCollection() {
