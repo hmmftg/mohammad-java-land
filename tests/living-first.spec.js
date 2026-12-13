@@ -2,6 +2,17 @@ const {test,expect}=require('@playwright/test');
 const {mkdir}=require('node:fs/promises');
 const {resolve}=require('node:path');
 const route='./illustrated/first/',root='[data-game-scene]';
+async function expectSceneryCounts(scene,counts){
+ await expect.poll(()=>scene.evaluate((el,checks)=>checks.map(([selector])=>el.querySelectorAll(selector).length),counts),{message:'Scenery counts: '+counts.map(([s])=>s).join(', ')}).toEqual(counts.map(([,count])=>count));
+}
+async function expectDecorativeGroups(scene,selectors){
+ const failures=await scene.evaluate((el,checks)=>checks.flatMap(selector=>{
+  const nodes=[...el.querySelectorAll(selector)];
+  if(!nodes.length)return [selector+': missing'];
+  return nodes.flatMap((node,i)=>node.getAttribute('aria-hidden')==='true'&&getComputedStyle(node).pointerEvents==='none'?[]:[selector+'['+i+']: expected aria-hidden and pointer-events none']);
+ }),selectors);
+ expect(failures,'Decorative SVG groups remain non-interactive').toEqual([]);
+}
 test('HUD selection does not start a display, flags and ten tools remain visible', {tag:'@fast'}, async ({page})=>{
  await page.goto(route);
  await expect(page.locator('[data-hud]')).toBeVisible();
@@ -20,12 +31,9 @@ test('HUD selection does not start a display, flags and ten tools remain visible
  await expect(scene.locator('[data-vector-scenery]')).toHaveCount(9);
  await expect(scene.locator('[data-vector-tree]')).toHaveCount(21);
  await expect(scene.locator('[data-vector-house]')).toHaveCount(4);
- for(const [name,count] of [['bird-wings',3],['bird-body',3],['roof-tiles',4],['door-carving',4],['cottage-details',4],['lantern-glass',1],['lighthouse-masonry',1],['dock-grain',1],['sea-foam',1]]){
-  const art=scene.locator('[data-coastal-'+name+']');
-  await expect(art).toHaveCount(count);
-  await expect(art.first()).toHaveAttribute('aria-hidden','true');
-  await expect(art.first()).toHaveCSS('pointer-events','none');
- }
+ const coastal=[['bird-wings',3],['bird-body',3],['roof-tiles',4],['door-carving',4],['cottage-details',4],['lantern-glass',1],['lighthouse-masonry',1],['dock-grain',1],['sea-foam',1]].map(([name,count])=>['[data-coastal-'+name+']',count]);
+ await expectSceneryCounts(scene,coastal);
+ await expectDecorativeGroups(scene,coastal.map(([selector])=>selector));
  await expect(scene.locator('.coastal-window-light')).toHaveCount(8);
  await expect(scene.locator('.coastal-foam-ribbon')).toHaveCount(18);
  expect(await scene.evaluate(el=>[...el.querySelectorAll('[fill^="url(#g1-coast-"]')].every(n=>document.getElementById(n.getAttribute('fill').slice(5,-1))))).toBeTruthy();
@@ -36,24 +44,29 @@ test('HUD selection does not start a display, flags and ten tools remain visible
  await expect(scene.locator('[data-landscape-sails] .landscape-sail-billow > path')).toHaveCount(3);
  await expect(scene.locator('[data-boat-glass] .landscape-boat-glint')).toHaveCount(3);
  await expect(scene.locator('[data-harbour-polish] circle')).toHaveCount(7);
- for(const [selector,count] of [['[data-nature-butterfly]',3],['[data-nature-wing-cells]',3],['[data-nature-butterfly-face]',3],['.nature-wing-satin',6],['[data-nature-sun-corona]',1],['[data-nature-sun-face]',1],['[data-nature-foliage]',21],['[data-nature-foliage] .nature-canopy-satin > g',189],['[data-nature-bark]',21],['[data-nature-petal-layers]',9],['[data-nature-petal-layers] .nature-petal-light > g',45],['[data-nature-flower-center]',9],['[data-nature-meadow-leaves]',9],['[data-nature-cloud-depth]',1]]){
-  await expect(scene.locator(selector)).toHaveCount(count);
- }
+ await expectSceneryCounts(scene,[['[data-nature-butterfly]',3],['[data-nature-wing-cells]',3],['[data-nature-butterfly-face]',3],['.nature-wing-satin',6],['[data-nature-sun-corona]',1],['[data-nature-sun-face]',1],['[data-nature-foliage]',21],['[data-nature-foliage] .nature-canopy-satin > g',189],['[data-nature-bark]',21],['[data-nature-petal-layers]',9],['[data-nature-petal-layers] .nature-petal-light > g',45],['[data-nature-flower-center]',9],['[data-nature-meadow-leaves]',9],['[data-nature-cloud-depth]',1]]);
  expect(new Set(await scene.locator('[data-nature-butterfly]').evaluateAll(nodes=>nodes.map(el=>el.dataset.natureButterfly))).size).toBe(3);
- for(const selector of ['[data-nature-butterfly-face]','[data-nature-wing-cells]','[data-nature-sun-corona]','[data-nature-foliage]','[data-nature-bark]','[data-nature-petal-layers]','[data-nature-cloud-depth]']){
-  await expect(scene.locator(selector).first()).toHaveAttribute('aria-hidden','true');
-  await expect(scene.locator(selector).first()).toHaveCSS('pointer-events','none');
- }
+ await expectDecorativeGroups(scene,['[data-nature-butterfly-face]','[data-nature-wing-cells]','[data-nature-sun-corona]','[data-nature-foliage]','[data-nature-bark]','[data-nature-petal-layers]','[data-nature-cloud-depth]']);
  const paint=await scene.evaluate(el=>{
   const ids=[...el.querySelectorAll('[id^="g1-nature-"]')].map(n=>n.id);
   const uses=[...el.querySelectorAll('[fill^="url(#g1-nature-"]')].map(n=>n.getAttribute('fill').slice(5,-1));
   return {unique:ids.length===new Set(ids).size,missing:uses.filter(id=>!document.getElementById(id)),count:uses.length};
  });
  expect(paint.unique).toBeTruthy();expect(paint.missing).toEqual([]);expect(paint.count).toBeGreaterThan(200);
- for(const selector of ['[data-canopy-lights]','[data-landscape-sails]','[data-boat-glass]','[data-harbour-polish]']){
-  await expect(scene.locator(selector).first()).toHaveAttribute('aria-hidden','true');
-  await expect(scene.locator(selector).first()).toHaveCSS('pointer-events','none');
- }
+ await expectDecorativeGroups(scene,['[data-canopy-lights]','[data-landscape-sails]','[data-boat-glass]','[data-harbour-polish]']);
+ await expect(page.locator(root)).toHaveAttribute('data-action-state','idle');
+});
+
+test('scenery animations preserve local pivots, pause and reduced-motion visibility', {tag:'@fast'}, async ({page})=>{
+ // This independent rendering contract samples 15 animations. Keep the
+ // default timeout for the HUD and other fast tests; allow headroom here.
+ test.setTimeout(30000);
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto(route);
+ await expect(page.locator('[data-tool-id]')).toHaveCount(10);
+ await page.locator('[data-tool-id="tool-08"]').click();
+ const scene=page.locator('[data-living-scene]');
+ await expect(scene.locator('[data-coastal-sea-foam]')).toHaveCount(1);
  const motions=[
   ['.landscape-leaf-light','landscape-leaf-glimmer','opacity',1],
   ['.landscape-sail-billow','landscape-cloth-billow','transform',1],
@@ -71,30 +84,47 @@ test('HUD selection does not start a display, flags and ten tools remain visible
   ['.coastal-dock-light','coastal-painted-shine','opacity',1],
   ['.coastal-foam-ribbon','coastal-foam-drift','transform',1]
  ];
- for(const [selector,name,property,fraction] of motions){
-  const part=scene.locator(selector).first();
-  await expect(part).toHaveCSS('animation-name',name);
-  const sample=await part.evaluate((el,{name,property,fraction})=>{
-   const a=el.getAnimations().find(x=>x.animationName===name),timing=a.effect.getTiming();
-   const placement=()=>{const m=el.parentElement.getCTM();return [m.a,m.b,m.c,m.d,m.e,m.f]};
-   a.pause();a.currentTime=timing.delay;
-   const before=placement(),start=getComputedStyle(el)[property];
-   a.currentTime=timing.delay+timing.duration*fraction;
-   const after=placement(),end=getComputedStyle(el)[property];
-   a.play();return {before,after,start,end};
-  },{name,property,fraction});
-  expect(sample.before).toEqual(sample.after);
-  expect(sample.start).not.toBe(sample.end);
+ const selectors=motions.map(([selector])=>selector);
+ async function expectMotionStyles(property,expected){
+  await expect.poll(()=>scene.evaluate((el,{selectors,property})=>selectors.map(s=>{
+   const part=el.querySelector(s);
+   return part?getComputedStyle(part)[property]:null;
+  }),{selectors,property}),{message:'Scenery '+property+': '+selectors.join(', ')}).toEqual(expected);
  }
- await page.locator('[data-pause]').click();
- for(const [selector] of motions)await expect(scene.locator(selector).first()).toHaveCSS('animation-play-state','paused');
- await page.locator('[data-pause]').click();
- for(const [selector] of motions)await expect(scene.locator(selector).first()).toHaveCSS('animation-play-state','running');
- await page.emulateMedia({reducedMotion:'reduce'});
- for(const [selector] of motions){
-  await expect(scene.locator(selector).first()).toHaveCSS('animation-name','none');
-  await expect(scene.locator(selector).first()).toBeVisible();
- }
+ await test.step('sample all 15 local animation contracts',async()=>{
+  await expectMotionStyles('animationName',motions.map(([,name])=>name));
+  const samples=await scene.evaluate((el,checks)=>checks.map(([selector,name,property,fraction])=>{
+   const part=el.querySelector(selector);
+   const animation=part.getAnimations().find(x=>x.animationName===name);
+   if(!animation)return {selector,missing:true};
+   const timing=animation.effect.getTiming();
+   const placement=()=>{const m=part.parentElement.getCTM();return [m.a,m.b,m.c,m.d,m.e,m.f]};
+   animation.pause();
+   try{
+    animation.currentTime=timing.delay;
+    const before=placement(),start=getComputedStyle(part)[property];
+    animation.currentTime=timing.delay+timing.duration*fraction;
+    const after=placement(),end=getComputedStyle(part)[property];
+    return {selector,before,after,start,end};
+   }finally{animation.play()}
+  }),motions);
+  for(const sample of samples){
+   expect(sample.missing,sample.selector+' animation missing').not.toBe(true);
+   expect(sample.before,sample.selector+' stationary parent matrix').toEqual(sample.after);
+   expect(sample.start,sample.selector+' animated property changes').not.toBe(sample.end);
+  }
+ });
+ await test.step('ambient pause and resume',async()=>{
+  await page.locator('[data-pause]').click();
+  await expectMotionStyles('animationPlayState',motions.map(()=> 'paused'));
+  await page.locator('[data-pause]').click();
+  await expectMotionStyles('animationPlayState',motions.map(()=> 'running'));
+ });
+ await test.step('reduced motion retains every sampled illustration',async()=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expectMotionStyles('animationName',motions.map(()=> 'none'));
+  for(const selector of selectors)await expect(scene.locator(selector).first()).toBeVisible();
+ });
  await expect(page.locator(root)).toHaveAttribute('data-action-state','idle');
 });
 for(const width of [320,390,768,1280]){

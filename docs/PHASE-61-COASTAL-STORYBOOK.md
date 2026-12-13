@@ -13,3 +13,6 @@ PR #60 merged; [CI run 49094620943](https://github.com/hmmftg/mohammad-java-land
 
 ## Acceptance
 Green release, fast visual and existing 20-combination diagnostic matrix; all prior artwork retained; pointer-inert new art; local motion without changing stationary placement; no overflow; actual rendering review. New CI results and physical-device performance pending. The initial workshop layout change is verified by Phase 60 CI, not a claim that all layout shifts are eliminated.
+
+## Post-merge CI correction
+PR run 49095861893 passed; main push run 49096112135 failed only the accumulated HUD/scenery test, twice at its 15-second deadline under four workers. All 20 release tests and 37 other fast tests passed; Pages deployment was skipped. Split the static HUD/artwork contract from the 15-animation contract. Batch static SVG counts and decorative properties and animation sampling/style queries into browser-side snapshots to reduce protocol round trips. Keep every original count, local matrix, animation-property change, pause/resume and reduced-motion visibility assertion; check decorative groups across all instances. Only the dedicated animation test receives a 30-second budget, not the global timeout. No production code, artwork or workflow filters changed. Fresh CI pending.
