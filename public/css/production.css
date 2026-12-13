@@ -1068,3 +1068,13 @@ body.illustrated[data-drawing="second"][data-decorative-paused=true] :is(.mariti
 @media(prefers-reduced-motion:reduce) {
  body.illustrated[data-drawing="second"] :is(.maritime-material-cabin-light,.maritime-material-hull-sheen,.maritime-material-deck-light,.maritime-material-porthole-light,.maritime-material-water-sheen,.maritime-material-planter-light,.maritime-material-leaf-light,.maritime-material-wave-ribbon) {animation:none!important;transform:none!important;opacity:.94}
 }
+
+/* Phase 58 — consistent typographic hierarchy without replacing existing
+   notebook frames, corner ornaments, or per-edition header layouts. */
+body.illustrated[data-drawing="first"] {--chapter-title:#68479a}
+body.illustrated[data-drawing="second"] {--chapter-title:#35784e}
+body.illustrated[data-drawing="third"] {--chapter-title:#a95832}
+body.illustrated[data-drawing] .edition-heading h1 {
+ color:var(--chapter-title);text-shadow:0 2px 0 #fff8e4,0 3px 8px #926a8a25;
+}
+body.illustrated[data-drawing] .edition-heading p {line-height:1.65}

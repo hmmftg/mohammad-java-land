@@ -277,3 +277,57 @@ body[data-drawing="collection"]{min-height:100svh;background:#fffaf1;color:#293d
   box-shadow:inset 0 3px 0 #0002,inset 0 0 0 2px #fff9;
 }
 .collection .edition-link:active {box-shadow:inset 0 2px 0 #ac926940}
+
+/* Phase 58 — premium storybook entrance. Keep native links and original
+   cover image geometry. All new art is purely decorative and pointer-inert. */
+.collection {width:min(100%,1200px)}
+.collection .collection-intro {
+ isolation:isolate;overflow:hidden;max-width:780px;
+ background:radial-gradient(ellipse at 50% 10%,#fffef1 0,#fff1ce 42%,#eadbf0 100%);
+ border:2px solid #d5b584;border-radius:26px;
+ box-shadow:inset 0 0 0 4px #fff9e4,0 6px 0 #d9c2a1,0 14px 28px #8f6c4430;
+ padding:clamp(23px,4vw,36px) 18px;
+}
+.collection .collection-hero-art {position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.collection .notebook-emblem {width:112px;height:88px;margin-bottom:8px;filter:drop-shadow(0 5px 3px #8a674535)}
+.collection h1 {font-size:clamp(2rem,6.1vw,3.5rem);color:#583e69;text-shadow:0 2px 0 #fff8df}
+.collection .collection-kicker {color:#755138}
+.collection .collection-description {max-width:540px;margin:6px auto;color:#465c63}
+.collection .collection-grid {gap:20px}
+.collection .drawing-card {border-radius:22px;border-width:2px;box-shadow:0 5px 0 var(--card-edge),0 12px 24px #69523a24}
+.collection .drawing-cover {padding:5px}
+.collection .drawing-cover img {border-radius:13px}
+.collection .cover-atmosphere {position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);pointer-events:none;z-index:1}
+.collection .drawing-card-body {padding:16px;gap:7px;min-height:202px}
+.collection .chapter-stamp {inset-block-start:16px;inset-inline-end:16px;width:30px;height:30px}
+.collection .drawing-number {width:30px;height:30px}
+.collection .drawing-title {font-size:clamp(1.18rem,2.5vw,1.46rem);color:#3f3652}
+.collection .drawing-card p {font-size:.92rem;line-height:1.75}
+.collection .play-label {min-height:48px;font-size:.95rem}
+.collection .edition-link {min-height:46px;border-radius:13px}
+.collection .collection-credit {background:#fff5e3;border:1px solid #dec8a5;border-radius:14px;padding:12px}
+.collection :is(.cover-mote,.hero-paper-star) {transform-box:view-box;transform-origin:0 0;opacity:.86}
+@media(max-width:760px) {
+ .collection .drawing-card {display:grid;grid-template-columns:minmax(0,1fr)}
+ .collection .drawing-cover img {height:auto;aspect-ratio:16/9}
+ .collection .drawing-card-body {min-height:0;padding:14px}
+ .collection .chapter-stamp {inset-block-start:14px;inset-inline-end:14px}
+ .collection .notebook-emblem {width:96px;height:76px}
+}
+@media(min-width:761px) and (max-width:1000px) {
+ .collection .collection-grid>.edition-choice:last-child {width:calc((100% - 20px)/2)}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .collection .hero-paper-star {animation:gallery-paper-star 4.8s ease-in-out 2 alternate}
+ .collection .cover-mote {animation:gallery-cover-mote 4.2s ease-in-out 2 alternate}
+ .collection .drawing-card:focus-visible .cover-mote,.collection .drawing-card:active .cover-mote {animation:gallery-cover-mote 1.2s ease-in-out 1}
+ @media(hover:hover) {.collection .drawing-card:hover .cover-mote {animation:gallery-cover-mote 1.2s ease-in-out 1}}
+}
+@keyframes gallery-paper-star {from{opacity:.55;transform:scale(.88)}to{opacity:1;transform:scale(1.1) rotate(7deg)}}
+@keyframes gallery-cover-mote {from{opacity:.48;transform:translateY(0)}to{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce) {
+ .collection :is(.cover-mote,.hero-paper-star) {animation:none!important;transform:none!important;opacity:.86}
+}
+@media(prefers-contrast:more) {
+ .collection :is(.collection-intro,.drawing-card,.edition-link,.collection-credit) {border-color:#51473d}
+}
