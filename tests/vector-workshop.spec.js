@@ -185,13 +185,15 @@ test('seven workshop faces coordinate six poses with selection, reaction and red
   const outer=nodes[0].closest('[data-character-profile]');
   const matrix=()=>{const m=outer.getCTM();return [m.a,m.b,m.c,m.d,m.e,m.f]};
   const before=matrix(),frames=[];
-  for(const animation of animations)animation.pause();
+  // Seeking samples synchronously without taking ownership of playback.
+  // WAAPI play()/pause() overrides future CSS animation-play-state changes.
+  const originalTimes=animations.map(a=>a.currentTime);
   for(let i=0;i<6;i++){
    for(const animation of animations)animation.currentTime=i*3000+1500;
    frames.push(nodes.filter(n=>getComputedStyle(n).opacity==='1').map(n=>n.getAttribute('data-expression-pose')));
   }
   const after=matrix();
-  for(const animation of animations)animation.play();
+  animations.forEach((a,i)=>{a.currentTime=originalTimes[i]});
   return {frames,before,after};
  });
  expect(sequence.frames).toEqual(['smile','curious','delighted','surprised','thoughtful','giggle'].map(v=>[v]));
@@ -217,6 +219,7 @@ test('seven workshop faces coordinate six poses with selection, reaction and red
  });
  await expect(pilot).toHaveAttribute('data-expression-outside','');
  await expect(poses.first()).toHaveCSS('animation-play-state','paused');
+ await expect.poll(()=>poses.evaluateAll(nodes=>nodes.every(n=>n.getAnimations().every(a=>a.playState==='paused'&&!a.pending)))).toBeTruthy();
  await expect(family).not.toHaveAttribute('data-expression-outside','');
  // At normal motion, freeze the actual idle timeline with the existing
  // preference and assert exact animation identity and time across action.
@@ -230,13 +233,13 @@ test('seven workshop faces coordinate six poses with selection, reaction and red
   const nodes=[...el.querySelectorAll('[data-expression-pose],[data-expression-posture],[data-expression-head-tilt],[data-expression-gaze]')];
   const animations=nodes.map(n=>n.getAnimations()[0]);
   const samples=[];
-  for(const a of animations)a.pause();
+  const originalTimes=animations.map(a=>a.currentTime);
   for(const t of [4500,7500,13500]){
    for(const a of animations)a.currentTime=t-2000;
    samples.push({pose:nodes.filter(n=>n.hasAttribute('data-expression-pose')&&getComputedStyle(n).opacity==='1').map(n=>n.dataset.expressionPose),
     transforms:nodes.filter(n=>!n.hasAttribute('data-expression-pose')).map(n=>getComputedStyle(n).transform)});
   }
-  for(const a of animations)a.play();
+  animations.forEach((a,i)=>{a.currentTime=originalTimes[i]});
   return samples;
  });
  expect(gestures.map(x=>x.pose)).toEqual([['curious'],['delighted'],['thoughtful']]);
@@ -248,11 +251,16 @@ test('seven workshop faces coordinate six poses with selection, reaction and red
  const frozen=await child.evaluate(async el=>{
   const nodes=[...el.querySelectorAll('[data-expression-pose],[data-expression-posture],[data-expression-head-tilt],[data-expression-gaze]')];
   const animations=nodes.map(n=>n.getAnimations()[0]);
+  // Flush CSS and await the browser's actual pause transition, not just
+  // the computed animation-play-state declaration.
+  nodes.forEach(n=>getComputedStyle(n).animationPlayState);
   await Promise.all(animations.map(a=>a.ready));
   window.__frozenExpressions=animations;
   window.__frozenSmile=el.querySelector('[data-expression-pose="smile"]').getAnimations()[0];
-  return {times:animations.map(a=>a.currentTime),pose:nodes.filter(n=>n.hasAttribute('data-expression-pose')&&getComputedStyle(n).opacity==='1').map(n=>n.dataset.expressionPose)};
+  return {states:animations.map(a=>a.playState),times:animations.map(a=>a.currentTime),pose:nodes.filter(n=>n.hasAttribute('data-expression-pose')&&getComputedStyle(n).opacity==='1').map(n=>n.dataset.expressionPose),
+   transforms:nodes.filter(n=>!n.hasAttribute('data-expression-pose')).map(n=>getComputedStyle(n).transform)};
  });
+ expect(frozen.states).toEqual(Array(frozen.times.length).fill('paused'));
  await page.clock.install({time:new Date('2030-01-01T00:00:00Z')});
  await page.clock.pauseAt(new Date('2030-01-01T00:00:01Z'));
  const childBox=await child.boundingBox();
@@ -267,32 +275,43 @@ test('seven workshop faces coordinate six poses with selection, reaction and red
  const recovered=await child.evaluate(el=>{
   const nodes=[...el.querySelectorAll('[data-expression-pose],[data-expression-posture],[data-expression-head-tilt],[data-expression-gaze]')];
   const animations=nodes.map(n=>n.getAnimations()[0]);
-  return {same:animations.every((a,i)=>a===window.__frozenExpressions[i]),times:animations.map(a=>a.currentTime),pose:nodes.filter(n=>n.hasAttribute('data-expression-pose')&&getComputedStyle(n).opacity==='1').map(n=>n.dataset.expressionPose)};
+  return {same:animations.every((a,i)=>a===window.__frozenExpressions[i]),states:animations.map(a=>a.playState),times:animations.map(a=>a.currentTime),pose:nodes.filter(n=>n.hasAttribute('data-expression-pose')&&getComputedStyle(n).opacity==='1').map(n=>n.dataset.expressionPose),
+   transforms:nodes.filter(n=>!n.hasAttribute('data-expression-pose')).map(n=>getComputedStyle(n).transform)};
  });
  expect(recovered.same).toBeTruthy();
+ expect(recovered.states).toEqual(frozen.states);
  expect(recovered.times).toEqual(frozen.times);
  expect(recovered.pose).toEqual(frozen.pose);
+ expect(recovered.transforms).toEqual(frozen.transforms);
  await toggle.evaluate(el=>el.click());
  await expect(child.locator('[data-expression-posture]')).toHaveCSS('animation-play-state','running');
  // Pause during a second, normally running reaction and verify that
  // the same idle animations resume after clearing the action and pause.
  const running=await child.evaluate(async el=>{
-  const a=el.querySelector('[data-expression-pose="smile"]').getAnimations()[0];
-  // Seek away from the initial profile offset to detect a restart.
-  await a.ready;a.currentTime=9200;return a.currentTime;
+  const nodes=[...el.querySelectorAll('[data-expression-pose],[data-expression-posture],[data-expression-head-tilt],[data-expression-gaze]')];
+  const animations=nodes.map(n=>n.getAnimations()[0]);
+  await Promise.all(animations.map(a=>a.ready));
+  // Seek the entire rig together, without overriding its CSS playback.
+  for(const a of animations)a.currentTime=9200;
+  return el.querySelector('[data-expression-pose="smile"]').getAnimations()[0].currentTime;
  });
  const again=await child.boundingBox();
  await page.mouse.click(again.x+again.width/2,again.y+again.height/2);
  await expect(child).toHaveAttribute('aria-busy','true');
  await page.clock.runFor(280);
+ // The browser's CSS timeline is independent of Playwright's fake JS
+ // timers. Observe genuine idle progression beneath the active mask.
+ await expect.poll(()=>child.evaluate(el=>el.querySelector('[data-expression-pose="smile"]').getAnimations()[0].currentTime)).toBeGreaterThan(running);
  await toggle.evaluate(el=>el.click());
  await expect(toggle).toHaveAttribute('aria-pressed','true');
  const mid=await child.evaluate(async el=>{
   const a=el.querySelector('[data-expression-pose="smile"]').getAnimations()[0];
-  await a.ready;return {same:a===window.__frozenSmile,time:a.currentTime};
+  getComputedStyle(el.querySelector('[data-expression-pose="smile"]')).animationPlayState;
+  await a.ready;return {same:a===window.__frozenSmile,time:a.currentTime,state:a.playState};
  });
  expect(mid.same).toBeTruthy();
- expect(mid.time).toBeGreaterThanOrEqual(running);
+ expect(mid.state).toBe('paused');
+ expect(mid.time).toBeGreaterThan(running);
  await page.clock.runFor(600);
  await expect(scene).toHaveAttribute('data-action-state','idle');
  expect(await child.evaluate(el=>el.querySelector('[data-expression-pose="smile"]').getAnimations()[0].currentTime)).toBe(mid.time);
