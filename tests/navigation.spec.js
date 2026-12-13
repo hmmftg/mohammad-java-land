@@ -10,6 +10,10 @@ const routes=games.flatMap(game=>['new','classic','picture'].filter(edition=>gam
 test('root and collection offer the same seven edition links, with enhanced cards first', {tag:'@fast'}, async ({page})=>{
  for(const path of ['./','./collection/']){
   await page.goto(path);
+  await expect(page).toHaveTitle('سرزمین محمدجواد — دفتر نقاشی‌ها');
+  await expect(page.locator('.collection-kicker')).toHaveText('دفتر نقاشی‌های محمدجواد');
+  await expect(page.locator('#collection-title')).toHaveText('سرزمین محمدجواد');
+  await expect(page.locator('.collection-credit')).toHaveText('طراح اصلی بازی‌ها: محمدجواد');
   const links=page.locator('.collection-grid a');
   await expect(links).toHaveCount(7);
   await expect(page.locator('.drawing-card')).toHaveCount(3);
@@ -31,6 +35,8 @@ for(const width of [320,390,768,1280]){
   const failed=[];page.on('pageerror',err=>failed.push(err.message));page.on('response',res=>{if(res.status()>=400||new URL(res.url()).origin!==base.origin)failed.push(res.url())});
   for(const {game,edition,path} of routes){
    await page.goto('./'+path);
+   await expect(page).toHaveTitle(/سرزمین محمدجواد/);
+   expect(await page.locator('body').innerText()).not.toMatch(/محمد(?!جواد)/);
    const nav=page.locator('.game-nav');
    await expect(nav).toHaveAttribute('data-nav-current',game.id);
    await expect(nav).toHaveAttribute('data-nav-current-edition',edition);
