@@ -255,34 +255,34 @@ body.illustrated[data-drawing="second"][data-decorative-paused=true] [data-new-g
 
 /* Phase 52 — immersive toy-box presentation. Existing decorative frame,
    original SVG artwork and all controls remain in place. */
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] {
+body.illustrated[data-drawing="third"] [data-third-game] {
  width:min(100%,1080px);gap:14px;
  --workshop-ink:#543959;
 }
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.edition-heading,.notebook) {
+body.illustrated[data-drawing="third"] [data-third-game] :is(.edition-heading,.notebook) {
  isolation:isolate;position:relative;
  background:radial-gradient(ellipse at 18% 0,#fce0a7 0,transparent 58%),
    radial-gradient(ellipse at 90% 90%,#d1e8e4 0,transparent 62%),#fff1da;
  box-shadow:0 5px 0 #c6a57577,0 13px 32px #9d69452e,inset 0 0 0 1px #fff9dc;
 }
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .edition-heading {
+body.illustrated[data-drawing="third"] [data-third-game] .edition-heading {
  min-height:156px;
  background:radial-gradient(ellipse at 50% 35%,#fffef1 0,#ffe9c3 40%,#efd3e8 100%);
 }
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .edition-heading h1 {
+body.illustrated[data-drawing="third"] [data-third-game] .edition-heading h1 {
  color:#67416e;text-shadow:0 2px 0 #fff8e4,0 3px 8px #926a8a35;
  font-size:clamp(1.7rem,5vw,2.9rem);
 }
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .edition-heading>div {z-index:2}
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .edition-heading .production-ornament {z-index:1}
+body.illustrated[data-drawing="third"] [data-third-game] .edition-heading>div {z-index:2}
+body.illustrated[data-drawing="third"] [data-third-game] .edition-heading .production-ornament {z-index:1}
 body.illustrated[data-drawing="third"] .workshop-atmosphere {
  position:absolute;inset:0;width:100%;height:100%;
  z-index:0;pointer-events:none;user-select:none;
 }
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.upper-layout,.lower-layout) {
+body.illustrated[data-drawing="third"] [data-third-game] :is(.upper-layout,.lower-layout) {
  position:relative;z-index:1;gap:12px;
 }
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .effect-stage {z-index:3}
+body.illustrated[data-drawing="third"] [data-third-game] .effect-stage {z-index:3}
 body.illustrated[data-drawing="third"] [data-workshop-palette] {
  --toy-light:#fff4ef;--toy-mid:#f2cdd8;--toy-edge:#c78ba7;--toy-shadow:#9a668b40;
 }
@@ -291,7 +291,7 @@ body.illustrated[data-drawing="third"] [data-workshop-palette="honey"] {--toy-li
 body.illustrated[data-drawing="third"] [data-workshop-palette="sky"] {--toy-light:#f1fbff;--toy-mid:#bddfee;--toy-edge:#85adc8;--toy-shadow:#6b96b640}
 body.illustrated[data-drawing="third"] [data-workshop-palette="lavender"] {--toy-light:#fcf5ff;--toy-mid:#ddc8ee;--toy-edge:#b295cb;--toy-shadow:#9675b040}
 body.illustrated[data-drawing="third"] [data-workshop-palette="peach"] {--toy-light:#fff9ed;--toy-mid:#f5c7a6;--toy-edge:#ce9b78;--toy-shadow:#b7856040}
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)[data-workshop-palette]:not(.is-active):not([aria-pressed=true]) {
+body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel,.penguin)[data-workshop-palette]:not(.is-active):not([aria-pressed=true]) {
  background:radial-gradient(ellipse at 48% 31%,#ffffffcc 0,transparent 57%),
    radial-gradient(circle at 8% 12%,#ffffffb0 0 2px,transparent 3px),
    radial-gradient(circle at 90% 17%,#ffffffa0 0 3px,transparent 4px),
@@ -301,12 +301,12 @@ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.
  border-radius:20px;
  box-shadow:inset 0 2px 0 #fff9,inset 0 -4px 0 var(--toy-shadow),0 4px 0 var(--toy-edge),0 8px 16px var(--toy-shadow);
 }
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)[data-workshop-palette] {
+body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel,.penguin)[data-workshop-palette] {
  position:relative;isolation:isolate;
 }
 /* Individual miniature display sets: broad stage rings, reflected light
    and luminous corner beads, behind all original illustration paths. */
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)[data-workshop-palette]:not(.is-active):not([aria-pressed=true])::before {
+body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel,.penguin)[data-workshop-palette]:not(.is-active):not([aria-pressed=true])::before {
  content:"";position:absolute;inset:8px 8px 28px;
  border-radius:14px;z-index:-1;pointer-events:none;
  background:
@@ -317,68 +317,100 @@ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.
    linear-gradient(145deg,#fff8,transparent 28%,transparent 72%,#fff5);
 }
 @media(prefers-reduced-motion:no-preference) {
- body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)[data-workshop-palette]:not(.is-active):not([aria-pressed=true])::before {
+ body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel,.penguin)[data-workshop-palette]:not(.is-active):not([aria-pressed=true])::before {
   animation:workshop-display-light 6s ease-in-out infinite alternate;
  }
 }
 @keyframes workshop-display-light {from{opacity:.52}to{opacity:1}}
-body.illustrated[data-drawing="third"][data-decorative-paused=true] [data-workshop-stage-ready] :is(.object,.panel,.penguin)::before {
+body.illustrated[data-drawing="third"][data-decorative-paused=true] [data-third-game] :is(.object,.panel,.penguin)::before {
  animation-play-state:paused!important;
 }
 @media(prefers-reduced-motion:reduce) {
- body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)::before {animation:none!important}
+ body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel,.penguin)::before {animation:none!important}
 }
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel,.penguin)[data-workshop-palette]::after {
+body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel,.penguin)[data-workshop-palette]::after {
  content:"";position:absolute;inset:5px;border:1px solid #fff9;
  border-radius:15px;pointer-events:none;z-index:2;
  box-shadow:inset 0 0 10px #fff5;
 }
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel)>svg {
+body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel)>svg {
  filter:drop-shadow(0 3px 2px #60473630);padding:4px 3px 30px;
 }
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .penguin {
+body.illustrated[data-drawing="third"] [data-third-game] .penguin {
  padding:3px;box-sizing:border-box;overflow:hidden;
 }
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .penguin>svg {
+body.illustrated[data-drawing="third"] [data-third-game] .penguin>svg {
  width:100%;height:100%;filter:drop-shadow(0 3px 2px #517e8940);
 }
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel) .label {
+body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel) .label {
  bottom:6px;inset-inline:6px;border-radius:10px;
  padding:4px 3px;font-size:clamp(.78rem,2.6vw,1.02rem);
 }
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel):not(.is-active):not([aria-pressed=true]) .label {
+body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel):not(.is-active):not([aria-pressed=true]) .label {
  background:#fffdf0ed;color:#543959;box-shadow:0 2px 0 #6d527220;
 }
-body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel):focus-visible {
+body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel):focus-visible {
  outline:3px solid #164e91;outline-offset:3px;
 }
 @media(min-width:761px) {
- body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.upper-layout,.lower-layout) {
+ body.illustrated[data-drawing="third"] [data-third-game] :is(.upper-layout,.lower-layout) {
   grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(210px,auto);
  }
- body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.upper-layout .object,.lower-layout .panel[data-panel],.upper-layout .penguin) {
-  height:clamp(210px,23vw,255px);min-height:210px;
+ body.illustrated[data-drawing="third"] [data-third-game] :is(.upper-layout .object,.lower-layout .panel[data-panel]) {
+  height:var(--workshop-card-height);min-height:var(--workshop-card-height);
  }
 }
 @media(max-width:760px) {
- body.illustrated[data-drawing="third"] [data-workshop-stage-ready] {gap:10px}
- body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .edition-heading {min-height:136px}
- body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.upper-layout,.lower-layout) {
+ body.illustrated[data-drawing="third"] [data-third-game] {gap:10px}
+ body.illustrated[data-drawing="third"] [data-third-game] .edition-heading {min-height:136px}
+ body.illustrated[data-drawing="third"] [data-third-game] :is(.upper-layout,.lower-layout) {
   grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(156px,auto);gap:10px;
  }
- body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.upper-layout .object,.lower-layout .panel[data-panel],.upper-layout .penguin) {
-  height:clamp(156px,45vw,238px);min-height:156px;
+ body.illustrated[data-drawing="third"] [data-third-game] :is(.upper-layout .object,.lower-layout .panel[data-panel]) {
+  height:var(--workshop-card-height);min-height:var(--workshop-card-height);
  }
 }
 @media(prefers-reduced-motion:no-preference) {
- body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel):not(.is-active):not([aria-pressed=true])::after {
+ body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel):not(.is-active):not([aria-pressed=true])::after {
   animation:workshop-frame-light 5.2s ease-in-out infinite alternate;
  }
 }
 @keyframes workshop-frame-light {from{opacity:.48}to{opacity:1}}
-body.illustrated[data-drawing="third"][data-decorative-paused=true] [data-workshop-stage-ready] :is(.object,.panel)::after {
+body.illustrated[data-drawing="third"][data-decorative-paused=true] [data-third-game] :is(.object,.panel)::after {
  animation-play-state:paused!important;
 }
 @media(prefers-reduced-motion:reduce) {
- body.illustrated[data-drawing="third"] [data-workshop-stage-ready] :is(.object,.panel)::after {animation:none!important}
+ body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel)::after {animation:none!important}
+}
+
+/* Phase 60 — reserve the illustrated workshop's eventual layout before
+   its module loads. The empty grids reserve the same row heights as the
+   populated grids; no skeleton controls or extra tab stops. */
+body.illustrated[data-drawing="third"] [data-third-game] {
+ --workshop-card-height:clamp(210px,23vw,255px);
+ --winter-hero-height:clamp(300px,32vw,380px);
+ --workshop-grid-gap:12px;
+}
+body.illustrated[data-drawing="third"] [data-third-game] .upper-layout .penguin {
+ grid-column:1/-1;height:var(--winter-hero-height);min-height:var(--winter-hero-height);
+}
+body.illustrated[data-drawing="third"] [data-third-game] .upper-layout:empty {
+ min-block-size:calc(2 * var(--workshop-card-height) + var(--winter-hero-height) + 2 * var(--workshop-grid-gap));
+}
+body.illustrated[data-drawing="third"] [data-third-game] .lower-layout:empty {
+ min-block-size:calc(4 * var(--workshop-card-height) + 3 * var(--workshop-grid-gap));
+}
+@media(max-width:760px) {
+ body.illustrated[data-drawing="third"] [data-third-game] {
+  --workshop-card-height:clamp(156px,45vw,238px);
+  --winter-hero-height:clamp(220px,70vw,340px);
+  --workshop-portrait-height:clamp(210px,67vw,320px);
+  --workshop-grid-gap:10px;
+ }
+ body.illustrated[data-drawing="third"] [data-third-game] .upper-layout:empty {
+  min-block-size:calc(3 * var(--workshop-card-height) + var(--winter-hero-height) + 3 * var(--workshop-grid-gap));
+ }
+ body.illustrated[data-drawing="third"] [data-third-game] .lower-layout:empty {
+  min-block-size:calc(5 * var(--workshop-card-height) + 2 * var(--workshop-portrait-height) + 6 * var(--workshop-grid-gap));
+ }
 }

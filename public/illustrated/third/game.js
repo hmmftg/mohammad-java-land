@@ -1,13 +1,14 @@
 import {workshopDefs,workshopMarkup,workshopIds} from './workshop-svg.js';
 import {characterPaintDefs,enrichWorkshopPerson,enrichWorkshopPenguin} from './character-art.js';
 import {materialPaintDefs,enrichWorkshopMaterial} from './material-art.js';
+import {winterPaintDefs,paintPenguinDiorama} from './penguin-diorama.js';
 import {decorateNotebook} from '../../js/production-ui.js';
 await import('../../third-version/game.js');
 decorateNotebook();
 const root=document.querySelector('[data-third-game]');
 const defs=document.createElementNS('http://www.w3.org/2000/svg','svg');
 defs.setAttribute('width','0');defs.setAttribute('height','0');defs.setAttribute('class','workshop-definitions');
-defs.setAttribute('aria-hidden','true');defs.setAttribute('focusable','false');defs.innerHTML=workshopDefs().replace('</defs>',characterPaintDefs()+materialPaintDefs()+'</defs>');root.prepend(defs);
+defs.setAttribute('aria-hidden','true');defs.setAttribute('focusable','false');defs.innerHTML=workshopDefs().replace('</defs>',characterPaintDefs()+materialPaintDefs()+winterPaintDefs()+'</defs>');root.prepend(defs);
 const controls=[...root.querySelectorAll('[data-object],[data-panel]')];
 const ids=controls.map(el=>el.dataset.object||el.dataset.panel).concat('penguin');
 if(ids.length!==workshopIds.length||ids.some(id=>!workshopIds.includes(id)))throw Error('Third drawing artwork does not match canonical controls');
@@ -105,6 +106,7 @@ for(const el of [...controls,root.querySelector('.penguin')]){
   const scarf=svg.querySelector('.workshop-scarf');
   scarf.insertAdjacentHTML('beforeend','<g data-scarf-stitch aria-hidden="true" pointer-events="none"><path class="handmade-knit" d="M-2 4l4 2-4 2 4 2-4 2 4 2" fill="none" stroke="#fff1d2" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><path d="M-5 23v3M-1 24v3M3 24v3" fill="none" stroke="#ca7565" stroke-width="1.1" stroke-linecap="round"/></g>');
   enrichWorkshopPenguin(character,eyes,head,breath,scarf);
+  paintPenguinDiorama(svg);
  }
 }
 // The existing controller clones the panel SVG for its local display effect.

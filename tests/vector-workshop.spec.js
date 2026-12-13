@@ -22,6 +22,25 @@ for(const width of [320,390,768,1280]){
   expect(await scene.locator('[data-workshop-art]').evaluateAll(nodes=>nodes.map(n=>n.dataset.workshopArt))).toEqual([...upper,'penguin',...lower]);
   await expect(scene.locator('[data-upper] image,[data-lower] image,[data-upper] foreignObject,[data-lower] foreignObject')).toHaveCount(0);
   await expect(scene.locator('.penguin')).toHaveAttribute('aria-hidden','true');
+  await expect(scene.locator('[data-winter-diorama]')).toHaveCount(1);
+  await expect(scene.locator('[data-winter-tree]')).toHaveCount(6);
+  await expect(scene.locator('[data-winter-crystal]')).toHaveCount(4);
+  await expect(scene.locator('.winter-snowflake')).toHaveCount(24);
+  await expect(scene.locator('[data-winter-plumage] path')).toHaveCount(8);
+  const diorama=scene.locator('[data-winter-diorama]');
+  await expect(diorama).toHaveAttribute('aria-hidden','true');
+  await expect(diorama).toHaveCSS('pointer-events','none');
+  expect(await diorama.evaluate(el=>el.nextElementSibling.hasAttribute('data-workshop-detail'))).toBeTruthy();
+  for(const name of ['.winter-snowflake','.winter-aurora','.winter-ice-ripple','.winter-plumage-light']){
+   await expect(scene.locator(name).first()).toHaveCSS('animation-name','none');
+   await expect(scene.locator(name).first()).toBeVisible();
+  }
+  const portrait=await scene.locator('.penguin').boundingBox();
+  const firstCard=await scene.locator('[data-object]').first().boundingBox();
+  expect(portrait.width).toBeGreaterThan(firstCard.width*1.8);
+  expect(portrait.height).toBeGreaterThanOrEqual(width<=760?220:300);
+  const targetHeight=width<=760?Math.min(340,Math.max(220,width*.7)):Math.min(380,Math.max(300,width*.32));
+  expect(Math.abs(portrait.height-targetHeight),'Full-width penguin height at '+width+'px').toBeLessThanOrEqual(1);
   await expect(scene.locator('.penguin .workshop-eyes')).toHaveCSS('animation-name','none');
   await expect(scene.locator('[data-object="vials"] [data-jar-bubbles]')).toHaveCount(2);
   await expect(scene.locator('[data-object="vials"] .workshop-joy-bubble')).toHaveCount(6);

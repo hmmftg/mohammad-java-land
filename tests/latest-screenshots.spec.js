@@ -53,6 +53,8 @@ for(const [name,width,height] of [['desktop',1280,800],['tablet',768,1024],['mob
    }
    if(route.name==='third'){
     await expect(page.locator('[data-penguin-head]')).toHaveCount(1);
+    await expect(page.locator('[data-winter-diorama]')).toHaveCount(1);
+    await expect(page.locator('.winter-snowflake')).toHaveCount(24);
     await expect(page.locator('[data-workshop-atmosphere]')).toHaveCount(3);
     await expect(page.locator('[data-third-game]')).toHaveAttribute('data-workshop-motion','still');
     await expect(page.locator('[data-penguin-frost-dust] .storybook-frost-mote')).toHaveCount(6);
