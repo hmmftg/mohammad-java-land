@@ -136,6 +136,71 @@ body[data-drawing="collection"]{min-height:100svh;background:#fffaf1;color:#293d
   }
 }
 
+/* Phase 49: a living drawing-book entrance, preserving all cover artwork.
+   The chapter stamps occupy the spare space opposite the original number.
+   No links, layout movement, scripts or user-facing controls are added. */
+.collection .collection-intro::before,
+.collection .collection-intro::after {
+  content:"";position:absolute;inset-block-start:9px;
+  inline-size:22px;block-size:22px;border-block-start:2px solid #e6c997;
+  pointer-events:none;opacity:.85;
+}
+.collection .collection-intro::before {
+  inset-inline-start:9px;border-inline-start:2px solid #e6c997;border-start-start-radius:12px;
+}
+.collection .collection-intro::after {
+  inset-inline-end:9px;border-inline-end:2px solid #e6c997;border-start-end-radius:12px;
+}
+.collection [data-notebook-gilding],.collection .chapter-stamp {
+  pointer-events:none;
+}
+.collection .drawing-card-body {position:relative}
+.collection .chapter-stamp {
+  position:absolute;inset-block-start:14px;inset-inline-end:14px;
+  display:grid;place-items:center;inline-size:30px;block-size:30px;
+  border:1px solid var(--card-edge);border-radius:8px 11px 8px 11px;
+  background:linear-gradient(145deg,#fffdf1,var(--card-tint));
+  box-shadow:inset 0 1px 0 #fff,0 1px 0 var(--card-edge);
+}
+.collection .chapter-stamp svg {display:block;width:24px;height:24px;overflow:visible}
+.collection :is(.notebook-spark-motion,.chapter-stamp-art) {
+  transform-box:fill-box;transform-origin:center;
+}
+@media(max-width:760px) {
+  .collection .chapter-stamp {inset-block-start:10px;inset-inline-end:10px;inline-size:24px;block-size:24px}
+  .collection .chapter-stamp svg {width:20px;height:20px}
+}
+@media(max-width:440px) {
+  .collection .chapter-stamp {inset-block-start:12px;inset-inline-end:12px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .collection .notebook-spark-motion {animation:notebook-page-twinkle 1.3s ease-in-out 2}
+  .collection .notebook-page-spark:nth-of-type(2) .notebook-spark-motion {animation-delay:160ms}
+  .collection .drawing-card:focus-visible .chapter-stamp-art {animation:chapter-stamp-pop 720ms ease-out 1}
+  .collection .drawing-card:active .chapter-stamp-art {animation:chapter-stamp-pop 720ms ease-out 1}
+  @media(hover:hover) {
+    .collection .drawing-card:hover .chapter-stamp-art {animation:chapter-stamp-pop 720ms ease-out 1}
+  }
+}
+@keyframes notebook-page-twinkle {
+  0%,100%{opacity:1;transform:scale(1)}
+  45%{opacity:.62;transform:scale(.82) rotate(-8deg)}
+  72%{opacity:1;transform:scale(1.12) rotate(5deg)}
+}
+@keyframes chapter-stamp-pop {
+  0%,100%{transform:scale(1) rotate(0deg)}
+  35%{transform:scale(.87) rotate(-8deg)}
+  66%{transform:scale(1.12) rotate(6deg)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .collection :is(.notebook-spark-motion,.chapter-stamp-art) {
+    animation:none!important;transform:none!important;opacity:1;
+  }
+}
+@media(prefers-contrast:more) {
+  .collection .chapter-stamp {border-color:#51473d}
+}
+
 /* Phase 38: colorful scrapbook covers, without new links or runtime scripts.
    The paper ribbon is a decoration rather than a score or reward. */
 .collection .edition-choice {

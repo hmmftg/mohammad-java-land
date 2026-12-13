@@ -154,6 +154,10 @@ The original sea-picture board remains unchanged. Four small paper-like reflecti
 
 The four existing illustrated cottages receive small curtains and flower boxes as reversible decorative detail inside their original local coordinates. Existing maritime smoke and wake receive pale brush-stroke highlights. The penguin's original head, eyes, cheeks and beak gently tilt together around the neck; the scarf and body remain in place. These are presentation interpretations, not new objects, identities or mechanics. No visual effect is tied to conflict outcomes.
 
+## Phase 49 — living drawing-book entrance
+
+The original gallery previews and notebook emblem remain intact. Three small chapter stamps reuse the existing meadow, water and penguin-snow visual themes, with decorative notebook page stitching and two pastel sparkles. Entrance motion is short-lived; existing card focus and touch feedback gain a local stamp animation. The seven original links, Persian text, generated cover artwork and script-free navigation are unchanged. No new game objects, settings or controls.
+
 ## Phase 48 — living landscape
 
 The owner explicitly requests richer animations and details without removing existing artwork for simplicity. Existing first-edition tree canopies receive small painted leaf highlights, the two original boat sails flex gently around their mast, the three existing portholes receive reflections, and the original dock and buoy gain brass pin heads and local water ripples. All original scenery paths remain present. These additions are reversible visual interpretations of existing scenery, not new objects or interactions. Existing panels receive subtle raised paper shading.
