@@ -26,6 +26,22 @@ for(const width of [320,390,768,1280]){
   await expect(scene.locator('[data-object="vials"] [data-jar-bubbles]')).toHaveCount(2);
   await expect(scene.locator('[data-object="vials"] .workshop-joy-bubble')).toHaveCount(6);
   await expect(scene.locator('[data-panel="window"] .workshop-window-shimmer')).toHaveCount(2);
+  expect(await scene.locator('[data-material-profile]').evaluateAll(nodes=>nodes.map(el=>el.dataset.materialProfile))).toEqual(['ring','block','vials','window','round','figure','tile']);
+  for(const [selector,count] of [['[data-material-jar]',2],['[data-material-window-view]',1],['[data-material-window-frame]',1],['[data-material-figure-view]',1],['[data-material-figure-frame]',1],['[data-material-round-face]',1],['[data-material-round-frame]',1],['[data-material-ring-enamel]',1],['[data-material-ring-gem]',1],['[data-material-ring-loop]',1],['[data-material-block-bevel]',1],['[data-material-block-inlay]',1],['[data-material-tile-inlay]',1],['[data-material-tile-gem]',1]]){
+   await expect(scene.locator(selector)).toHaveCount(count);
+   await expect(scene.locator(selector).first()).toHaveAttribute('aria-hidden','true');
+   await expect(scene.locator(selector).first()).toHaveCSS('pointer-events','none');
+  }
+  for(const selector of ['.material-liquid-shimmer','.material-glass-sheen','.material-window-glow','.material-round-sheen','.material-ring-sheen','.material-block-sheen','.material-tile-sheen']){
+   await expect(scene.locator(selector).first()).toHaveCSS('animation-name','none');
+   await expect(scene.locator(selector).first()).toBeVisible();
+  }
+  const materialRefs=await scene.evaluate(el=>{
+   const ids=[...el.querySelectorAll('[id^="g3-workshop-material-"]')].map(n=>n.id);
+   const attrs=[...el.querySelectorAll('[data-material-profile] [fill^="url(#g3-workshop-material-"]')].map(n=>n.getAttribute('fill').slice(5,-1));
+   return {unique:ids.length===new Set(ids).size,count:attrs.length,missing:attrs.filter(id=>!document.getElementById(id)),localIds:el.querySelectorAll('[data-material-profile] [id]').length};
+  });
+  expect(materialRefs.unique).toBeTruthy();expect(materialRefs.count).toBeGreaterThan(20);expect(materialRefs.missing).toEqual([]);expect(materialRefs.localIds).toBe(0);
   await expect(scene.locator('.penguin [data-penguin-wave]')).toHaveCount(2);
   await expect(scene.locator('.workshop-person-face')).toHaveCount(7);
   await expect(scene.locator('[data-workshop-eye-glints] circle')).toHaveCount(14);

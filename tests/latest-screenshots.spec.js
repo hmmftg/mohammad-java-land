@@ -52,6 +52,9 @@ for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
     await expect(page.locator('[data-workshop-eye-glints] circle')).toHaveCount(14);
     await expect(page.locator('[data-character-profile]')).toHaveCount(7);
     await expect(page.locator('[data-penguin-belly-down] path')).toHaveCount(12);
+    await expect(page.locator('[data-material-profile]')).toHaveCount(7);
+    await expect(page.locator('[data-material-jar]')).toHaveCount(2);
+    await expect(page.locator('[data-material-window-view]')).toHaveCount(1);
    }
    await page.screenshot({path:resolve(out,route.name+'-'+name+'.png'),fullPage:true,animations:'disabled'});
   }
