@@ -66,6 +66,9 @@ const {mkdir,writeFile}=require('node:fs/promises');
 const {resolve}=require('node:path');
 const os=require('node:os');
 const {performance:hostClock}=require('node:perf_hooks');
+// Conservative first-load decoded-byte ceilings; shared files count once per fresh context.
+// Tighten against comparable route measurements, rather than removing art to meet a global target.
+const routeBudgets={gallery:700000,first:700000,second:700000,third:700000,'sea-picture':1250000};
 const qualityRoutes=[
  {name:'gallery',url:'./collection/',ready:'.drawing-card',control:'.card-third',kind:'navigation'},
  {name:'first',url:'./illustrated/first/',ready:'[data-tool-id]',control:'[data-pause]',kind:'ambient'},
@@ -146,8 +149,12 @@ for(const device of [
     const loading=await page.evaluate(()=>{
      const nav=performance.getEntriesByType('navigation')[0];
      const resources=performance.getEntriesByType('resource');
-     return {lcpMs:window.__quality.lcpMs,cls:window.__quality.cls,domContentLoadedMs:nav?.domContentLoadedEventEnd??null,loadMs:nav?.loadEventEnd??null,transferBytes:[nav,...resources].filter(Boolean).reduce((sum,e)=>sum+e.transferSize,0),resourceCount:resources.length,longTaskCount:window.__quality.longTasks.length,longTaskTotalMs:window.__quality.longTasks.reduce((a,b)=>a+b,0)};
+     const unique=new Map([nav,...resources].filter(Boolean).map(e=>[e.name,e.decodedBodySize]));
+     return {decodedBytes:[...unique.values()].reduce((sum,n)=>sum+n,0),lcpMs:window.__quality.lcpMs,cls:window.__quality.cls,domContentLoadedMs:nav?.domContentLoadedEventEnd??null,loadMs:nav?.loadEventEnd??null,transferBytes:[nav,...resources].filter(Boolean).reduce((sum,e)=>sum+e.transferSize,0),resourceCount:resources.length,longTaskCount:window.__quality.longTasks.length,longTaskTotalMs:window.__quality.longTasks.reduce((a,b)=>a+b,0)};
     });
+    loading.decodedBudgetBytes=routeBudgets[route.name];
+    expect(loading.decodedBytes).toBeGreaterThan(0);
+    expect(loading.decodedBytes).toBeLessThanOrEqual(loading.decodedBudgetBytes);
     const heap=await memory(context,page);
     const control=page.locator(route.control).first();
     // Real Playwright input and observed state change; not claimed as INP.

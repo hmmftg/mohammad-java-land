@@ -63,6 +63,8 @@ for(const width of [320,390,768,1280]){
   expect(materialRefs.unique).toBeTruthy();expect(materialRefs.count).toBeGreaterThan(20);expect(materialRefs.missing).toEqual([]);expect(materialRefs.localIds).toBe(0);
   await expect(scene.locator('.penguin [data-penguin-wave]')).toHaveCount(2);
   await expect(scene.locator('.workshop-person-face')).toHaveCount(7);
+  await expect(scene.locator('[data-character-notebook-embroidery]')).toHaveCount(7);
+  await expect(scene.locator('[data-character-notebook-expression]')).toHaveCount(7);
   await expect(scene.locator('[data-workshop-eye-glints] circle')).toHaveCount(14);
   await expect(scene.locator('[data-workshop-shirt-detail]')).toHaveCount(7);
   await expect(scene.locator('[data-penguin-belly] .workshop-penguin-breath > ellipse')).toHaveCount(1);
@@ -172,4 +174,48 @@ test('capture third edition vector workshop @screenshots',async({page})=>{
   await page.locator('[data-lower]').screenshot({path:resolve(out,name+'-panels.png'),animations:'disabled'});
   await page.screenshot({path:resolve(out,name+'-full.png'),fullPage:true,animations:'disabled'});
  }
+});
+
+test('traveling workshop reaction stays in the viewport and returns to its source',{tag:'@fast'},async({page})=>{
+ await page.setViewportSize({width:320,height:568});
+ await page.goto(route);
+ const scene=page.locator('[data-third-game]'),stage=scene.locator('[data-traveling-stage]');
+ const ring=scene.locator('[data-object="ring"]'),panel=scene.locator('[data-panel="family"]');
+ await expect(stage).toHaveCount(1);
+ await expect(stage).toBeHidden();
+ await ring.click();
+ await panel.scrollIntoViewIfNeeded();
+ await expect(stage).toBeVisible();
+ await expect(stage.locator('strong')).toHaveText('حلقهٔ سرخ');
+ await expect(stage).toHaveCSS('pointer-events','none');
+ // Sample synchronously after activation so even reduced CI speed cannot
+ // mistake a finished short reaction for a missing one.
+ const result=await panel.evaluate(el=>{
+  el.click();
+  const root=el.closest('[data-third-game]'),stage=root.querySelector('[data-traveling-stage]');
+  const effect=stage.querySelector('[data-effects] .effect');
+  const r=effect?.getBoundingClientRect();
+  return {state:root.dataset.actionState,count:root.querySelectorAll('[data-effects] .effect').length,visible:!!r&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth};
+ });
+ expect(result).toEqual({state:'active',count:1,visible:true});
+ await expect(scene).toHaveAttribute('data-action-state','idle');
+ await expect(scene.locator('[data-effects] > *')).toHaveCount(0);
+ await ring.scrollIntoViewIfNeeded();
+ await expect(stage).toBeHidden();
+ await expect(scene.locator('.upper-page [data-effects]')).toHaveCount(1);
+ await expect(ring).toHaveAttribute('aria-pressed','true');
+ await ring.click();
+ await panel.scrollIntoViewIfNeeded();
+ await expect(stage).toBeHidden();
+ // Default pilot source also needs a visible reaction, with no selection.
+ await page.emulateMedia({reducedMotion:'reduce'});
+ const reduced=await panel.evaluate(el=>{
+  el.click();
+  const stage=el.closest('[data-third-game]').querySelector('[data-traveling-stage]');
+  return {shown:!stage.hidden,effect:!!stage.querySelector('.effect'),animation:getComputedStyle(stage.querySelector('.effect .pulse')).animationName};
+ });
+ expect(reduced).toEqual({shown:true,effect:true,animation:'none'});
+ await expect(scene).toHaveAttribute('data-action-state','idle');
+ await expect(stage).toBeHidden();
+ await expect(scene.locator('.upper-page [data-effects]')).toHaveCount(1);
 });

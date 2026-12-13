@@ -224,3 +224,6 @@ Add three illustrated sky birds, individually painted cottage roof tiles, door c
 
 ## Phase 62 — Family seaside promenade
 A layered illustrated seaside setting behind the eight original figures, with hills, reflected water, textured paving, rail, lanterns and flowers. Additional embroidery and hair accents use the existing character groups. All added scenery is decorative and pointer-inert; existing character placements, scales, limb pivots, map, street, ship and controls remain intact. No new game state or settings.
+
+## Phase 63 — Traveling workshop illustration
+Owner-requested presentation change: reuse the selected object SVG and the existing lower-card reaction in a pointer-inert illustrated stage whenever the source center is offscreen. Return the same reaction to the original upper panel when its source is visible. No new controls, timing, outcome, object identity, or artwork removal. Seven existing people receive individualized embroidery and small facial paint contours; the narrow window remains a window, not an additional invented person. Compact the illustrated workshop's mobile heading while retaining its decorations and Persian text.

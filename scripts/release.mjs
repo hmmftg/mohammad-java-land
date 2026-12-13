@@ -25,7 +25,7 @@ export const requiredFiles = [
   'illustrated/first/index.html', 'illustrated/first/game.js', 'illustrated/first/game.css', 'illustrated/first/scene.js', 'illustrated/first/tool-svg.js', 'illustrated/first/scenery-svg.js', 'illustrated/first/nature-art.js', 'illustrated/first/coastal-art.js', 'illustrated/first/tool-catalog.js',
   'illustrated/second/index.html', 'illustrated/second/game.js', 'illustrated/second/maritime-svg.js', 'illustrated/second/character-art.js', 'illustrated/second/material-art.js', 'illustrated/second/family-promenade.js',
   'illustrated/sea-picture/index.html', 'illustrated/sea-picture/game.css', 'illustrated/sea-picture/game.js', 'illustrated/sea-picture/board.webp',
-  'illustrated/third/index.html', 'illustrated/third/game.js', 'illustrated/third/workshop-svg.js', 'illustrated/third/character-art.js', 'illustrated/third/material-art.js', 'illustrated/third/penguin-diorama.js',
+  'illustrated/third/index.html', 'illustrated/third/game.js', 'illustrated/third/workshop-svg.js', 'illustrated/third/character-art.js', 'illustrated/third/material-art.js', 'illustrated/third/penguin-diorama.js', 'illustrated/third/traveling-stage.js',
   'css/game.css', 'css/new-version.css', 'css/design-tokens.css',
   'assets/fonts/Vazirmatn-Regular.woff2', 'assets/fonts/Vazirmatn-Bold.woff2',
   'assets/fonts/OFL.txt'
@@ -122,6 +122,14 @@ async function main() {
   const manifest = await buildManifest(root, revision, version);
   if (command === 'manifest') {
     await writeFile(join(root, manifestName), serializeManifest(manifest));
+    const groups = {};
+    for (const file of manifest.files) {
+      const parts = file.path.split('/');
+      const key = parts[0] === 'illustrated' ? parts.slice(0,2).join('/') : parts[0];
+      groups[key] = (groups[key] || 0) + file.bytes;
+    }
+    console.log('Public asset groups (uncompressed bytes): ' + JSON.stringify(groups));
+    console.log('Remaining release headroom: ' + (maximumBytes - manifest.totalBytes) + ' bytes');
     console.log('Prepared ' + manifest.files.length + ' public files (' + manifest.totalBytes + ' bytes) for ' + revision);
   } else {
     const prepared = await readFile(join(root, manifestName), 'utf8');

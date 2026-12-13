@@ -2,6 +2,7 @@ import {workshopDefs,workshopMarkup,workshopIds} from './workshop-svg.js';
 import {characterPaintDefs,enrichWorkshopPerson,enrichWorkshopPenguin} from './character-art.js';
 import {materialPaintDefs,enrichWorkshopMaterial} from './material-art.js';
 import {winterPaintDefs,paintPenguinDiorama} from './penguin-diorama.js';
+import {installTravelingStage} from './traveling-stage.js';
 import {decorateNotebook} from '../../js/production-ui.js';
 await import('../../third-version/game.js');
 decorateNotebook();
@@ -111,3 +112,5 @@ for(const el of [...controls,root.querySelector('.penguin')]){
 }
 // The existing controller clones the panel SVG for its local display effect.
 // Reuse exactly the same geometry; keep the original selection and timing.
+
+installTravelingStage(root);

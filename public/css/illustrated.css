@@ -414,3 +414,50 @@ body.illustrated[data-drawing="third"] [data-third-game] .lower-layout:empty {
   min-block-size:calc(5 * var(--workshop-card-height) + 2 * var(--workshop-portrait-height) + 6 * var(--workshop-grid-gap));
  }
 }
+
+/* Phase 63: compact, noninteractive traveling page illustration. The
+   original effect stage is reused; fixed presentation never moves a hitbox. */
+body.illustrated[data-drawing="third"] .workshop-traveling-stage {
+ position:fixed;z-index:20;inset-block-start:max(8px,env(safe-area-inset-top));
+ inset-inline:0;margin-inline:auto;width:min(350px,calc(100% - 24px));
+ box-sizing:border-box;display:grid;grid-template-columns:68px minmax(0,1fr) 72px;
+ align-items:center;gap:6px;padding:5px 8px;min-height:78px;
+ border:2px solid #aa7894;border-radius:19px;outline:1px dashed #bb8b6a;outline-offset:-6px;
+ background:radial-gradient(ellipse at 10% 12%,#fff5cf,transparent 65%),linear-gradient(125deg,#fffdfa,#e9e1f3 55%,#d1e9e4);
+ box-shadow:0 4px 0 #946a8155,0 8px 25px #55405a44,inset 0 1px #fff;
+ color:#5b365f;pointer-events:none;user-select:none;
+}
+body.illustrated[data-drawing="third"] .workshop-traveling-stage[hidden]{display:none}
+body.illustrated[data-drawing="third"] .workshop-traveling-stage[data-edge="bottom"]{
+ inset-block-start:auto;inset-block-end:max(8px,env(safe-area-inset-bottom));
+}
+.workshop-traveling-stage .travel-object{
+ width:68px;height:60px;background:#fff8e4;border:1px solid #d5b98d;border-radius:12px;
+}
+.workshop-traveling-stage .travel-copy{min-width:0;display:grid;gap:2px;text-align:right}
+.workshop-traveling-stage .travel-copy strong{font-size:.92rem;line-height:1.35}
+.workshop-traveling-stage .travel-copy span{font-size:.72rem;line-height:1.4;color:#624c42}
+.workshop-traveling-stage .travel-reaction{
+ position:relative;width:72px;height:66px;border-radius:12px;
+ background:radial-gradient(ellipse,#fff9d8,#e8d5b5);border:1px solid #d2b88e;
+}
+.workshop-traveling-stage .travel-reaction::before{
+ content:"✧";position:absolute;inset:0;display:grid;place-items:center;
+ color:#b18848;font-size:30px;
+}
+.workshop-traveling-stage[data-reaction-state="active"] .travel-reaction::before{opacity:0}
+body.illustrated[data-drawing="third"] .travel-reaction .effect-stage{overflow:visible}
+body.illustrated[data-drawing="third"] .travel-reaction .effect{
+ left:50%!important;top:50%!important;width:68px;
+}
+@media(max-width:760px){
+ body.illustrated[data-drawing="third"] [data-third-game] .edition-heading{
+  min-height:104px;padding-block:10px 8px;
+ }
+ body.illustrated[data-drawing="third"] [data-third-game] .edition-heading h1{
+  font-size:clamp(1.35rem,5vw,1.8rem);
+ }
+}
+@media(max-height:360px) and (orientation:landscape){
+ body.illustrated[data-drawing="third"] .workshop-traveling-stage{width:min(310px,calc(100% - 24px));margin-inline-start:12px;margin-inline-end:auto}
+}

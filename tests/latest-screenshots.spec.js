@@ -76,6 +76,12 @@ for(const [name,width,height] of [['desktop',1280,800],['tablet',768,1024],['mob
     await expect(page.locator('[data-material-window-view]')).toHaveCount(1);
    }
    await page.screenshot({path:resolve(out,route.name+'-'+name+'.png'),fullPage:true,animations:'disabled'});
+   if(route.name==='third'&&width<=390){
+    await page.locator('[data-object="ring"]').click();
+    await page.locator('[data-panel="family"]').scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-traveling-stage]')).toBeVisible();
+    await page.screenshot({path:resolve(out,'third-traveling-stage-'+name+'.png'),animations:'disabled'});
+   }
   }
  });
 }
