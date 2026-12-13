@@ -25,7 +25,7 @@ for (const [url, scene, control, effect, link] of [
     page.on('request', request => { if (new URL(request.url()).origin !== origin) remote.push(request.url()); });
     await page.goto(url);
     const fonts = await page.evaluate(async () => {
-      const loaded = await Promise.all([document.fonts.load('400 16px Vazirmatn', 'سرزمین محمد'), document.fonts.load('700 16px Vazirmatn', 'سرزمین محمد')]);
+      const loaded = await Promise.all([document.fonts.load('400 16px Vazirmatn', 'سرزمین محمدجواد'), document.fonts.load('700 16px Vazirmatn', 'سرزمین محمدجواد')]);
       return loaded.map(faces => faces.some(face => face.status === 'loaded' && face.family === 'Vazirmatn'));
     });
     expect(fonts).toEqual([true, true]);

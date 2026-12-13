@@ -52,7 +52,7 @@ test('opens both playable panels under the GitHub Pages prefix without errors or
   await expect(page.locator('svg[data-panel="upper"]')).toBeVisible();
   await expect(page.locator('svg[data-panel="lower"]')).toBeVisible();
   expect(page.url()).toContain('/mohammad-java-land/');
-  expect(await page.title()).toBe('سرزمین محمد — نقاشی اول (نسخهٔ کلاسیک)');
+  expect(await page.title()).toBe('سرزمین محمدجواد — نقاشی اول (نسخهٔ کلاسیک)');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   const navigation = [
     { label: 'دفتر نقاشی‌ها', href: './collection/' },
@@ -164,7 +164,7 @@ test('keeps the ten Persian-named icons and four map regions as the only buttons
     elements.map((element) => element.getAttribute('aria-label') || '')
   );
   expect(labels.every((label) => /[\u0600-\u06FF]/.test(label) && !/[A-Za-z]/.test(label))).toBeTruthy();
-  await expect(page.getByText('سرزمین محمد', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('سرزمین محمدجواد', { exact: true })).toHaveCount(0);
 });
 
 test('keeps the lower character clear of the first toolbar icon', async ({ page }) => {
