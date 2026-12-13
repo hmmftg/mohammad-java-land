@@ -190,38 +190,60 @@ test('maritime opening panorama shows all eight original family figures without 
   const layout=await preview.evaluate(el=>{
    const svgs=[...el.querySelectorAll('svg')].filter(s=>getComputedStyle(s).display!=='none');
    const family=document.querySelector('[data-family]');
-   // The original portraits were enlarged around their feet in Phase 62.
-   // Measure all four corners in the source family's coordinate system,
-   // including the nested portrait scale and any local transform.
-   const sourceInverse=family.getScreenCTM().inverse();
-   const figures=[...family.children].map((node,index)=>{
-    const b=node.getBBox(),m=sourceInverse.multiply(node.getScreenCTM());
-    const corners=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>new DOMPoint(x,y).matrixTransform(m));
-    const xs=corners.map(p=>p.x),ys=corners.map(p=>p.y);
-    const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
-    return {index,left,right,top,bottom,height:bottom-top};
-   });
+   // Full projection: figure local -> original source parent's user
+   // coordinates -> the actual use instance -> panorama viewBox.
+   // getBBox includes nested portrait geometry; the full matrix includes
+   // the outer placement, referenced root transform and viewBox mapping.
+   const sourceInverse=family.parentElement.getScreenCTM().inverse();
    const views=svgs.map(svg=>{
-    const v=svg.viewBox.baseVal,r=svg.getBoundingClientRect();
+    const v=svg.viewBox.baseVal;
     const use=svg.querySelector('[data-panorama-source="family"]');
     const sceneUse=svg.querySelector('[data-panorama-source="scene"]');
     const b=use.getBBox(),background=sceneUse.getBBox();
-    // Reserve a little extra space for paint strokes and idle head motion.
+    const viewMatrix=svg.getScreenCTM();
+    const sourceToView=viewMatrix.inverse().multiply(use.getScreenCTM()).multiply(sourceInverse);
+    const figures=[...family.children].map((node,index)=>{
+     const b=node.getBBox(),m=sourceToView.multiply(node.getScreenCTM());
+     const corners=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>new DOMPoint(x,y).matrixTransform(m));
+     const xs=corners.map(p=>p.x),ys=corners.map(p=>p.y);
+     const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+     const screen=corners.map(p=>p.matrixTransform(viewMatrix));
+     const sy=screen.map(p=>p.y);
+     return {index,left,right,top,bottom,heightPx:Math.max(...sy)-Math.min(...sy)};
+    });
     const contained=figures.filter(f=>f.left>=v.x+3&&f.right<=v.x+v.width-3&&f.top>=v.y+3&&f.bottom<=v.y+v.height-3);
-    return {count:contained.length,indices:contained.map(f=>f.index),
-     crop:[v.x,v.y,v.width,v.height],minFigurePx:Math.min(...contained.map(f=>f.height*r.width/v.width)),
+    return {count:contained.length,indices:contained.map(f=>f.index),figures,
+     crop:[v.x,v.y,v.width,v.height],minFigurePx:Math.min(...contained.map(f=>f.heightPx)),
      source:use.href.baseVal,rendered:b.width>800&&b.height>50&&background.width>800};
    });
-   return {views,figures,scroll:window.scrollY,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth};
+   const choice=document.querySelector('[data-special="water"] .hit');
+   const r=choice.getBoundingClientRect();
+   const visibleHeight=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));
+   const nav=[...document.querySelectorAll('.game-nav a')].map(a=>a.getBoundingClientRect().height);
+   return {views,choice:{top:r.top,bottom:r.bottom,width:r.width,height:r.height,visibleHeight},nav,
+    scroll:window.scrollY,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth};
   });
   expect(layout.scroll).toBe(0);
   expect(layout.overflow).toBeFalsy();
-  expect(layout.views.map(v=>v.count),JSON.stringify({viewport:[width,height],views:layout.views,figures:layout.figures})).toEqual(halves?[4,4]:[8]);
+  expect(layout.views.map(v=>v.count),JSON.stringify({viewport:[width,height],views:layout.views})).toEqual(halves?[4,4]:[8]);
   expect(layout.views.map(v=>v.indices)).toEqual(halves?[[0,1,2,3],[4,5,6,7]]:[[0,1,2,3,4,5,6,7]]);
   for(const view of layout.views){
    expect(view.rendered).toBeTruthy();
    expect(view.source.endsWith('#maritime-panorama-family')).toBeTruthy();
    expect(view.minFigurePx).toBeGreaterThan(halves?45:35);
+  }
+  if(width===320){
+   expect(layout.nav.every(h=>h>=44)).toBeTruthy();
+   // At least a 44px-tall actionable region, with no scroll or overlap.
+   // Keep the entire first choice visible wherever the compact fit allows.
+   expect(layout.choice.visibleHeight,JSON.stringify(layout.choice)).toBeGreaterThanOrEqual(44);
+   expect(layout.choice.visibleHeight/layout.choice.height).toBeGreaterThanOrEqual(.70);
+   const hit=scene.locator('[data-special="water"] .hit');
+   expect(await hit.evaluate(el=>{
+    const r=el.getBoundingClientRect();
+    const x=r.left+r.width/2,y=(Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2;
+    return document.elementFromPoint(x,y)?.closest('[data-special]')?.dataset.special;
+   })).toBe('water');
   }
   await expect(scene.locator('[data-promenade-tide-light]')).toHaveCSS('animation-name','none');
  }

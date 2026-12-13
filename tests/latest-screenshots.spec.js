@@ -227,3 +227,60 @@ test('capture penguin story poses, catch, greeting and waddle at 320px',{tag:['@
   }
  }finally{await context.close()}
 });
+
+// Record and check the actual visible use instances, not only their source.
+// No screenshot animation suppression and no mocked clocks in this test.
+test('record opening maritime panorama and verify its visible pause',{tag:['@screenshots','@latest']},async({browser},testInfo)=>{
+ test.setTimeout(45000);
+ const out=resolve('docs/screenshots/latest');await mkdir(out,{recursive:true});
+ const context=await browser.newContext({baseURL:testInfo.project.use.baseURL,viewport:{width:320,height:568},deviceScaleFactor:1,reducedMotion:'no-preference',recordVideo:{dir:out,size:{width:320,height:568}}});
+ const page=await context.newPage();
+ try{
+  await page.goto('./illustrated/second/');
+  const preview=page.locator('[data-maritime-preview]'),row=preview.locator('[data-maritime-preview-half="left"]');
+  await expect(preview).toHaveAttribute('data-preview-ready','');
+  await expect(preview).toBeInViewport({ratio:1});
+  await page.evaluate(()=>document.fonts.ready);
+  // A small screenshot region includes only the newly painted water ribbon,
+  // not the heading, other controls or the original lower scene.
+  const clip=await row.evaluate(svg=>{
+   const m=svg.getScreenCTM(),a=new DOMPoint(312,344).matrixTransform(m),b=new DOMPoint(434,355).matrixTransform(m);
+   return {x:Math.floor(a.x),y:Math.floor(a.y),width:Math.ceil(b.x)-Math.floor(a.x),height:Math.ceil(b.y)-Math.floor(a.y)};
+  });
+  const first=await page.screenshot({clip,animations:'allow'});
+  await expect.poll(async()=>!(await page.screenshot({clip,animations:'allow'})).equals(first),{timeout:6500}).toBeTruthy();
+  // Capture a full normal-speed twelve-second exchange (including tide,
+  // glance and wave) without seeking or overriding the instance clocks.
+  await page.waitForTimeout(12000);
+  const toggle=page.locator('[data-ambient-toggle]');
+  await expect(toggle).toBeInViewport({ratio:1});
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed','true');
+  await expect(preview).toBeInViewport({ratio:1});
+  const snapshot=()=>page.evaluate(async()=>{
+   const pairs=[['[data-promenade-tide-light]','promenade-tide-exchange'],['[data-promenade-glance]','promenade-exchange-glance'],['[data-promenade-wave]','promenade-exchange-wave']];
+   const animations=pairs.flatMap(([selector,name])=>[...document.querySelectorAll(selector)].map(n=>{
+    const a=n.getAnimations().find(x=>x.animationName===name);
+    if(!a)throw Error('Missing '+name);return a;
+   }));
+   if(animations.length!==5)throw Error('Incomplete panorama source channels');
+   await Promise.all(animations.map(a=>a.ready));
+   return animations.map(a=>({state:a.playState,time:a.currentTime}));
+  });
+  const frozen=await snapshot();
+  expect(frozen.every(a=>a.state==='paused')).toBeTruthy();
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  const still=await preview.screenshot({animations:'allow'});
+  await page.waitForTimeout(600);
+  expect(await snapshot()).toEqual(frozen);
+  expect((await preview.screenshot({animations:'allow'})).equals(still)).toBeTruthy();
+  await page.screenshot({path:resolve(out,'second-opening-paused-320.png'),animations:'allow'});
+  await toggle.click();
+  await expect.poll(async()=> (await snapshot()).every((a,i)=>a.state==='running'&&a.time>frozen[i].time)).toBeTruthy();
+  await expect.poll(async()=>!(await preview.screenshot({animations:'allow'})).equals(still),{timeout:5000}).toBeTruthy();
+  await page.waitForTimeout(1200);
+  expect(await page.evaluate(()=>scrollY)).toBe(0);
+  const video=page.video();await page.close();
+  await video.saveAs(resolve(out,'second-opening-panorama-320.webm'));await video.delete();
+ }finally{await context.close()}
+});

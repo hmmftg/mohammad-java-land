@@ -1395,3 +1395,61 @@ body.illustrated[data-drawing="second"] [data-promenade-tide-light] {opacity:.55
  0%,6%,55%,100% {opacity:.35}
  14%,38% {opacity:1}
 }
+
+/* SVG use instance trees do not match selectors that depend on the
+   original page's ancestors. Give the referenced groups local motion
+   rules and inherit the existing ambient preference from the use host.
+   The more specific original scene rules still own the lower sheet. */
+body.illustrated[data-drawing="second"] [data-maritime-preview] {--panorama-play:running}
+body.illustrated[data-drawing="second"][data-decorative-paused=true] [data-maritime-preview] {--panorama-play:paused}
+[data-promenade-tide-light] {opacity:.55}
+[data-promenade-glance] {transform-box:view-box;transform-origin:0 18px}
+[data-promenade-gaze] {transform-box:view-box;transform-origin:0 0}
+[data-promenade-wave] {transform-box:view-box;transform-origin:21.5px 24px}
+@media(prefers-reduced-motion:no-preference) {
+ [data-promenade-tide-light] {animation:promenade-tide-exchange 12s ease-in-out infinite}
+ [data-promenade-glance] {animation:promenade-exchange-glance 12s ease-in-out infinite}
+ [data-promenade-gaze] {animation:promenade-exchange-gaze 12s ease-in-out infinite}
+ [data-promenade-wave] {animation:promenade-exchange-wave 12s ease-in-out infinite;animation-delay:var(--exchange-wave-delay)}
+ :is([data-promenade-tide-light],[data-promenade-glance],[data-promenade-gaze],[data-promenade-wave],.family-eye) {
+  animation-play-state:var(--panorama-play,running);
+ }
+ .family-row.is-walking :is([data-promenade-glance],[data-promenade-gaze],[data-promenade-wave]) {transform:none!important}
+}
+@media(prefers-reduced-motion:reduce) {
+ :is([data-promenade-tide-light],[data-promenade-glance],[data-promenade-gaze],[data-promenade-wave]) {animation:none!important}
+}
+/* Small portrait screens: keep all navigation targets at 44px,
+   the original guidance and activity text, and the full-height crops.
+   Reclaim vertical space from ornament padding and section gaps. */
+@media(max-width:360px) and (max-height:650px) and (orientation:portrait) {
+ body.illustrated[data-drawing="second"] [data-new-game] {
+  padding-block:5px 12px;gap:4px;
+ }
+ body.illustrated[data-drawing="second"] [data-new-game] .edition-heading {
+  min-height:60px;padding:4px 24px 6px;gap:3px;
+ }
+ body.illustrated[data-drawing="second"] [data-new-game] .edition-heading>div {
+  display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;gap:1px 5px;
+ }
+ body.illustrated[data-drawing="second"] [data-new-game] .edition-heading h1 {
+  font-size:1.13rem;line-height:1.4;white-space:nowrap;grid-column:1;grid-row:1;
+ }
+ body.illustrated[data-drawing="second"] [data-new-game] .edition-heading p {
+  grid-column:1/-1;grid-row:2;font-size:.67rem;line-height:1.45;
+ }
+ body.illustrated[data-drawing="second"] .edition-heading .notebook-activity {
+  grid-column:2;grid-row:1;margin:0;padding:2px 4px;gap:3px;font-size:.62rem;
+ }
+ body.illustrated[data-drawing="second"] .edition-heading .production-header-star {width:17px}
+ body.illustrated[data-drawing="second"] .edition-heading :is(.production-corner-left,.production-corner-right) {width:28px;top:8px}
+ body.illustrated[data-drawing="second"] .edition-heading .notebook-motif {height:9px;bottom:1px}
+ body.illustrated[data-drawing="second"] [data-maritime-preview] {padding:2px;gap:2px}
+ body.illustrated.phase7[data-drawing="second"] [data-new-game] .game-header:has(.game-nav) {
+  grid-template-rows:91px 35px;gap:3px;padding:2px;height:133px;block-size:133px;min-block-size:133px;max-block-size:133px;
+ }
+ body.illustrated[data-drawing="second"] [data-new-game] :is(.game-nav,.game-nav-games,.game-nav-editions) {gap:3px}
+ body.illustrated[data-drawing="second"] [data-new-game] .game-nav a {min-height:44px;padding:2px;font-size:.68rem}
+ body.illustrated[data-drawing="second"] [data-new-game] .ambient-options {padding:0 6px;min-height:46px}
+ body.illustrated[data-drawing="second"] [data-new-game] .pages {gap:5px}
+}
