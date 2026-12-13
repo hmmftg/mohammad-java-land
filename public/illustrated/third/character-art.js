@@ -39,6 +39,49 @@ function fabric(p){
  if(kind===2||kind===5)return [6,10,14].map(y=>path('M-12 '+y+'Q-8 '+(y+1)+' -3 '+y,no,p.trim,.8)).join('');
  return points.map(([x,y])=>path('M'+x+' '+(y-1.3)+'l1.2 1.3-1.2 1.3-1.2-1.3Z',p.trim,'none',0)).join('');
 }
+
+// Six local face poses, reusing the original smile and brow paint rather
+// than covering the face with a second head. The existing blink and nod
+// remain independent. All variants stay within the original face outline.
+const expressions=[
+ ['smile',null],
+ ['curious',{brow:'M-9-22Q-5-25-2-22M2-21Q5-23 9-21',mouth:'M-3.5-9Q0-7.5 3-9',accent:'M-9-12l2-.5'}],
+ ['delighted',{brow:'M-9-22Q-5-25-2-22M2-22Q5-25 9-22',mouth:'M-5-10Q0-8 5-10Q4-3-1-4Q-4-5-5-10Z',fill:'#a85953',accent:'M-3-8Q0-7 3-8'}],
+ ['surprised',{brow:'M-9-23Q-5-26-2-23M2-23Q5-26 9-23',mouth:'M0-11C4-11 4-5 0-5S-4-11 0-11Z',fill:'#a85953',accent:'M-1.6-6.5Q0-5.8 1.6-6.5'}],
+ ['thoughtful',{brow:'M-9-21L-2-22M2-22Q5-23 9-20.5',mouth:'M-3-8Q0-9 3-8',accent:'M6-12l2 .4'}],
+ ['giggle',{brow:'M-9-21Q-5-23-2-21M2-21Q5-23 9-21',mouth:'M-4.5-10Q0-6 4.5-10Q3-4 0-4Q-3-4-4.5-10Z',fill:'#b86760',accent:'M-2.6-7.8Q0-6.6 2.6-7.8'}]
+];
+function paintExpressionRig(face,p){
+ const ns='http://www.w3.org/2000/svg';
+ const model=face.querySelector('[data-character-face-model]');
+ const contour=face.querySelector('[data-character-notebook-expression]');
+ const original=[
+  face.querySelector(':scope > path[d="M-4-10Q0-5 4-10"]'),
+  model.querySelector('path[d^="M-9-21"]'),
+  model.querySelector('path[d="M-3.5-9Q0-6.5 3.5-9"]'),
+  contour.querySelector('path[d="M-3-7Q0-5.8 3-7"]')
+ ];
+ if(original.some(node=>!node))throw Error('Missing original workshop expression paint');
+ const rig=document.createElementNS(ns,'g');
+ rig.setAttribute('data-expression-rig','');
+ rig.setAttribute('aria-hidden','true');
+ rig.setAttribute('pointer-events','none');
+ // Each profile starts at a different point in the same slow cycle.
+ // The six mutually exclusive poses never animate card geometry.
+ const offset=p.pattern*2;
+ for(const [i,[name,pose]] of expressions.entries()){
+  const group=document.createElementNS(ns,'g');
+  group.setAttribute('data-expression-pose',name);
+  group.style.setProperty('--expression-delay',-((18+offset-i*3)%18)+'s');
+  if(!pose)group.append(...original);
+  else group.innerHTML=path(pose.brow,no,p.hair,1.35)+
+   path(pose.mouth,pose.fill||no,'#a26757',1.25)+
+   path(pose.accent,no,pose.fill?'#fff5df':'#e3ab91',.8);
+  rig.append(group);
+ }
+ face.append(rig);
+}
+
 export function enrichWorkshopPerson(face,id,index){
  const p=profiles[id==='family'?3+index:({pilot:0,figure:1,boat:2}[id]??0)];
  const person=face.parentElement,eyes=face.querySelector('.workshop-person-eyes');
@@ -91,6 +134,7 @@ export function enrichWorkshopPerson(face,id,index){
  face.insertAdjacentHTML('beforeend',decor('character-notebook-expression',
   path('M-11-11Q-9-13-7-11M7-11Q9-13 11-11',no,'#e6a58d',.65)+
   path('M-3-7Q0-5.8 3-7',no,p.hair,.7)));
+ paintExpressionRig(face,p);
  person.insertAdjacentHTML('beforeend',decor('character-shoe-detail',[-1,1].map(s=>
   path('M'+(s*9)+' 28Q'+(s*14)+' 27 '+(s*18)+' 29L'+(s*18)+' 31H'+(s*10)+'Z','#456071','#34495d',.7)+
   path('M'+(s*10)+' 31H'+(s*18),no,p.trim,1.1)+

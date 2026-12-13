@@ -1125,3 +1125,35 @@ body.illustrated[data-drawing="second"][data-decorative-paused=true] :is(.promen
 @media(prefers-reduced-motion:reduce) {
  body.illustrated[data-drawing="second"] :is(.promenade-water-light,.promenade-lantern-glow,.promenade-flower-sway) {animation:none!important;transform:none!important;opacity:.94}
 }
+
+
+/* Phase 64 — coordinated workshop expression rig. The original nod and
+   blink remain on their own groups. No new controller clock or state. */
+body.illustrated[data-drawing="third"] [data-expression-rig] {pointer-events:none}
+body.illustrated[data-drawing="third"] [data-expression-pose] {opacity:0}
+body.illustrated[data-drawing="third"] [data-expression-pose="smile"] {opacity:1}
+@media(prefers-reduced-motion:no-preference) {
+ body.illustrated[data-drawing="third"] [data-expression-pose] {
+  animation:workshop-expression-pose 18s steps(1,end) infinite;
+  animation-delay:var(--expression-delay);
+ }
+ body.illustrated[data-drawing="third"] [data-expression-outside] [data-expression-pose],
+ body.illustrated[data-drawing="third"][data-decorative-paused=true] [data-expression-pose] {
+  animation-play-state:paused;
+ }
+}
+@keyframes workshop-expression-pose {
+ 0% {opacity:1}
+ 16.6666667%,100% {opacity:0}
+}
+/* Real selection and action state take precedence over idle motion and
+   ambient pause. These are static expressive poses, even in reduced motion. */
+body.illustrated[data-drawing="third"] :is(.is-selected,.is-active,.effect) [data-expression-pose] {
+ animation:none!important;opacity:0;
+}
+body.illustrated[data-drawing="third"] .is-selected [data-expression-pose="curious"],
+body.illustrated[data-drawing="third"] :is(.is-active,.effect) [data-expression-pose="delighted"] {opacity:1}
+body.illustrated[data-drawing="third"] .is-active [data-expression-pose="curious"] {opacity:0}
+@media(prefers-reduced-motion:reduce) {
+ body.illustrated[data-drawing="third"] [data-expression-pose] {animation:none!important;transition:none!important}
+}

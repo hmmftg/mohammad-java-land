@@ -113,4 +113,14 @@ for(const el of [...controls,root.querySelector('.penguin')]){
 // The existing controller clones the panel SVG for its local display effect.
 // Reuse exactly the same geometry; keep the original selection and timing.
 
+// Pause only the new idle expression cycle outside the actual viewport
+// (including clipping by the lower card scroll area). The attribute lives
+// on the original control, never in the cloned SVG artwork.
+const expressionVisibility=new IntersectionObserver(entries=>{
+ for(const entry of entries)entry.target.toggleAttribute('data-expression-outside',!entry.isIntersecting);
+});
+for(const card of controls.filter(el=>el.querySelector('[data-expression-rig]'))){
+ card.setAttribute('data-expression-outside','');
+ expressionVisibility.observe(card);
+}
 installTravelingStage(root);

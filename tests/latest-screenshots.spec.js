@@ -70,6 +70,8 @@ for(const [name,width,height] of [['desktop',1280,800],['tablet',768,1024],['mob
     await expect(page.locator('[data-workshop-shirt-detail]')).toHaveCount(7);
     await expect(page.locator('[data-workshop-eye-glints] circle')).toHaveCount(14);
     await expect(page.locator('[data-character-profile]')).toHaveCount(7);
+    await expect(page.locator('[data-expression-rig]')).toHaveCount(7);
+    await expect(page.locator('[data-expression-pose]')).toHaveCount(42);
     await expect(page.locator('[data-penguin-belly-down] path')).toHaveCount(12);
     await expect(page.locator('[data-material-profile]')).toHaveCount(7);
     await expect(page.locator('[data-material-jar]')).toHaveCount(2);
@@ -94,6 +96,22 @@ for(const [name,width,height] of [['desktop',1280,800],['tablet',768,1024],['mob
     await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
     await expect(stage.locator('[data-effects] .effect')).toBeInViewport({ratio:1});
     await page.screenshot({path:resolve(out,'third-traveling-active-'+name+'.png'),animations:'disabled'});
+    await page.clock.runFor(180);
+    await expect(page.locator('[data-third-game]')).toHaveAttribute('data-action-state','idle');
+    const family=page.locator('[data-panel="family"]');
+    await family.evaluate(el=>{
+     const grid=el.closest('[data-lower]');
+     const g=grid.getBoundingClientRect(),c=el.getBoundingClientRect();
+     grid.scrollTop+=c.top-g.top-(g.height-c.height)/2;
+    });
+    await page.clock.runFor(40);
+    await expect(family).toBeInViewport({ratio:1});
+    await page.screenshot({path:resolve(out,'third-family-smile-'+name+'.png'),animations:'disabled'});
+    const portrait=await family.boundingBox();
+    await page.mouse.click(portrait.x+portrait.width/2,portrait.y+portrait.height/2);
+    await expect(family).toHaveAttribute('aria-busy','true');
+    await expect(family.locator('[data-expression-pose="delighted"]').first()).toHaveCSS('opacity','1');
+    await page.screenshot({path:resolve(out,'third-family-delighted-'+name+'.png'),animations:'disabled'});
     await page.clock.runFor(180);
     await expect(page.locator('[data-third-game]')).toHaveAttribute('data-action-state','idle');
     await page.clock.resume();
