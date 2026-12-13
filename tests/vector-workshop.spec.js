@@ -63,6 +63,8 @@ for(const width of [320,390,768,1280]){
   expect(materialRefs.unique).toBeTruthy();expect(materialRefs.count).toBeGreaterThan(20);expect(materialRefs.missing).toEqual([]);expect(materialRefs.localIds).toBe(0);
   await expect(scene.locator('.penguin [data-penguin-wave]')).toHaveCount(2);
   await expect(scene.locator('.workshop-person-face')).toHaveCount(7);
+  await expect(scene.locator('[data-character-notebook-embroidery]')).toHaveCount(7);
+  await expect(scene.locator('[data-character-notebook-expression]')).toHaveCount(7);
   await expect(scene.locator('[data-workshop-eye-glints] circle')).toHaveCount(14);
   await expect(scene.locator('[data-workshop-shirt-detail]')).toHaveCount(7);
   await expect(scene.locator('[data-penguin-belly] .workshop-penguin-breath > ellipse')).toHaveCount(1);
@@ -171,5 +173,188 @@ test('capture third edition vector workshop @screenshots',async({page})=>{
   await page.locator('[data-upper]').screenshot({path:resolve(out,name+'-objects.png'),animations:'disabled'});
   await page.locator('[data-lower]').screenshot({path:resolve(out,name+'-panels.png'),animations:'disabled'});
   await page.screenshot({path:resolve(out,name+'-full.png'),fullPage:true,animations:'disabled'});
+ }
+});
+
+// Real pointer/touch events with a controlled controller clock. CSS animations
+// use the browser timeline; freeze the pulse at a known point for handoffs.
+async function center(page,selector){
+ await page.locator(selector).evaluate(el=>{
+  const grid=el.closest('[data-lower]');
+  if(grid){
+   // Move the document to the whole lower spread, then scroll its cards.
+   // scrollIntoView on a nested card alone can center the outer document
+   // on a clipped fragment of the spread, especially in landscape.
+   grid.closest('.lower-page').scrollIntoView({block:'end',inline:'nearest',behavior:'instant'});
+   const g=grid.getBoundingClientRect(),c=el.getBoundingClientRect();
+   grid.scrollTop+=c.top-g.top-(g.height-c.height)/2;
+  }else el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+ });
+ await page.clock.runFor(40);
+}
+async function tapAt(page,selector){
+ const b=await page.locator(selector).boundingBox();
+ expect(b).not.toBeNull();
+ await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);
+}
+async function stageGeometry(page,id){
+ return page.evaluate(id=>{
+  const stage=document.querySelector('[data-traveling-stage]'),grid=document.querySelector('[data-lower]');
+  const card=grid.querySelector('[data-panel="'+id+'"]'),r=stage.getBoundingClientRect(),c=card.getBoundingClientRect(),g=grid.getBoundingClientRect(),l=card.querySelector('.label').getBoundingClientRect();
+  const inside=(a,b)=>a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1;
+  const intersects=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+  const viewport={left:0,top:0,right:innerWidth,bottom:innerHeight};
+  const clearance={left:c.left-g.left,right:g.right-c.right,top:c.top-g.top,bottom:g.bottom-c.bottom};
+  const outlineExtent=parseFloat(getComputedStyle(card).outlineWidth)+Math.max(0,parseFloat(getComputedStyle(card).outlineOffset));
+  return {id,clearance,outlineExtent,scrollTop:grid.scrollTop,scrollHeight:grid.scrollHeight,clientHeight:grid.clientHeight,
+   scoped:stage.parentElement.matches('.lower-page'),stageVisible:inside(r,viewport),
+   cardVisible:inside(c,viewport)&&inside(c,g),labelVisible:inside(l,viewport)&&inside(l,g),
+   disjoint:!intersects(r,g),focus:document.activeElement===card,
+   focusVisible:card.matches(':focus-visible'),outline:getComputedStyle(card).outlineStyle,
+   focusRoom:Object.values(clearance).every(v=>v>=Math.max(3,outlineExtent)-.5),
+   noOverlay:[...grid.querySelectorAll('.label')].every(el=>!intersects(r,el.getBoundingClientRect()))||!intersects(r,g),
+   noTabStop:stage.inert&&stage.getAttribute('aria-hidden')==='true'&&stage.tabIndex===-1,
+   pointerInert:getComputedStyle(stage).pointerEvents==='none',
+   side:r.right<=g.left||g.right<=r.left};
+ },id);
+}
+test.describe('reserved traveling workshop HUD',()=>{
+ test.use({hasTouch:true});
+ for(const [width,height] of [[320,568],[390,844],[568,320]]){
+  test('first and last frame remain visible at '+width+'x'+height,{tag:'@fast'},async({page})=>{
+   test.setTimeout(30000);
+   await page.setViewportSize({width,height});
+   await page.clock.install({time:new Date('2030-01-01T00:00:00Z')});
+   await page.clock.pauseAt(new Date('2030-01-01T00:00:01Z'));
+   await page.goto(route);
+   await page.clock.runFor(40);
+   const scene=page.locator('[data-third-game]'),stage=scene.locator('[data-traveling-stage]');
+   await expect(scene.locator('[data-object]')).toHaveCount(5);
+   await expect(scene.locator('[data-panel]')).toHaveCount(11);
+   await expect(scene.locator('[data-winter-diorama]')).toHaveCount(1);
+   await center(page,'[data-object="ring"]');
+   await tapAt(page,'[data-object="ring"]');
+   await expect(stage.locator('strong')).toHaveText('حلقهٔ سرخ');
+   for(const id of ['window','rotor']){
+    const selector='[data-panel="'+id+'"]';
+    await center(page,selector);
+    // Real keyboard navigation into the target; no synthetic activation.
+    const previous=id==='window'?'[data-object="pilot"]':'[data-panel="wing"]';
+    await page.locator(previous).focus();
+    await page.keyboard.press('Tab');
+    // Let the actual keyboard-focus handler reveal the card. Do not mask
+    // a broken focus scroll by centering the target again in the test.
+    await page.clock.runFor(64);
+    await expect.poll(()=>stageGeometry(page,id)).toMatchObject({scoped:true,stageVisible:true,cardVisible:true,labelVisible:true,disjoint:true,focus:true,focusVisible:true,focusRoom:true,noOverlay:true,noTabStop:true,pointerInert:true,side:width===568});
+    expect((await stageGeometry(page,id)).outline).not.toBe('none');
+    await tapAt(page,selector);
+    await expect(scene).toHaveAttribute('data-action-state','active');
+    await expect(stage).toHaveAttribute('data-reaction-state','active');
+    await expect(stage.locator('[data-effects] .effect')).toBeInViewport({ratio:1});
+    await expect(scene.locator('[role="status"]')).toHaveCount(1);
+    await expect(scene.locator('[data-effects]')).toHaveCount(1);
+    expect(await stageGeometry(page,id)).toMatchObject({cardVisible:true,labelVisible:true,disjoint:true});
+    await expect(scene.locator(selector)).toHaveAttribute('aria-busy','true');
+    await page.clock.runFor(879);
+    await expect(scene).toHaveAttribute('data-action-state','active');
+    await page.clock.runFor(1);
+    await expect(scene).toHaveAttribute('data-action-state','idle');
+    await expect(scene.locator('.upper-page [data-effects]')).toHaveCount(1);
+    await expect(scene.locator('[data-effects] > *')).toHaveCount(0);
+    await expect(scene.locator('[data-object="ring"]')).toHaveAttribute('aria-pressed','true');
+   }
+  });
+ }
+ for(const fallback of [false,true]){
+  test('in-flight handoff and upper resize — '+(fallback?'append fallback':'native moveBefore'),{tag:'@fast'},async({page})=>{
+   test.setTimeout(30000);
+   await page.setViewportSize({width:390,height:844});
+   await page.addInitScript(fallback=>{
+    window.__stageMoves=0;
+    const native=Element.prototype.moveBefore;
+    if(fallback)Object.defineProperty(Element.prototype,'moveBefore',{value:undefined,configurable:true});
+    else if(native)Element.prototype.moveBefore=function(node,before){
+     if(node.hasAttribute?.('data-effects'))window.__stageMoves++;
+     return native.call(this,node,before);
+    };
+   },fallback);
+   await page.clock.install({time:new Date('2030-01-01T00:00:00Z')});
+   await page.clock.pauseAt(new Date('2030-01-01T00:00:01Z'));
+   await page.goto(route);
+   await page.clock.runFor(40);
+   const scene=page.locator('[data-third-game]'),stage=scene.locator('[data-traveling-stage]');
+   const ring='[data-object="ring"]',frame='[data-panel="window"]';
+   expect(await page.evaluate(()=>typeof Element.prototype.moveBefore)).toBe(fallback?'undefined':'function');
+   for(const selected of [true,false]){
+    if(selected){await center(page,ring);await tapAt(page,ring)}
+    const anchor=selected?ring:'[data-object="pilot"]';
+    await center(page,frame);
+    const start=await page.evaluate(()=>Date.now());
+    await tapAt(page,frame);
+    await expect(stage.locator('[data-effects] .effect')).toBeInViewport({ratio:1});
+    await expect(stage.locator('strong')).toHaveText(selected?'حلقهٔ سرخ':'خلبان کوچک');
+    await page.evaluate(()=>{
+     const effects=document.querySelector('[data-effects]'),pulse=effects.querySelector('.pulse').getAnimations()[0];
+     window.__effectNode=effects.firstElementChild;
+     window.__pulse=pulse;
+     pulse.pause();pulse.currentTime=300;
+    });
+    const check=async(location)=>{
+     // Native scroll/observer callbacks are not driven by Playwright's fake
+     // clock. Allow real browser delivery, advancing virtual time in bounded
+     // increments while preserving the original controller deadline.
+     await expect.poll(async()=>{
+      await page.clock.runFor(16);
+      return page.locator('[data-effects]').evaluate(el=>!!el.closest('.upper-page'));
+     },{timeout:1500,intervals:[50,100,100,100]}).toBe(location==='home');
+     const data=await page.evaluate(({anchor,location})=>{
+      const effects=document.querySelector('[data-effects]'),pulse=effects.querySelector('.pulse').getAnimations()[0];
+      const e=effects.firstElementChild.getBoundingClientRect(),a=document.querySelector(anchor).getBoundingClientRect();
+      return {sameEffect:effects.firstElementChild===window.__effectNode,
+       sameAnimation:pulse===window.__pulse,time:pulse.currentTime,paused:pulse.playState,
+       home:!!effects.closest('.upper-page'),visible:e.top>=-1&&e.bottom<=innerHeight+1&&e.left>=-1&&e.right<=innerWidth+1,
+       alignment:Math.max(Math.abs(e.left+e.width/2-a.left-a.width/2),Math.abs(e.top+e.height/2-a.top-a.height/2)),
+       moves:window.__stageMoves,containers:document.querySelectorAll('[data-effects]').length};
+     },{anchor,location});
+     expect(data).toMatchObject({sameEffect:true,paused:'paused',home:location==='home',visible:true,containers:1});
+     expect(data.time).toBeCloseTo(300,0);
+     if(!fallback)expect(data.sameAnimation).toBeTruthy();
+     if(location==='home')expect(data.alignment).toBeLessThan(2);
+     return data;
+    };
+    await center(page,anchor);
+    const first=await check('home');
+    await page.setViewportSize({width:320,height:568});
+    await center(page,anchor);
+    const resized=await check('home');
+    expect(resized.moves).toBe(first.moves);
+    await center(page,frame);
+    const second=await check('travel');
+    if(!fallback)expect(second.moves).toBeGreaterThan(first.moves);
+    await expect(scene.locator(anchor)).toHaveAttribute('aria-pressed',String(selected));
+    // Account for actual virtual time spent settling geometry. The original
+    // 880ms deadline must still hold regardless of how many moves occurred.
+    const elapsed=await page.evaluate(start=>Date.now()-start,start);
+    expect(elapsed).toBeLessThan(880);
+    await page.clock.runFor(879-elapsed);
+    await expect(scene).toHaveAttribute('data-action-state','active');
+    await page.clock.runFor(1);
+    await expect(scene).toHaveAttribute('data-action-state','idle');
+    await expect(scene.locator('.upper-page [data-effects]')).toHaveCount(1);
+    await expect(scene.locator('[data-effects] > *')).toHaveCount(0);
+    await expect(scene.locator('[aria-busy="true"]')).toHaveCount(0);
+    if(selected){await center(page,ring);await tapAt(page,ring)}
+   }
+   await page.emulateMedia({reducedMotion:'reduce'});
+   await center(page,frame);
+   await tapAt(page,frame);
+   await expect(stage.locator('[data-effects] .pulse')).toHaveCSS('animation-name','none');
+   await expect(stage.locator('[data-effects] .effect')).toBeInViewport({ratio:1});
+   await page.clock.runFor(179);
+   await expect(scene).toHaveAttribute('data-action-state','active');
+   await page.clock.runFor(1);
+   await expect(scene).toHaveAttribute('data-action-state','idle');
+   await expect(scene.locator('.upper-page [data-effects] > *')).toHaveCount(0);
+  });
  }
 });

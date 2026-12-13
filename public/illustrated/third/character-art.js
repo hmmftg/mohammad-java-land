@@ -81,6 +81,16 @@ export function enrichWorkshopPerson(face,id,index){
   '<g class="character-cloth-sheen" style="animation-delay:'+(-p.pattern*570)+'ms">'+fabric(p)+'</g>'+
   path('M-12 16Q-8 18-3 17M3 17Q8 18 12 16',no,p.trim,1.0)+
   path('M-7 18Q0 21 7 18',no,'#fff4d5',.7)));
+ // Individual painted collar, embroidery and cheek contours on each of
+ // the seven existing figures. Keep the same face and limb anchors.
+ const motifs=['M-4 5L0 8 4 5','M-4 5Q0 1 4 5Q0 9-4 5','M-4 4L4 8M4 4L-4 8','M-4 5L0 2 4 5 0 8Z','M-4 6Q-2 2 0 6Q2 2 4 6L0 9Z','M-4 8Q0 1 4 8M0 4V10','M-4 5H4M-3 8H3'];
+ person.insertAdjacentHTML('beforeend',decor('character-notebook-embroidery',
+  path('M-10 1Q-6 4-2 1M2 1Q6 4 10 1',no,p.trim,1.1)+
+  path(motifs[p.pattern],no,p.trim,.95)+
+  path('M-10 19Q-6 21-2 20M2 20Q6 21 10 19',no,'#fff4d5',.6)));
+ face.insertAdjacentHTML('beforeend',decor('character-notebook-expression',
+  path('M-11-11Q-9-13-7-11M7-11Q9-13 11-11',no,'#e6a58d',.65)+
+  path('M-3-7Q0-5.8 3-7',no,p.hair,.7)));
  person.insertAdjacentHTML('beforeend',decor('character-shoe-detail',[-1,1].map(s=>
   path('M'+(s*9)+' 28Q'+(s*14)+' 27 '+(s*18)+' 29L'+(s*18)+' 31H'+(s*10)+'Z','#456071','#34495d',.7)+
   path('M'+(s*10)+' 31H'+(s*18),no,p.trim,1.1)+

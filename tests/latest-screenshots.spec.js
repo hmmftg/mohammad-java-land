@@ -76,6 +76,28 @@ for(const [name,width,height] of [['desktop',1280,800],['tablet',768,1024],['mob
     await expect(page.locator('[data-material-window-view]')).toHaveCount(1);
    }
    await page.screenshot({path:resolve(out,route.name+'-'+name+'.png'),fullPage:true,animations:'disabled'});
+   if(route.name==='third'&&width<=390){
+    await page.locator('[data-object="ring"]').click();
+    const frame=page.locator('[data-panel="window"]'),stage=page.locator('[data-traveling-stage]');
+    await frame.evaluate(el=>{
+     const grid=el.closest('[data-lower]');
+     grid.closest('.lower-page').scrollIntoView({block:'end',inline:'nearest',behavior:'instant'});
+     grid.scrollTop=0;
+    });
+    await expect(stage).toBeInViewport({ratio:1});
+    await page.screenshot({path:resolve(out,'third-traveling-idle-'+name+'.png'),animations:'disabled'});
+    // Freeze only the controller clock for the active capture; reduced
+    // motion supplies a deterministic fully painted reaction, not a mock.
+    await page.clock.install({time:new Date('2030-01-01T00:00:00Z')});
+    await page.clock.pauseAt(new Date('2030-01-01T00:00:01Z'));
+    const box=await frame.boundingBox();
+    await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
+    await expect(stage.locator('[data-effects] .effect')).toBeInViewport({ratio:1});
+    await page.screenshot({path:resolve(out,'third-traveling-active-'+name+'.png'),animations:'disabled'});
+    await page.clock.runFor(180);
+    await expect(page.locator('[data-third-game]')).toHaveAttribute('data-action-state','idle');
+    await page.clock.resume();
+   }
   }
  });
 }

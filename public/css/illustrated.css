@@ -414,3 +414,85 @@ body.illustrated[data-drawing="third"] [data-third-game] .lower-layout:empty {
   min-block-size:calc(5 * var(--workshop-card-height) + 2 * var(--workshop-portrait-height) + 6 * var(--workshop-grid-gap));
  }
 }
+
+/* Phase 63: a reserved lower-page slot, never a floating overlay.
+   The card grid scrolls independently; its original order, artwork, and
+   generous focus margins stay intact. Reserve the same tracks before JS. */
+body.illustrated[data-drawing="third"] [data-third-game] .lower-page {
+ display:grid;grid-template-columns:minmax(0,1fr);
+ grid-template-rows:92px minmax(0,1fr);gap:8px;
+ block-size:calc(100vh - 12px);
+ block-size:calc(100svh - 12px);
+ min-block-size:0;
+ scroll-margin-block:0;
+}
+body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout {
+ grid-row:2;grid-column:1;align-content:start;
+ height:100%;min-block-size:0;max-block-size:100%;
+ overflow:auto;overscroll-behavior-y:auto;scroll-padding:8px;
+ padding:0;box-sizing:border-box;
+ scrollbar-gutter:stable;
+ /* Content-sized tracks include the physical margins of each card.
+    Do not rely on overflowing grid end padding for focus clearance. */
+ grid-auto-rows:max-content;gap:0;
+}
+/* Explicit margins on every grid item reserve its full six-pixel
+   external focus outline, including the first and last scroll positions. */
+body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout .panel[data-panel] {
+ width:calc(100% - 16px);margin:8px;justify-self:center;align-self:start;
+ scroll-margin:8px;
+}
+body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout:empty {
+ min-block-size:0;
+}
+body.illustrated[data-drawing="third"] .workshop-traveling-stage {
+ position:relative;z-index:2;grid-row:1;grid-column:1;
+ box-sizing:border-box;display:grid;grid-template-columns:68px minmax(0,1fr) 76px;
+ align-items:center;gap:6px;padding:5px 8px;min-width:0;
+ border:2px solid #aa7894;border-radius:19px;outline:1px dashed #bb8b6a;outline-offset:-6px;
+ background:radial-gradient(ellipse at 10% 12%,#fff5cf,transparent 65%),linear-gradient(125deg,#fffdfa,#e9e1f3 55%,#d1e9e4);
+ box-shadow:0 4px 0 #946a8155,0 8px 12px #55405a28,inset 0 1px #fff;
+ color:#5b365f;pointer-events:none;user-select:none;
+}
+.workshop-traveling-stage .travel-object{
+ width:68px;height:60px;background:#fff8e4;border:1px solid #d5b98d;border-radius:12px;
+}
+.workshop-traveling-stage .travel-copy{min-width:0;display:grid;gap:2px;text-align:right}
+.workshop-traveling-stage .travel-copy strong{font-size:.92rem;line-height:1.35}
+.workshop-traveling-stage .travel-copy span{font-size:.72rem;line-height:1.4;color:#624c42;overflow-wrap:anywhere}
+.workshop-traveling-stage .travel-reaction{
+ position:relative;width:76px;height:70px;border-radius:12px;
+ background:radial-gradient(ellipse,#fff9d8,#e8d5b5);border:1px solid #d2b88e;
+}
+.workshop-traveling-stage .travel-reaction::before{
+ content:"✧";position:absolute;inset:0;display:grid;place-items:center;
+ color:#b18848;font-size:30px;
+}
+.workshop-traveling-stage[data-reaction-state="active"] .travel-reaction::before{opacity:0}
+body.illustrated[data-drawing="third"] .travel-reaction .effect-stage{overflow:hidden;border-radius:12px}
+body.illustrated[data-drawing="third"] .travel-reaction .effect{
+ left:50%!important;top:50%!important;width:68px;
+}
+@media(max-width:760px){
+ body.illustrated[data-drawing="third"] [data-third-game] .edition-heading{
+  min-height:104px;padding-block:10px 8px;
+ }
+ body.illustrated[data-drawing="third"] [data-third-game] .edition-heading h1{
+  font-size:clamp(1.35rem,5vw,1.8rem);
+ }
+}
+@media(orientation:landscape) and (max-height:420px) and (min-width:480px){
+ body.illustrated[data-drawing="third"] [data-third-game] .lower-page{
+  grid-template-columns:124px minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+  --workshop-card-height:clamp(140px,52svh,195px);
+  --workshop-portrait-height:clamp(160px,62svh,220px);
+ }
+ body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout{
+  grid-row:1;grid-column:2;grid-auto-rows:max-content;
+ }
+ body.illustrated[data-drawing="third"] .workshop-traveling-stage{
+  grid-template-columns:1fr;grid-template-rows:auto auto auto;
+  align-content:center;justify-items:center;gap:5px;
+ }
+ .workshop-traveling-stage .travel-copy{text-align:center}
+}

@@ -44,3 +44,21 @@ Phase 60 merged with green CI (49094620943). Its complete 20-combination report 
 
 ## Phase 62 — Maritime family promenade
 PR #62 corrected the post-merge fast test timeout; fix CI 49097717130 and main run 49103346046 succeeded. Phase 62 enriches the existing eight-character maritime row with a fixed, layered seaside promenade: distant hills, sea highlights, boardwalk paving, wooden rail, four decorative lanterns and seven painted flower planters. Eight individual clothing and hair accents elaborate the earlier portraits without moving their local pivots. New water, lantern and flower motion obeys the existing ambient pause and OS reduced-motion behavior. Original foreground shore, ship, street, family row, map and all control geometry remain intact. CI and actual visual review pending.
+
+## Revised roadmap — Phases 63–72
+Phase 63 prioritizes visibility of workshop reactions alongside expressive individual artwork. The first implementation adds an automatic traveling stage, preserves the single controller effect and timing, compacts the small-phone heading, and paints seven additional individual clothing and face accents. The Phase 62 public tree was 1,425,930 bytes; 74,070 bytes remained under the 1.5 MB guardrail. Keep that guardrail for this incremental change, add per-route decoded first-load measurements and conservative route ceilings, and reconsider the package ceiling using measured route data before larger artwork additions. CI and manual review are pending.
+
+- 64: coordinated character expression rig (six readable expressions).
+- 65: six penguin behavioral sequences and living wildlife.
+- 66: initial-viewport maritime family and coordinated environment.
+- 67: materials, landscape composition, selection feedback.
+- 68: living picture edition and environmental discoveries.
+- 69: illustrated HUD across editions, portrait/landscape/tablet composition.
+- 70: measured GPU and asset architecture experiments.
+- 71: animated notebook previews and page transitions.
+- 72: historical regression, physical Android/iOS sustained testing and supervised child usability review.
+
+Preserve all seven editions, original artwork and control geometry, Persian typography, reduced motion and current gameplay. No new settings. Diagnostic targets (not verified): stable 60 Hz cadence, P95 <=20 ms, P99 <=33.4 ms, visible touch feedback P95 <75 ms, CLS <0.1, twenty-minute sustained physical-device sessions.
+
+### Phase 63 review correction
+The lower notebook now reserves a dedicated stage track beside an independently scrollable card grid (side rail on short landscape). The default pilot preview occupies the idle slot. No overlay or new focus target; the original live status is the sole announcement. Keep the effect at home when idle and re-align its center on every relevant resize/layout observation; native state-preserving moves and a timeline-origin fallback retain one controller deadline. Add real touch, keyboard focus, first/last frame and timed handoff coverage plus matched idle/active screenshots. Physical-device review remains pending.
