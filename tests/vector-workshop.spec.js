@@ -341,6 +341,67 @@ test('seven workshop faces coordinate six poses with selection, reaction and red
  expect(await visiblePoses(family)).toEqual(Array(4).fill('smile'));
  await expect(pilot).toHaveAttribute('aria-pressed','false');
 });
+test('penguin six-beat story keeps original artwork and actual pause state',{tag:'@fast'},async({page})=>{
+ test.setTimeout(30000);
+ await page.setViewportSize({width:320,height:568});
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto(route);
+ const penguin=page.locator('.penguin'),story=penguin.locator('[data-penguin-story]');
+ await penguin.scrollIntoViewIfNeeded();
+ await expect(penguin).not.toHaveAttribute('data-winter-outside','');
+ await expect(story).toHaveCount(1);
+ await expect(penguin.locator('[data-penguin-head]')).toHaveCount(1);
+ await expect(penguin.locator('[data-penguin-wave]')).toHaveCount(2);
+ await expect(penguin.locator('.winter-snowflake')).toHaveCount(24);
+ const parts=penguin.locator('[data-penguin-behavior]');
+ const samples=await parts.evaluateAll(nodes=>{
+  const animations=nodes.map(n=>n.getAnimations().find(a=>a.animationName?.startsWith('penguin-story-')));
+  if(animations.some(a=>!a))throw Error('Missing story animation');
+  const times=animations.map(a=>a.currentTime),card=nodes[0].closest('.penguin');
+  const bounds=()=>{const r=card.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};
+  const before=bounds(),poses=[];
+  // Synchronous seeking preserves CSS ownership of play/pause.
+  for(const time of [2400,7200,12000,17100,22200,27300]){
+   for(const a of animations)a.currentTime=time;
+   poses.push(nodes.map(n=>[getComputedStyle(n).transform,getComputedStyle(n).opacity]));
+  }
+  animations.forEach((a,i)=>{a.currentTime=times[i]});
+  return {before,after:bounds(),poses,channels:nodes.length};
+ });
+ expect(samples.channels).toBeGreaterThanOrEqual(7);
+ expect(samples.before).toEqual(samples.after);
+ expect(new Set(samples.poses.map(x=>JSON.stringify(x))).size).toBe(6);
+ const state=()=>parts.evaluateAll(async nodes=>{
+  const animations=nodes.map(n=>n.getAnimations().find(a=>a.animationName?.startsWith('penguin-story-')));
+  await Promise.all(animations.map(a=>a.ready));
+  return animations.map(a=>({state:a.playState,time:a.currentTime}));
+ });
+ const toggle=page.locator('[data-ambient-toggle]');
+ await toggle.evaluate(el=>el.click());
+ await expect(toggle).toHaveAttribute('aria-pressed','true');
+ const frozen=await state();
+ expect(frozen.every(a=>a.state==='paused')).toBeTruthy();
+ // Allow real browser frames; do not mock the CSS timeline.
+ await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+ expect(await state()).toEqual(frozen);
+ await toggle.evaluate(el=>el.click());
+ await expect.poll(async()=> (await state()).every(a=>a.state==='running')).toBeTruthy();
+ await expect.poll(async()=> (await state())[0].time).toBeGreaterThan(frozen[0].time);
+ await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+ await expect(penguin).toHaveAttribute('data-winter-outside','');
+ const hidden=await state();
+ expect(hidden.every(a=>a.state==='paused')).toBeTruthy();
+ await penguin.scrollIntoViewIfNeeded();
+ await expect(penguin).not.toHaveAttribute('data-winter-outside','');
+ await expect.poll(async()=> (await state())[0].time).toBeGreaterThan(hidden[0].time);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await expect(story).toHaveCSS('animation-name','none');
+ await expect(story).toHaveCSS('transform','none');
+ await expect(penguin.locator('[data-penguin-behavior="joy"]')).toHaveCSS('opacity','0');
+ await expect(page.locator('[data-object]')).toHaveCount(5);
+ await expect(page.locator('[data-panel]')).toHaveCount(11);
+ await expect(page.locator('[data-traveling-stage]')).toHaveCount(1);
+});
 test('capture third edition vector workshop @screenshots',async({page})=>{
  test.setTimeout(60000);
  const out=resolve('docs/screenshots/vector-workshop');await mkdir(out,{recursive:true});

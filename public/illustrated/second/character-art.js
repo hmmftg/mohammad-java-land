@@ -102,7 +102,7 @@ export function paintMaritimeBird(outer,wings,i){
   ellipse(0,0,9,4.5,ref('bird-body'))+
   ellipse(8,-2,4.8,4.8,ref('bird-body'))+
   path('M12-3L18-1L12 1Z',ref('bird-beak'),'#bd954a',.6)+
-  dot(9,-3,1.4,'#344e5f')+dot(8.7,-3.4,.45,'#fffdf3')+
+  '<g data-wildlife-blink style="--wildlife-delay:'+(-i*930)+'ms">'+dot(9,-3,1.4,'#344e5f')+dot(8.7,-3.4,.45,'#fffdf3')+'</g>'+
   path('M-4 2Q1 4 6 1','none','#adc5d3',.9)));
  wings.insertAdjacentHTML('afterbegin',group('maritime-bird-feathers',
   '<g class="maritime-feather-sheen" style="animation-delay:'+(-i*570)+'ms">'+[-1,1].map(s=>

@@ -173,3 +173,40 @@ test('capture six workshop expressions and normal-speed reaction',{tag:['@screen
   }
  }finally{await still.close()}
 });
+
+// Real mobile scale, sampled six beats, plus a short normal-speed
+// segment of the greeting. No test hooks in production.
+test('capture penguin story poses and greeting at 320px',{tag:['@screenshots','@latest']},async({browser},testInfo)=>{
+ test.setTimeout(60000);
+ const out=resolve('docs/screenshots/latest');await mkdir(out,{recursive:true});
+ const context=await browser.newContext({baseURL:testInfo.project.use.baseURL,viewport:{width:320,height:568},deviceScaleFactor:1,reducedMotion:'no-preference',recordVideo:{dir:out,size:{width:320,height:568}}});
+ const page=await context.newPage();
+ try{
+  await page.goto('./illustrated/third/');
+  const penguin=page.locator('.penguin');
+  await penguin.scrollIntoViewIfNeeded();
+  await expect(penguin).toBeInViewport({ratio:1});
+  await expect(penguin).not.toHaveAttribute('data-winter-outside','');
+  await page.evaluate(()=>document.fonts.ready);
+  const names=['calm','curious','greeting','chilly','delight','rest'];
+  const times=[2400,7200,12000,17100,22200,27300];
+  for(const [i,name] of names.entries()){
+   await penguin.evaluate((el,time)=>{
+    for(const n of el.querySelectorAll('[data-penguin-behavior]')){
+     const a=n.getAnimations().find(a=>a.animationName?.startsWith('penguin-story-'));
+     a.pause();a.currentTime=time;
+    }
+   },times[i]);
+   await page.screenshot({path:resolve(out,'third-penguin-'+name+'-320.png'),animations:'allow'});
+  }
+  await penguin.evaluate(el=>{
+   for(const n of el.querySelectorAll('[data-penguin-behavior]')){
+    const a=n.getAnimations().find(a=>a.animationName?.startsWith('penguin-story-'));
+    a.currentTime=10000;a.play();
+   }
+  });
+  await page.waitForTimeout(5000);
+  const clip=page.video();await page.close();
+  await clip.saveAs(resolve(out,'third-penguin-greeting-320.webm'));await clip.delete();
+ }finally{await context.close()}
+});

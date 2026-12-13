@@ -61,7 +61,7 @@ export function enrichNature(scene){
    ellipse(0,4,2.3,5.4,p.ink)+
    path('M-1.6 2H1.6M-1.5 4.5H1.5M-1 7H1','none',p.rim,.7)+
    ellipse(0,-2.5,3.6,3.7,'#725b4f','#5b5147',.65)+
-   [-1,1].map(s=>ellipse(s*1.5,-3.1,1.25,1.6,'#fff8dc')+dot(s*1.5,-3,.65,'#364c54')+dot(s*1.5-.2,-3.45,.3,'#fff')+dot(s*6,-10,1.15,p.spot,p.ink)).join('')+
+   [-1,1].map(side=>'<g data-wildlife-blink style="--wildlife-delay:'+(-i*710)+'ms">'+ellipse(side*1.5,-3.1,1.25,1.6,'#fff8dc')+dot(side*1.5,-3,.65,'#364c54')+dot(side*1.5-.2,-3.45,.3,'#fff')+'</g>'+dot(side*6,-10,1.15,p.spot,p.ink)).join('')+
    path('M-1.25-1Q0 .2 1.25-1','none','#ffd9b2',.7)));
  }
  // Make the foliage of the existing 21 trees layered, not flat. The
