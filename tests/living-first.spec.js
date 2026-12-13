@@ -27,6 +27,20 @@ test('HUD selection does not start a display, flags and ten tools remain visible
  await expect(scene.locator('[data-landscape-sails] .landscape-sail-billow > path')).toHaveCount(3);
  await expect(scene.locator('[data-boat-glass] .landscape-boat-glint')).toHaveCount(3);
  await expect(scene.locator('[data-harbour-polish] circle')).toHaveCount(7);
+ for(const [selector,count] of [['[data-nature-butterfly]',3],['[data-nature-wing-cells]',3],['[data-nature-butterfly-face]',3],['.nature-wing-satin',6],['[data-nature-sun-corona]',1],['[data-nature-sun-face]',1],['[data-nature-foliage]',21],['[data-nature-foliage] .nature-canopy-satin > g',189],['[data-nature-bark]',21],['[data-nature-petal-layers]',9],['[data-nature-petal-layers] .nature-petal-light > g',45],['[data-nature-flower-center]',9],['[data-nature-meadow-leaves]',9],['[data-nature-cloud-depth]',1]]){
+  await expect(scene.locator(selector)).toHaveCount(count);
+ }
+ expect(new Set(await scene.locator('[data-nature-butterfly]').evaluateAll(nodes=>nodes.map(el=>el.dataset.natureButterfly))).size).toBe(3);
+ for(const selector of ['[data-nature-butterfly-face]','[data-nature-wing-cells]','[data-nature-sun-corona]','[data-nature-foliage]','[data-nature-bark]','[data-nature-petal-layers]','[data-nature-cloud-depth]']){
+  await expect(scene.locator(selector).first()).toHaveAttribute('aria-hidden','true');
+  await expect(scene.locator(selector).first()).toHaveCSS('pointer-events','none');
+ }
+ const paint=await scene.evaluate(el=>{
+  const ids=[...el.querySelectorAll('[id^="g1-nature-"]')].map(n=>n.id);
+  const uses=[...el.querySelectorAll('[fill^="url(#g1-nature-"]')].map(n=>n.getAttribute('fill').slice(5,-1));
+  return {unique:ids.length===new Set(ids).size,missing:uses.filter(id=>!document.getElementById(id)),count:uses.length};
+ });
+ expect(paint.unique).toBeTruthy();expect(paint.missing).toEqual([]);expect(paint.count).toBeGreaterThan(200);
  for(const selector of ['[data-canopy-lights]','[data-landscape-sails]','[data-boat-glass]','[data-harbour-polish]']){
   await expect(scene.locator(selector).first()).toHaveAttribute('aria-hidden','true');
   await expect(scene.locator(selector).first()).toHaveCSS('pointer-events','none');
@@ -35,7 +49,12 @@ test('HUD selection does not start a display, flags and ten tools remain visible
   ['.landscape-leaf-light','landscape-leaf-glimmer','opacity',1],
   ['.landscape-sail-billow','landscape-cloth-billow','transform',1],
   ['.landscape-boat-glint','landscape-leaf-glimmer','opacity',1],
-  ['.landscape-buoy-ripples','landscape-ripples','transform',.6]
+  ['.landscape-buoy-ripples','landscape-ripples','transform',.6],
+  ['.nature-sun-rays','nature-corona-turn','transform',.25],
+  ['.nature-wing-satin','nature-material-glow','opacity',1],
+  ['.nature-canopy-satin','nature-material-glow','opacity',1],
+  ['.nature-petal-light','nature-material-glow','opacity',1],
+  ['.nature-cloud-satin','nature-material-glow','opacity',1]
  ];
  for(const [selector,name,property,fraction] of motions){
   const part=scene.locator(selector).first();

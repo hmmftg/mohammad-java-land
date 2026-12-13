@@ -208,3 +208,22 @@ button:focus-visible,a:focus-visible{outline:3px solid #2e75b7;outline-offset:2p
   animation:none!important;transform:none!important;
  }
 }
+
+/* Phase 55 — layered nature painting, with original scenic pivots intact. */
+.living-first :is([data-nature-sun-corona],[data-nature-sun-face],[data-nature-sun-iris],[data-nature-wing-cells],[data-nature-butterfly-face],[data-nature-foliage],[data-nature-bark],[data-nature-petal-layers],[data-nature-flower-center],[data-nature-meadow-leaves],[data-nature-cloud-depth]) {pointer-events:none}
+.living-first .nature-sun-rays {transform-box:view-box;transform-origin:0 0}
+.living-first :is(.nature-sun-blush,.nature-wing-satin,.nature-canopy-satin,.nature-petal-light,.nature-dew,.nature-cloud-satin) {opacity:.96}
+@media(prefers-reduced-motion:no-preference) {
+ .living-first .nature-sun-rays {animation:nature-corona-turn 28s linear infinite}
+ .living-first .nature-sun-blush {animation:nature-material-glow 4.2s ease-in-out infinite alternate}
+ .living-first .nature-wing-satin {animation:nature-material-glow 2.8s ease-in-out infinite alternate}
+ .living-first .nature-canopy-satin {animation:nature-material-glow 5.2s ease-in-out infinite alternate}
+ .living-first .nature-petal-light {animation:nature-material-glow 4.4s ease-in-out infinite alternate}
+ .living-first .nature-dew {animation:nature-material-glow 3.8s ease-in-out infinite alternate}
+ .living-first .nature-cloud-satin {animation:nature-material-glow 6s ease-in-out infinite alternate}
+}
+@keyframes nature-corona-turn {from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes nature-material-glow {from{opacity:.63}to{opacity:1}}
+@media(prefers-reduced-motion:reduce) {
+ .living-first :is(.nature-sun-rays,.nature-sun-blush,.nature-wing-satin,.nature-canopy-satin,.nature-petal-light,.nature-dew,.nature-cloud-satin) {animation:none!important;transform:none!important;opacity:.96}
+}

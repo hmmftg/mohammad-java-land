@@ -18,5 +18,8 @@ Use the existing native SVG coordinates and global gradient definitions. A new c
 ## Phase 54 implementation
 Eight individual maritime portraits use layered face paint, colored irises, hairstyles, skin shading, textiles, cuffs and shoes. The original pupils, limbs, outfit details and positions remain; the figures are enlarged by 12% about their foot line. Three seabirds gain shaded bodies, beaks, eyes and feathered wings in their existing decorative motion groups. The original walking animations and existing pause/reduced-motion behavior remain. PR verification and actual visual review are pending.
 
+## Phase 55 implementation
+Three individual butterfly paint profiles retain the original wing folds, jewels and swooping motion and add colored wing cells, veins, eyes and body segments. The existing sun gains a rotating twelve-ray corona and expressive painted face; all 21 existing trees receive nine painted foliage clusters apiece and bark details. Nine flowers receive layered petal paint, stamens, leaves and dew; the two original clouds gain soft shaded layers. All additions are local, decorative and pointer-inert. Existing positions, scenery counts, gameplay, control geometry and settings are unchanged. CI and actual visual review pending.
+
 ## Gate
 Run existing release and fast visual tests; extend current count, animation, route isolation, mobile geometry and clone parity assertions. Inspect current screenshots and actual device performance before describing quality or FPS as verified. No new dependencies, runtime network requests, controls, game objects, settings or separate test suite.

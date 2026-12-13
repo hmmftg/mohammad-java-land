@@ -28,7 +28,13 @@ for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
    // Preserve the single maintained screenshot suite; the picture edition
    // gets a current static view of the new ambient layer, not a phase suite.
    if(route.name==='sea-picture')await expect(page.locator('[data-picture-ambient]')).toHaveCount(1);
-   if(route.name==='first')await expect(page.locator('[data-cottage-dress]')).toHaveCount(4);
+   if(route.name==='first'){
+    await expect(page.locator('[data-cottage-dress]')).toHaveCount(4);
+    await expect(page.locator('[data-nature-butterfly-face]')).toHaveCount(3);
+    await expect(page.locator('[data-nature-foliage]')).toHaveCount(21);
+    await expect(page.locator('[data-nature-petal-layers]')).toHaveCount(9);
+    await expect(page.locator('[data-nature-sun-corona]')).toHaveCount(1);
+   }
    if(route.name==='second'){
     await expect(page.locator('[data-painted-wake]')).toHaveCount(1);
     await expect(page.locator('[data-maritime-portrait]')).toHaveCount(8);
