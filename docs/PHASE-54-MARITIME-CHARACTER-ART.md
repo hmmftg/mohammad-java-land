@@ -1,0 +1,3 @@
+# Phase 54 — Maritime character art
+
+Based on merged Phase 53. Eight individual human profiles, gradient skin and garments, expressive iris layers, facial modeling, hair highlights, patterned textiles, cuffs and shoes. Existing walking and idle wave choreography is reused for matching painted parts. Original figures are scaled 1.12 about their local foot line; original row placement and relative sizes are unchanged. Three seabirds retain the existing line silhouettes and wing animation with additional shaded bodies, eyes, beaks and feather strokes. No new controls, dependencies or game logic. Existing vector maritime and screenshot tests cover counts, local animation, reduced motion and pause behavior. CI and actual device visual review pending.

@@ -23,9 +23,23 @@ for(const width of [320,390,768,1280]){
   expect(await scene.locator('[data-location]').evaluateAll(nodes=>nodes.map(node=>node.dataset.location))).toEqual(['usa-1','usa-2','israel-1','israel-2']);
   await expect(scene.locator('[data-family] > g')).toHaveCount(8);
   await expect(scene.locator('[data-family-idle-wave]')).toHaveCount(8);
+  const portraits=scene.locator('[data-maritime-portrait]');
+  await expect(portraits).toHaveCount(8);
+  expect(new Set(await portraits.evaluateAll(nodes=>nodes.map(el=>el.dataset.maritimePortrait))).size).toBe(8);
+  for(const [selector,count] of [['[data-maritime-eye-paint]',16],['[data-maritime-face-detail]',8],['[data-maritime-tailoring]',8],['[data-maritime-hand]',16],['[data-maritime-shoe]',16],['[data-maritime-bird-body]',3],['[data-maritime-bird-feathers]',3]]){
+   await expect(scene.locator(selector)).toHaveCount(count);
+   await expect(scene.locator(selector).first()).toHaveCSS('pointer-events','none');
+  }
+  for(const selector of ['.maritime-eye-paint','.maritime-hair-sheen','.maritime-fabric-light','.maritime-feather-sheen']){
+   await expect(scene.locator(selector).first()).toHaveCSS('animation-name','none');
+   await expect(scene.locator(selector).first()).toBeVisible();
+  }
+  expect(await portraits.evaluateAll(nodes=>nodes.every(el=>el.getAttribute('transform').includes('scale(1.12)')))).toBeTruthy();
+  expect(await scene.locator('[data-seabird-wings]').evaluateAll(nodes=>nodes.every(el=>el.getAttribute('transform')==='scale(1.25)'&&el.lastElementChild.hasAttribute('data-maritime-bird-body')))).toBeTruthy();
+  for(const name of ['body','feathers'])await expect(scene.locator('[data-maritime-bird-'+name+']').first()).toHaveCSS('animation-name','none');
   await expect(scene.locator('[data-cabin-curtain]')).toHaveCount(7);
   await expect(scene.locator('[data-seabird-wings]')).toHaveCount(3);
-  for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]']){
+  for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]','.maritime-eye-paint','.maritime-hair-sheen','.maritime-fabric-light','.maritime-feather-sheen']){
    await expect(scene.locator(selector).first()).toHaveCSS('animation-name','none');
    await expect(scene.locator(selector).first()).toBeVisible();
   }
@@ -67,7 +81,10 @@ test('maritime local decorative animations and controls respond without changing
  for(const [selector,name,property,fraction] of [
   ['.maritime-wing-flap','maritime-bird-flap','transform',.35],
   ['.maritime-curtain-light','maritime-curtain-glimmer','opacity',1],
-  ['[data-family-idle-wave]','maritime-family-wave','transform',.14]
+  ['[data-family-idle-wave]','maritime-family-wave','transform',.14],
+  ['.maritime-hair-sheen','maritime-painted-hair','opacity',1],
+  ['.maritime-fabric-light','maritime-woven-light','opacity',1],
+  ['.maritime-feather-sheen','maritime-feather-light','opacity',1]
  ]){
   const part=scene.locator(selector).first();
   await expect(part).toHaveCSS('animation-name',name);
@@ -86,7 +103,7 @@ test('maritime local decorative animations and controls respond without changing
  }
  const toggle=page.locator('[data-ambient-toggle]');
  await toggle.click();
- for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]']){
+ for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]','.maritime-eye-paint','.maritime-hair-sheen','.maritime-fabric-light','.maritime-feather-sheen']){
   await expect(scene.locator(selector).first()).toHaveCSS('animation-play-state','paused');
  }
  // Verify the CSS contract for the pre-existing walking class separately:
@@ -100,7 +117,7 @@ test('maritime local decorative animations and controls respond without changing
  });
  expect(walking).toEqual({name:'family-step',state:'running'});
  await toggle.click();
- for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]']){
+ for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]','.maritime-eye-paint','.maritime-hair-sheen','.maritime-fabric-light','.maritime-feather-sheen']){
   await expect(scene.locator(selector).first()).toHaveCSS('animation-play-state','running');
  }
  const first=scene.locator('[data-gun="gun-1"]');
@@ -111,7 +128,7 @@ test('maritime local decorative animations and controls respond without changing
  await expect(first.locator('.vector-rotor').first()).toHaveCSS('animation-name','none');
  await page.emulateMedia({reducedMotion:'reduce'});
  await expect(scene.locator('.sea-pennant')).toHaveCSS('animation-name','none');
- for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]']){
+ for(const selector of ['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]','.maritime-eye-paint','.maritime-hair-sheen','.maritime-fabric-light','.maritime-feather-sheen']){
   await expect(scene.locator(selector).first()).toHaveCSS('animation-name','none');
  }
 });
