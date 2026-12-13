@@ -20,6 +20,38 @@ export function installPenguinBehavior(svg){
  wrap([head],'head');
  wrap([eyes],'eyes');
  for(const [i,wing] of wings.entries())wrap([wing],i?'right':'left');
+ // One illustrated flake is carried by the existing left flipper. Its
+ // approach ends at the original painted flipper tip, so contact stays
+ // aligned even while the older wave animation is moving.
+ const anchor=document.createElementNS(ns,'g');
+ anchor.setAttribute('transform','translate(-8 24)');
+ anchor.setAttribute('data-penguin-catch-anchor','');
+ anchor.setAttribute('aria-hidden','true');anchor.setAttribute('pointer-events','none');
+ anchor.innerHTML='<g data-penguin-behavior="catch" aria-hidden="true" pointer-events="none"><circle r="4.3" fill="#e7faff" stroke="#719ebc" stroke-width=".7"/><path d="M0-3.5V3.5M-3-1.75L3 1.75M-3 1.75L3-1.75" stroke="#fff" stroke-width="1.25" stroke-linecap="round"/><circle r="1" fill="#fffdf3"/></g>';
+ wings[0].append(anchor);
+ // Keep the original shadow on the ice. Separate the two original foot
+ // subpaths and their paint so one can stay planted while the other lifts.
+ // Preserve the original stroke attributes, coordinates and detail groups.
+ const foot=body.querySelector('path[d="M58 93H73M87 93H102"]');
+ const shine=body.querySelector('[data-penguin-foot-shine]');
+ const toes=body.querySelector('[data-penguin-toe-detail]');
+ if(!foot||!shine||!toes)throw Error('Missing original penguin foot paint');
+ const split=(node,a,b)=>{
+  const right=node.cloneNode(true);
+  node.setAttribute('d',a);right.setAttribute('d',b);
+  node.after(right);return [node,right];
+ };
+ const mark=(node,side)=>node.setAttribute('data-penguin-behavior','foot-'+side);
+ const feet=split(foot,'M58 93H73','M87 93H102');
+ const highlights=split(shine.querySelector('path'),'M59 91.8H68','M88 91.8H97');
+ for(const [i,side] of ['left','right'].entries()){
+  mark(feet[i],side);mark(highlights[i],side);
+ }
+ for(const [i,toe] of [...toes.children].entries())mark(toe,i<2?'left':'right');
+ // The feet use world-local step positions, not the swaying torso's
+ // transform. Existing shine and toe groups remain intact for regressions.
+ art.append(...feet,shine,toes);
+ wrap([body.querySelector('.workshop-scarf')],'scarf');
  // Move the colored iris, pupil and catchlight together, not the sclera.
  // Four local gaze channels rather than one animation per tiny circle.
  const irises=eyes.querySelector('[data-penguin-iris-layers]');

@@ -667,7 +667,8 @@ body.illustrated .living-actions [data-pause][aria-pressed=true] {
     animation:storybook-blush-light 3.8s ease-in-out infinite alternate;
   }
 }
-@keyframes storybook-wing-fold {from{transform:scaleX(.42)}to{transform:scaleX(1)}}
+/* Butterfly wings settle fully open between the original folding strokes. */
+@keyframes storybook-wing-fold {0%{transform:scaleX(.42)}65%,100%{transform:scaleX(1)}}
 @keyframes storybook-drop-shimmer {from{opacity:.42}to{opacity:1}}
 @keyframes storybook-blush-light {from{opacity:.55}to{opacity:1}}
 body.illustrated .living-game[data-ambient-paused=true] .storybook-butterfly-wings,
@@ -1228,7 +1229,8 @@ body.illustrated[data-drawing="third"] [data-penguin-behavior] {transform-box:vi
 body.illustrated[data-drawing="third"] [data-penguin-behavior="body"] {transform-origin:80px 93px}
 body.illustrated[data-drawing="third"] [data-penguin-behavior="head"] {transform-origin:80px 49px}
 body.illustrated[data-drawing="third"] [data-penguin-behavior="eyes"] {transform-origin:80px 32px}
-body.illustrated[data-drawing="third"] [data-penguin-behavior="joy"] {opacity:0}
+body.illustrated[data-drawing="third"] :is([data-penguin-behavior="joy"],[data-penguin-behavior="catch"]) {opacity:0}
+body.illustrated[data-drawing="third"] [data-penguin-behavior="scarf"] {transform-origin:0 0}
 @media(prefers-reduced-motion:no-preference) {
  body.illustrated[data-drawing="third"] [data-penguin-behavior="body"] {animation:penguin-story-body 30s ease-in-out infinite}
  body.illustrated[data-drawing="third"] [data-penguin-behavior="head"] {animation:penguin-story-head 30s ease-in-out infinite}
@@ -1237,6 +1239,10 @@ body.illustrated[data-drawing="third"] [data-penguin-behavior="joy"] {opacity:0}
  body.illustrated[data-drawing="third"] [data-penguin-behavior="left"] {animation:penguin-story-left 30s ease-in-out infinite}
  body.illustrated[data-drawing="third"] [data-penguin-behavior="right"] {animation:penguin-story-right 30s ease-in-out infinite}
  body.illustrated[data-drawing="third"] [data-penguin-behavior="joy"] {animation:penguin-story-joy 30s ease-in-out infinite}
+ body.illustrated[data-drawing="third"] [data-penguin-behavior="catch"] {animation:penguin-story-catch 30s ease-in-out infinite}
+ body.illustrated[data-drawing="third"] [data-penguin-behavior="foot-left"] {animation:penguin-story-foot-left 30s linear infinite}
+ body.illustrated[data-drawing="third"] [data-penguin-behavior="foot-right"] {animation:penguin-story-foot-right 30s linear infinite}
+ body.illustrated[data-drawing="third"] [data-penguin-behavior="scarf"] {animation:penguin-story-scarf 30s ease-in-out infinite}
  body.illustrated[data-drawing="third"][data-decorative-paused=true] [data-penguin-behavior],
  body.illustrated[data-drawing="third"] .penguin[data-winter-outside] [data-penguin-behavior] {animation-play-state:paused!important}
 }
@@ -1248,11 +1254,20 @@ body.illustrated[data-drawing="third"] [data-penguin-behavior="joy"] {opacity:0}
  53%,59% {transform:rotate(-1.5deg)}
  56%,62% {transform:rotate(1.5deg)}
  74% {transform:scale(1.015,1.045)}
+ 75% {transform:none}
+ 76% {transform:translateX(2px) rotate(2deg)}
+ 77% {transform:translateX(4px) rotate(-2deg)}
+ 78% {transform:translateX(6px) rotate(2deg)}
+ 79% {transform:translateX(8px) rotate(-2deg)}
+ 80% {transform:translateX(6px) rotate(2deg)}
+ 81% {transform:translateX(4px) rotate(-2deg)}
+ 81.5% {transform:translateX(2px) rotate(2deg)}
  91% {transform:scale(1.015,.975)}
 }
 @keyframes penguin-story-head {
  0%,15%,32%,48%,65%,82%,100% {transform:none}
- 24% {transform:rotate(-9deg) translateY(-1px)}
+ 20%,24% {transform:rotate(-9deg) translateY(-1px)}
+ 28%,30% {transform:rotate(-13deg) translateY(1px)}
  40% {transform:rotate(5deg)}
  53%,59% {transform:rotate(2deg)}
  56%,62% {transform:rotate(-2deg)}
@@ -1267,7 +1282,8 @@ body.illustrated[data-drawing="third"] [data-penguin-behavior="joy"] {opacity:0}
 }
 @keyframes penguin-story-gaze {
  0%,15%,32%,48%,65%,82%,100% {transform:none}
- 24% {transform:translate(-1.2px,-1px)}
+ 19%,23% {transform:translate(-1.5px,-1.2px)}
+ 28%,30% {transform:translate(-1.5px,.6px)}
  40% {transform:translate(.8px,-.2px)}
  57% {transform:translate(0,.5px)}
  74% {transform:translate(0,-.8px)}
@@ -1275,7 +1291,8 @@ body.illustrated[data-drawing="third"] [data-penguin-behavior="joy"] {opacity:0}
 }
 @keyframes penguin-story-left {
  0%,15%,32%,48%,65%,82%,100% {transform:none}
- 24% {transform:rotate(3deg)}
+ 21% {transform:rotate(3deg)}
+ 24%,30.5% {transform:rotate(72deg)}
  38%,44% {transform:rotate(32deg)}
  41% {transform:rotate(18deg)}
  57% {transform:rotate(-12deg)}
@@ -1291,6 +1308,48 @@ body.illustrated[data-drawing="third"] [data-penguin-behavior="joy"] {opacity:0}
  91% {transform:rotate(5deg)}
 }
 @keyframes penguin-story-joy {0%,65%,82%,100%{opacity:0}72%,77%{opacity:1}}
+/* Gaze arrives by 19%; the flake approaches only after the flipper is
+   raised. It then rests at the local tip until fading. */
+@keyframes penguin-story-catch {
+ 0%,24%,32%,100% {opacity:0;transform:translate(-26px,0)}
+ 24.5% {opacity:1;transform:translate(-26px,0)}
+ 28%,30.5% {opacity:1;transform:translate(0,0)}
+ 31.5% {opacity:0;transform:translate(0,0)}
+}
+/* Alternating swing/plant: each stationary interval has exactly the same
+   endpoint. The planted foot stays on y=93 while its partner lifts. */
+@keyframes penguin-story-foot-left {
+ 0%,76%,100% {transform:none}
+ 76.5% {transform:translate(2px,-3px)}
+ 77%,78% {transform:translateX(4px)}
+ 78.5% {transform:translate(6px,-3px)}
+ 79% {transform:translateX(8px)}
+ 79.5% {transform:translate(6px,-3px)}
+ 80%,81% {transform:translateX(4px)}
+ 81.25% {transform:translate(2px,-3px)}
+ 81.5%,82% {transform:none}
+}
+@keyframes penguin-story-foot-right {
+ 0%,75%,100% {transform:none}
+ 75.5% {transform:translate(2px,-3px)}
+ 76%,77% {transform:translateX(4px)}
+ 77.5% {transform:translate(6px,-3px)}
+ 78%,80% {transform:translateX(8px)}
+ 80.5% {transform:translate(6px,-3px)}
+ 81%,81.5% {transform:translateX(4px)}
+ 81.75% {transform:translate(2px,-3px)}
+ 82% {transform:none}
+}
+/* Lag the scarf behind each weight transfer, then settle after the feet. */
+@keyframes penguin-story-scarf {
+ 0%,75%,84%,100% {transform:none}
+ 76.2%,78.2% {transform:rotate(-12deg)}
+ 77.2%,79.2% {transform:rotate(8deg)}
+ 80.2% {transform:rotate(13deg)}
+ 81.2% {transform:rotate(-8deg)}
+ 82.4% {transform:rotate(6deg)}
+ 83% {transform:rotate(-3deg)}
+}
 
 /* Tiny wildlife glances retain the original flight/wing and placement
    groups. No new animal or interactive target. */

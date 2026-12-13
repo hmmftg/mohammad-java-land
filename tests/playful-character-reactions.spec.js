@@ -23,6 +23,21 @@ for(const width of [320,390,768,1280]){
     const wildlife=page.locator('[data-wildlife-blink]');
     await expect(wildlife).toHaveCount(g.id==='first'?6:3);
     await expect(wildlife.first()).toHaveCSS('animation-name','wildlife-glint-blink');
+    // A named animation must exist on every eye, never vacuous every([]).
+    await expect.poll(()=>wildlife.evaluateAll(nodes=>nodes.every(n=>n.getAnimations().some(a=>a.animationName==='wildlife-glint-blink')))).toBeTruthy();
+    const wing=g.id==='first'?'.storybook-butterfly-wings':'.maritime-wing-flap';
+    const wingName=g.id==='first'?'storybook-wing-fold':'maritime-bird-flap';
+    const plateaus=await page.locator(wing).evaluateAll((nodes,{wingName,first})=>nodes.map(el=>{
+     const a=el.getAnimations().find(x=>x.animationName===wingName);
+     if(!a)throw Error('Missing '+wingName);
+     const time=a.currentTime,timing=a.effect.getTiming();
+     const sample=f=>{a.currentTime=timing.delay+timing.duration*f;return getComputedStyle(el).transform};
+     const folded=sample(first?0:.35),held=sample(.7),later=sample(.8);
+     a.currentTime=time;
+     return {folded,held,later};
+    }),{wingName,first:g.id==='first'});
+    expect(plateaus).toHaveLength(3);
+    expect(plateaus.every(p=>p.folded!==p.held&&p.held===p.later)).toBeTruthy();
    }
    if(g.id==='third'){
     const penguin=page.locator('.penguin'),snow=penguin.locator('.winter-snowflake').first();
@@ -59,12 +74,12 @@ for(const width of [320,390,768,1280]){
    }
    await page.locator(g.toggle).click();
    await expect(part).toHaveCSS('animation-play-state','paused');
-   if(g.id!=='third')await expect.poll(()=>page.locator('[data-wildlife-blink]').evaluateAll(nodes=>nodes.every(n=>n.getAnimations().every(a=>a.playState==='paused'&&!a.pending)))).toBeTruthy();
+   if(g.id!=='third')await expect.poll(()=>page.locator('[data-wildlife-blink]').evaluateAll(nodes=>nodes.every(n=>{const a=n.getAnimations().find(a=>a.animationName==='wildlife-glint-blink');return !!a&&a.playState==='paused'&&!a.pending}))).toBeTruthy();
    if(g.id==='third')await expect(page.locator('[data-penguin-wave]').first()).toHaveCSS('animation-play-state','paused');
    for(const e of g.extra)await expect(page.locator(e.part).first()).toHaveCSS('animation-play-state','paused');
    await page.locator(g.toggle).click();
    await expect(part).toHaveCSS('animation-play-state','running');
-   if(g.id!=='third')await expect(page.locator('[data-wildlife-blink]').first()).toHaveCSS('animation-play-state','running');
+   if(g.id!=='third')await expect.poll(()=>page.locator('[data-wildlife-blink]').evaluateAll(nodes=>nodes.every(n=>{const a=n.getAnimations().find(a=>a.animationName==='wildlife-glint-blink');return !!a&&a.playState==='running'&&!a.pending}))).toBeTruthy();
    if(g.id==='third')await expect(page.locator('[data-penguin-wave]').first()).toHaveCSS('animation-play-state','running');
    if(g.id==='third'){
     await page.locator('.penguin').scrollIntoViewIfNeeded();

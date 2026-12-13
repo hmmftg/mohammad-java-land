@@ -371,6 +371,56 @@ test('penguin six-beat story keeps original artwork and actual pause state',{tag
  expect(samples.channels).toBeGreaterThanOrEqual(7);
  expect(samples.before).toEqual(samples.after);
  expect(new Set(samples.poses.map(x=>JSON.stringify(x))).size).toBe(6);
+ // At real 320px layout scale, inspect the actual contact point and
+ // planted foot geometry, not only the names of the new keyframes.
+ const choreography=await penguin.evaluate(el=>{
+  const nodes=[...el.querySelectorAll('[data-penguin-behavior]')];
+  const animations=nodes.map(n=>n.getAnimations().find(a=>a.animationName?.startsWith('penguin-story-')));
+  if(animations.some(a=>!a))throw Error('Missing catch/waddle channel');
+  const times=animations.map(a=>a.currentTime);
+  const seek=t=>{for(const a of animations)a.currentTime=t};
+  const get=part=>el.querySelector('[data-penguin-behavior="'+part+'"]');
+  const matrix=part=>new DOMMatrix(getComputedStyle(get(part)).transform);
+  const opacity=part=>Number(getComputedStyle(get(part)).opacity);
+  const anchor=el.querySelector('[data-penguin-catch-anchor]');
+  const point=node=>new DOMPoint(0,0).matrixTransform(node.getScreenCTM());
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const card=el.getBoundingClientRect();
+  const inside=node=>{const r=node.getBoundingClientRect();return r.left>=card.left-.5&&r.right<=card.right+.5&&r.top>=card.top-.5&&r.bottom<=card.bottom+.5};
+  seek(6000);
+  const anticipation={gaze:matrix('gaze').e,flake:opacity('catch')};
+  seek(7500);
+  const approach={distance:distance(point(get('catch')),point(anchor)),visible:opacity('catch'),inside:inside(get('catch'))};
+  seek(8700);
+  const caught={distance:distance(point(get('catch')),point(anchor)),visible:opacity('catch'),inside:inside(get('catch'))};
+  const steps=[];
+  for(const time of [22500,22650,22800,22950,23100,23250,23400,23550,23700,23850,24000,24150,24300,24375,24450,24525,24600]){
+   seek(time);
+   const l=matrix('foot-left'),r=matrix('foot-right'),body=matrix('body'),scarf=matrix('scarf');
+   steps.push({left:[l.e,l.f],right:[r.e,r.f],body:body.e,scarf:scarf.b,
+    inside:inside(get('body'))&&inside(get('foot-left'))&&inside(get('foot-right'))});
+  }
+  seek(24720);const trailing=matrix('scarf').b;
+  animations.forEach((a,i)=>{a.currentTime=times[i]});
+  return {anticipation,approach,caught,steps,trailing};
+ });
+ expect(choreography.anticipation.gaze).toBeLessThan(-1);
+ expect(choreography.anticipation.flake).toBe(0);
+ expect(choreography.approach.visible).toBe(1);
+ expect(choreography.approach.distance).toBeGreaterThan(10);
+ expect(choreography.approach.inside).toBeTruthy();
+ expect(choreography.caught.visible).toBe(1);
+ expect(choreography.caught.distance).toBeLessThan(.5);
+ expect(choreography.caught.inside).toBeTruthy();
+ expect(choreography.steps.every(s=>s.inside&&Math.max(s.left[1],s.right[1])>=-.01)).toBeTruthy();
+ expect(choreography.steps[1].left).toEqual(choreography.steps[0].left);
+ expect(choreography.steps[1].right[1]).toBeLessThan(-2);
+ expect(choreography.steps[3].right).toEqual(choreography.steps[2].right);
+ expect(choreography.steps[3].left[1]).toBeLessThan(-2);
+ expect(choreography.steps[8].body).toBeGreaterThan(7);
+ expect(choreography.steps.at(-1).left).toEqual([0,0]);
+ expect(choreography.steps.at(-1).right).toEqual([0,0]);
+ expect(Math.abs(choreography.trailing)).toBeGreaterThan(.03);
  const state=()=>parts.evaluateAll(async nodes=>{
   const animations=nodes.map(n=>n.getAnimations().find(a=>a.animationName?.startsWith('penguin-story-')));
   await Promise.all(animations.map(a=>a.ready));
@@ -391,6 +441,8 @@ test('penguin six-beat story keeps original artwork and actual pause state',{tag
  await expect(penguin).toHaveAttribute('data-winter-outside','');
  const hidden=await state();
  expect(hidden.every(a=>a.state==='paused')).toBeTruthy();
+ await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+ expect(await state()).toEqual(hidden);
  await penguin.scrollIntoViewIfNeeded();
  await expect(penguin).not.toHaveAttribute('data-winter-outside','');
  await expect.poll(async()=> (await state())[0].time).toBeGreaterThan(hidden[0].time);
@@ -398,6 +450,8 @@ test('penguin six-beat story keeps original artwork and actual pause state',{tag
  await expect(story).toHaveCSS('animation-name','none');
  await expect(story).toHaveCSS('transform','none');
  await expect(penguin.locator('[data-penguin-behavior="joy"]')).toHaveCSS('opacity','0');
+ await expect(penguin.locator('[data-penguin-behavior="catch"]')).toHaveCSS('opacity','0');
+ expect(await parts.evaluateAll(nodes=>nodes.every(n=>n.getAnimations().every(a=>!a.animationName?.startsWith('penguin-story-'))))).toBeTruthy();
  await expect(page.locator('[data-object]')).toHaveCount(5);
  await expect(page.locator('[data-panel]')).toHaveCount(11);
  await expect(page.locator('[data-traveling-stage]')).toHaveCount(1);

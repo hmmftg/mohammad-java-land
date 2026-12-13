@@ -176,7 +176,7 @@ test('capture six workshop expressions and normal-speed reaction',{tag:['@screen
 
 // Real mobile scale, sampled six beats, plus a short normal-speed
 // segment of the greeting. No test hooks in production.
-test('capture penguin story poses and greeting at 320px',{tag:['@screenshots','@latest']},async({browser},testInfo)=>{
+test('capture penguin story poses, catch, greeting and waddle at 320px',{tag:['@screenshots','@latest']},async({browser},testInfo)=>{
  test.setTimeout(60000);
  const out=resolve('docs/screenshots/latest');await mkdir(out,{recursive:true});
  const context=await browser.newContext({baseURL:testInfo.project.use.baseURL,viewport:{width:320,height:568},deviceScaleFactor:1,reducedMotion:'no-preference',recordVideo:{dir:out,size:{width:320,height:568}}});
@@ -188,8 +188,8 @@ test('capture penguin story poses and greeting at 320px',{tag:['@screenshots','@
   await expect(penguin).toBeInViewport({ratio:1});
   await expect(penguin).not.toHaveAttribute('data-winter-outside','');
   await page.evaluate(()=>document.fonts.ready);
-  const names=['calm','curious','greeting','chilly','delight','rest'];
-  const times=[2400,7200,12000,17100,22200,27300];
+  const names=['calm','curious','greeting','chilly','delight','rest','catch-approach','catch-contact','waddle-step'];
+  const times=[2400,6000,12000,17100,22200,27300,7500,8700,23550];
   for(const [i,name] of names.entries()){
    await penguin.evaluate((el,time)=>{
     for(const n of el.querySelectorAll('[data-penguin-behavior]')){
@@ -202,19 +202,24 @@ test('capture penguin story poses and greeting at 320px',{tag:['@screenshots','@
   // Discard the diagnostic montage recording; record the actual greeting
   // on a fresh page without WAAPI playback ownership.
   const montage=page.video();await page.close();await montage.delete();
-  const live=await context.newPage();
-  await live.goto('./illustrated/third/');
-  const livePenguin=live.locator('.penguin');
-  await livePenguin.scrollIntoViewIfNeeded();
-  await expect(livePenguin).not.toHaveAttribute('data-winter-outside','');
-  await livePenguin.evaluate(el=>{
-   for(const n of el.querySelectorAll('[data-penguin-behavior]')){
-    const a=n.getAnimations().find(a=>a.animationName?.startsWith('penguin-story-'));
-    a.currentTime=10000;
-   }
-  });
-  await live.waitForTimeout(5000);
-  const clip=live.video();await live.close();
-  await clip.saveAs(resolve(out,'third-penguin-greeting-320.webm'));await clip.delete();
+  for(const [name,start,duration] of [['greeting',10000,5000],['catch',5400,5000],['waddle',21800,4000]]){
+   const live=await context.newPage();
+   await live.goto('./illustrated/third/');
+   const livePenguin=live.locator('.penguin');
+   await livePenguin.scrollIntoViewIfNeeded();
+   await expect(livePenguin).toBeInViewport({ratio:1});
+   await expect(livePenguin).not.toHaveAttribute('data-winter-outside','');
+   await live.evaluate(()=>document.fonts.ready);
+   await livePenguin.evaluate((el,start)=>{
+    for(const n of el.querySelectorAll('[data-penguin-behavior]')){
+     const a=n.getAnimations().find(a=>a.animationName?.startsWith('penguin-story-'));
+     if(!a)throw Error('Missing live story animation');
+     a.currentTime=start;
+    }
+   },start);
+   await live.waitForTimeout(duration);
+   const clip=live.video();await live.close();
+   await clip.saveAs(resolve(out,'third-penguin-'+name+'-320.webm'));await clip.delete();
+  }
  }finally{await context.close()}
 });
