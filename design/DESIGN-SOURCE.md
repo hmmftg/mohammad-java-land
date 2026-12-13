@@ -193,3 +193,7 @@ The owner specifies the exact Persian name محمدجواد. Use this spelling i
 ## Phase 51 — characterful toy workshop
 
 The original penguin's cream belly breathes softly in an isolated local group with subtle feather texture. Its original head, scarf, flippers, feet and silhouette remain unchanged; the golden feet gain small painted highlights. Seven existing workshop people receive tiny eye reflections inside their original blinking groups, and miniature stitching and illuminated pocket details on their existing clothes. The water jars, window and family labels receive differentiated pastel paper treatments. These are additive decorative interpretations, with no new objects, interactions, rewards or game mechanics.
+
+## Phase 53 — layered character painting
+
+The owner requests a drastic increase in the details of humans and animals. The seven original workshop people receive distinct hair and clothing paint profiles, layered eyes, eyebrows, face modeling, tailored fabric, detailed mitten hands and shoes. The existing penguin receives layered blue-gray feathers, warm belly shading, larger expressive iris layers, beak shading, woven scarf details, flipper feathers and toe lines. The original underlying artwork and previous independent animations are retained. The two existing human-focused panels span the mobile grid to make the details visible, without changing their order or adding controls.
