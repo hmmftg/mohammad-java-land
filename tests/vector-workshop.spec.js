@@ -33,6 +33,23 @@ for(const width of [320,390,768,1280]){
   await expect(scene.locator('[data-penguin-belly] .workshop-penguin-breath > ellipse')).toHaveCount(1);
   await expect(scene.locator('[data-penguin-feather-texture]')).toHaveCount(1);
   await expect(scene.locator('[data-penguin-foot-shine]')).toHaveCount(1);
+  const people=scene.locator('[data-character-profile]');
+  await expect(people).toHaveCount(7);
+  expect(new Set(await people.evaluateAll(nodes=>nodes.map(el=>el.dataset.characterProfile))).size).toBe(7);
+  for(const [selector,count] of [['[data-character-face-model]',7],['[data-character-iris-layers]',7],['[data-character-tailoring]',7],['[data-character-hand-detail]',14],['[data-character-shoe-detail]',7],['[data-penguin-flipper-detail]',2],['[data-penguin-belly-down] path',12],['[data-penguin-mantle-feathers] path',10],['[data-penguin-woven-scarf]',1]]){
+   await expect(scene.locator(selector)).toHaveCount(count);
+  }
+  for(const selector of ['.character-hair-sheen','.character-cloth-sheen','.penguin-crest-sheen']){
+   await expect(scene.locator(selector).first()).toHaveCSS('animation-name','none');
+   await expect(scene.locator(selector).first()).toBeVisible();
+  }
+  if(width<=760){
+   const family=await scene.locator('[data-panel="family"]').boundingBox();
+   const windowCard=await scene.locator('[data-panel="window"]').boundingBox();
+   expect(family.width).toBeGreaterThan(windowCard.width*1.8);
+   expect(family.height).toBeGreaterThanOrEqual(210);
+   await expect(scene.locator('[data-panel="figure"]')).toHaveCSS('grid-column-start','1');
+  }
   for(const selector of ['.workshop-penguin-breath','.workshop-pocket-shine']){
    await expect(scene.locator(selector).first()).toHaveCSS('animation-name','none');
    await expect(scene.locator(selector).first()).toBeVisible();

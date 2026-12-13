@@ -980,3 +980,30 @@ body.illustrated[data-drawing="third"][data-decorative-paused=true] :is(.worksho
   animation:none!important;transform:none!important;transition-property:none!important;
  }
 }
+
+/* Phase 53: detailed character painting with independently moving material
+   highlights. The original controller, shapes and animation rigs are intact. */
+body.illustrated[data-drawing="third"] :is([data-character-face-model],[data-character-iris-layers],[data-character-tailoring],[data-character-hand-detail],[data-character-shoe-detail],[data-penguin-iris-layers],[data-penguin-face-model],[data-penguin-mantle-feathers],[data-penguin-belly-down],[data-penguin-flipper-detail],[data-penguin-woven-scarf],[data-penguin-toe-detail]) {
+ pointer-events:none;
+}
+body.illustrated[data-drawing="third"] :is(.character-hair-sheen,.character-cloth-sheen,.penguin-crest-sheen) {opacity:.94}
+@media(prefers-reduced-motion:no-preference) {
+ body.illustrated[data-drawing="third"] .character-hair-sheen {animation:character-painted-hair 4.4s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="third"] .character-cloth-sheen {animation:character-woven-light 5.2s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="third"] .penguin-crest-sheen {animation:penguin-feather-light 3.8s ease-in-out infinite alternate}
+}
+@keyframes character-painted-hair {from{opacity:.62}to{opacity:1}}
+@keyframes character-woven-light {from{opacity:.62}to{opacity:1}}
+@keyframes penguin-feather-light {from{opacity:.58}to{opacity:1}}
+body.illustrated[data-drawing="third"][data-decorative-paused=true] :is(.character-hair-sheen,.character-cloth-sheen,.penguin-crest-sheen) {animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce) {
+ body.illustrated[data-drawing="third"] :is(.character-hair-sheen,.character-cloth-sheen,.penguin-crest-sheen) {animation:none!important;opacity:.94}
+}
+/* Two larger illustrations deserve a whole row on phones. Their original
+   DOM/tab order, controls, aspect ratio and existing artwork are preserved. */
+@media(max-width:760px) {
+ body.illustrated[data-drawing="third"] [data-workshop-stage-ready] .lower-layout :is([data-panel="figure"],[data-panel="family"]) {
+  grid-column:1/-1;
+  height:clamp(210px,67vw,320px);min-height:210px;
+ }
+}
