@@ -3,6 +3,7 @@ import {seaDefs,specialMarkup,shipMarkup,shoreMarkup} from './maritime-svg.js';
 import {decorateNotebook} from '../../js/production-ui.js';
 import {maritimeCharacterDefs,paintMaritimePerson,paintMaritimeBird} from './character-art.js';
 import {maritimeMaterialDefs,paintShipMaterials,paintMaritimeSpecials,paintShoreWater} from './material-art.js';
+import {promenadeDefs,paintFamilyPromenade} from './family-promenade.js';
 
 decorateNotebook();
 const root=document.querySelector('[data-new-game]');
@@ -10,7 +11,7 @@ const root=document.querySelector('[data-new-game]');
 const defs=document.createElementNS('http://www.w3.org/2000/svg','svg');
 defs.setAttribute('width','0');defs.setAttribute('height','0');defs.setAttribute('aria-hidden','true');
 defs.setAttribute('focusable','false');defs.setAttribute('class','sea-definitions');
-defs.innerHTML=toolSvgDefs()+'<defs>'+seaDefs()+maritimeCharacterDefs()+maritimeMaterialDefs()+'</defs>';root.prepend(defs);
+defs.innerHTML=toolSvgDefs()+'<defs>'+seaDefs()+maritimeCharacterDefs()+maritimeMaterialDefs()+promenadeDefs()+'</defs>';root.prepend(defs);
 for(const [id,x] of [['water',76],['soil',396],['shrine',718]]){
  const card=root.querySelector('[data-special="'+id+'"]');
  // Retain original hit and Persian label, remove only superseded artwork.
@@ -105,4 +106,5 @@ for(const [i,person] of [...root.querySelectorAll('[data-family] > g > g')].entr
  person.insertAdjacentHTML('beforeend','<g class="sea-family-outfit" aria-hidden="true" pointer-events="none"><path d="M7 29H14V36L10.5 39L7 36Z" fill="#fff5d5" fill-opacity=".65" stroke="#fff4dd" stroke-width="1"/><path d="M-14 40L-13 44M14 40L13 44" stroke="#fff9ed" stroke-opacity=".65" stroke-width="1.5" fill="none"/></g>');
  paintMaritimePerson(person,face,i);
 }
+paintFamilyPromenade(root);
 await import('../../new-version/game.js');

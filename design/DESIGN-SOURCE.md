@@ -221,3 +221,6 @@ The original penguin becomes a full-width painted winter scene, with six snowy e
 
 ## Phase 61 — Coastal storybook
 Add three illustrated sky birds, individually painted cottage roof tiles, door carving and window accents, lighthouse glass and masonry, harbour wood highlights and eighteen local sea-foam ribbons. Preserve every original scenic placement, motion rig and gameplay object. Richer framing of the existing results panel. Winter-only decorative motion freezes outside the viewport and resumes on return; the original penguin and gameplay motion remain independent.
+
+## Phase 62 — Family seaside promenade
+A layered illustrated seaside setting behind the eight original figures, with hills, reflected water, textured paving, rail, lanterns and flowers. Additional embroidery and hair accents use the existing character groups. All added scenery is decorative and pointer-inert; existing character placements, scales, limb pivots, map, street, ship and controls remain intact. No new game state or settings.
