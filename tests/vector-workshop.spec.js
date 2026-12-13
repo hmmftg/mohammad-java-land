@@ -204,11 +204,14 @@ async function stageGeometry(page,id){
   const inside=(a,b)=>a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1;
   const intersects=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
   const viewport={left:0,top:0,right:innerWidth,bottom:innerHeight};
-  return {scoped:stage.parentElement.matches('.lower-page'),stageVisible:inside(r,viewport),
+  const clearance={left:c.left-g.left,right:g.right-c.right,top:c.top-g.top,bottom:g.bottom-c.bottom};
+  const outlineExtent=parseFloat(getComputedStyle(card).outlineWidth)+Math.max(0,parseFloat(getComputedStyle(card).outlineOffset));
+  return {id,clearance,outlineExtent,scrollTop:grid.scrollTop,scrollHeight:grid.scrollHeight,clientHeight:grid.clientHeight,
+   scoped:stage.parentElement.matches('.lower-page'),stageVisible:inside(r,viewport),
    cardVisible:inside(c,viewport)&&inside(c,g),labelVisible:inside(l,viewport)&&inside(l,g),
    disjoint:!intersects(r,g),focus:document.activeElement===card,
    focusVisible:card.matches(':focus-visible'),outline:getComputedStyle(card).outlineStyle,
-   focusRoom:c.left-g.left>=3&&g.right-c.right>=3&&c.top-g.top>=3&&g.bottom-c.bottom>=3,
+   focusRoom:Object.values(clearance).every(v=>v>=Math.max(3,outlineExtent)-.5),
    noOverlay:[...grid.querySelectorAll('.label')].every(el=>!intersects(r,el.getBoundingClientRect()))||!intersects(r,g),
    noTabStop:stage.inert&&stage.getAttribute('aria-hidden')==='true'&&stage.tabIndex===-1,
    pointerInert:getComputedStyle(stage).pointerEvents==='none',
@@ -239,7 +242,9 @@ test.describe('reserved traveling workshop HUD',()=>{
     const previous=id==='window'?'[data-object="pilot"]':'[data-panel="wing"]';
     await page.locator(previous).focus();
     await page.keyboard.press('Tab');
-    await center(page,selector);
+    // Let the actual keyboard-focus handler reveal the card. Do not mask
+    // a broken focus scroll by centering the target again in the test.
+    await page.clock.runFor(64);
     await expect.poll(()=>stageGeometry(page,id)).toMatchObject({scoped:true,stageVisible:true,cardVisible:true,labelVisible:true,disjoint:true,focus:true,focusVisible:true,focusRoom:true,noOverlay:true,noTabStop:true,pointerInert:true,side:width===568});
     expect((await stageGeometry(page,id)).outline).not.toBe('none');
     await tapAt(page,selector);
@@ -249,6 +254,7 @@ test.describe('reserved traveling workshop HUD',()=>{
     await expect(scene.locator('[role="status"]')).toHaveCount(1);
     await expect(scene.locator('[data-effects]')).toHaveCount(1);
     expect(await stageGeometry(page,id)).toMatchObject({cardVisible:true,labelVisible:true,disjoint:true});
+    await expect(scene.locator(selector)).toHaveAttribute('aria-busy','true');
     await page.clock.runFor(879);
     await expect(scene).toHaveAttribute('data-action-state','active');
     await page.clock.runFor(1);

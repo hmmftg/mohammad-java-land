@@ -88,6 +88,11 @@ export function installTravelingStage(root){
   if(c.top<g.top+margin)grid.scrollTop+=c.top-g.top-margin;
   else if(c.bottom>g.bottom-margin)grid.scrollTop+=c.bottom-g.bottom+margin;
  }
+ // Never scroll a pointer-focused card between pointerdown and click:
+ // moving the hitbox at that point can cancel an otherwise valid click.
+ let pointerFocus=false;
+ root.addEventListener('pointerdown',()=>{pointerFocus=true},true);
+ root.addEventListener('keydown',()=>{pointerFocus=false},true);
  root.addEventListener('click',event=>{
   const card=event.target.closest('[data-panel]');
   if(card&&event.isTrusted)reveal(card);
@@ -95,8 +100,14 @@ export function installTravelingStage(root){
  });
  root.addEventListener('focusin',event=>{
   const card=event.target.closest('[data-panel]');
-  if(card)reveal(card);
-  sync();
+  if(card&&!pointerFocus&&card.matches(':focus-visible')){
+   // The default focus scroll may happen after focusin. Adjust only
+   // once it has completed, and only if focus has not moved again.
+   requestAnimationFrame(()=>{
+    if(!pointerFocus&&document.activeElement===card)reveal(card);
+    sync();
+   });
+  }else schedule();
  });
  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-action-state']});
  new MutationObserver(sync).observe(upper,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});

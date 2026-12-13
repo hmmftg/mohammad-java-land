@@ -429,17 +429,18 @@ body.illustrated[data-drawing="third"] [data-third-game] .lower-page {
 body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout {
  grid-row:2;grid-column:1;align-content:start;
  height:100%;min-block-size:0;max-block-size:100%;
- overflow:auto;overscroll-behavior-y:auto;scroll-padding:12px;
- padding:12px;box-sizing:border-box;
+ overflow:auto;overscroll-behavior-y:auto;scroll-padding:8px;
+ padding:0;box-sizing:border-box;
  scrollbar-gutter:stable;
+ /* Content-sized tracks include the physical margins of each card.
+    Do not rely on overflowing grid end padding for focus clearance. */
+ grid-auto-rows:max-content;gap:0;
 }
-/* Include the last row's outer focus ring in the scrollable extent even
-   on engines which omit end padding from overflowing grid tracks. */
-body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout .panel {
+/* Explicit margins on every grid item reserve its full six-pixel
+   external focus outline, including the first and last scroll positions. */
+body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout .panel[data-panel] {
+ width:calc(100% - 16px);margin:8px;justify-self:center;align-self:start;
  scroll-margin:8px;
-}
-body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout .panel:last-child {
- margin-block-end:12px;
 }
 body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout:empty {
  min-block-size:0;
@@ -487,7 +488,7 @@ body.illustrated[data-drawing="third"] .travel-reaction .effect{
   --workshop-portrait-height:clamp(160px,62svh,220px);
  }
  body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout{
-  grid-row:1;grid-column:2;grid-auto-rows:minmax(140px,auto);
+  grid-row:1;grid-column:2;grid-auto-rows:max-content;
  }
  body.illustrated[data-drawing="third"] .workshop-traveling-stage{
   grid-template-columns:1fr;grid-template-rows:auto auto auto;

@@ -42,6 +42,7 @@ for(const width of [320,390,768,1280]){
  });
 }
 test('paused background does not block ordinary workshop or special-object interactions', {tag:'@fast'}, async ({page})=>{
+ await page.clock.install({time:new Date('2030-01-01T00:00:00Z')});
  await page.goto('./illustrated/third/');
  const toggle=page.locator('[data-ambient-toggle]');
  await expect(toggle).toHaveAttribute('aria-pressed','false');
@@ -50,11 +51,24 @@ test('paused background does not block ordinary workshop or special-object inter
  await expect(page.locator('.workshop-snow').first()).toHaveCSS('animation-play-state','paused');
  await page.locator('[data-object="ring"]').click();
  await expect(page.locator('[data-object="ring"]')).toHaveAttribute('aria-pressed','true');
- await page.locator('[data-panel="round"]').click();
+ // A real mouse click, with the controller deadline paused only after
+ // Playwright's actionability check. This catches lost pointer activation
+ // while avoiding sampling an already-completed 880ms reaction.
+ const round=page.locator('[data-panel="round"]');
+ await round.scrollIntoViewIfNeeded();
+ const point=await round.boundingBox();
+ const now=await page.evaluate(()=>Date.now());
+ await page.clock.pauseAt(new Date(now+250));
+ await page.mouse.click(point.x+point.width/2,point.y+point.height/2);
+ await expect(round).toHaveAttribute('aria-busy','true');
  await expect(page.locator('[data-third-game]')).toHaveAttribute('data-action-state','active');
  await expect(page.locator('[data-panel="round"] .workshop-dial')).toHaveCSS('animation-name','workshop-spin');
  await expect(page.locator('[data-panel="round"] .workshop-dial')).toHaveCSS('animation-play-state','running');
+ await page.clock.runFor(879);
+ await expect(page.locator('[data-third-game]')).toHaveAttribute('data-action-state','active');
+ await page.clock.runFor(1);
  await expect(page.locator('[data-third-game]')).toHaveAttribute('data-action-state','idle');
+ await page.clock.resume();
  await expect(page.locator('[data-effects] .effect')).toHaveCount(0);
  await expect(page.locator('.workshop-snow').first()).toHaveCSS('animation-play-state','paused');
  await page.goto('./illustrated/second/');
