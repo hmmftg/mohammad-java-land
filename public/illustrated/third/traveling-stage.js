@@ -1,83 +1,87 @@
-// Present the controller's single existing reaction in the visible notebook.
-// No new input, gameplay state, timers, or duplicate animation emitters.
+// One controller-owned effect, one action deadline, one existing live status.
+// The lower notebook owns a reserved, noninteractive presentation slot.
 export function installTravelingStage(root){
  const effects=root.querySelector('[data-effects]');
  const home=effects.parentElement;
  const upper=root.querySelector('[data-upper]');
+ const lower=root.querySelector('.lower-page');
  const stage=document.createElement('aside');
  stage.className='workshop-traveling-stage';
  stage.dataset.travelingStage='';
- stage.hidden=true;
- stage.setAttribute('aria-hidden','true'); // existing live status announces actions
+ stage.dataset.reactionState='idle';
+ stage.setAttribute('aria-hidden','true');
+ stage.inert=true;
  stage.innerHTML='<svg class="travel-object" viewBox="0 0 160 108" focusable="false"><use/></svg><div class="travel-copy"><strong></strong><span></span></div><div class="travel-reaction"></div>';
- root.append(stage);
+ lower.insertBefore(stage,lower.querySelector('[data-lower]'));
  const preview=stage.querySelector('use'),name=stage.querySelector('strong'),hint=stage.querySelector('span'),reaction=stage.querySelector('.travel-reaction');
  for(const button of upper.querySelectorAll('[data-object]'))button.querySelector('svg').id='travel-source-'+button.dataset.object;
+ const pilot=upper.querySelector('[data-object="pilot"]');
  let raf=0,away=false;
  const visible=anchor=>{
   const r=anchor.getBoundingClientRect(),h=document.documentElement.clientHeight,w=document.documentElement.clientWidth;
-  // The actual reaction needs room around the source's center, not just
-  // a one-pixel intersection with a scrolled card.
   const x=r.left+r.width/2,y=r.top+r.height/2;
   const margin=Math.min(48,r.height/2,h/4);
   return x>0&&x<w&&y>=margin&&y<=h-margin;
  };
- function relocate(parent,anchor){
+ function relocate(parent){
   if(effects.parentElement===parent)return;
-  // moveBefore preserves running CSS animations on modern engines.
-  // On older engines, retain their current times when reparenting.
-  if(typeof parent.moveBefore==='function')parent.moveBefore(effects,null);
-  else{
-   const times=effects.getAnimations({subtree:true}).map(a=>({target:a.effect?.target,name:a.animationName,time:a.currentTime}));
-   parent.append(effects);
-   for(const a of effects.getAnimations({subtree:true})){
-    const old=times.find(t=>t.target===a.effect?.target&&t.name===a.animationName);
-    if(old&&old.time!==null)a.currentTime=old.time;
-   }
+  // Native state-preserving DOM move when available. The fallback snapshots
+  // each CSS animation on its original target, including duplicate names.
+  if(typeof parent.moveBefore==='function'){parent.moveBefore(effects,null);return}
+  const snapshot=effects.getAnimations({subtree:true}).map(a=>({
+   target:a.effect?.target,name:a.animationName,time:a.currentTime,start:a.startTime,
+   rate:a.playbackRate,state:a.playState,used:false
+  }));
+  parent.append(effects);
+  // Flush the new style context before retrieving replacement animations.
+  effects.getBoundingClientRect();
+  for(const a of effects.getAnimations({subtree:true})){
+   const old=snapshot.find(t=>!t.used&&t.target===a.effect?.target&&t.name===a.animationName);
+   if(!old)continue;
+   old.used=true;
+   a.playbackRate=old.rate;
+   if(old.state==='paused'){
+    a.pause();if(old.time!==null)a.currentTime=old.time;
+   }else if(old.start!==null){
+    // Retain the original document-timeline origin, not a new delay.
+    a.startTime=old.start;
+   }else if(old.time!==null)a.currentTime=old.time;
   }
-  if(parent===home&&anchor){
-   const effect=effects.querySelector('.effect');
-   if(effect){
-    const a=anchor.getBoundingClientRect(),b=effects.getBoundingClientRect();
-    effect.style.left=Math.max(15,Math.min(85,(a.x+a.width/2-b.x)/b.width*100))+'%';
-    effect.style.top=Math.max(19,Math.min(81,(a.y+a.height/2-b.y)/b.height*100))+'%';
-   }
-  }
+ }
+ function align(anchor){
+  const effect=effects.querySelector('.effect');
+  if(!effect||effects.parentElement!==home)return;
+  const a=anchor.getBoundingClientRect(),b=effects.getBoundingClientRect();
+  if(!b.width||!b.height)return;
+  // The illustrated cards have their own generous bounds. Center on the
+  // actual current anchor, even when no DOM move was needed on resize.
+  effect.style.left=((a.left+a.width/2-b.left)/b.width*100)+'%';
+  effect.style.top=((a.top+a.height/2-b.top)/b.height*100)+'%';
  }
  function sync(){
   const active=root.dataset.actionState==='active';
-  const selected=upper.querySelector('[aria-pressed="true"]');
-  const anchor=selected||(active?upper.querySelector('[data-object="pilot"]'):null);
-  const show=Boolean(anchor&&!away&&!document.hidden&&!visible(anchor));
-  if(!show){
-   relocate(home,anchor);
-   stage.hidden=true;
-   stage.dataset.reactionState='idle';
-   preview.removeAttribute('href');
-   return;
-  }
-  stage.hidden=false;
-  stage.dataset.reactionState=active?'active':'idle';
-  const target=root.querySelector('[data-panel].is-active')||
-    (document.activeElement?.matches('[data-panel]')?document.activeElement:null);
-  const bounds=target?.getBoundingClientRect();
-  // Keep the stage away from the focused/active control whenever possible.
-  stage.dataset.edge=bounds&&bounds.top+bounds.height/2<document.documentElement.clientHeight/2?'bottom':'top';
+  const anchor=upper.querySelector('[aria-pressed="true"]')||pilot;
+  const travel=active&&!away&&!document.hidden&&!visible(anchor);
+  const target=root.querySelector('[data-panel].is-active');
   const href=location.href.split('#')[0]+'#'+anchor.querySelector('svg').id;
   if(preview.getAttribute('href')!==href)preview.setAttribute('href',href);
-  name.textContent=anchor.getAttribute('aria-label');
-  const message=active?(target?.getAttribute('aria-label')||'')+' — چه قشنگ شد!':'یک قاب رو امتحان کن';
+  const label=anchor.getAttribute('aria-label');
+  if(name.textContent!==label)name.textContent=label;
+  const message=travel?(target?.getAttribute('aria-label')||'')+' — چه قشنگ شد!':'یک قاب رو امتحان کن';
   if(hint.textContent!==message)hint.textContent=message;
-  relocate(reaction,anchor);
+  stage.dataset.reactionState=travel?'active':'idle';
+  relocate(travel?reaction:home);
+  align(anchor);
  }
  function schedule(){
   if(!raf)raf=requestAnimationFrame(()=>{raf=0;sync()});
  }
- // Bubbling follows the original controller's synchronous click handlers.
  root.addEventListener('click',sync);
  root.addEventListener('focusin',schedule);
  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-action-state']});
  new MutationObserver(sync).observe(upper,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+ const resize=new ResizeObserver(schedule);
+ for(const el of [home,upper,lower,...upper.querySelectorAll('[data-object]')])resize.observe(el);
  window.addEventListener('scroll',schedule,{passive:true});
  window.addEventListener('resize',schedule,{passive:true});
  window.visualViewport?.addEventListener('resize',schedule,{passive:true});

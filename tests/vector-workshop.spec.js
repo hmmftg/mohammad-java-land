@@ -176,46 +176,160 @@ test('capture third edition vector workshop @screenshots',async({page})=>{
  }
 });
 
-test('traveling workshop reaction stays in the viewport and returns to its source',{tag:'@fast'},async({page})=>{
- await page.setViewportSize({width:320,height:568});
- await page.goto(route);
- const scene=page.locator('[data-third-game]'),stage=scene.locator('[data-traveling-stage]');
- const ring=scene.locator('[data-object="ring"]'),panel=scene.locator('[data-panel="family"]');
- await expect(stage).toHaveCount(1);
- await expect(stage).toBeHidden();
- await ring.click();
- await panel.scrollIntoViewIfNeeded();
- await expect(stage).toBeVisible();
- await expect(stage.locator('strong')).toHaveText('حلقهٔ سرخ');
- await expect(stage).toHaveCSS('pointer-events','none');
- // Sample synchronously after activation so even reduced CI speed cannot
- // mistake a finished short reaction for a missing one.
- const result=await panel.evaluate(el=>{
-  el.click();
-  const root=el.closest('[data-third-game]'),stage=root.querySelector('[data-traveling-stage]');
-  const effect=stage.querySelector('[data-effects] .effect');
-  const r=effect?.getBoundingClientRect();
-  return {state:root.dataset.actionState,count:root.querySelectorAll('[data-effects] .effect').length,visible:!!r&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth};
- });
- expect(result).toEqual({state:'active',count:1,visible:true});
- await expect(scene).toHaveAttribute('data-action-state','idle');
- await expect(scene.locator('[data-effects] > *')).toHaveCount(0);
- await ring.scrollIntoViewIfNeeded();
- await expect(stage).toBeHidden();
- await expect(scene.locator('.upper-page [data-effects]')).toHaveCount(1);
- await expect(ring).toHaveAttribute('aria-pressed','true');
- await ring.click();
- await panel.scrollIntoViewIfNeeded();
- await expect(stage).toBeHidden();
- // Default pilot source also needs a visible reaction, with no selection.
- await page.emulateMedia({reducedMotion:'reduce'});
- const reduced=await panel.evaluate(el=>{
-  el.click();
-  const stage=el.closest('[data-third-game]').querySelector('[data-traveling-stage]');
-  return {shown:!stage.hidden,effect:!!stage.querySelector('.effect'),animation:getComputedStyle(stage.querySelector('.effect .pulse')).animationName};
- });
- expect(reduced).toEqual({shown:true,effect:true,animation:'none'});
- await expect(scene).toHaveAttribute('data-action-state','idle');
- await expect(stage).toBeHidden();
- await expect(scene.locator('.upper-page [data-effects]')).toHaveCount(1);
+// Real pointer/touch events with a controlled controller clock. CSS animations
+// use the browser timeline; freeze the pulse at a known point for handoffs.
+async function center(page,selector){
+ await page.locator(selector).evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+ await page.clock.runFor(40);
+}
+async function tapAt(page,selector){
+ const b=await page.locator(selector).boundingBox();
+ expect(b).not.toBeNull();
+ await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);
+}
+async function stageGeometry(page,id){
+ return page.evaluate(id=>{
+  const stage=document.querySelector('[data-traveling-stage]'),grid=document.querySelector('[data-lower]');
+  const card=grid.querySelector('[data-panel="'+id+'"]'),r=stage.getBoundingClientRect(),c=card.getBoundingClientRect(),g=grid.getBoundingClientRect(),l=card.querySelector('.label').getBoundingClientRect();
+  const inside=(a,b)=>a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1;
+  const intersects=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+  const viewport={left:0,top:0,right:innerWidth,bottom:innerHeight};
+  return {scoped:stage.parentElement.matches('.lower-page'),stageVisible:inside(r,viewport),
+   cardVisible:inside(c,viewport)&&inside(c,g),labelVisible:inside(l,viewport)&&inside(l,g),
+   disjoint:!intersects(r,g),focus:document.activeElement===card,
+   focusVisible:card.matches(':focus-visible'),outline:getComputedStyle(card).outlineStyle,
+   focusRoom:c.left-g.left>=3&&g.right-c.right>=3&&c.top-g.top>=3&&g.bottom-c.bottom>=3,
+   noOverlay:[...grid.querySelectorAll('.label')].every(el=>!intersects(r,el.getBoundingClientRect()))||!intersects(r,g),
+   noTabStop:stage.inert&&stage.getAttribute('aria-hidden')==='true'&&stage.tabIndex===-1,
+   pointerInert:getComputedStyle(stage).pointerEvents==='none',
+   side:r.right<=g.left||g.right<=r.left};
+ },id);
+}
+test.describe('reserved traveling workshop HUD',()=>{
+ test.use({hasTouch:true});
+ for(const [width,height] of [[320,568],[390,844],[568,320]]){
+  test('first and last frame remain visible at '+width+'x'+height,{tag:'@fast'},async({page})=>{
+   test.setTimeout(30000);
+   await page.setViewportSize({width,height});
+   await page.clock.install({time:new Date('2030-01-01T00:00:00Z')});
+   await page.clock.pauseAt(new Date('2030-01-01T00:00:01Z'));
+   await page.goto(route);
+   await page.clock.runFor(40);
+   const scene=page.locator('[data-third-game]'),stage=scene.locator('[data-traveling-stage]');
+   await expect(scene.locator('[data-object]')).toHaveCount(5);
+   await expect(scene.locator('[data-panel]')).toHaveCount(11);
+   await expect(scene.locator('[data-winter-diorama]')).toHaveCount(1);
+   await center(page,'[data-object="ring"]');
+   await tapAt(page,'[data-object="ring"]');
+   await expect(stage.locator('strong')).toHaveText('حلقهٔ سرخ');
+   for(const id of ['window','rotor']){
+    const selector='[data-panel="'+id+'"]';
+    await center(page,selector);
+    // Real keyboard navigation into the target; no synthetic activation.
+    const previous=id==='window'?'[data-object="pilot"]':'[data-panel="wing"]';
+    await page.locator(previous).focus();
+    await page.keyboard.press('Tab');
+    await center(page,selector);
+    const before=await stageGeometry(page,id);
+    expect(before).toMatchObject({scoped:true,stageVisible:true,cardVisible:true,labelVisible:true,disjoint:true,focus:true,focusVisible:true,focusRoom:true,noOverlay:true,noTabStop:true,pointerInert:true,side:width===568});
+    expect(before.outline).not.toBe('none');
+    await tapAt(page,selector);
+    await expect(scene).toHaveAttribute('data-action-state','active');
+    await expect(stage).toHaveAttribute('data-reaction-state','active');
+    await expect(stage.locator('[data-effects] .effect')).toBeInViewport({ratio:1});
+    await expect(scene.locator('[role="status"]')).toHaveCount(1);
+    await expect(scene.locator('[data-effects]')).toHaveCount(1);
+    expect(await stageGeometry(page,id)).toMatchObject({cardVisible:true,labelVisible:true,disjoint:true});
+    await page.clock.runFor(879);
+    await expect(scene).toHaveAttribute('data-action-state','active');
+    await page.clock.runFor(1);
+    await expect(scene).toHaveAttribute('data-action-state','idle');
+    await expect(scene.locator('.upper-page [data-effects]')).toHaveCount(1);
+    await expect(scene.locator('[data-effects] > *')).toHaveCount(0);
+    await expect(scene.locator('[data-object="ring"]')).toHaveAttribute('aria-pressed','true');
+   }
+  });
+ }
+ for(const fallback of [false,true]){
+  test('in-flight handoff and upper resize — '+(fallback?'append fallback':'native moveBefore'),{tag:'@fast'},async({page})=>{
+   test.setTimeout(30000);
+   await page.setViewportSize({width:390,height:844});
+   await page.addInitScript(fallback=>{
+    window.__stageMoves=0;
+    const native=Element.prototype.moveBefore;
+    if(fallback)Object.defineProperty(Element.prototype,'moveBefore',{value:undefined,configurable:true});
+    else if(native)Element.prototype.moveBefore=function(node,before){
+     if(node.hasAttribute?.('data-effects'))window.__stageMoves++;
+     return native.call(this,node,before);
+    };
+   },fallback);
+   await page.clock.install({time:new Date('2030-01-01T00:00:00Z')});
+   await page.clock.pauseAt(new Date('2030-01-01T00:00:01Z'));
+   await page.goto(route);
+   await page.clock.runFor(40);
+   const scene=page.locator('[data-third-game]'),stage=scene.locator('[data-traveling-stage]');
+   const ring='[data-object="ring"]',frame='[data-panel="window"]';
+   expect(await page.evaluate(()=>typeof Element.prototype.moveBefore)).toBe(fallback?'undefined':'function');
+   for(const selected of [true,false]){
+    if(selected){await center(page,ring);await tapAt(page,ring)}
+    const anchor=selected?ring:'[data-object="pilot"]';
+    await center(page,frame);
+    await tapAt(page,frame);
+    await expect(stage.locator('[data-effects] .effect')).toBeInViewport({ratio:1});
+    await expect(stage.locator('strong')).toHaveText(selected?'حلقهٔ سرخ':'خلبان کوچک');
+    await page.evaluate(()=>{
+     const effects=document.querySelector('[data-effects]'),pulse=effects.querySelector('.pulse').getAnimations()[0];
+     window.__effectNode=effects.firstElementChild;
+     window.__pulse=pulse;
+     pulse.pause();pulse.currentTime=300;
+    });
+    const check=async(location)=>{
+     const data=await page.evaluate(({anchor,location})=>{
+      const effects=document.querySelector('[data-effects]'),pulse=effects.querySelector('.pulse').getAnimations()[0];
+      const e=effects.firstElementChild.getBoundingClientRect(),a=document.querySelector(anchor).getBoundingClientRect();
+      return {sameEffect:effects.firstElementChild===window.__effectNode,
+       sameAnimation:pulse===window.__pulse,time:pulse.currentTime,paused:pulse.playState,
+       home:!!effects.closest('.upper-page'),visible:e.top>=-1&&e.bottom<=innerHeight+1&&e.left>=-1&&e.right<=innerWidth+1,
+       alignment:Math.max(Math.abs(e.left+e.width/2-a.left-a.width/2),Math.abs(e.top+e.height/2-a.top-a.height/2)),
+       moves:window.__stageMoves,containers:document.querySelectorAll('[data-effects]').length};
+     },{anchor,location});
+     expect(data).toMatchObject({sameEffect:true,paused:'paused',home:location==='home',visible:true,containers:1});
+     expect(data.time).toBeCloseTo(300,0);
+     if(!fallback)expect(data.sameAnimation).toBeTruthy();
+     if(location==='home')expect(data.alignment).toBeLessThan(2);
+     return data;
+    };
+    await center(page,anchor);
+    const first=await check('home');
+    await page.setViewportSize({width:320,height:568});
+    await center(page,anchor);
+    const resized=await check('home');
+    expect(resized.moves).toBe(first.moves);
+    await center(page,frame);
+    const second=await check('travel');
+    if(!fallback)expect(second.moves).toBeGreaterThan(first.moves);
+    await expect(scene.locator(anchor)).toHaveAttribute('aria-pressed',String(selected));
+    // The test clock advances 40ms at each of the three scroll/resize
+    // transitions. Handoffs cannot create a new controller deadline.
+    await page.clock.runFor(759);
+    await expect(scene).toHaveAttribute('data-action-state','active');
+    await page.clock.runFor(1);
+    await expect(scene).toHaveAttribute('data-action-state','idle');
+    await expect(scene.locator('.upper-page [data-effects]')).toHaveCount(1);
+    await expect(scene.locator('[data-effects] > *')).toHaveCount(0);
+    await expect(scene.locator('[aria-busy="true"]')).toHaveCount(0);
+    if(selected){await center(page,ring);await tapAt(page,ring)}
+   }
+   await page.emulateMedia({reducedMotion:'reduce'});
+   await center(page,frame);
+   await tapAt(page,frame);
+   await expect(stage.locator('[data-effects] .pulse')).toHaveCSS('animation-name','none');
+   await expect(stage.locator('[data-effects] .effect')).toBeInViewport({ratio:1});
+   await page.clock.runFor(179);
+   await expect(scene).toHaveAttribute('data-action-state','active');
+   await page.clock.runFor(1);
+   await expect(scene).toHaveAttribute('data-action-state','idle');
+   await expect(scene.locator('.upper-page [data-effects] > *')).toHaveCount(0);
+  });
+ }
 });

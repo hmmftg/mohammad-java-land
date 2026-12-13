@@ -59,3 +59,6 @@ Phase 63 prioritizes visibility of workshop reactions alongside expressive indiv
 - 72: historical regression, physical Android/iOS sustained testing and supervised child usability review.
 
 Preserve all seven editions, original artwork and control geometry, Persian typography, reduced motion and current gameplay. No new settings. Diagnostic targets (not verified): stable 60 Hz cadence, P95 <=20 ms, P99 <=33.4 ms, visible touch feedback P95 <75 ms, CLS <0.1, twenty-minute sustained physical-device sessions.
+
+### Phase 63 review correction
+The lower notebook now reserves a dedicated stage track beside an independently scrollable card grid (side rail on short landscape). The default pilot preview occupies the idle slot. No overlay or new focus target; the original live status is the sole announcement. Keep the effect at home when idle and re-align its center on every relevant resize/layout observation; native state-preserving moves and a timeline-origin fallback retain one controller deadline. Add real touch, keyboard focus, first/last frame and timed handoff coverage plus matched idle/active screenshots. Physical-device review remains pending.
