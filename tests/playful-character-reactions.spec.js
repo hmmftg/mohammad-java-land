@@ -4,7 +4,7 @@ const {resolve}=require('node:path');
 const games=[
  {id:'first',toggle:'[data-pause]',detail:'[data-wing-jewels]',part:'.playful-wing-jewels',count:3,extra:[{group:'[data-cottage-dress]',count:4,part:'.storybook-curtain',parts:8,animation:'storybook-curtain-glow',property:'opacity',fraction:1},{group:'[data-butterfly]',count:3,part:'[data-butterfly-dance]',parts:3,animation:'picture-book-butterfly-dance',property:'transform',fraction:.38}]},
  {id:'second',toggle:'[data-ambient-toggle]',detail:'[data-ship-paint]',part:'.playful-hull-beads',count:1,extra:[{group:'[data-smoke-lining]',count:1,part:'.storybook-smoke-light',parts:4,animation:'storybook-curtain-glow',property:'opacity',fraction:1},{group:'[data-painted-wake]',count:1,part:'.storybook-wake-ribbon',parts:4,animation:'storybook-wake-slide',property:'transform',fraction:1}]},
- {id:'third',toggle:'[data-ambient-toggle]',detail:'[data-penguin-scarf-pin]',part:'.playful-pin-light',count:1,extra:[{group:'[data-penguin-head]',count:1,part:'.storybook-head-tilt',parts:1,animation:'storybook-curious-tilt',property:'transform',fraction:.2},{group:'[data-penguin-frost-dust]',count:1,part:'.storybook-frost-mote',parts:6,animation:'storybook-frost-drift',property:'transform',fraction:1}]}
+ {id:'third',toggle:'[data-ambient-toggle]',detail:'[data-penguin-scarf-pin]',part:'.playful-pin-light',count:1,extra:[{group:'[data-penguin-head]',count:1,part:'.storybook-head-tilt',parts:1,animation:'storybook-curious-tilt',property:'transform',fraction:.2},{group:'[data-penguin-frost-dust]',count:1,part:'.storybook-frost-mote',parts:6,animation:'storybook-frost-drift',property:'transform',fraction:1},{group:'[data-jar-bubbles]',count:2,part:'.workshop-joy-bubble',parts:6,animation:'workshop-joy-rise',property:'transform',fraction:1},{group:'[data-workshop-window-detail]',count:1,part:'.workshop-window-shimmer',parts:2,animation:'workshop-window-twinkle',property:'transform',fraction:1}]}
 ];
 for(const width of [320,390,768,1280]){
  test('painted character details and workshop feedback at '+width, {tag:width===390?['@fast']:[]}, async ({page})=>{
@@ -45,9 +45,11 @@ for(const width of [320,390,768,1280]){
    }
    await page.locator(g.toggle).click();
    await expect(part).toHaveCSS('animation-play-state','paused');
+   if(g.id==='third')await expect(page.locator('[data-penguin-wave]').first()).toHaveCSS('animation-play-state','paused');
    for(const e of g.extra)await expect(page.locator(e.part).first()).toHaveCSS('animation-play-state','paused');
    await page.locator(g.toggle).click();
    await expect(part).toHaveCSS('animation-play-state','running');
+   if(g.id==='third')await expect(page.locator('[data-penguin-wave]').first()).toHaveCSS('animation-play-state','running');
    for(const e of g.extra)await expect(page.locator(e.part).first()).toHaveCSS('animation-play-state','running');
    await page.emulateMedia({reducedMotion:'reduce'});
    for(const e of g.extra){
@@ -90,7 +92,7 @@ for(const width of [320,390,768,1280]){
 test('new details stay on illustrated routes and gallery stays static', {tag:'@fast'}, async ({page})=>{
  for(const route of ['./','./collection/','./classic/first/','./new-version/','./third-version/','./illustrated/sea-picture/']){
   await page.goto(route);
-  await expect(page.locator('[data-wing-jewels],[data-ship-paint],[data-penguin-scarf-pin],[data-workshop-selection-sparks],[data-cottage-dress],[data-smoke-lining],[data-painted-wake],[data-penguin-head],[data-butterfly-dance],[data-penguin-frost-dust],[data-picture-paper-trail]')).toHaveCount(0);
+  await expect(page.locator('[data-wing-jewels],[data-ship-paint],[data-penguin-scarf-pin],[data-workshop-selection-sparks],[data-cottage-dress],[data-smoke-lining],[data-painted-wake],[data-penguin-head],[data-butterfly-dance],[data-penguin-frost-dust],[data-picture-paper-trail],[data-jar-bubbles],[data-workshop-window-detail],[data-penguin-wave]')).toHaveCount(0);
   if(route==='./'||route==='./collection/'){
    await expect(page.getByRole('link')).toHaveCount(7);
    await expect(page.locator('.play-label')).toHaveCount(3);

@@ -33,6 +33,8 @@ for(const [name,width,height] of [['desktop',1280,800],['mobile',390,844]]){
    if(route.name==='third'){
     await expect(page.locator('[data-penguin-head]')).toHaveCount(1);
     await expect(page.locator('[data-penguin-frost-dust] .storybook-frost-mote')).toHaveCount(6);
+    await expect(page.locator('[data-jar-bubbles] .workshop-joy-bubble')).toHaveCount(6);
+    await expect(page.locator('[data-workshop-window-detail] .workshop-window-shimmer')).toHaveCount(2);
    }
    await page.screenshot({path:resolve(out,route.name+'-'+name+'.png'),fullPage:true,animations:'disabled'});
   }
