@@ -38,6 +38,11 @@ export function paintFamilyPromenade(root){
   group('paving',path('M43 357H957V382Q957 385 952 385H48Q43 385 43 381Z',ref('paving'),'#c4ab85',.75)+path('M45 361H955M46 375H954M50 384H950','none','#c4a782',1)+Array.from({length:23},(_,i)=>path('M'+(59+i*39)+' 362l-6 13','none','#c8ae8a',.8)).join('')+Array.from({length:22},(_,i)=>path('M'+(77+i*39)+' 376l-4 7','none','#f9e8c7',.8)).join(''))+
   group('railing',path('M45 355H955M45 359H955','none','#a58b6a',1.65)+[52,150,260,370,480,590,700,810,920,948].map(x=>rect(x-1.6,345,3.2,15,1,ref('wood'),'#a68b66',.55)).join(''))+
   [150,370,590,810].map((x,i)=>lantern(x,i)).join('')+[150,260,370,480,590,700,810].map((x,i)=>planter(x,i)).join('')));
+ // A small light ribbon on the existing water surface leads into the
+ // two-person glance/wave exchange; the horizon and paving stay fixed.
+ const water=root.querySelector('[data-promenade-water]');
+ water.insertAdjacentHTML('beforeend',group('tide-light',
+  path('M317 349Q330 346 342 349M352 352Q370 347 390 351M400 348Q414 345 429 348','none','#fffbe1',1.8)));
  const trims=['#f2ce86','#f7dec5','#dce9ac','#f2d6ee','#f5e1a3','#c5eee4','#f8dfba','#dce6f9'];
  for(const [i,person] of [...family.querySelectorAll('[data-maritime-portrait]')].entries()){
   const trim=trims[i],tailor=person.querySelector('[data-maritime-tailoring]');
@@ -46,6 +51,20 @@ export function paintFamilyPromenade(root){
   person.querySelector('.sea-family-face').insertAdjacentHTML('beforeend',group('hair-accent',path(i%2?'M-14-10Q-8-17-2-16':'M3-17Q10-17 14-10','none',trim,.65)+(i%2?dot(-12,-10,.85,trim):path('M10-13l3 2-2 2','none',trim,1.2))));
   if(i===2||i===3)paintExchange(person,i);
  }
+ // The opening panorama is a view of the same authored SVG groups, not
+ // a second family rig or new controls. Its source IDs stay on the
+ // original lower page, preserving all controller selectors and pivots.
+ const preview=root.querySelector('[data-maritime-preview]');
+ const scene=root.querySelector('[data-promenade-scene]');
+ scene.id='maritime-panorama-scene';family.id='maritime-panorama-family';
+ // The illustrated page has a <base> pointing to the classic route:
+ // use the actual document URL, never a fragment resolved to that base.
+ const url=new URL(location.href);url.hash='';
+ for(const use of preview.querySelectorAll('[data-panorama-source]')){
+  url.hash='maritime-panorama-'+use.dataset.panoramaSource;
+  use.setAttribute('href',url.href);
+ }
+ preview.setAttribute('data-preview-ready','');
 }
 function paintExchange(person,i){
  const ns='http://www.w3.org/2000/svg';

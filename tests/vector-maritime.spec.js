@@ -169,6 +169,124 @@ test('maritime local decorative animations and controls respond without changing
  await expect(scene.locator('.sea-pennant')).toHaveCSS('animation-name','none');
  await expect.poll(()=>scene.evaluate((el,selectors)=>selectors.map(s=>getComputedStyle(el.querySelector(s)).animationName),['.maritime-wing-flap','.maritime-curtain-light','[data-family-idle-wave]','.maritime-eye-paint','.maritime-hair-sheen','.maritime-fabric-light','.maritime-feather-sheen','.maritime-material-cabin-light','.maritime-material-water-sheen','.maritime-material-wave-ribbon','.promenade-water-light','.promenade-lantern-glow','.promenade-flower-sway','[data-promenade-glance]','[data-promenade-gaze]','[data-promenade-wave]'])).toEqual(Array(16).fill('none'));
 });
+test('maritime opening panorama shows all eight original family figures without scrolling',{tag:'@fast'},async({page})=>{
+ test.setTimeout(30000);
+ for(const [width,height,halves] of [[320,568,true],[390,844,true],[568,320,false],[768,1024,false],[1280,800,false]]){
+  await page.setViewportSize({width,height});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto(route);
+  const scene=page.locator('[data-new-game]'),preview=scene.locator('[data-maritime-preview]');
+  await expect(preview).toHaveAttribute('data-preview-ready','');
+  await page.evaluate(()=>document.fonts.ready);
+  await expect(preview).toBeInViewport({ratio:1});
+  await expect(preview).toHaveAttribute('aria-hidden','true');
+  await expect(preview).toHaveCSS('pointer-events','none');
+  await expect(preview.locator('a,button,[tabindex],[data-location],[data-special],[data-gun]')).toHaveCount(0);
+  await expect(scene.locator('[data-family]')).toHaveCount(1);
+  await expect(scene.locator('[data-maritime-portrait]')).toHaveCount(8);
+  await expect(scene.locator('[data-special]')).toHaveCount(3);
+  await expect(scene.locator('[data-gun]')).toHaveCount(3);
+  await expect(scene.locator('[data-location]')).toHaveCount(4);
+  const layout=await preview.evaluate(el=>{
+   const svgs=[...el.querySelectorAll('svg')].filter(s=>getComputedStyle(s).display!=='none');
+   const family=document.querySelector('[data-family]');
+   // Full projection: figure local -> original source parent's user
+   // coordinates -> the actual use instance -> panorama viewBox.
+   // getBBox includes nested portrait geometry; the full matrix includes
+   // the outer placement, referenced root transform and viewBox mapping.
+   const sourceInverse=family.parentElement.getScreenCTM().inverse();
+   const views=svgs.map(svg=>{
+    const v=svg.viewBox.baseVal;
+    const use=svg.querySelector('[data-panorama-source="family"]');
+    const sceneUse=svg.querySelector('[data-panorama-source="scene"]');
+    const b=use.getBBox(),background=sceneUse.getBBox();
+    const viewMatrix=svg.getScreenCTM();
+    const sourceToView=viewMatrix.inverse().multiply(use.getScreenCTM()).multiply(sourceInverse);
+    const figures=[...family.children].map((node,index)=>{
+     const b=node.getBBox(),m=sourceToView.multiply(node.getScreenCTM());
+     const corners=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>new DOMPoint(x,y).matrixTransform(m));
+     const xs=corners.map(p=>p.x),ys=corners.map(p=>p.y);
+     const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+     const screen=corners.map(p=>p.matrixTransform(viewMatrix));
+     const sy=screen.map(p=>p.y);
+     return {index,left,right,top,bottom,heightPx:Math.max(...sy)-Math.min(...sy)};
+    });
+    const contained=figures.filter(f=>f.left>=v.x+3&&f.right<=v.x+v.width-3&&f.top>=v.y+3&&f.bottom<=v.y+v.height-3);
+    return {count:contained.length,indices:contained.map(f=>f.index),figures,
+     crop:[v.x,v.y,v.width,v.height],minFigurePx:Math.min(...contained.map(f=>f.heightPx)),
+     source:use.href.baseVal,rendered:b.width>800&&b.height>50&&background.width>800};
+   });
+   const choice=document.querySelector('[data-special="water"] .hit');
+   const r=choice.getBoundingClientRect();
+   const visibleHeight=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));
+   const nav=[...document.querySelectorAll('.game-nav a')].map(a=>a.getBoundingClientRect().height);
+   return {views,choice:{top:r.top,bottom:r.bottom,width:r.width,height:r.height,visibleHeight},nav,
+    scroll:window.scrollY,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth};
+  });
+  expect(layout.scroll).toBe(0);
+  expect(layout.overflow).toBeFalsy();
+  expect(layout.views.map(v=>v.count),JSON.stringify({viewport:[width,height],views:layout.views})).toEqual(halves?[4,4]:[8]);
+  expect(layout.views.map(v=>v.indices)).toEqual(halves?[[0,1,2,3],[4,5,6,7]]:[[0,1,2,3,4,5,6,7]]);
+  for(const view of layout.views){
+   expect(view.rendered).toBeTruthy();
+   expect(view.source.endsWith('#maritime-panorama-family')).toBeTruthy();
+   expect(view.minFigurePx).toBeGreaterThan(halves?45:35);
+  }
+  if(width===320){
+   expect(layout.nav.every(h=>h>=44)).toBeTruthy();
+   // At least a 44px-tall actionable region, with no scroll or overlap.
+   // Keep the entire first choice visible wherever the compact fit allows.
+   expect(layout.choice.visibleHeight,JSON.stringify(layout.choice)).toBeGreaterThanOrEqual(44);
+   expect(layout.choice.visibleHeight/layout.choice.height).toBeGreaterThanOrEqual(.70);
+   const hit=scene.locator('[data-special="water"] .hit');
+   expect(await hit.evaluate(el=>{
+    const r=el.getBoundingClientRect();
+    const x=r.left+r.width/2,y=(Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2;
+    return document.elementFromPoint(x,y)?.closest('[data-special]')?.dataset.special;
+   })).toBe('water');
+  }
+  await expect(scene.locator('[data-promenade-tide-light]')).toHaveCSS('animation-name','none');
+ }
+ // The classic route is still generated independently and has no preview.
+ await page.goto('./new-version/');
+ await expect(page.locator('[data-maritime-preview]')).toHaveCount(0);
+});
+test('promenade tide light leads into the existing family exchange and respects pause',{tag:'@fast'},async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto(route);
+ const scene=page.locator('[data-new-game]'),tide=scene.locator('[data-promenade-tide-light]');
+ const sampled=await scene.evaluate(el=>{
+  const light=el.querySelector('[data-promenade-tide-light]'),glance=el.querySelector('[data-promenade-glance]'),wave=el.querySelector('[data-promenade-wave]');
+  const names=['promenade-tide-exchange','promenade-exchange-glance','promenade-exchange-wave'];
+  const nodes=[light,glance,wave];
+  const animations=nodes.map((n,i)=>n.getAnimations().find(a=>a.animationName===names[i]));
+  if(animations.some(a=>!a))throw Error('Missing promenade choreography');
+  const times=animations.map(a=>a.currentTime);
+  const seek=t=>{for(const a of animations)a.currentTime=t};
+  seek(0);const start=Number(getComputedStyle(light).opacity);
+  seek(1800);const bright=Number(getComputedStyle(light).opacity),beforeWave=getComputedStyle(wave).transform;
+  seek(3360);const greeting=getComputedStyle(wave).transform,looking=getComputedStyle(glance).transform;
+  animations.forEach((a,i)=>{a.currentTime=times[i]});
+  return {start,bright,beforeWave,greeting,looking};
+ });
+ expect(sampled.bright).toBeGreaterThan(sampled.start);
+ expect(sampled.greeting).not.toBe(sampled.beforeWave);
+ expect(sampled.looking).not.toBe('none');
+ const toggle=page.locator('[data-ambient-toggle]');
+ await toggle.evaluate(el=>el.click());
+ const snapshot=()=>tide.evaluate(async el=>{
+  const a=el.getAnimations().find(a=>a.animationName==='promenade-tide-exchange');
+  if(!a)throw Error('Missing tide animation');await a.ready;return {state:a.playState,time:a.currentTime};
+ });
+ const frozen=await snapshot();expect(frozen.state).toBe('paused');
+ await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+ expect(await snapshot()).toEqual(frozen);
+ await toggle.evaluate(el=>el.click());
+ await expect.poll(async()=> (await snapshot()).time).toBeGreaterThan(frozen.time);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await expect(tide).toHaveCSS('animation-name','none');
+});
 test('capture second edition vector close-ups @screenshots',async({page})=>{
  test.setTimeout(60000);
  const out=resolve('docs/screenshots/vector-maritime');await mkdir(out,{recursive:true});
