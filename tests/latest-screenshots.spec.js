@@ -79,7 +79,11 @@ for(const [name,width,height] of [['desktop',1280,800],['tablet',768,1024],['mob
    if(route.name==='third'&&width<=390){
     await page.locator('[data-object="ring"]').click();
     const frame=page.locator('[data-panel="window"]'),stage=page.locator('[data-traveling-stage]');
-    await frame.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest'}));
+    await frame.evaluate(el=>{
+     const grid=el.closest('[data-lower]');
+     grid.closest('.lower-page').scrollIntoView({block:'end',inline:'nearest',behavior:'instant'});
+     grid.scrollTop=0;
+    });
     await expect(stage).toBeInViewport({ratio:1});
     await page.screenshot({path:resolve(out,'third-traveling-idle-'+name+'.png'),animations:'disabled'});
     // Freeze only the controller clock for the active capture; reduced

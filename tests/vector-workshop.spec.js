@@ -179,7 +179,17 @@ test('capture third edition vector workshop @screenshots',async({page})=>{
 // Real pointer/touch events with a controlled controller clock. CSS animations
 // use the browser timeline; freeze the pulse at a known point for handoffs.
 async function center(page,selector){
- await page.locator(selector).evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+ await page.locator(selector).evaluate(el=>{
+  const grid=el.closest('[data-lower]');
+  if(grid){
+   // Move the document to the whole lower spread, then scroll its cards.
+   // scrollIntoView on a nested card alone can center the outer document
+   // on a clipped fragment of the spread, especially in landscape.
+   grid.closest('.lower-page').scrollIntoView({block:'end',inline:'nearest',behavior:'instant'});
+   const g=grid.getBoundingClientRect(),c=el.getBoundingClientRect();
+   grid.scrollTop+=c.top-g.top-(g.height-c.height)/2;
+  }else el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+ });
  await page.clock.runFor(40);
 }
 async function tapAt(page,selector){
@@ -230,9 +240,8 @@ test.describe('reserved traveling workshop HUD',()=>{
     await page.locator(previous).focus();
     await page.keyboard.press('Tab');
     await center(page,selector);
-    const before=await stageGeometry(page,id);
-    expect(before).toMatchObject({scoped:true,stageVisible:true,cardVisible:true,labelVisible:true,disjoint:true,focus:true,focusVisible:true,focusRoom:true,noOverlay:true,noTabStop:true,pointerInert:true,side:width===568});
-    expect(before.outline).not.toBe('none');
+    await expect.poll(()=>stageGeometry(page,id)).toMatchObject({scoped:true,stageVisible:true,cardVisible:true,labelVisible:true,disjoint:true,focus:true,focusVisible:true,focusRoom:true,noOverlay:true,noTabStop:true,pointerInert:true,side:width===568});
+    expect((await stageGeometry(page,id)).outline).not.toBe('none');
     await tapAt(page,selector);
     await expect(scene).toHaveAttribute('data-action-state','active');
     await expect(stage).toHaveAttribute('data-reaction-state','active');
@@ -274,6 +283,7 @@ test.describe('reserved traveling workshop HUD',()=>{
     if(selected){await center(page,ring);await tapAt(page,ring)}
     const anchor=selected?ring:'[data-object="pilot"]';
     await center(page,frame);
+    const start=await page.evaluate(()=>Date.now());
     await tapAt(page,frame);
     await expect(stage.locator('[data-effects] .effect')).toBeInViewport({ratio:1});
     await expect(stage.locator('strong')).toHaveText(selected?'حلقهٔ سرخ':'خلبان کوچک');
@@ -284,6 +294,13 @@ test.describe('reserved traveling workshop HUD',()=>{
      pulse.pause();pulse.currentTime=300;
     });
     const check=async(location)=>{
+     // Native scroll/observer callbacks are not driven by Playwright's fake
+     // clock. Allow real browser delivery, advancing virtual time in bounded
+     // increments while preserving the original controller deadline.
+     await expect.poll(async()=>{
+      await page.clock.runFor(16);
+      return page.locator('[data-effects]').evaluate(el=>!!el.closest('.upper-page'));
+     },{timeout:1500,intervals:[50,100,100,100]}).toBe(location==='home');
      const data=await page.evaluate(({anchor,location})=>{
       const effects=document.querySelector('[data-effects]'),pulse=effects.querySelector('.pulse').getAnimations()[0];
       const e=effects.firstElementChild.getBoundingClientRect(),a=document.querySelector(anchor).getBoundingClientRect();
@@ -309,9 +326,11 @@ test.describe('reserved traveling workshop HUD',()=>{
     const second=await check('travel');
     if(!fallback)expect(second.moves).toBeGreaterThan(first.moves);
     await expect(scene.locator(anchor)).toHaveAttribute('aria-pressed',String(selected));
-    // The test clock advances 40ms at each of the three scroll/resize
-    // transitions. Handoffs cannot create a new controller deadline.
-    await page.clock.runFor(759);
+    // Account for actual virtual time spent settling geometry. The original
+    // 880ms deadline must still hold regardless of how many moves occurred.
+    const elapsed=await page.evaluate(start=>Date.now()-start,start);
+    expect(elapsed).toBeLessThan(880);
+    await page.clock.runFor(879-elapsed);
     await expect(scene).toHaveAttribute('data-action-state','active');
     await page.clock.runFor(1);
     await expect(scene).toHaveAttribute('data-action-state','idle');

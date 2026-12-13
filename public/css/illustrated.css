@@ -421,14 +421,25 @@ body.illustrated[data-drawing="third"] [data-third-game] .lower-layout:empty {
 body.illustrated[data-drawing="third"] [data-third-game] .lower-page {
  display:grid;grid-template-columns:minmax(0,1fr);
  grid-template-rows:92px minmax(0,1fr);gap:8px;
- block-size:min(660px,calc(100vh - 28px));
- block-size:min(660px,calc(100svh - 28px));
+ block-size:calc(100vh - 12px);
+ block-size:calc(100svh - 12px);
+ min-block-size:0;
+ scroll-margin-block:0;
 }
 body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout {
  grid-row:2;grid-column:1;align-content:start;
  height:100%;min-block-size:0;max-block-size:100%;
- overflow:auto;overscroll-behavior-y:auto;scroll-padding:8px;
- padding:8px;box-sizing:border-box;
+ overflow:auto;overscroll-behavior-y:auto;scroll-padding:12px;
+ padding:12px;box-sizing:border-box;
+ scrollbar-gutter:stable;
+}
+/* Include the last row's outer focus ring in the scrollable extent even
+   on engines which omit end padding from overflowing grid tracks. */
+body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout .panel {
+ scroll-margin:8px;
+}
+body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout .panel:last-child {
+ margin-block-end:12px;
 }
 body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout:empty {
  min-block-size:0;

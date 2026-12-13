@@ -5,6 +5,7 @@ export function installTravelingStage(root){
  const home=effects.parentElement;
  const upper=root.querySelector('[data-upper]');
  const lower=root.querySelector('.lower-page');
+ const grid=lower.querySelector('[data-lower]');
  const stage=document.createElement('aside');
  stage.className='workshop-traveling-stage';
  stage.dataset.travelingStage='';
@@ -12,7 +13,7 @@ export function installTravelingStage(root){
  stage.setAttribute('aria-hidden','true');
  stage.inert=true;
  stage.innerHTML='<svg class="travel-object" viewBox="0 0 160 108" focusable="false"><use/></svg><div class="travel-copy"><strong></strong><span></span></div><div class="travel-reaction"></div>';
- lower.insertBefore(stage,lower.querySelector('[data-lower]'));
+ lower.insertBefore(stage,grid);
  const preview=stage.querySelector('use'),name=stage.querySelector('strong'),hint=stage.querySelector('span'),reaction=stage.querySelector('.travel-reaction');
  for(const button of upper.querySelectorAll('[data-object]'))button.querySelector('svg').id='travel-source-'+button.dataset.object;
  const pilot=upper.querySelector('[data-object="pilot"]');
@@ -76,13 +77,39 @@ export function installTravelingStage(root){
  function schedule(){
   if(!raf)raf=requestAnimationFrame(()=>{raf=0;sync()});
  }
- root.addEventListener('click',sync);
- root.addEventListener('focusin',schedule);
+ // The lower page is a viewport-sized spread. Keyboard entry must reveal
+ // the whole spread and scroll only the inner grid to the focused card.
+ // Do not steal scroll from an in-flight handoff or synthetic activation.
+ function reveal(card){
+  const r=lower.getBoundingClientRect(),h=document.documentElement.clientHeight;
+  if(r.top<0||r.bottom>h)lower.scrollIntoView({block:'end',inline:'nearest',behavior:'instant'});
+  const g=grid.getBoundingClientRect(),c=card.getBoundingClientRect();
+  const margin=8;
+  if(c.top<g.top+margin)grid.scrollTop+=c.top-g.top-margin;
+  else if(c.bottom>g.bottom-margin)grid.scrollTop+=c.bottom-g.bottom+margin;
+ }
+ root.addEventListener('click',event=>{
+  const card=event.target.closest('[data-panel]');
+  if(card&&event.isTrusted)reveal(card);
+  sync();
+ });
+ root.addEventListener('focusin',event=>{
+  const card=event.target.closest('[data-panel]');
+  if(card)reveal(card);
+  sync();
+ });
  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-action-state']});
  new MutationObserver(sync).observe(upper,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
  const resize=new ResizeObserver(schedule);
  for(const el of [home,upper,lower,...upper.querySelectorAll('[data-object]')])resize.observe(el);
- window.addEventListener('scroll',schedule,{passive:true});
+ // Scroll events may be delivered after a queued animation frame, notably
+ // during an orientation change. Reconcile directly when the viewport
+ // moves and also observe the actual source geometry independently.
+ window.addEventListener('scroll',sync,{passive:true});
+ grid.addEventListener('scroll',sync,{passive:true});
+ const visibility=new IntersectionObserver(sync,{threshold:[0,.25,.5,.75,1]});
+ for(const card of upper.querySelectorAll('[data-object]'))visibility.observe(card);
+ visibility.observe(lower);
  window.addEventListener('resize',schedule,{passive:true});
  window.visualViewport?.addEventListener('resize',schedule,{passive:true});
  document.addEventListener('visibilitychange',sync);
