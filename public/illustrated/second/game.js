@@ -1,6 +1,7 @@
 import {toolSvgDefs,toolSvgMarkup} from '../first/tool-svg.js';
 import {seaDefs,specialMarkup,shipMarkup,shoreMarkup} from './maritime-svg.js';
 import {decorateNotebook} from '../../js/production-ui.js';
+import {maritimeCharacterDefs,paintMaritimePerson,paintMaritimeBird} from './character-art.js';
 
 decorateNotebook();
 const root=document.querySelector('[data-new-game]');
@@ -8,7 +9,7 @@ const root=document.querySelector('[data-new-game]');
 const defs=document.createElementNS('http://www.w3.org/2000/svg','svg');
 defs.setAttribute('width','0');defs.setAttribute('height','0');defs.setAttribute('aria-hidden','true');
 defs.setAttribute('focusable','false');defs.setAttribute('class','sea-definitions');
-defs.innerHTML=toolSvgDefs()+'<defs>'+seaDefs()+'</defs>';root.prepend(defs);
+defs.innerHTML=toolSvgDefs()+'<defs>'+seaDefs()+maritimeCharacterDefs()+'</defs>';root.prepend(defs);
 for(const [id,x] of [['water',76],['soil',396],['shrine',718]]){
  const card=root.querySelector('[data-special="'+id+'"]');
  // Retain original hit and Persian label, remove only superseded artwork.
@@ -60,6 +61,7 @@ for(const [i,bird] of [...shore.querySelectorAll('.sea-bird')].entries()){
  wings.style.animationDelay=(-i*370)+'ms';
  bird.before(outer);outer.append(wings);wings.append(bird);
  wings.insertAdjacentHTML('beforeend','<path d="M-13-1Q-8-7-3-2M3-2Q8-7 13-1" fill="none" stroke="#e8f9f8" stroke-width=".9" stroke-linecap="round"/>');
+ paintMaritimeBird(outer,wings,i);
 }
 // Three fictional display illustrations, no changes to the classic controller,
 // its timing, existing symbolic effects, origins or selection rules.
@@ -97,5 +99,6 @@ for(const [i,person] of [...root.querySelectorAll('[data-family] > g > g')].entr
  const motif=['M-13 30l4-3 4 3-4 3Z','M-14 28h9m-9 5h9','M-13 28l3 5 3-5'][i%3];
  person.querySelector('.family-body').insertAdjacentHTML('afterend','<g data-family-textile aria-hidden="true" pointer-events="none"><path class="handmade-textile" d="'+motif+'" fill="none" stroke="#fff8d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:'+(-i*420)+'ms"/><path d="M-15 44Q0 50 15 44" fill="none" stroke="#fff5da" stroke-opacity=".62" stroke-width="1.2"/></g>');
  person.insertAdjacentHTML('beforeend','<g class="sea-family-outfit" aria-hidden="true" pointer-events="none"><path d="M7 29H14V36L10.5 39L7 36Z" fill="#fff5d5" fill-opacity=".65" stroke="#fff4dd" stroke-width="1"/><path d="M-14 40L-13 44M14 40L13 44" stroke="#fff9ed" stroke-opacity=".65" stroke-width="1.5" fill="none"/></g>');
+ paintMaritimePerson(person,face,i);
 }
 await import('../../new-version/game.js');

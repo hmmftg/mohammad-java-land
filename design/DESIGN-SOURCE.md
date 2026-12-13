@@ -197,3 +197,6 @@ The original penguin's cream belly breathes softly in an isolated local group wi
 ## Phase 53 — layered character painting
 
 The owner requests a drastic increase in the details of humans and animals. The seven original workshop people receive distinct hair and clothing paint profiles, layered eyes, eyebrows, face modeling, tailored fabric, detailed mitten hands and shoes. The existing penguin receives layered blue-gray feathers, warm belly shading, larger expressive iris layers, beak shading, woven scarf details, flipper feathers and toe lines. The original underlying artwork and previous independent animations are retained. The two existing human-focused panels span the mobile grid to make the details visible, without changing their order or adding controls.
+
+## Phase 54 — Maritime characters
+Eight differentiated family figures retain the original silhouettes and placement, with richer painted faces and clothing, independently animated textile and hair highlights and detailed cuffs and shoes. Original sizes are enlarged 12% about the foot line. Three existing shore birds gain shaded bodies and layered feathered wings within their original decorative groups. No new gameplay or settings.

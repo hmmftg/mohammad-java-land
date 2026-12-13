@@ -1007,3 +1007,32 @@ body.illustrated[data-drawing="third"][data-decorative-paused=true] :is(.charact
   height:clamp(210px,67vw,320px);min-height:210px;
  }
 }
+
+/* Phase 54: maritime portrait painting and feathered seabirds. */
+body.illustrated[data-drawing="second"] :is([data-maritime-face-detail],[data-maritime-tailoring],[data-maritime-eye-paint],[data-maritime-ears],[data-maritime-hand],[data-maritime-shoe],[data-maritime-bird-body],[data-maritime-bird-feathers]) {pointer-events:none}
+body.illustrated[data-drawing="second"] .maritime-eye-paint {transform-box:fill-box;transform-origin:center}
+body.illustrated[data-drawing="second"] .maritime-eye-paint .family-eye {transform:none!important}
+body.illustrated[data-drawing="second"] :is(.maritime-arm-paint,.maritime-leg-paint) {transform-box:view-box}
+body.illustrated[data-drawing="second"] .maritime-arm-paint.left {transform-origin:-21.5px 24px}
+body.illustrated[data-drawing="second"] .maritime-arm-paint.right {transform-origin:21.5px 24px}
+body.illustrated[data-drawing="second"] .maritime-leg-paint.left {transform-origin:-15px 49px}
+body.illustrated[data-drawing="second"] .maritime-leg-paint.right {transform-origin:15px 49px}
+body.illustrated[data-drawing="second"] :is(.maritime-hair-sheen,.maritime-fabric-light,.maritime-feather-sheen) {opacity:.94}
+@media(prefers-reduced-motion:no-preference) {
+ body.illustrated[data-drawing="second"] .maritime-eye-paint {animation:family-blink 7s ease-in-out infinite}
+ body.illustrated[data-drawing="second"] .maritime-hair-sheen {animation:maritime-painted-hair 4.4s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] .maritime-fabric-light {animation:maritime-woven-light 5.2s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] .maritime-feather-sheen {animation:maritime-feather-light 3.8s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] [data-family].is-walking :is(.maritime-arm-paint.right,.maritime-leg-paint.left) {animation:family-step .56s ease-in-out infinite alternate}
+ body.illustrated[data-drawing="second"] [data-family].is-walking :is(.maritime-arm-paint.left,.maritime-leg-paint.right) {animation:family-step .56s ease-in-out infinite alternate-reverse}
+ body.illustrated[data-drawing="second"] [data-family].is-walking > g:nth-child(even) :is(.maritime-arm-paint,.maritime-leg-paint) {animation-delay:-.28s}
+ body.illustrated[data-drawing="second"] [data-new-game][data-action-state="idle"] [data-family]:not(.is-walking) .maritime-arm-paint.right {animation:maritime-family-wave 6.4s ease-in-out infinite;animation-delay:var(--family-wave-delay,0ms)}
+}
+@keyframes maritime-painted-hair {from{opacity:.62}to{opacity:1}}
+@keyframes maritime-woven-light {from{opacity:.65}to{opacity:1}}
+@keyframes maritime-feather-light {from{opacity:.72}to{opacity:1}}
+body.illustrated[data-drawing="second"][data-decorative-paused=true] :is(.maritime-eye-paint,.maritime-hair-sheen,.maritime-fabric-light,.maritime-feather-sheen),
+body.illustrated[data-drawing="second"][data-decorative-paused=true] [data-new-game][data-action-state="idle"] [data-family]:not(.is-walking) .maritime-arm-paint.right {animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce) {
+ body.illustrated[data-drawing="second"] :is(.maritime-eye-paint,.maritime-hair-sheen,.maritime-fabric-light,.maritime-feather-sheen,.maritime-arm-paint,.maritime-leg-paint) {animation:none!important;transform:none!important}
+}
