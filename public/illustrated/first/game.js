@@ -38,6 +38,34 @@ for(const [i,butterfly] of [...root.querySelectorAll('[data-butterfly]')].entrie
  const parts=[...butterfly.childNodes];
  butterfly.append(dancer);dancer.append(...parts);
 }
+// Preserve every existing scenery path. Add highlights to the existing
+// moving tree canopies, with their own small local leaf animation.
+for(const [i,tree] of [...root.querySelectorAll('[data-vector-tree]')].entries()){
+ const canopy=tree.querySelector('.vector-tree-sway');
+ const broad=tree.dataset.vectorTree==='broad';
+ const marks=broad?[[-13,-37],[10,-43],[19,-23]]:[[-6,-33],[7,-22],[-13,-9]];
+ const colors=['#f0f7bd','#fff3b1','#d8f4b9'];
+ canopy.insertAdjacentHTML('beforeend','<g data-canopy-lights aria-hidden="true" pointer-events="none">'+marks.map(([x,y],j)=>
+  '<g transform="translate('+x+' '+y+')"><g class="ambient landscape-leaf-light" style="animation-delay:'+(-(i*290+j*420))+'ms"><path d="M-3 1Q-2-4 3-4Q4 1-3 1Z" fill="'+colors[j]+'" stroke="#739f5b" stroke-width=".45"/><path d="M-2 0L2-3" stroke="#fff9dc" stroke-width=".65" stroke-linecap="round"/></g></g>').join('')+'</g>');
+}
+// Add motion to the original two sails and their seam highlights, without
+// moving the mast, rigging, cabin, hull or the outer bobbing boat group.
+const boat=q('[data-vector-scenery="boat"] .vector-boat-body');
+const sailPaths=['M65 11L38 24L65 38Z','M65 11L91 30L65 42Z','M65 17L80 30L65 35M61 17L47 24'].map(d=>boat.querySelector('path[d="'+d+'"]'));
+if(sailPaths.some(path=>!path))throw Error('Missing original sail artwork');
+const sails=document.createElementNS('http://www.w3.org/2000/svg','g');
+sails.setAttribute('data-landscape-sails','');
+sails.setAttribute('aria-hidden','true');
+sails.setAttribute('pointer-events','none');
+const cloth=document.createElementNS('http://www.w3.org/2000/svg','g');
+cloth.setAttribute('class','ambient landscape-sail-billow');
+sailPaths[0].before(sails);sails.append(cloth);cloth.append(...sailPaths);
+cloth.insertAdjacentHTML('beforeend','<g data-sail-stitches fill="none" stroke="#fff7db" stroke-width=".9" stroke-linecap="round"><path d="M63 14L43 24L63 35M67 15L86 30L67 39" stroke-dasharray="2 2"/></g>');
+boat.insertAdjacentHTML('beforeend','<g data-boat-glass aria-hidden="true" pointer-events="none">'+[38,58,78].map((x,i)=>'<g transform="translate('+x+' 58)"><path class="ambient landscape-boat-glint" style="animation-delay:'+(-i*550)+'ms" d="M-1.3 0L.2-1.3" stroke="#fffce8" stroke-width=".9" fill="none" stroke-linecap="round"/></g>').join('')+'</g>');
+// Tiny brass pin heads on the existing dock planks and expanding water
+// highlights around the original buoy. The dock and buoy remain intact.
+const dock=q('.vector-scenery-harbour');
+dock.insertAdjacentHTML('beforeend','<g data-harbour-polish aria-hidden="true" pointer-events="none"><g fill="#eac88d" stroke="#8c694a" stroke-width=".45">'+[0,1,2,3,4,5,6].map(i=>'<circle cx="'+(23+i*10)+'" cy="'+(28-i*1.46)+'" r="1.25"/>').join('')+'</g><g transform="translate(101 61)"><g class="ambient landscape-buoy-ripples" fill="none" stroke="#d9f9f8" stroke-linecap="round"><ellipse rx="9" ry="3" stroke-width="1"/><ellipse rx="13" ry="4.5" stroke-width=".8" opacity=".65"/></g></g></g>');
 decorateNotebook();
 let selected=0,region=3,last=null,frame=0,serial=0;
 const state=()=>root.dataset.actionState;

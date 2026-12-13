@@ -164,3 +164,47 @@ button:focus-visible,a:focus-visible{outline:3px solid #2e75b7;outline-offset:2p
     border-color:#a78bc3;
   }
 }
+
+/* Phase 48 — additive picture-book landscape. Preserve every original
+   scenery element, the original game controller and all control bounds. */
+.living-first :is([data-canopy-lights],[data-landscape-sails],[data-boat-glass],[data-harbour-polish]) {
+ pointer-events:none;
+}
+.living-first .landscape-leaf-light {
+ transform-box:view-box;transform-origin:0 0;opacity:.92;
+}
+.living-first .landscape-sail-billow {
+ transform-box:view-box;transform-origin:65px 11px;
+}
+.living-first .landscape-boat-glint {opacity:.85}
+.living-first .landscape-buoy-ripples {
+ transform-box:view-box;transform-origin:0 0;opacity:.8;
+}
+.living-first .living-panel h2 {
+ box-shadow:inset 0 1px 0 #f6e5ff,inset 0 -3px 0 #53347755,0 2px 0 #d9c8e4;
+}
+.living-first .living-actions .primary:not(:disabled):active {
+ box-shadow:inset 0 3px 0 #285b30,inset 0 0 0 2px #d8f0c4;
+}
+.living-first .living-status {
+ background:linear-gradient(155deg,#fffdfa,#f7f0e2);
+ box-shadow:inset 0 2px 0 #fff,0 2px 0 #e5d7c7;
+}
+@media(prefers-reduced-motion:no-preference) {
+ .living-first .landscape-leaf-light {animation:landscape-leaf-glimmer 4.6s ease-in-out infinite alternate}
+ .living-first .landscape-sail-billow {animation:landscape-cloth-billow 3.8s ease-in-out infinite alternate}
+ .living-first .landscape-boat-glint {animation:landscape-leaf-glimmer 3.4s ease-in-out infinite alternate}
+ .living-first .landscape-buoy-ripples {animation:landscape-ripples 3.2s ease-out infinite}
+}
+@keyframes landscape-leaf-glimmer {from{opacity:.55}to{opacity:1}}
+@keyframes landscape-cloth-billow {from{transform:scaleX(.96)}to{transform:scaleX(1.04)}}
+@keyframes landscape-ripples {
+ 0%{opacity:.3;transform:scale(.75)}
+ 40%{opacity:.95}
+ 100%{opacity:.3;transform:scale(1.18)}
+}
+@media(prefers-reduced-motion:reduce) {
+ .living-first :is(.landscape-leaf-light,.landscape-sail-billow,.landscape-boat-glint,.landscape-buoy-ripples) {
+  animation:none!important;transform:none!important;
+ }
+}
