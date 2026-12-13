@@ -199,14 +199,22 @@ test('capture penguin story poses and greeting at 320px',{tag:['@screenshots','@
    },times[i]);
    await page.screenshot({path:resolve(out,'third-penguin-'+name+'-320.png'),animations:'allow'});
   }
-  await penguin.evaluate(el=>{
+  // Discard the diagnostic montage recording; record the actual greeting
+  // on a fresh page without WAAPI playback ownership.
+  const montage=page.video();await page.close();await montage.delete();
+  const live=await context.newPage();
+  await live.goto('./illustrated/third/');
+  const livePenguin=live.locator('.penguin');
+  await livePenguin.scrollIntoViewIfNeeded();
+  await expect(livePenguin).not.toHaveAttribute('data-winter-outside','');
+  await livePenguin.evaluate(el=>{
    for(const n of el.querySelectorAll('[data-penguin-behavior]')){
     const a=n.getAnimations().find(a=>a.animationName?.startsWith('penguin-story-'));
-    a.currentTime=10000;a.play();
+    a.currentTime=10000;
    }
   });
-  await page.waitForTimeout(5000);
-  const clip=page.video();await page.close();
+  await live.waitForTimeout(5000);
+  const clip=live.video();await live.close();
   await clip.saveAs(resolve(out,'third-penguin-greeting-320.webm'));await clip.delete();
  }finally{await context.close()}
 });

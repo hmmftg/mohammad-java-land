@@ -19,6 +19,11 @@ for(const width of [320,390,768,1280]){
    await expect(groups.first()).toHaveAttribute('aria-hidden','true');
    await expect(groups.first()).toHaveCSS('pointer-events','none');
    await expect(part).toHaveCSS('animation-name','playful-painted-shine');
+   if(g.id!=='third'){
+    const wildlife=page.locator('[data-wildlife-blink]');
+    await expect(wildlife).toHaveCount(g.id==='first'?6:3);
+    await expect(wildlife.first()).toHaveCSS('animation-name','wildlife-glint-blink');
+   }
    if(g.id==='third'){
     const penguin=page.locator('.penguin'),snow=penguin.locator('.winter-snowflake').first();
     await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
@@ -54,10 +59,12 @@ for(const width of [320,390,768,1280]){
    }
    await page.locator(g.toggle).click();
    await expect(part).toHaveCSS('animation-play-state','paused');
+   if(g.id!=='third')await expect.poll(()=>page.locator('[data-wildlife-blink]').evaluateAll(nodes=>nodes.every(n=>n.getAnimations().every(a=>a.playState==='paused'&&!a.pending)))).toBeTruthy();
    if(g.id==='third')await expect(page.locator('[data-penguin-wave]').first()).toHaveCSS('animation-play-state','paused');
    for(const e of g.extra)await expect(page.locator(e.part).first()).toHaveCSS('animation-play-state','paused');
    await page.locator(g.toggle).click();
    await expect(part).toHaveCSS('animation-play-state','running');
+   if(g.id!=='third')await expect(page.locator('[data-wildlife-blink]').first()).toHaveCSS('animation-play-state','running');
    if(g.id==='third')await expect(page.locator('[data-penguin-wave]').first()).toHaveCSS('animation-play-state','running');
    if(g.id==='third'){
     await page.locator('.penguin').scrollIntoViewIfNeeded();
@@ -70,6 +77,7 @@ for(const width of [320,390,768,1280]){
     await expect(page.locator(e.group).first()).toBeVisible();
    }
    await expect(part).toHaveCSS('animation-name','none');
+   if(g.id!=='third')await expect(page.locator('[data-wildlife-blink]').first()).toHaveCSS('animation-name','none');
    await expect(part).toBeVisible();
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
   }

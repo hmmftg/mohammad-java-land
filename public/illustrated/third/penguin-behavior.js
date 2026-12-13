@@ -21,8 +21,13 @@ export function installPenguinBehavior(svg){
  wrap([eyes],'eyes');
  for(const [i,wing] of wings.entries())wrap([wing],i?'right':'left');
  // Move the colored iris, pupil and catchlight together, not the sclera.
- const gaze=[...eyes.querySelectorAll('circle')];
- for(const eye of gaze)eye.setAttribute('data-penguin-behavior','gaze');
+ // Four local gaze channels rather than one animation per tiny circle.
+ const irises=eyes.querySelector('[data-penguin-iris-layers]');
+ const irisDots=[...irises.querySelectorAll('circle')];
+ wrap(irisDots.slice(0,2),'gaze');
+ wrap(irisDots.slice(2),'gaze');
+ wrap([...eyes.children].filter(n=>n.localName==='circle'),'gaze');
+ wrap([eyes.querySelector('[data-penguin-eye-shine]')],'gaze');
  // A little painted cheek accent responds to the delighted stretch.
  // Original beak, blush and eye artwork remain visible.
  const joy=document.createElementNS(ns,'g');
