@@ -224,7 +224,7 @@ test('workshop reserves card rows before artwork initializes',{tag:'@fast'},asyn
    await expect(lower.locator('[data-panel]')).toHaveCount(11);
    await expect(page.locator('[data-winter-diorama]')).toHaveCount(1);
    const after=[(await upper.boundingBox()).height,(await lower.boundingBox()).height];
-   for(let i=0;i<2;i++)expect(Math.abs(after[i]-before[i])).toBeLessThanOrEqual(2);
+   for(let i=0;i<2;i++)expect(Math.abs(after[i]-before[i]),`Viewport ${width}px, ${i===0?'upper':'lower'} grid: reserved ${before[i]}px, initialized ${after[i]}px`).toBeLessThanOrEqual(2);
   }finally{unblock();await page.unroute(pattern,handler)}
  }
 });

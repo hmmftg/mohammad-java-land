@@ -1004,7 +1004,7 @@ body.illustrated[data-drawing="third"][data-decorative-paused=true] :is(.charact
 @media(max-width:760px) {
  body.illustrated[data-drawing="third"] [data-third-game] .lower-layout .panel:is([data-panel="figure"],[data-panel="family"]) {
   grid-column:1/-1;
-  height:clamp(210px,67vw,320px);min-height:210px;
+  height:var(--workshop-portrait-height);min-height:var(--workshop-portrait-height);
  }
 }
 

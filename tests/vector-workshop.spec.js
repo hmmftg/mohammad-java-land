@@ -39,6 +39,8 @@ for(const width of [320,390,768,1280]){
   const firstCard=await scene.locator('[data-object]').first().boundingBox();
   expect(portrait.width).toBeGreaterThan(firstCard.width*1.8);
   expect(portrait.height).toBeGreaterThanOrEqual(width<=760?220:300);
+  const targetHeight=width<=760?Math.min(340,Math.max(220,width*.7)):Math.min(380,Math.max(300,width*.32));
+  expect(Math.abs(portrait.height-targetHeight),'Full-width penguin height at '+width+'px').toBeLessThanOrEqual(1);
   await expect(scene.locator('.penguin .workshop-eyes')).toHaveCSS('animation-name','none');
   await expect(scene.locator('[data-object="vials"] [data-jar-bubbles]')).toHaveCount(2);
   await expect(scene.locator('[data-object="vials"] .workshop-joy-bubble')).toHaveCount(6);
