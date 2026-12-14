@@ -12,9 +12,19 @@ export function installTravelingStage(root){
  stage.dataset.reactionState='idle';
  stage.setAttribute('aria-hidden','true');
  stage.inert=true;
- stage.innerHTML='<svg class="travel-object" viewBox="0 0 160 108" focusable="false"><use/></svg><div class="travel-copy"><strong></strong><span></span></div><div class="travel-reaction"></div>';
+ stage.innerHTML='<div class="travel-destination"><small>مقصد</small><svg class="travel-object" viewBox="0 0 160 108" focusable="false"><use/></svg><strong></strong></div><div class="travel-copy"><span data-flow-instruction></span><svg class="travel-direction" viewBox="0 0 60 20" focusable="false"><path d="M56 10H7M15 3L7 10L15 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle class="travel-bead" cx="48" cy="10" r="4" fill="currentColor"/></svg><span data-flow-result></span></div><div class="travel-source"><small>شکل پایین</small><div class="travel-reaction"></div><span data-flow-source-name></span></div>';
  lower.insertBefore(stage,grid);
- const preview=stage.querySelector('use'),name=stage.querySelector('strong'),hint=stage.querySelector('span'),reaction=stage.querySelector('.travel-reaction');
+ const preview=stage.querySelector('use'),name=stage.querySelector('strong'),hint=stage.querySelector('[data-flow-instruction]'),result=stage.querySelector('[data-flow-result]'),sourceName=stage.querySelector('[data-flow-source-name]'),reaction=stage.querySelector('.travel-reaction');
+ const guide=root.querySelector('.ui-guide');
+ guide.querySelector('.ui-guide-idle').textContent='۱. مقصد بالا را انتخاب کن. ۲. یک شکل پایین را بزن.';
+ guide.querySelector('.ui-guide-selected').textContent='۲. یک شکل پایین را بزن تا نمایش کنار مقصد انجام شود.';
+ const upperCards=[...upper.querySelectorAll('[data-object]')];
+ for(const button of upperCards){
+  const badge=document.createElement('span');badge.className='workshop-destination-tag';badge.setAttribute('aria-hidden','true');
+  button.append(badge);
+ }
+ let last=null,previousAnchor=null;
+ const setText=(node,value)=>{if(node.textContent!==value)node.textContent=value};
  for(const button of upper.querySelectorAll('[data-object]'))button.querySelector('svg').id='travel-source-'+button.dataset.object;
  const pilot=upper.querySelector('[data-object="pilot"]');
  let raf=0,away=false;
@@ -67,9 +77,23 @@ export function installTravelingStage(root){
   const href=location.href.split('#')[0]+'#'+anchor.querySelector('svg').id;
   if(preview.getAttribute('href')!==href)preview.setAttribute('href',href);
   const label=anchor.getAttribute('aria-label');
-  if(name.textContent!==label)name.textContent=label;
-  const message=travel?(target?.getAttribute('aria-label')||'')+' — چه قشنگ شد!':'یک قاب رو امتحان کن';
-  if(hint.textContent!==message)hint.textContent=message;
+  const explicit=anchor.getAttribute('aria-pressed')==='true';
+  if(anchor!==previousAnchor){last=null;previousAnchor=anchor}
+  if(active&&target)last={id:target.dataset.panel,label:target.getAttribute('aria-label')};
+  if(away||document.hidden)last=null;
+  const phase=active?'active':last?'complete':'ready';
+  if(stage.dataset.flowState!==phase)stage.dataset.flowState=phase;
+  if(stage.dataset.flowDestination!==anchor.dataset.object)stage.dataset.flowDestination=anchor.dataset.object;
+  if(stage.dataset.flowSource!==(last?.id||''))stage.dataset.flowSource=last?.id||'';
+  setText(name,label);
+  setText(sourceName,last?.label||'یک شکل را بزن');
+  setText(hint,active?'در حال نمایش':last?'نمایش انجام شد':'از پایین به بالا');
+  setText(result,explicit?'مقصد انتخاب‌شده':'مقصد پیش‌فرض');
+  for(const card of upperCards){
+   const current=card===anchor;
+   if(current!==card.hasAttribute('data-flow-destination'))card.toggleAttribute('data-flow-destination',current);
+   setText(card.querySelector('.workshop-destination-tag'),current?(explicit?'مقصد انتخاب‌شده':'مقصد پیش‌فرض'):'');
+  }
   stage.dataset.reactionState=travel?'active':'idle';
   relocate(travel?reaction:home);
   align(anchor);

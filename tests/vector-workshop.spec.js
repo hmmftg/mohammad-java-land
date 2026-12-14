@@ -529,6 +529,9 @@ test.describe('reserved traveling workshop HUD',()=>{
    await center(page,'[data-object="ring"]');
    await tapAt(page,'[data-object="ring"]');
    await expect(stage.locator('strong')).toHaveText('حلقهٔ سرخ');
+   await expect(stage).toHaveAttribute('data-flow-destination','ring');
+   await expect(stage.locator('[data-flow-result]')).toHaveText('مقصد انتخاب‌شده');
+   await expect(scene.locator('[data-object="ring"] .workshop-destination-tag')).toHaveText('مقصد انتخاب‌شده');
    for(const id of ['window','rotor']){
     const selector='[data-panel="'+id+'"]';
     await center(page,selector);
@@ -544,6 +547,10 @@ test.describe('reserved traveling workshop HUD',()=>{
     await tapAt(page,selector);
     await expect(scene).toHaveAttribute('data-action-state','active');
     await expect(stage).toHaveAttribute('data-reaction-state','active');
+    await expect(stage).toHaveAttribute('data-flow-state','active');
+    await expect(stage).toHaveAttribute('data-flow-source',id);
+    await expect(stage.locator('[data-flow-source-name]')).toHaveText(await scene.locator(selector).getAttribute('aria-label'));
+    await expect(stage.locator('[data-flow-instruction]')).toHaveText('در حال نمایش');
     await expect(stage.locator('[data-effects] .effect')).toBeInViewport({ratio:1});
     await expect(scene.locator('[role="status"]')).toHaveCount(1);
     await expect(scene.locator('[data-effects]')).toHaveCount(1);
@@ -556,6 +563,10 @@ test.describe('reserved traveling workshop HUD',()=>{
     await expect(scene.locator('.upper-page [data-effects]')).toHaveCount(1);
     await expect(scene.locator('[data-effects] > *')).toHaveCount(0);
     await expect(scene.locator('[data-object="ring"]')).toHaveAttribute('aria-pressed','true');
+    await expect(stage).toHaveAttribute('data-flow-state','complete');
+    await expect(stage.locator('[data-flow-instruction]')).toHaveText('نمایش انجام شد');
+    await expect(stage).toHaveAttribute('data-flow-source',id);
+    await expect(stage).toHaveAttribute('data-flow-destination','ring');
    }
   });
  }
@@ -587,6 +598,8 @@ test.describe('reserved traveling workshop HUD',()=>{
     await tapAt(page,frame);
     await expect(stage.locator('[data-effects] .effect')).toBeInViewport({ratio:1});
     await expect(stage.locator('strong')).toHaveText(selected?'حلقهٔ سرخ':'خلبان کوچک');
+    await expect(stage.locator('[data-flow-result]')).toHaveText(selected?'مقصد انتخاب‌شده':'مقصد پیش‌فرض');
+    await expect(stage).toHaveAttribute('data-flow-destination',selected?'ring':'pilot');
     await page.evaluate(()=>{
      const effects=document.querySelector('[data-effects]'),pulse=effects.querySelector('.pulse').getAnimations()[0];
      window.__effectNode=effects.firstElementChild;
