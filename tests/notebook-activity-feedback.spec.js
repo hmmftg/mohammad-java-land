@@ -134,24 +134,29 @@ test('shared illustrated HUD paint follows existing states without changing geom
    const root=el.closest('[data-storybook-hud]'),original=root.getAttribute(attr);
    const read=()=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);
     return {phase:s.getPropertyValue('--hud-phase').trim(),color:s.color,
-     background:s.backgroundImage,bounds:[r.x,r.y,r.width,r.height]}};
+     background:s.backgroundImage,transition:s.transitionProperty,bounds:[r.x,r.y,r.width,r.height]}};
    const ready=read();
    root.setAttribute(attr,'active');const active=read();
    root.setAttribute(attr,'resolving');const resolving=read();
    root.setAttribute(attr,original);const restored=read();
    return {ready,active,resolving,restored};
   },edition.attr);
-  expect(samples.ready.phase).toBe('ready');
-  expect(samples.ready.color).toBe('rgb(49, 86, 107)');
-  expect(samples.active.phase).toBe('active');
-  expect(samples.active.color).toBe('rgb(118, 80, 31)');
-  expect(samples.active.background).not.toBe(samples.ready.background);
-  expect(samples.active.bounds).toEqual(samples.ready.bounds);
+  const diagnostic=edition.id+' HUD: '+JSON.stringify(samples);
+  expect(samples.ready.transition,diagnostic).toBe('none');
+  expect(samples.ready.phase,diagnostic).toBe('ready');
+  expect(samples.ready.color,diagnostic).toBe('rgb(49, 86, 107)');
+  expect(samples.active.phase,diagnostic).toBe('active');
+  expect(samples.active.transition,diagnostic).toBe('none');
+  expect(samples.active.color,diagnostic).toBe('rgb(118, 80, 31)');
+  expect(samples.active.background,diagnostic).not.toBe(samples.ready.background);
+  expect(samples.active.bounds,diagnostic).toEqual(samples.ready.bounds);
   if(edition.attr==='data-action-state'){
-   expect(samples.resolving.phase).toBe('resolving');
-   expect(samples.resolving.bounds).toEqual(samples.ready.bounds);
+   expect(samples.resolving.phase,diagnostic).toBe('resolving');
+   expect(samples.resolving.color,diagnostic).toBe('rgb(88, 71, 109)');
+   expect(samples.resolving.background,diagnostic).not.toBe(samples.active.background);
+   expect(samples.resolving.bounds,diagnostic).toEqual(samples.ready.bounds);
   }
-  expect(samples.restored).toEqual(samples.ready);
+  expect(samples.restored,diagnostic).toEqual(samples.ready);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
  }
  for(const route of ['./classic/first/','./new-version/','./third-version/','./collection/']){

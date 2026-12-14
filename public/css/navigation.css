@@ -114,3 +114,12 @@ body.illustrated[data-drawing="third"] [data-storybook-hud] [data-flow-instructi
  [data-storybook-hud] [data-hud-surface] {border-color:currentColor!important}
  body.illustrated[data-drawing="third"] [data-storybook-hud] [data-flow-instruction] {box-shadow:0 0 0 1px currentColor}
 }
+
+/* Legacy reduced-motion rules assign a nonzero duration globally.
+   Disable the implicit transition-property:all on HUD paint so state
+   text and its color change together, without even a one-frame delay. */
+@media(prefers-reduced-motion:reduce) {
+ [data-storybook-hud] :is([data-hud-surface],[data-notebook-activity],.notebook-activity-dot,.living-status strong,[data-traveling-stage],.travel-copy,[data-flow-instruction]) {
+  transition-property:none!important;
+ }
+}
