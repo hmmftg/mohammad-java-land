@@ -255,3 +255,6 @@ Keep the original picture intact. Add a bounded, decorative sequence of water, s
 
 ## Phase 69 — Unified illustrated HUD
 Use a common decorative status palette on the existing illustrated feedback, guidance and activity surfaces, with distinct ready, active and resolving paint. The third drawing's existing harmless completion display also uses its own calm completed paper state. Retain all chapter themes, original instructions, navigation, layout, illustrations, selection semantics and action timing. No new controls, targeting cues, game mechanics, timers, status announcements or settings. Classic editions remain unchanged.
+
+## Phase 70 — Rendering efficiency
+Keep every illustration, particle, control and animation. Paint only the viewport-intersecting portion of an animated workshop atmosphere surface, with backing-pixel guard; retain original canvas allocation, colors, radii, seeds, clock and full-paint static/resize behavior. Do not update idle traveling-stage geometry for scroll-only events; preserve immediate in-flight handoff and original controller. Recover payload space through comment compaction only, not artwork or feature removal. Compare actual clear coverage and existing frame diagnostics; no new settings or game state.

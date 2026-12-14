@@ -150,8 +150,9 @@ export function installTravelingStage(root){
  // Scroll events may be delivered after a queued animation frame, notably
  // during an orientation change. Reconcile directly when the viewport
  // moves and also observe the actual source geometry independently.
- window.addEventListener('scroll',sync,{passive:true});
- grid.addEventListener('scroll',sync,{passive:true});
+ const syncMovingReaction=()=>{if(root.dataset.actionState==='active')sync()};
+ window.addEventListener('scroll',syncMovingReaction,{passive:true});
+ grid.addEventListener('scroll',syncMovingReaction,{passive:true});
  const visibility=new IntersectionObserver(sync,{threshold:[0,.25,.5,.75,1]});
  for(const card of upper.querySelectorAll('[data-object]'))visibility.observe(card);
  visibility.observe(lower);
