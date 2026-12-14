@@ -110,3 +110,56 @@ test('capture notebook activity feedback @screenshots',async({page})=>{
   }
  }
 });
+
+test('shared illustrated HUD paint follows existing states without changing geometry',{tag:'@fast'},async({page})=>{
+ test.setTimeout(30000);
+ const editions=[
+  {id:'first',root:'[data-game-scene]',surface:'.living-status',attr:'data-action-state'},
+  {id:'second',root:'[data-new-game]',surface:'.ui-guide',attr:'data-action-state'},
+  {id:'third',root:'[data-third-game]',surface:'.ui-guide',attr:'data-action-state'},
+  {id:'sea-picture',root:'[data-picture-game]',surface:'.feedback',attr:'data-state'}
+ ];
+ await page.setViewportSize({width:320,height:568});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const edition of editions){
+  await page.goto('./illustrated/'+edition.id+'/');
+  const root=page.locator(edition.root),surface=root.locator(edition.surface);
+  await expect(root).toHaveAttribute('data-storybook-hud',edition.id);
+  await expect(surface).toHaveAttribute('data-hud-surface','');
+  await expect(root.locator('[role="status"]')).toHaveCount(1);
+  await page.evaluate(()=>document.fonts.ready);
+  // A synchronous, isolated style probe: no game actions or timers.
+  // Restore the exact controller attribute before yielding to the browser.
+  const samples=await surface.evaluate((el,attr)=>{
+   const root=el.closest('[data-storybook-hud]'),original=root.getAttribute(attr);
+   const read=()=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+    return {phase:s.getPropertyValue('--hud-phase').trim(),color:s.color,
+     background:s.backgroundImage,transition:s.transitionProperty,bounds:[r.x,r.y,r.width,r.height]}};
+   const ready=read();
+   root.setAttribute(attr,'active');const active=read();
+   root.setAttribute(attr,'resolving');const resolving=read();
+   root.setAttribute(attr,original);const restored=read();
+   return {ready,active,resolving,restored};
+  },edition.attr);
+  const diagnostic=edition.id+' HUD: '+JSON.stringify(samples);
+  expect(samples.ready.transition,diagnostic).toBe('none');
+  expect(samples.ready.phase,diagnostic).toBe('ready');
+  expect(samples.ready.color,diagnostic).toBe('rgb(49, 86, 107)');
+  expect(samples.active.phase,diagnostic).toBe('active');
+  expect(samples.active.transition,diagnostic).toBe('none');
+  expect(samples.active.color,diagnostic).toBe('rgb(118, 80, 31)');
+  expect(samples.active.background,diagnostic).not.toBe(samples.ready.background);
+  expect(samples.active.bounds,diagnostic).toEqual(samples.ready.bounds);
+  if(edition.attr==='data-action-state'){
+   expect(samples.resolving.phase,diagnostic).toBe('resolving');
+   expect(samples.resolving.color,diagnostic).toBe('rgb(88, 71, 109)');
+   expect(samples.resolving.background,diagnostic).not.toBe(samples.active.background);
+   expect(samples.resolving.bounds,diagnostic).toEqual(samples.ready.bounds);
+  }
+  expect(samples.restored,diagnostic).toEqual(samples.ready);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBeTruthy();
+ }
+ for(const route of ['./classic/first/','./new-version/','./third-version/','./collection/']){
+  await page.goto(route);await expect(page.locator('[data-storybook-hud],[data-hud-surface]')).toHaveCount(0);
+ }
+});

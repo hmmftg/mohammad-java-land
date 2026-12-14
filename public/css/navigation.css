@@ -50,3 +50,76 @@ body.phase7 .game-shell .game-header,body.phase7 .game-shell .game-stack{width:m
 @media(prefers-contrast:more) {
  :is(body.illustrated,[data-picture-game]) .game-nav a {border-color:currentColor}
 }
+
+/* Phase 69 — shared storybook HUD paint. Only existing, explicitly marked
+   illustrated status surfaces consume these tokens. No new layout tracks,
+   hit regions, target cues, controllers, or animation clocks. */
+[data-storybook-hud] {
+ --hud-phase:ready;
+ --hud-ink:#31566b;--hud-edge:#789bad;--hud-paper:#edf6f5;
+ --hud-ribbon:#5a839b;
+}
+[data-storybook-hud][data-action-state="active"],
+[data-storybook-hud][data-state="active"] {
+ --hud-phase:active;
+ --hud-ink:#76501f;--hud-edge:#c39b54;--hud-paper:#fff2d6;
+ --hud-ribbon:#bc8936;
+}
+[data-storybook-hud][data-action-state="resolving"] {
+ --hud-phase:resolving;
+ --hud-ink:#58476d;--hud-edge:#aa93c5;--hud-paper:#f2ecf9;
+ --hud-ribbon:#9071b0;
+}
+/* Use the existing status/guide content. Keep its original dimensions and
+   live-region semantics; the paper stripe is noninteractive background. */
+body.illustrated [data-storybook-hud] [data-hud-surface],
+body.illustrated.phase7 [data-storybook-hud] :is(.game-header,.third-header) [data-hud-surface],
+[data-storybook-hud][data-picture-game] [data-hud-surface] {
+ color:var(--hud-ink);border-color:var(--hud-edge);
+ background-image:linear-gradient(90deg,transparent calc(100% - 5px),var(--hud-ribbon) 0),
+  linear-gradient(155deg,#fffdfa,var(--hud-paper));
+ box-shadow:inset 0 1px 0 #fff,0 2px 0 #a88b652b;
+}
+body.illustrated [data-storybook-hud] .living-status strong {color:var(--hud-ink)}
+body.illustrated [data-storybook-hud] [data-notebook-activity] {
+ color:var(--hud-ink);border-color:var(--hud-edge);
+ background-color:var(--hud-paper);
+}
+body.illustrated [data-storybook-hud] .notebook-activity-dot {
+ background-color:var(--hud-ribbon);
+}
+/* Preserve the workshop's two illustrations, arrow and completion label.
+   Its existing completion phase is descriptive, not a game reward. */
+body.illustrated[data-drawing="third"] [data-storybook-hud] [data-traveling-stage] {
+ --hud-phase:ready;
+ --hud-ink:#31566b;--hud-edge:#789bad;--hud-paper:#edf6f5;--hud-ribbon:#5a839b;
+ border-color:var(--hud-edge);
+}
+body.illustrated[data-drawing="third"] [data-storybook-hud] [data-traveling-stage][data-flow-state="active"] {
+ --hud-phase:active;
+ --hud-ink:#76501f;--hud-edge:#c39b54;--hud-paper:#fff2d6;--hud-ribbon:#bc8936;
+}
+body.illustrated[data-drawing="third"] [data-storybook-hud] [data-traveling-stage][data-flow-state="complete"] {
+ --hud-phase:complete;
+ --hud-ink:#32604c;--hud-edge:#82aa91;--hud-paper:#e7f3e9;--hud-ribbon:#4b8568;
+}
+body.illustrated[data-drawing="third"] [data-storybook-hud] [data-traveling-stage] .travel-copy {
+ color:var(--hud-ink);
+}
+body.illustrated[data-drawing="third"] [data-storybook-hud] [data-flow-instruction] {
+ color:var(--hud-ink);background:var(--hud-paper);border-radius:5px;
+ box-shadow:0 0 0 1px var(--hud-edge);font-weight:700;
+}
+@media(prefers-contrast:more) {
+ [data-storybook-hud] [data-hud-surface] {border-color:currentColor!important}
+ body.illustrated[data-drawing="third"] [data-storybook-hud] [data-flow-instruction] {box-shadow:0 0 0 1px currentColor}
+}
+
+/* Legacy reduced-motion rules assign a nonzero duration globally.
+   Disable the implicit transition-property:all on HUD paint so state
+   text and its color change together, without even a one-frame delay. */
+@media(prefers-reduced-motion:reduce) {
+ [data-storybook-hud] :is([data-hud-surface],[data-notebook-activity],.notebook-activity-dot,.living-status strong,[data-traveling-stage],.travel-copy,[data-flow-instruction]) {
+  transition-property:none!important;
+ }
+}
