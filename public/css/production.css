@@ -1,5 +1,4 @@
-/* Production notebook: actual extracted image slices, ornaments and artwork.
-   No target, marker, flight or gameplay placement transform is styled here. */
+/* Production notebook: actual extracted image slices, ornaments and artwork. */
 body.illustrated[data-drawing="first"],[data-production-theme="purple"] {
   --production-frame:url("../assets/production/frame-purple.webp");
   --production-button:url("../assets/production/button-purple.webp");
@@ -55,8 +54,7 @@ body[data-drawing="collection"] .drawing-card {
 .production-girl-guide {right:18px;bottom:3px;width:70px;z-index:0}
 .illustrated[data-drawing="third"] .production-gold-right {display:none}
 
-/* Exact source button endcaps and colored surface; visible text stays live.
-   The 12px endcaps are not stretched horizontally. */
+/* Exact source button endcaps and colored surface; visible text stays live. */
 .illustrated [data-production-theme],.collection [data-production-theme].edition-link,
 .collection [data-production-theme] .play-label {
   background:transparent!important;
@@ -173,8 +171,7 @@ body.illustrated[data-drawing="second"] .sea-vector{stroke-linejoin:round;stroke
  body.illustrated[data-drawing="second"] :is(.sea-vector *, .sea-control-art *){animation:none!important;transition:none!important}
 }
 
-/* Keep the copied illustration pointer-inert and prevent the legacy
-   effect stroke width from leaking into the authored SVG geometry. */
+/* Keep the copied illustration pointer-inert and prevent the legacy */
 body.illustrated[data-drawing="second"] .sea-display-art {
   pointer-events:none;stroke:none;stroke-width:1;fill:none;
 }
@@ -201,8 +198,7 @@ body.illustrated[data-drawing="third"] .workshop-vector{stroke:none;stroke-width
 @keyframes workshop-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.14)}}
 @media(prefers-reduced-motion:reduce){body.illustrated[data-drawing="third"] .workshop-vector *{animation:none!important;transition:none!important}}
 
-/* Phase 27: quiet, readable surfaces and optional decorative motion.
-   All placement groups, gameplay effects and interaction bounds stay intact. */
+/* Phase 27: quiet, readable surfaces and optional decorative motion. */
 .illustrated .ambient-options{box-sizing:border-box;width:min(100%,1000px);display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:4px 9px;border:1px solid #d7cbb7;border-radius:12px;background:#fffdf7;color:#50483f;font:700 .82rem/1.5 Vazirmatn,Tahoma,sans-serif}
 .illustrated .ambient-options button{min-height:44px;min-width:44px;padding:5px 12px;border:1px solid #b8c7b6;border-radius:9px;background:#e8f2e7;color:#315d3d;font:inherit;cursor:pointer}
 .illustrated .ambient-options button[aria-pressed=true]{background:#f1ece2;color:#635443;border-color:#c8b9a2}
@@ -266,8 +262,7 @@ body.illustrated[data-decorative-paused=true] :is(.sea-family-face,.family-eye,.
 body.illustrated[data-decorative-paused=true] :is(.environment-shimmer,.environment-foam,.workshop-light-dots){animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.illustrated :is(.environment-shimmer,.environment-foam,.environment-grass,.workshop-light-dots){animation:none!important;transition:none!important}}
 
-/* Phase 30: responsive notebook controls, quiet feedback and ornamental motion.
-   Only paint changes; no scene, placement, hit-region or controller changes. */
+/* Phase 30: responsive notebook controls, quiet feedback and ornamental motion. */
 body.illustrated {
   --interaction-ink:#513a72;
   --interaction-tint:#f0e9fa;
@@ -397,8 +392,7 @@ body.illustrated .living-game[data-ambient-paused=true] .production-header-star 
   }
 }
 
-/* Phase 31: small native-vector surface details and quiet active-control paint.
-   No changes to layout, scene placement, SVG hit regions or game timing. */
+/* Phase 31: small native-vector surface details and quiet active-control paint. */
 .illustrated :is([data-cloud-detail],[data-shore-polish],[data-ice-polish]) {
   pointer-events:none;
 }
@@ -457,8 +451,7 @@ body.illustrated .living-game[data-ambient-paused=true] .notebook-cloud-light {
   }
 }
 
-/* Phase 32: focus the existing illustrations, not their placement wrappers.
-   Only pointer-inert SVG inside native HTML controls receives these effects. */
+/* Phase 32: focus the existing illustrations, not their placement wrappers. */
 body.illustrated :is(.living-tool,.living-region,.ship-controls .gun,.upper-layout .object,.lower-layout .panel)>svg {
   pointer-events:none;
 }
@@ -506,8 +499,7 @@ body.illustrated.phase7 .ambient-options .ambient-caption {
   }
 }
 
-/* Phase 34: layered storybook scenery and display surfaces. Local opacity
-   animations are optional; no interactive wrapper or artwork origin moves. */
+/* Phase 34: layered storybook scenery and display surfaces. Local opacity */
 body.illustrated :is([data-mountain-facets],[data-snow-reflections],[data-cabin-reflections],[data-display-platform]) {
   pointer-events:none;
 }
@@ -556,9 +548,7 @@ body.illustrated[data-decorative-paused=true] :is(.storybook-porthole-light,.sto
   }
 }
 
-/* Phase 35: visual activity feedback reads the existing action state.
-   The labels share a grid cell so the indicator never changes its size.
-   The existing status regions remain the accessible feedback source. */
+/* Phase 35: visual activity feedback reads the existing action state. */
 body.illustrated .edition-heading .notebook-activity {
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   max-width:100%;margin-block-start:5px;padding:3px 9px;
@@ -631,8 +621,7 @@ body.illustrated .living-game[data-ambient-paused=true] .edition-heading :is(.pr
   body.illustrated .edition-heading .notebook-activity {border-color:currentColor}
 }
 
-/* Phase 36: expressive living details and a clearer selection treatment.
-   Local wing transforms and opacity never alter interactive placement. */
+/* Phase 36: expressive living details and a clearer selection treatment. */
 body.illustrated :is([data-meadow-butterflies],[data-glass-condensation],[data-penguin-expression]) {
   pointer-events:none;
 }
@@ -681,8 +670,7 @@ body.illustrated[data-decorative-paused=true] :is(.storybook-glass-drop,.storybo
   }
 }
 
-/* Phase 37: shared ambient preference and a stable visual motion cue.
-   No additional interactive element or layout-affecting animated transform. */
+/* Phase 37: shared ambient preference and a stable visual motion cue. */
 body.illustrated .notebook-motion-control {
   display:flex;align-items:center;justify-content:center;gap:6px;
 }
@@ -727,8 +715,7 @@ body.illustrated .living-game[data-ambient-paused=true] .notebook-motif-light {
   }
 }
 
-/* Phase 38: the living picture book, not another settings panel.
-   Friendly expressions and playful details are always visible in static mode. */
+/* Phase 38: the living picture book, not another settings panel. */
 body.illustrated :is([data-sun-smile],[data-sprout-color],[data-penguin-eye-shine],[data-snow-crystal]) {
   pointer-events:none;
 }
@@ -767,8 +754,7 @@ body.illustrated[data-decorative-paused=true] :is(.playful-leaf-dew,.playful-sno
   }
 }
 
-/* Phase 39: colorful painted details and gentle workshop selection feedback.
-   These are not rewards for game outcomes; no score, controller or timers. */
+/* Phase 39: colorful painted details and gentle workshop selection feedback. */
 body.illustrated :is([data-wing-jewels],[data-ship-paint],[data-family-eye-shine],[data-penguin-scarf-pin],[data-workshop-selection-sparks]){
   pointer-events:none;
 }
@@ -811,8 +797,7 @@ body.illustrated[data-decorative-paused=true] :is(.playful-hull-beads,.playful-p
   }
 }
 
-/* Phase 42: picture-book domestic detail and curious character motion.
-   Only local decoration moves; no control, layout, or gameplay geometry. */
+/* Phase 42: picture-book domestic detail and curious character motion. */
 body.illustrated :is([data-cottage-dress],[data-smoke-lining],[data-painted-wake],[data-penguin-head]){
   pointer-events:none;
 }
@@ -858,8 +843,7 @@ body.illustrated[data-decorative-paused=true] :is(.storybook-smoke-light,.storyb
   }
 }
 
-/* Phase 43: curved butterfly dancing, independent of all game actions.
-   Fixed original placement, local body banking, existing wing movement. */
+/* Phase 43: curved butterfly dancing, independent of all game actions. */
 body.illustrated .picture-book-butterfly {
   transform-box:view-box;transform-origin:0 0;pointer-events:none;
 }
@@ -884,8 +868,7 @@ body.illustrated .living-game[data-ambient-paused=true] .picture-book-butterfly{
   }
 }
 
-/* Phase 44: softly drifting snow dust, separate from the penguin's
-   original snow crystals, head and scarf pivots. */
+/* Phase 44: softly drifting snow dust, separate from the penguin's */
 body.illustrated [data-penguin-frost-dust] {pointer-events:none}
 body.illustrated .storybook-frost-mote {
   transform-box:view-box;transform-origin:0 0;opacity:.8;
@@ -950,8 +933,7 @@ body.illustrated[data-decorative-paused=true] :is(.workshop-joy-bubble,.workshop
   }
 }
 
-/* Phase 51: characterful toy workshop. Additive paint, local motion only.
-   Existing illustrations, hit regions, labels and gameplay are preserved. */
+/* Phase 51: characterful toy workshop. Additive paint, local motion only. */
 body.illustrated[data-drawing="third"] :is([data-workshop-eye-glints],[data-workshop-shirt-detail],[data-penguin-belly],[data-penguin-foot-shine]) {
  pointer-events:none;
 }
@@ -982,8 +964,7 @@ body.illustrated[data-drawing="third"][data-decorative-paused=true] :is(.worksho
  }
 }
 
-/* Phase 53: detailed character painting with independently moving material
-   highlights. The original controller, shapes and animation rigs are intact. */
+/* Phase 53: detailed character painting with independently moving material */
 body.illustrated[data-drawing="third"] :is([data-character-face-model],[data-character-iris-layers],[data-character-tailoring],[data-character-hand-detail],[data-character-shoe-detail],[data-penguin-iris-layers],[data-penguin-face-model],[data-penguin-mantle-feathers],[data-penguin-belly-down],[data-penguin-flipper-detail],[data-penguin-woven-scarf],[data-penguin-toe-detail]) {
  pointer-events:none;
 }
@@ -1000,8 +981,7 @@ body.illustrated[data-drawing="third"][data-decorative-paused=true] :is(.charact
 @media(prefers-reduced-motion:reduce) {
  body.illustrated[data-drawing="third"] :is(.character-hair-sheen,.character-cloth-sheen,.penguin-crest-sheen) {animation:none!important;opacity:.94}
 }
-/* Two larger illustrations deserve a whole row on phones. Their original
-   DOM/tab order, controls, aspect ratio and existing artwork are preserved. */
+/* Two larger illustrations deserve a whole row on phones. Their original */
 @media(max-width:760px) {
  body.illustrated[data-drawing="third"] [data-third-game] .lower-layout .panel:is([data-panel="figure"],[data-panel="family"]) {
   grid-column:1/-1;
@@ -1055,8 +1035,7 @@ body.illustrated[data-drawing="third"][data-decorative-paused=true] :is(.materia
  body.illustrated[data-drawing="third"] :is(.material-liquid-shimmer,.material-glass-sheen,.material-window-glow,.material-round-sheen,.material-ring-sheen,.material-block-sheen,.material-tile-sheen) {animation:none!important;transform:none!important;opacity:.94}
 }
 
-/* Phase 57: painted maritime material depth. Original shapes, placement,
-   cabin curtains, water light and family motion stay independent. */
+/* Phase 57: painted maritime material depth. Original shapes, placement, */
 body.illustrated[data-drawing="second"] :is(.maritime-material-cabin-light,.maritime-material-hull-sheen,.maritime-material-deck-light,.maritime-material-porthole-light,.maritime-material-water-sheen,.maritime-material-planter-light,.maritime-material-leaf-light,.maritime-material-wave-ribbon) {opacity:.94}
 body.illustrated[data-drawing="second"] :is([data-maritime-material-cabin-room],[data-maritime-material-hull-paneling],[data-maritime-material-deck-grain],[data-maritime-material-porthole],[data-maritime-material-glass-depth],[data-maritime-material-planter],[data-maritime-material-leaf-veins],[data-maritime-material-water-ribbons]) {pointer-events:none}
 @media(prefers-reduced-motion:no-preference) {
@@ -1070,8 +1049,7 @@ body.illustrated[data-drawing="second"][data-decorative-paused=true] :is(.mariti
  body.illustrated[data-drawing="second"] :is(.maritime-material-cabin-light,.maritime-material-hull-sheen,.maritime-material-deck-light,.maritime-material-porthole-light,.maritime-material-water-sheen,.maritime-material-planter-light,.maritime-material-leaf-light,.maritime-material-wave-ribbon) {animation:none!important;transform:none!important;opacity:.94}
 }
 
-/* Phase 58 — consistent typographic hierarchy without replacing existing
-   notebook frames, corner ornaments, or per-edition header layouts. */
+/* Phase 58 — consistent typographic hierarchy without replacing existing */
 body.illustrated[data-drawing="first"] {--chapter-title:#68479a}
 body.illustrated[data-drawing="second"] {--chapter-title:#35784e}
 body.illustrated[data-drawing="third"] {--chapter-title:#a95832}
@@ -1080,8 +1058,7 @@ body.illustrated[data-drawing] .edition-heading h1 {
 }
 body.illustrated[data-drawing] .edition-heading p {line-height:1.65}
 
-/* Phase 60 — winter storybook diorama around the original penguin.
-   Preserve the earlier frame, character rig and all illustrated details. */
+/* Phase 60 — winter storybook diorama around the original penguin. */
 body.illustrated[data-drawing="third"] [data-third-game] .upper-layout .penguin[data-workshop-palette] {
  background:radial-gradient(ellipse at 50% 25%,#fdf5db 0,transparent 58%),linear-gradient(155deg,#d9e8f4,#c4dced 52%,#b1d5e0);
  border-color:#83b0c8;
@@ -1106,8 +1083,7 @@ body.illustrated[data-drawing="third"][data-decorative-paused=true] :is(.winter-
  body.illustrated[data-drawing="third"] :is(.winter-snowflake,.winter-aurora,.winter-ice-ripple,.winter-plumage-light) {animation:none!important;transform:none!important;opacity:.9}
 }
 
-/* Phase 61: pause only winter scenery motion outside the viewport.
-   Resume at the same phase on return; original character rig untouched. */
+/* Phase 61: pause only winter scenery motion outside the viewport. */
 body.illustrated[data-drawing="third"] .penguin[data-winter-outside] :is(.winter-snowflake,.winter-aurora,.winter-ice-ripple,.winter-plumage-light) {animation-play-state:paused!important}
 
 /* Phase 62 — illuminated seaside promenade. Existing family positions unchanged. */
@@ -1128,8 +1104,7 @@ body.illustrated[data-drawing="second"][data-decorative-paused=true] :is(.promen
 }
 
 
-/* Phase 64 — coordinated workshop expression rig. The original nod and
-   blink remain on their own groups. No new controller clock or state. */
+/* Phase 64 — coordinated workshop expression rig. The original nod and */
 body.illustrated[data-drawing="third"] [data-expression-rig] {pointer-events:none}
 body.illustrated[data-drawing="third"] [data-expression-pose] {opacity:0}
 body.illustrated[data-drawing="third"] [data-expression-pose="smile"] {opacity:1}
@@ -1147,8 +1122,7 @@ body.illustrated[data-drawing="third"] [data-expression-pose="smile"] {opacity:1
  0% {opacity:1}
  16.6666667%,100% {opacity:0}
 }
-/* Real selection and action state take precedence over idle motion and
-   ambient pause. These are static expressive poses, even in reduced motion. */
+/* Real selection and action state take precedence over idle motion and */
 body.illustrated[data-drawing="third"] :is(.is-selected,.is-active,.effect) [data-expression-pose] {
  opacity:0!important;
 }
@@ -1161,8 +1135,7 @@ body.illustrated[data-drawing="third"] .effect [data-expression-pose] {animation
  body.illustrated[data-drawing="third"] [data-expression-pose] {animation:none!important;transition:none!important}
 }
 
-/* Phase 64 continuation: the same idle phase drives local posture, head
-   and gaze. Important transform overrides mask, never cancel, the clocks. */
+/* Phase 64 continuation: the same idle phase drives local posture, head */
 body.illustrated[data-drawing="third"] [data-expression-posture] {transform-box:view-box;transform-origin:0 31px}
 body.illustrated[data-drawing="third"] [data-expression-head-tilt] {transform-box:view-box;transform-origin:0 -4px}
 body.illustrated[data-drawing="third"] [data-expression-gaze] {transform-box:view-box;transform-origin:0 0}
@@ -1205,8 +1178,7 @@ body.illustrated[data-drawing="third"] :is(.is-active,.effect) [data-expression-
 body.illustrated[data-drawing="third"] :is(.is-active,.effect) [data-expression-gaze] {transform:translate(0,-.8px)!important}
 body.illustrated[data-drawing="third"] .effect :is([data-expression-posture],[data-expression-head-tilt],[data-expression-gaze]) {animation:none!important}
 
-/* An occasional conversation between two existing promenade figures.
-   Outer local groups compose with the previous blink, nod and arm wave. */
+/* An occasional conversation between two existing promenade figures. */
 body.illustrated[data-drawing="second"] [data-promenade-glance] {transform-box:view-box;transform-origin:0 18px}
 body.illustrated[data-drawing="second"] [data-promenade-gaze] {transform-box:view-box;transform-origin:0 0}
 body.illustrated[data-drawing="second"] [data-promenade-wave] {transform-box:view-box;transform-origin:21.5px 24px}
@@ -1222,9 +1194,7 @@ body.illustrated[data-drawing="second"] [data-promenade-wave] {transform-box:vie
 @keyframes promenade-exchange-gaze {0%,8%,55%,100%{transform:none}18%,42%{transform:translateX(var(--exchange-gaze))}}
 @keyframes promenade-exchange-wave {0%,20%,48%,100%{transform:none}27%,39%{transform:rotate(-16deg)}33%,45%{transform:rotate(-5deg)}}
 
-/* Phase 65: calm, snow watching, greeting, chilly shiver, delight, rest.
-   Six five-second beats share a 30s timeline. Local groups compose with
-   the existing head, flipper, blink, scarf and breathing animations. */
+/* Phase 65: calm, snow watching, greeting, chilly shiver, delight, rest. */
 body.illustrated[data-drawing="third"] [data-penguin-behavior] {transform-box:view-box;pointer-events:none}
 body.illustrated[data-drawing="third"] [data-penguin-behavior="body"] {transform-origin:80px 93px}
 body.illustrated[data-drawing="third"] [data-penguin-behavior="head"] {transform-origin:80px 49px}
@@ -1308,16 +1278,14 @@ body.illustrated[data-drawing="third"] [data-penguin-behavior="scarf"] {transfor
  91% {transform:rotate(5deg)}
 }
 @keyframes penguin-story-joy {0%,65%,82%,100%{opacity:0}72%,77%{opacity:1}}
-/* Gaze arrives by 19%; the flake approaches only after the flipper is
-   raised. It then rests at the local tip until fading. */
+/* Gaze arrives by 19%; the flake approaches only after the flipper is */
 @keyframes penguin-story-catch {
  0%,24%,32%,100% {opacity:0;transform:translate(-26px,0)}
  24.5% {opacity:1;transform:translate(-26px,0)}
  28%,30.5% {opacity:1;transform:translate(0,0)}
  31.5% {opacity:0;transform:translate(0,0)}
 }
-/* Alternating swing/plant: each stationary interval has exactly the same
-   endpoint. The planted foot stays on y=93 while its partner lifts. */
+/* Alternating swing/plant: each stationary interval has exactly the same */
 @keyframes penguin-story-foot-left {
  0%,76%,100% {transform:none}
  76.5% {transform:translate(2px,-3px)}
@@ -1351,8 +1319,7 @@ body.illustrated[data-drawing="third"] [data-penguin-behavior="scarf"] {transfor
  83% {transform:rotate(-3deg)}
 }
 
-/* Tiny wildlife glances retain the original flight/wing and placement
-   groups. No new animal or interactive target. */
+/* Tiny wildlife glances retain the original flight/wing and placement */
 body.illustrated [data-wildlife-blink] {transform-box:fill-box;transform-origin:center;pointer-events:none}
 @media(prefers-reduced-motion:no-preference) {
  body.illustrated [data-wildlife-blink] {animation:wildlife-glint-blink 7s ease-in-out infinite;animation-delay:var(--wildlife-delay,0s)}
@@ -1361,9 +1328,7 @@ body.illustrated [data-wildlife-blink] {transform-box:fill-box;transform-origin:
 }
 @keyframes wildlife-glint-blink {0%,62%,67%,100%{transform:scaleY(1)}64%{transform:scaleY(.15)}}
 
-/* Phase 66: a reserved opening panorama of the original maritime family.
-   Two cropped views of the same SVG source on phones keep faces readable.
-   The original lower sheet retains its geometry and interaction order. */
+/* Phase 66: a reserved opening panorama of the original maritime family. */
 body.illustrated[data-drawing="second"] [data-maritime-preview] {
  box-sizing:border-box;width:min(100%,1000px);min-width:0;display:grid;gap:4px;
  padding:5px;border:1.5px solid #a7bba5;border-radius:15px;
@@ -1396,10 +1361,7 @@ body.illustrated[data-drawing="second"] [data-promenade-tide-light] {opacity:.55
  14%,38% {opacity:1}
 }
 
-/* SVG use instance trees do not match selectors that depend on the
-   original page's ancestors. Give the referenced groups local motion
-   rules and inherit the existing ambient preference from the use host.
-   The more specific original scene rules still own the lower sheet. */
+/* SVG use instance trees do not match selectors that depend on the */
 body.illustrated[data-drawing="second"] [data-maritime-preview] {--panorama-play:running}
 body.illustrated[data-drawing="second"][data-decorative-paused=true] [data-maritime-preview] {--panorama-play:paused}
 [data-promenade-tide-light] {opacity:.55}
@@ -1419,9 +1381,7 @@ body.illustrated[data-drawing="second"][data-decorative-paused=true] [data-marit
 @media(prefers-reduced-motion:reduce) {
  :is([data-promenade-tide-light],[data-promenade-glance],[data-promenade-gaze],[data-promenade-wave]) {animation:none!important}
 }
-/* Small portrait screens: keep all navigation targets at 44px,
-   the original guidance and activity text, and the full-height crops.
-   Reclaim vertical space from ornament padding and section gaps. */
+/* Small portrait screens: keep all navigation targets at 44px, */
 @media(max-width:360px) and (max-height:650px) and (orientation:portrait) {
  body.illustrated[data-drawing="second"] [data-new-game] {
   padding-block:5px 12px;gap:4px;
@@ -1454,8 +1414,7 @@ body.illustrated[data-drawing="second"][data-decorative-paused=true] [data-marit
  body.illustrated[data-drawing="second"] [data-new-game] .pages {gap:5px}
 }
 
-/* Phase 67 — a legible two-step workshop. Destination is the upper
-   object; the lower card initiates a harmless decorative reaction. */
+/* Phase 67 — a legible two-step workshop. Destination is the upper */
 body.illustrated[data-drawing="third"] .workshop-destination-tag {
  position:absolute;z-index:3;inset:5px 5px auto;justify-self:start;
  background:#fffdf4;color:#214e70;border:1px solid #5486a3;border-radius:8px;
@@ -1512,8 +1471,7 @@ body.illustrated[data-drawing="third"] .travel-reaction .effect {width:54px}
  .workshop-traveling-stage .travel-direction {transform:rotate(-90deg);height:24px;width:24px}
 }
 
-/* The right-hand source remains visible; the controller-owned effect
-   appears on the left destination itself, not on the initiating card. */
+/* The right-hand source remains visible; the controller-owned effect */
 .workshop-traveling-stage .travel-destination-art,
 .workshop-traveling-stage .travel-source-art {
  position:relative;width:100%;max-width:76px;height:40px;

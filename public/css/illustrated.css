@@ -91,8 +91,7 @@ body.illustrated {
 .illustrated .ship-controls .gun {min-height:88px;padding:3px}
 .illustrated .edition-hidden-art {visibility:hidden!important;pointer-events:none!important}
 .illustrated .notebook {background:#fffaf1}
-/* A deliberately different, roomy sticker-gallery layout for drawing three.
-   DOM order, existing object identities and interaction counts are unchanged. */
+/* A deliberately different, roomy sticker-gallery layout for drawing three. */
 .illustrated .upper-layout,.illustrated .lower-layout {
   grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(116px,auto);
   height:auto;min-height:0;max-height:none;aspect-ratio:auto;gap:10px;
@@ -114,8 +113,7 @@ body.illustrated {
 .illustrated .edition-glints {fill:#fff5a8;stroke:#cf9d32;stroke-width:.7;opacity:0}
 .illustrated .edition-glint-delay {opacity:.65}
 .illustrated .edition-image-art {stroke:none}
-/* Animate only the decorative crop inside a fixed circular viewport, never
-   the hit area, map marker, selected point or flight positioning group. */
+/* Animate only the decorative crop inside a fixed circular viewport, never */
 @media(prefers-reduced-motion:no-preference) {
  .illustrated .tool.is-activating .edition-part-turn,.illustrated .action-tool-preview .edition-part-turn,
  .illustrated .gun.is-active .edition-part-turn,.illustrated .object.is-active .edition-part-turn,
@@ -152,8 +150,7 @@ body.illustrated {
  .illustrated .edition-glints {opacity:0}
 }
 
-/* Phase 33: handmade textile accents, paper rims and clear Persian labels.
-   All new details are pointer-inert descendants; no hit geometry changes. */
+/* Phase 33: handmade textile accents, paper rims and clear Persian labels. */
 body.illustrated :is([data-handmade-rim],[data-family-textile],[data-scarf-stitch]) {
  pointer-events:none;
 }
@@ -201,8 +198,7 @@ body.illustrated[data-decorative-paused=true] :is(.handmade-textile,.handmade-kn
  body.illustrated :is(.handmade-textile,.handmade-knit,.handmade-rim-light) {animation:none!important}
 }
 
-/* Phase 47: maritime storybook — independent local scenery and idle gestures.
-   Scoped to the illustrated second edition; no classic or gameplay changes. */
+/* Phase 47: maritime storybook — independent local scenery and idle gestures. */
 body.illustrated[data-drawing="second"] :is([data-cabin-curtain],[data-seabird-wings]) {
  pointer-events:none;
 }
@@ -231,8 +227,7 @@ body.illustrated[data-drawing="second"] .special-item:active .hit {
   animation-delay:var(--family-wave-delay,0ms);
  }
 }
-/* Hold an extended-wing glide after the downstroke, without touching
-   the shore bird's original flight position or feather geometry. */
+/* Hold an extended-wing glide after the downstroke, without touching */
 @keyframes maritime-bird-flap {
  0%,100%{transform:scaleY(1)}
  35%{transform:scaleY(.5)}
@@ -255,8 +250,7 @@ body.illustrated[data-drawing="second"][data-decorative-paused=true] [data-new-g
  }
 }
 
-/* Phase 52 — immersive toy-box presentation. Existing decorative frame,
-   original SVG artwork and all controls remain in place. */
+/* Phase 52 — immersive toy-box presentation. Existing decorative frame, */
 body.illustrated[data-drawing="third"] [data-third-game] {
  width:min(100%,1080px);gap:14px;
  --workshop-ink:#543959;
@@ -306,8 +300,7 @@ body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel,.pen
 body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel,.penguin)[data-workshop-palette] {
  position:relative;isolation:isolate;
 }
-/* Individual miniature display sets: broad stage rings, reflected light
-   and luminous corner beads, behind all original illustration paths. */
+/* Individual miniature display sets: broad stage rings, reflected light */
 body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel,.penguin)[data-workshop-palette]:not(.is-active):not([aria-pressed=true])::before {
  content:"";position:absolute;inset:8px 8px 28px;
  border-radius:14px;z-index:-1;pointer-events:none;
@@ -385,9 +378,7 @@ body.illustrated[data-drawing="third"][data-decorative-paused=true] [data-third-
  body.illustrated[data-drawing="third"] [data-third-game] :is(.object,.panel)::after {animation:none!important}
 }
 
-/* Phase 60 — reserve the illustrated workshop's eventual layout before
-   its module loads. The empty grids reserve the same row heights as the
-   populated grids; no skeleton controls or extra tab stops. */
+/* Phase 60 — reserve the illustrated workshop's eventual layout before */
 body.illustrated[data-drawing="third"] [data-third-game] {
  --workshop-card-height:clamp(210px,23vw,255px);
  --winter-hero-height:clamp(300px,32vw,380px);
@@ -417,9 +408,7 @@ body.illustrated[data-drawing="third"] [data-third-game] .lower-layout:empty {
  }
 }
 
-/* Phase 63: a reserved lower-page slot, never a floating overlay.
-   The card grid scrolls independently; its original order, artwork, and
-   generous focus margins stay intact. Reserve the same tracks before JS. */
+/* Phase 63: a reserved lower-page slot, never a floating overlay. */
 body.illustrated[data-drawing="third"] [data-third-game] .lower-page {
  display:grid;grid-template-columns:minmax(0,1fr);
  grid-template-rows:92px minmax(0,1fr);gap:8px;
@@ -434,12 +423,10 @@ body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layo
  overflow:auto;overscroll-behavior-y:auto;scroll-padding:8px;
  padding:0;box-sizing:border-box;
  scrollbar-gutter:stable;
- /* Content-sized tracks include the physical margins of each card.
-    Do not rely on overflowing grid end padding for focus clearance. */
+ /* Content-sized tracks include the physical margins of each card. */
  grid-auto-rows:max-content;gap:0;
 }
-/* Explicit margins on every grid item reserve its full six-pixel
-   external focus outline, including the first and last scroll positions. */
+/* Explicit margins on every grid item reserve its full six-pixel */
 body.illustrated[data-drawing="third"] [data-third-game] .lower-page .lower-layout .panel[data-panel] {
  width:calc(100% - 16px);margin:8px;justify-self:center;align-self:start;
  scroll-margin:8px;
@@ -499,8 +486,7 @@ body.illustrated[data-drawing="third"] .travel-reaction .effect{
  .workshop-traveling-stage .travel-copy{text-align:center}
 }
 
-/* Phase 67: tactile notebook edges and legible destination/choice cues.
-   No layout geometry or hit areas are changed. */
+/* Phase 67: tactile notebook edges and legible destination/choice cues. */
 body.illustrated[data-drawing="third"] [data-object][data-flow-destination] .label {
  background:#245e85;color:#fff;border-color:#245e85;
 }

@@ -45,10 +45,23 @@ function resize(layer){
  if(layer.canvas.width!==bw||layer.canvas.height!==bh){layer.canvas.width=bw;layer.canvas.height=bh}
  layer.w=w;layer.h=h;layer.dpr=dpr;return changed;
 }
-function paint(layer,t,sprites){
+// Align the viewport clip to backing pixels, with a two-pixel guard.
+// Scroll only changes this rectangle; no per-frame layout reads.
+function updateClip(layer){
+ const r=layer.canvas.getBoundingClientRect(),d=layer.dpr;
+ const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
+ const down=n=>Math.floor(n*d)/d-2/d,up=n=>Math.ceil(n*d)/d+2/d;
+ const left=Math.max(0,down(-r.left)),top=Math.max(0,down(-r.top));
+ const right=Math.min(layer.w,up(w-r.left)),bottom=Math.min(layer.h,up(h-r.top));
+ layer.clip=right>left&&bottom>top?{left,top,right,bottom}:null;
+}
+function paint(layer,t,sprites,clip=null){
  const {ctx:c,w,h,dpr,particles,phase}=layer;
  if(!w||!h)return;
- c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+ const r=clip||{left:0,top:0,right:w,bottom:h};
+ c.setTransform(dpr,0,0,dpr,0,0);
+ if(clip){c.save();c.beginPath();c.rect(r.left,r.top,r.right-r.left,r.bottom-r.top);c.clip()}
+ c.clearRect(r.left,r.top,r.right-r.left,r.bottom-r.top);
  // Wide luminous ribbons, soft colored pools, and hand-painted star motes.
  // Only three small surfaces, no per-particle DOM writes.
  for(let i=0;i<3;i++){
@@ -56,14 +69,15 @@ function paint(layer,t,sprites){
   const x=w*(.18+i*.32)+Math.sin(u)*w*.065;
   const y=h*(.25+(i%2)*.48)+Math.cos(u)*h*.07;
   const radius=Math.max(55,Math.min(w,h)*.54);
+  const left=Math.max(r.left,x-radius),top=Math.max(r.top,y-radius);
+  const right=Math.min(r.right,x+radius),bottom=Math.min(r.bottom,y+radius);
+  if(right<=left||bottom<=top)continue;
   const glow=c.createRadialGradient(x,y,0,x,y,radius);
   glow.addColorStop(0,['#f8cb7560','#9fd9e461','#d9b8ed66'][i]);
   glow.addColorStop(1,['#f8cb7500','#9fd9e400','#d9b8ed00'][i]);
   // Outside the radial gradient radius the source is fully transparent.
   // Limit rasterization to its visible bounding rectangle; same paint.
-  const left=Math.max(0,x-radius),top=Math.max(0,y-radius);
-  const right=Math.min(w,x+radius),bottom=Math.min(h,y+radius);
-  c.fillStyle=glow;if(right>left&&bottom>top)c.fillRect(left,top,right-left,bottom-top);
+  c.fillStyle=glow;c.fillRect(left,top,right-left,bottom-top);
  }
  for(let i=0;i<3;i++){
   const y=h*(.16+i*.33),drift=Math.sin(t*.25+i+phase)*12;
@@ -77,6 +91,8 @@ function paint(layer,t,sprites){
   const x=p.x*w+Math.sin(u)*p.radius,y=p.y*h+Math.cos(u*.78)*p.radius;
   const pulse=.55+.45*(.5+.5*Math.sin(u*1.3));
   const size=p.size*(.8+.25*pulse);
+  // Conservative full sprite bounds also cover both smaller dot types.
+  if(clip&&(x+size<r.left||x-size>r.right||y+size<r.top||y-size>r.bottom))continue;
   c.globalAlpha=.32+.55*pulse;
   if(p.kind===0&&sprites[p.color])c.drawImage(sprites[p.color],x-size,y-size,size*2,size*2);
   else{
@@ -85,6 +101,7 @@ function paint(layer,t,sprites){
   }
  }
  c.globalAlpha=1;
+ if(clip)c.restore();
 }
 export function installWorkshopStage(root){
  if(!root||root.dataset.workshopStageReady)return;
@@ -98,7 +115,7 @@ export function installWorkshopStage(root){
  const layers=profiles.map((p,i)=>makeLayer(root,p,i)).filter(Boolean);
  if(!layers.length)return;
  const sprites=makeSprites(),media=matchMedia('(prefers-reduced-motion: reduce)');
- let frame=0,last=0,elapsed=0,away=false;
+ let frame=0,last=0,elapsed=0,away=false,clipDirty=true;
  const active=()=>!away&&!document.hidden&&!media.matches&&document.body.dataset.decorativePaused!=='true'&&layers.some(l=>l.visible);
  function sync(){
   if(frame){cancelAnimationFrame(frame);frame=0}
@@ -110,17 +127,27 @@ export function installWorkshopStage(root){
   // Only intersecting layers receive continuous animation.
   if(!away&&!document.hidden)for(const layer of layers){
    const changed=resize(layer);
-   if(layer.visible||changed||media.matches)paint(layer,elapsed,sprites);
+   updateClip(layer);
+   // Full paint on resize and when freezing, including offscreen layers,
+   // so reduced-motion and full-page captures retain all original art.
+   if(changed||!running)paint(layer,elapsed,sprites);
+   else if(layer.visible&&layer.clip)paint(layer,elapsed,sprites,layer.clip);
   }
+  clipDirty=false;
   if(running)frame=requestAnimationFrame(tick);
  }
  function tick(now){
   frame=0;if(!active()){root.dataset.workshopMotion='still';last=0;return}
   if(last)elapsed+=Math.min((now-last)/1000,.05);
   last=now;
-  for(const layer of layers)if(layer.visible)paint(layer,elapsed,sprites);
+  if(clipDirty){for(const layer of layers)updateClip(layer);clipDirty=false}
+  for(const layer of layers)if(layer.visible&&layer.clip)paint(layer,elapsed,sprites,layer.clip);
   frame=requestAnimationFrame(tick);
  }
+ const invalidateClip=()=>{clipDirty=true};
+ window.addEventListener('scroll',invalidateClip,{passive:true});
+ window.addEventListener('resize',invalidateClip,{passive:true});
+ window.visualViewport?.addEventListener('resize',invalidateClip,{passive:true});
  const resizeObserver=new ResizeObserver(()=>sync());
  const intersectionObserver=new IntersectionObserver(entries=>{
   for(const entry of entries){const layer=layers.find(l=>l.host===entry.target);if(layer)layer.visible=entry.isIntersecting}

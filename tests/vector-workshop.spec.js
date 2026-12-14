@@ -669,3 +669,54 @@ test.describe('reserved traveling workshop HUD',()=>{
   });
  }
 });
+
+test('workshop paints only visible canvas pixels during motion and repaints full surfaces when paused',{tag:'@fast'},async({page})=>{
+ await page.setViewportSize({width:768,height:1024});
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.addInitScript(()=>{
+  window.__canvasClears=[];
+  const clear=CanvasRenderingContext2D.prototype.clearRect;
+  CanvasRenderingContext2D.prototype.clearRect=function(x,y,w,h){
+   if(this.canvas.hasAttribute('data-workshop-atmosphere')){
+    const m=this.getTransform();
+    window.__canvasClears.push({name:this.canvas.dataset.workshopAtmosphere,x,y,w,h,area:w*h*Math.abs(m.a*m.d),full:this.canvas.width*this.canvas.height});
+    if(window.__canvasClears.length>500)window.__canvasClears.shift();
+   }
+   return clear.call(this,x,y,w,h);
+  };
+ });
+ await page.goto(route);
+ const scene=page.locator('[data-third-game]'),upper=scene.locator('[data-workshop-atmosphere="upper"]');
+ await expect(scene).toHaveAttribute('data-workshop-motion','running');
+ await expect(scene.locator('[data-workshop-atmosphere]')).toHaveCount(3);
+ expect(await scene.locator('[data-workshop-atmosphere]').evaluateAll(nodes=>nodes.map(n=>Number(n.dataset.particles)))).toEqual([32,56,56]);
+ // Place the top of the upper page near the bottom of the viewport:
+ // a deterministic partially visible surface, independent of heading size.
+ await upper.evaluate(el=>scrollTo(0,Math.max(0,el.getBoundingClientRect().top+scrollY-innerHeight+180)));
+ // If the upper page begins inside the initial viewport, instead show
+ // its bottom 180px. Ensure the real viewport clips this actual canvas.
+ await upper.evaluate(el=>{const r=el.getBoundingClientRect();if(r.top<0||r.top+180>innerHeight||r.bottom<=innerHeight)scrollTo(0,r.bottom+scrollY-180)});
+ await expect(upper).toBeInViewport();
+ await expect.poll(()=>upper.evaluate(el=>{
+  const r=el.getBoundingClientRect(),visible=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));
+  return visible>0&&visible<r.height*.9;
+ })).toBeTruthy();
+ await page.evaluate(()=>{window.__canvasClears=[]});
+ await expect.poll(()=>page.evaluate(()=>window.__canvasClears.some(x=>x.name==='upper'&&x.area<x.full*.9))).toBeTruthy();
+ const partial=await page.evaluate(()=>window.__canvasClears.filter(x=>x.name==='upper').at(-1));
+ expect(partial.area).toBeGreaterThan(0);
+ expect(partial.area).toBeLessThan(partial.full*.9);
+ // Freeze without scrolling via the existing control, and inspect actual
+ // drawing operations. Full-paint snapshots must include hidden layers.
+ await page.evaluate(()=>{window.__canvasClears=[];document.querySelector('[data-ambient-toggle]').click()});
+ await expect(scene).toHaveAttribute('data-workshop-motion','still');
+ await expect.poll(()=>page.evaluate(()=>['header','upper','lower'].every(name=>window.__canvasClears.some(x=>x.name===name&&x.area>=x.full*.98)))).toBeTruthy();
+ const frozen=await page.evaluate(()=>window.__canvasClears.length);
+ await page.waitForTimeout(100);
+ expect(await page.evaluate(()=>window.__canvasClears.length)).toBe(frozen);
+ await page.evaluate(()=>document.querySelector('[data-ambient-toggle]').click());
+ await expect(scene).toHaveAttribute('data-workshop-motion','running');
+ await expect.poll(()=>page.evaluate(()=>window.__canvasClears.length)).toBeGreaterThan(frozen);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await expect(scene).toHaveAttribute('data-workshop-motion','still');
+});

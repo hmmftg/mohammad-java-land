@@ -134,6 +134,21 @@ for(const device of [
     }));
     expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.viewportWidth);
     if(route.name==='third'){expect(geometry.canvas).toHaveLength(3);expect(geometry.canvas.every(c=>c.pixels<=1500000)).toBeTruthy()}
+    // Instrument only the diagnostic browser, never production. Count
+    // actual canvas clear coverage over the same RAF sampling window.
+    if(route.name==='third')await page.evaluate(()=>{
+     window.__paintCoverage={calls:0,clearedPixels:0,fullPixels:0,partialCalls:0};
+     const clear=CanvasRenderingContext2D.prototype.clearRect;
+     CanvasRenderingContext2D.prototype.clearRect=function(x,y,w,h){
+      if(this.canvas.hasAttribute('data-workshop-atmosphere')){
+       const m=this.getTransform(),full=this.canvas.width*this.canvas.height;
+       const area=Math.min(full,Math.max(0,w*h*Math.abs(m.a*m.d)));
+       const stats=window.__paintCoverage;stats.calls++;stats.clearedPixels+=area;stats.fullPixels+=full;
+       if(area<full*.98)stats.partialCalls++;
+      }
+      return clear.call(this,x,y,w,h);
+     };
+    });
     const sample=await page.evaluate(()=>new Promise(resolve=>{
      const frames=[];let last=null,count=0,raf=0,finished=false;
      const finish=()=>{if(finished)return;finished=true;cancelAnimationFrame(raf);clearTimeout(timeout);resolve(frames)};
@@ -146,6 +161,8 @@ for(const device of [
      raf=requestAnimationFrame(tick);
     }));
     expect(sample.length).toBeGreaterThan(0);
+    const paintCoverage=route.name==='third'?await page.evaluate(()=>window.__paintCoverage):null;
+    if(paintCoverage){expect(paintCoverage.calls).toBeGreaterThan(0);expect(paintCoverage.clearedPixels).toBeLessThanOrEqual(paintCoverage.fullPixels)}
     const loading=await page.evaluate(()=>{
      const nav=performance.getEntriesByType('navigation')[0];
      const resources=performance.getEntriesByType('resource');
@@ -180,7 +197,7 @@ for(const device of [
      await expect(page.locator('.effects > *')).toHaveCount(0);
     }
     expect(errors).toEqual([]);expect(external).toEqual([]);expect(failed).toEqual([]);
-    results.push({route:route.name,geometry,loading,heap,frames:intervals(sample),input:{kind:route.kind,roundTripMs:inputRoundTripMs},errors,external,failed});
+    results.push({route:route.name,geometry,loading,heap,frames:intervals(sample),paintCoverage,input:{kind:route.kind,roundTripMs:inputRoundTripMs},errors,external,failed});
    }finally{
     await context.close();
    }
