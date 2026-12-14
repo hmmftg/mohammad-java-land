@@ -180,3 +180,33 @@ body {
 @media(prefers-reduced-motion:reduce) {
  .picture-ambient :is(.picture-material-glass,.picture-material-ribbon) {animation:none!important;transform:none!important;opacity:.74}
 }
+
+/* Phase 68: the existing picture comes alive in four coordinated beats.
+   Only local painted highlights move; the printed board stays fixed. */
+.picture-story-beat {opacity:.55;pointer-events:none}
+@media(prefers-reduced-motion:no-preference) {
+ .picture-story-beat {animation:picture-story-light 12s ease-in-out infinite}
+}
+@keyframes picture-story-light {
+ 0%,100% {opacity:.26}
+ 8%,18% {opacity:1}
+ 25%,92% {opacity:.26}
+}
+[data-picture-game][data-picture-ambient-paused=true] .picture-ambient * {
+ animation-play-state:paused!important;
+}
+@media(prefers-reduced-motion:reduce) {
+ .picture-story-beat {animation:none!important;opacity:.55}
+}
+/* Readable selection feedback on existing picture controls, never a new
+   hit region. Preserve the printed text and the selected-tool outline. */
+[data-picture-game][data-state=idle]:has([data-tool][aria-pressed=true]) [data-start] {
+ box-shadow:inset 0 0 0 2px #fff3bb,0 0 0 2px #8e6eaf;
+}
+[data-picture-game] .hit[data-active=true] {
+ outline:2px solid #d5a246;outline-offset:-2px;
+}
+[data-picture-game] .hit:focus-visible {outline-color:#175dab}
+[data-picture-game][data-state=idle]:has([data-tool][aria-pressed=true]) .feedback {
+ border-color:#a68bc8;
+}

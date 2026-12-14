@@ -35,6 +35,7 @@ for(const [name,width,height] of [['desktop',1280,800],['tablet',768,1024],['mob
     await expect(page.locator('[data-picture-ambient]')).toHaveCount(1);
     await expect(page.locator('.picture-material-glass')).toHaveCount(4);
     await expect(page.locator('.picture-material-ribbon')).toHaveCount(6);
+    await expect(page.locator('[data-picture-story-beat]')).toHaveCount(4);
    }
    if(route.name==='first'){
     await expect(page.locator('[data-cottage-dress]')).toHaveCount(4);
@@ -309,5 +310,27 @@ test('record readable third drawing source to destination flow',{tag:['@screensh
   await page.waitForTimeout(800);
   const video=page.video();await page.close();
   await video.saveAs(resolve(out,'third-source-to-destination-320.webm'));await video.delete();
+ }finally{await context.close()}
+});
+
+test('record living picture edition at normal speed',{tag:['@screenshots','@latest']},async({browser},testInfo)=>{
+ test.setTimeout(30000);
+ const out=resolve('docs/screenshots/latest');await mkdir(out,{recursive:true});
+ const context=await browser.newContext({baseURL:testInfo.project.use.baseURL,viewport:{width:390,height:844},deviceScaleFactor:1,reducedMotion:'no-preference',recordVideo:{dir:out,size:{width:390,height:844}}});
+ const page=await context.newPage();
+ try{
+  await page.goto('./illustrated/sea-picture/');
+  await page.locator('.base').evaluate(img=>img.decode());
+  await page.evaluate(()=>document.fonts.ready);
+  await expect(page.locator('.board')).toBeInViewport({ratio:1});
+  await expect(page.locator('[data-picture-game]')).toHaveAttribute('data-picture-ambient-paused','false');
+  await page.waitForTimeout(12000);
+  await page.locator('[data-item="water"]').click();
+  await expect(page.locator('[data-picture-game]')).toHaveAttribute('data-state','active');
+  await page.waitForTimeout(1400);
+  await expect(page.locator('[data-picture-game]')).toHaveAttribute('data-state','idle');
+  await page.screenshot({path:resolve(out,'sea-picture-living-390.png'),animations:'allow'});
+  const video=page.video();await page.close();
+  await video.saveAs(resolve(out,'sea-picture-living-390.webm'));await video.delete();
  }finally{await context.close()}
 });

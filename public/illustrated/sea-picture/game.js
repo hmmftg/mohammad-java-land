@@ -26,7 +26,43 @@ ambient.insertAdjacentHTML('afterbegin',
  '<g data-picture-material-sea aria-hidden="true" pointer-events="none">'+
  [[92,522,24],[137,530,34],[188,518,28],[240,535,32],[294,521,26],[351,530,30]].map(([x,y,w],i)=>
  '<g transform="translate('+x+' '+y+')"><g class="picture-material-ribbon" style="animation-delay:'+(-i*510)+'ms"><path d="M-'+w/2+' 0Q0-4 '+w/2+' 0" fill="none" stroke="#bce9ee" stroke-width="2.5" stroke-linecap="round"/><path d="M-8 5Q0 2 8 5" fill="none" stroke="#fff9db" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="3" cy="-4" rx="3" ry="1" fill="#e7fbf4"/></g></g>').join('')+'</g>');
+// Phase 68: a gentle four-beat illustration cycle. Every accent is
+// clipped to the existing printed card or water area. No hit region,
+// base bitmap, transient effect, or controller deadline is changed.
+const cycleRegions=[
+ ['water',[155,102,195,150],[[192,186],[251,203],[307,193]],'M-9-3Q0-9 9-3M-6 2Q0-1 6 2',' #e8ffff'],
+ ['soil',[407,98.25,196,153.75],[[435,215],[500,226],[572,214]],'M-8 3Q0-8 8-3M-3 5L4-3','#f4f9bd'],
+ ['shrine',[674,92.25,180,159.75],[[701,117],[811,123]],'M0-6V6M-6 0H6','#fff0ad'],
+ ['sea',[60,450,380,82.5],[[106,514],[219,518],[338,512]],'M-15 0Q0-6 15 0M-8 4Q0 1 8 4','#f4fdf1']
+];
+ambient.insertAdjacentHTML('beforeend','<defs>'+cycleRegions.map(([id,[x,y,w,h]])=>
+ '<clipPath id="picture-story-'+id+'-clip"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8"/></clipPath>').join('')+'</defs>'+
+ '<g data-picture-story aria-hidden="true" pointer-events="none">'+cycleRegions.map(([id,,points,d,color],i)=>
+ '<g clip-path="url(#picture-story-'+id+'-clip)"><g class="picture-story-beat" data-picture-story-beat="'+id+'" style="animation-delay:'+(-((4-i)%4)*3000)+'ms">'+points.map(([x,y])=>
+ '<g transform="translate('+x+' '+y+')"><path d="'+d+'" stroke="'+color.trim()+'" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="10" cy="-6" r="1.7" fill="#fffdf3"/></g>').join('')+'</g></g>').join('')+'</g>');
 effects.before(ambient);
+// Honor the existing tab-local notebook preference without adding a
+// toggle to the picture. Stop decorative clocks when the board is not
+// visible; leave all transient gameplay effects independent.
+const board=game.querySelector('.board');
+const ambientMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let boardVisible=true,ambientAway=false;
+function ambientPreference(){
+ try{return sessionStorage.getItem('mohammad-java-land:ambient-paused:v1')==='true'}catch{return false}
+}
+function syncAmbient(){
+ const paused=ambientAway||document.hidden||!boardVisible||ambientMotion.matches||ambientPreference();
+ game.dataset.pictureAmbientPaused=String(paused);
+}
+const ambientObserver=new IntersectionObserver(entries=>{
+ boardVisible=entries[0].isIntersecting;syncAmbient();
+});
+ambientObserver.observe(board);
+document.addEventListener('visibilitychange',syncAmbient);
+ambientMotion.addEventListener('change',syncAmbient);
+window.addEventListener('pagehide',()=>{ambientAway=true;syncAmbient()});
+window.addEventListener('pageshow',()=>{ambientAway=false;syncAmbient()});
+syncAmbient();
 const status=game.querySelector('[role=status]');
 const items=[...game.querySelectorAll('[data-item]')],tools=[...game.querySelectorAll('[data-tool]')];
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
