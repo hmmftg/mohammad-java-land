@@ -58,6 +58,8 @@ function updateClip(layer){
 function paint(layer,t,sprites,clip=null){
  const {ctx:c,w,h,dpr,particles,phase}=layer;
  if(!w||!h)return;
+ // A fully visible layer needs no clip stack or culling checks.
+ if(clip&&clip.left===0&&clip.top===0&&clip.right===w&&clip.bottom===h)clip=null;
  const r=clip||{left:0,top:0,right:w,bottom:h};
  c.setTransform(dpr,0,0,dpr,0,0);
  if(clip){c.save();c.beginPath();c.rect(r.left,r.top,r.right-r.left,r.bottom-r.top);c.clip()}

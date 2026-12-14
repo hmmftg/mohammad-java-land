@@ -690,12 +690,9 @@ test('workshop paints only visible canvas pixels during motion and repaints full
  await expect(scene).toHaveAttribute('data-workshop-motion','running');
  await expect(scene.locator('[data-workshop-atmosphere]')).toHaveCount(3);
  expect(await scene.locator('[data-workshop-atmosphere]').evaluateAll(nodes=>nodes.map(n=>Number(n.dataset.particles)))).toEqual([32,56,56]);
- // Place the top of the upper page near the bottom of the viewport:
- // a deterministic partially visible surface, independent of heading size.
- await upper.evaluate(el=>scrollTo(0,Math.max(0,el.getBoundingClientRect().top+scrollY-innerHeight+180)));
- // If the upper page begins inside the initial viewport, instead show
- // its bottom 180px. Ensure the real viewport clips this actual canvas.
- await upper.evaluate(el=>{const r=el.getBoundingClientRect();if(r.top<0||r.top+180>innerHeight||r.bottom<=innerHeight)scrollTo(0,r.bottom+scrollY-180)});
+ // Show only the last 180 CSS pixels of the original upper canvas.
+ // The lower notebook supplies the required scrollable document space.
+ await upper.evaluate(el=>scrollTo(0,el.getBoundingClientRect().bottom+scrollY-180));
  await expect(upper).toBeInViewport();
  await expect.poll(()=>upper.evaluate(el=>{
   const r=el.getBoundingClientRect(),visible=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));
