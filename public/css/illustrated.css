@@ -498,3 +498,15 @@ body.illustrated[data-drawing="third"] .travel-reaction .effect{
  }
  .workshop-traveling-stage .travel-copy{text-align:center}
 }
+
+/* Phase 67: tactile notebook edges and legible destination/choice cues.
+   No layout geometry or hit areas are changed. */
+body.illustrated[data-drawing="third"] [data-object][data-flow-destination] .label {
+ background:#245e85;color:#fff;border-color:#245e85;
+}
+body.illustrated[data-drawing="third"] .lower-layout .panel:not(.is-active) {
+ background:radial-gradient(ellipse at 50% 32%,#fffdf4 5%,transparent 68%),linear-gradient(155deg,#f9f2df,#e6eeea);
+}
+body.illustrated[data-drawing="third"] .lower-layout .panel:focus-visible {
+ outline:3px solid #245e85;outline-offset:3px;
+}

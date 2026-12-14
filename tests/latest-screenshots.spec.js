@@ -284,3 +284,30 @@ test('record opening maritime panorama and verify its visible pause',{tag:['@scr
   await video.saveAs(resolve(out,'second-opening-panorama-320.webm'));await video.delete();
  }finally{await context.close()}
 });
+
+test('record readable third drawing source to destination flow',{tag:['@screenshots','@latest']},async({browser},testInfo)=>{
+ test.setTimeout(30000);
+ const out=resolve('docs/screenshots/latest');await mkdir(out,{recursive:true});
+ const context=await browser.newContext({baseURL:testInfo.project.use.baseURL,viewport:{width:320,height:568},deviceScaleFactor:1,reducedMotion:'no-preference',recordVideo:{dir:out,size:{width:320,height:568}},hasTouch:true});
+ const page=await context.newPage();
+ try{
+  await page.goto('./illustrated/third/');
+  const stage=page.locator('[data-traveling-stage]'),ring=page.locator('[data-object="ring"]'),frame=page.locator('[data-panel="window"]');
+  await expect(stage).toHaveAttribute('data-flow-destination','pilot');
+  await ring.scrollIntoViewIfNeeded();await ring.tap();
+  await expect(stage).toHaveAttribute('data-flow-destination','ring');
+  await frame.evaluate(el=>{el.closest('.lower-page').scrollIntoView({block:'end',behavior:'instant'});el.closest('[data-lower]').scrollTop=0});
+  await expect(stage).toBeInViewport({ratio:1});
+  await page.screenshot({path:resolve(out,'third-flow-ready-320.png'),animations:'allow'});
+  await frame.tap();
+  await expect(stage).toHaveAttribute('data-flow-state','active');
+  await expect(stage).toHaveAttribute('data-flow-source','window');
+  await page.waitForTimeout(1000);
+  await expect(stage).toHaveAttribute('data-flow-state','complete');
+  await expect(stage).toBeInViewport({ratio:1});
+  await page.screenshot({path:resolve(out,'third-flow-complete-320.png'),animations:'allow'});
+  await page.waitForTimeout(800);
+  const video=page.video();await page.close();
+  await video.saveAs(resolve(out,'third-source-to-destination-320.webm'));await video.delete();
+ }finally{await context.close()}
+});
