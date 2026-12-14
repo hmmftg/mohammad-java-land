@@ -33,6 +33,9 @@ for(const width of [320,390,1280]){
   await expect(ambient.locator('.picture-wave')).toHaveCount(3);
   await expect(ambient.locator('[data-picture-material-water] .picture-material-glass')).toHaveCount(4);
   await expect(ambient.locator('[data-picture-material-sea] .picture-material-ribbon')).toHaveCount(6);
+  await expect(ambient.locator('[data-picture-story-beat]')).toHaveCount(4);
+  await expect(ambient.locator('[data-picture-story-beat]').first()).toHaveCSS('animation-name','none');
+  await expect(ambient.locator('[data-picture-story-beat]').first()).toHaveCSS('pointer-events','none');
   for(const selector of ['.picture-material-glass','.picture-material-ribbon']){
    await expect(ambient.locator(selector).first()).toHaveCSS('animation-name','none');
    await expect(ambient.locator(selector).first()).toHaveCSS('pointer-events','none');
@@ -221,6 +224,68 @@ test('keyboard focus and action lock work without duplicating effects', {tag:'@f
  await water.click();
  expect(await page.locator('.bubble').first().evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
  await idle(page);
+});
+test('picture story has four coordinated local beats and freezes offscreen',{tag:'@fast'},async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto(route);
+ const game=page.locator(root),ambient=page.locator('[data-picture-ambient]'),board=game.locator('.board');
+ await expect(game).toHaveAttribute('data-picture-ambient-paused','false');
+ await expect(ambient.locator('[data-picture-story-beat]')).toHaveCount(4);
+ const geometry=await ambient.evaluate(svg=>{
+  const beats=[...svg.querySelectorAll('[data-picture-story-beat]')];
+  const inv=svg.getScreenCTM().inverse();
+  return beats.map((node,i)=>{
+   const a=node.getAnimations().find(x=>x.animationName==='picture-story-light');
+   if(!a)throw Error('Missing named story animation');
+   const b=node.getBBox(),m=inv.multiply(node.getScreenCTM());
+   const points=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>new DOMPoint(x,y).matrixTransform(m));
+   const clip=svg.querySelector('#picture-story-'+node.dataset.pictureStoryBeat+'-clip rect');
+   const x=+clip.getAttribute('x'),y=+clip.getAttribute('y'),w=+clip.getAttribute('width'),h=+clip.getAttribute('height');
+   const old=a.currentTime;a.currentTime=3000*i+1300;
+   const bright=Number(getComputedStyle(node).opacity);
+   a.currentTime=3000*i+7500;
+   const dim=Number(getComputedStyle(node).opacity);a.currentTime=old;
+   return {id:node.dataset.pictureStoryBeat,delay:a.effect.getTiming().delay,bright,dim,
+    inside:points.every(p=>p.x>=x&&p.x<=x+w&&p.y>=y&&p.y<=y+h)};
+  });
+ });
+ expect(geometry.map(x=>x.id)).toEqual(['water','soil','shrine','sea']);
+ expect(geometry.map(x=>x.delay)).toEqual([0,-9000,-6000,-3000]);
+ expect(geometry.every(x=>x.inside&&x.bright>x.dim+.3)).toBeTruthy();
+ const states=()=>ambient.evaluate(async svg=>{
+  const animations=svg.getAnimations({subtree:true});
+  await Promise.all(animations.map(a=>a.ready));
+  return animations.map(a=>({name:a.animationName,state:a.playState,time:a.currentTime}));
+ });
+ const running=await states();
+ expect(running.filter(a=>a.name==='picture-story-light')).toHaveLength(4);
+ expect(running.every(a=>a.state==='running')).toBeTruthy();
+ // The short picture fits on phones. Add test-only document space so
+ // the real browser intersection observer can observe a fully hidden board.
+ await page.evaluate(()=>{const spacer=document.createElement('div');spacer.style.height='150vh';document.body.append(spacer);scrollTo(0,document.documentElement.scrollHeight)});
+ await expect(board).not.toBeInViewport();
+ await expect(game).toHaveAttribute('data-picture-ambient-paused','true');
+ const frozen=await states();
+ expect(frozen.every(a=>a.state==='paused')).toBeTruthy();
+ await page.waitForTimeout(150);expect(await states()).toEqual(frozen);
+ await page.evaluate(()=>scrollTo(0,0));
+ await expect(game).toHaveAttribute('data-picture-ambient-paused','false');
+ await expect.poll(async()=> (await states()).every((a,i)=>a.state==='running'&&a.time>frozen[i].time)).toBeTruthy();
+ await page.evaluate(()=>sessionStorage.setItem('mohammad-java-land:ambient-paused:v1','true'));
+ await page.reload();
+ await expect(game).toHaveAttribute('data-picture-ambient-paused','true');
+ expect((await states()).every(a=>a.state==='paused')).toBeTruthy();
+ // Ambient pause must not pause or change existing direct interactions.
+ await page.locator('[data-item="water"]').click();
+ await expect(game).toHaveAttribute('data-state','active');
+ await expect(page.locator('.bubble').first()).toHaveCSS('animation-play-state','running');
+ await idle(page);
+ await page.evaluate(()=>sessionStorage.removeItem('mohammad-java-land:ambient-paused:v1'));
+ await page.reload();
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await expect(ambient.locator('[data-picture-story-beat]').first()).toHaveCSS('animation-name','none');
+ await expect(game.locator('.hit')).toHaveCount(10);
 });
 test('captures actual picture edition at mobile and desktop @screenshots',async({page})=>{
  const out=resolve('docs/screenshots/sea-picture');await mkdir(out,{recursive:true});
