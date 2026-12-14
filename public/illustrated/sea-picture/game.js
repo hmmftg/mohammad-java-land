@@ -64,6 +64,8 @@ window.addEventListener('pagehide',()=>{ambientAway=true;syncAmbient()});
 window.addEventListener('pageshow',()=>{ambientAway=false;syncAmbient()});
 syncAmbient();
 const status=game.querySelector('[role=status]');
+game.dataset.storybookHud='sea-picture';
+status.dataset.hudSurface='';
 const items=[...game.querySelectorAll('[data-item]')],tools=[...game.querySelectorAll('[data-tool]')];
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let selectedTool=null,selectedItem=null,timer=0;

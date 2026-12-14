@@ -82,6 +82,15 @@ export function decorateNotebook() {
     const match=link.getAttribute('href')?.match(/illustrated\/(first|second|third)\//);
     if(match)link.dataset.productionTheme=themes[match[1]];
   }
+  // Phase 69: opt the existing illustrated feedback surfaces into shared
+  // visual state paint. The controllers still own their state and text.
+  const scene=heading.closest('[data-game-scene],[data-new-game],[data-third-game]');
+  if(scene){
+    scene.dataset.storybookHud=drawing;
+    for(const surface of scene.querySelectorAll('.living-status,.ui-guide,.game-header>.feedback,.third-status')){
+      surface.dataset.hudSurface='';
+    }
+  }
   installAmbientControl(drawing);
   // A small native decorative divider, separate from the existing title and
   // action indicator. It does not participate in layout or accessible names.

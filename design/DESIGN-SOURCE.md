@@ -252,3 +252,6 @@ The flow preview retains the selected lower frame artwork via an SVG reference; 
 
 ## Phase 68 — Living picture edition
 Keep the original picture intact. Add a bounded, decorative sequence of water, soil, shrine and sea highlights inside the existing printed regions, using the existing 1000x750 board coordinates. All new paint is pointer-inert and does not change hit geometry, existing artwork, game timing, outcomes or the existing ten controls. Freeze only ambient decoration offscreen, when hidden or when the existing tab-local preference is paused; preserve OS reduced motion and immediate direct interaction. No extra settings or runtime assets. Add stronger contrast on the existing selection and active state.
+
+## Phase 69 — Unified illustrated HUD
+Use a common decorative status palette on the existing illustrated feedback, guidance and activity surfaces, with distinct ready, active and resolving paint. The third drawing's existing harmless completion display also uses its own calm completed paper state. Retain all chapter themes, original instructions, navigation, layout, illustrations, selection semantics and action timing. No new controls, targeting cues, game mechanics, timers, status announcements or settings. Classic editions remain unchanged.

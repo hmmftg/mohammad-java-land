@@ -82,6 +82,14 @@ for(const [name,width,height] of [['desktop',1280,800],['tablet',768,1024],['mob
     await expect(page.locator('[data-material-jar]')).toHaveCount(2);
     await expect(page.locator('[data-material-window-view]')).toHaveCount(1);
    }
+   if(route.name!=='gallery'){
+    const hud=page.locator('[data-storybook-hud]');
+    await expect(hud).toHaveAttribute('data-storybook-hud',route.name);
+    await expect(hud.locator('[role="status"]')).toHaveCount(1);
+    const surface=hud.locator('[data-hud-surface]:visible').first();
+    await expect(surface).toBeVisible();
+    await expect(surface).toHaveCSS('color','rgb(49, 86, 107)');
+   }
    await page.screenshot({path:resolve(out,route.name+'-'+name+'.png'),fullPage:true,animations:'disabled'});
    if(route.name==='third'&&width<=390){
     await page.locator('[data-object="ring"]').click();
