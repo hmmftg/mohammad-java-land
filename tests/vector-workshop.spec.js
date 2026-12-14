@@ -551,7 +551,123 @@ test.describe('reserved traveling workshop HUD',()=>{
     await expect(stage).toHaveAttribute('data-flow-source',id);
     await expect(stage.locator('[data-flow-source-name]')).toHaveText(await scene.locator(selector).getAttribute('aria-label'));
     await expect(stage.locator('[data-flow-instruction]')).toHaveText('در حال نمایش');
+    await expect(stage.locator('.travel-destination-art [data-effects] .effect')).toBeInViewport({ratio:1});
+    await expect(stage.locator('[data-flow-source-art]')).toHaveAttribute('href',new RegExp('#travel-frame-'+id+'
+    await expect(scene.locator('[data-effects]')).toHaveCount(1);
+    expect(await stageGeometry(page,id)).toMatchObject({cardVisible:true,labelVisible:true,disjoint:true});
+    await expect(scene.locator(selector)).toHaveAttribute('aria-busy','true');
+    await page.clock.runFor(879);
+    await expect(scene).toHaveAttribute('data-action-state','active');
+    await page.clock.runFor(1);
+    await expect(scene).toHaveAttribute('data-action-state','idle');
+    await expect(scene.locator('.upper-page [data-effects]')).toHaveCount(1);
+    await expect(scene.locator('[data-effects] > *')).toHaveCount(0);
+    await expect(scene.locator('[data-object="ring"]')).toHaveAttribute('aria-pressed','true');
+    await expect(stage).toHaveAttribute('data-flow-state','complete');
+    await expect(stage.locator('[data-flow-instruction]')).toHaveText('نمایش انجام شد');
+    await expect(stage).toHaveAttribute('data-flow-source',id);
+    await expect(stage).toHaveAttribute('data-flow-destination','ring');
+   }
+  });
+ }
+ for(const fallback of [false,true]){
+  test('in-flight handoff and upper resize — '+(fallback?'append fallback':'native moveBefore'),{tag:'@fast'},async({page})=>{
+   test.setTimeout(30000);
+   await page.setViewportSize({width:390,height:844});
+   await page.addInitScript(fallback=>{
+    window.__stageMoves=0;
+    const native=Element.prototype.moveBefore;
+    if(fallback)Object.defineProperty(Element.prototype,'moveBefore',{value:undefined,configurable:true});
+    else if(native)Element.prototype.moveBefore=function(node,before){
+     if(node.hasAttribute?.('data-effects'))window.__stageMoves++;
+     return native.call(this,node,before);
+    };
+   },fallback);
+   await page.clock.install({time:new Date('2030-01-01T00:00:00Z')});
+   await page.clock.pauseAt(new Date('2030-01-01T00:00:01Z'));
+   await page.goto(route);
+   await page.clock.runFor(40);
+   const scene=page.locator('[data-third-game]'),stage=scene.locator('[data-traveling-stage]');
+   const ring='[data-object="ring"]',frame='[data-panel="window"]';
+   expect(await page.evaluate(()=>typeof Element.prototype.moveBefore)).toBe(fallback?'undefined':'function');
+   for(const selected of [true,false]){
+    if(selected){await center(page,ring);await tapAt(page,ring)}
+    const anchor=selected?ring:'[data-object="pilot"]';
+    await center(page,frame);
+    const start=await page.evaluate(()=>Date.now());
+    await tapAt(page,frame);
     await expect(stage.locator('[data-effects] .effect')).toBeInViewport({ratio:1});
+    await expect(stage.locator('strong')).toHaveText(selected?'حلقهٔ سرخ':'خلبان کوچک');
+    await expect(stage.locator('[data-flow-result]')).toHaveText(selected?'مقصد انتخاب‌شده':'مقصد پیش‌فرض');
+    await expect(stage).toHaveAttribute('data-flow-destination',selected?'ring':'pilot');
+    await page.evaluate(()=>{
+     const effects=document.querySelector('[data-effects]'),pulse=effects.querySelector('.pulse').getAnimations()[0];
+     window.__effectNode=effects.firstElementChild;
+     window.__pulse=pulse;
+     pulse.pause();pulse.currentTime=300;
+    });
+    const check=async(location)=>{
+     // Native scroll/observer callbacks are not driven by Playwright's fake
+     // clock. Allow real browser delivery, advancing virtual time in bounded
+     // increments while preserving the original controller deadline.
+     await expect.poll(async()=>{
+      await page.clock.runFor(16);
+      return page.locator('[data-effects]').evaluate(el=>!!el.closest('.upper-page'));
+     },{timeout:1500,intervals:[50,100,100,100]}).toBe(location==='home');
+     const data=await page.evaluate(({anchor,location})=>{
+      const effects=document.querySelector('[data-effects]'),pulse=effects.querySelector('.pulse').getAnimations()[0];
+      const e=effects.firstElementChild.getBoundingClientRect(),a=document.querySelector(anchor).getBoundingClientRect();
+      return {sameEffect:effects.firstElementChild===window.__effectNode,
+       sameAnimation:pulse===window.__pulse,time:pulse.currentTime,paused:pulse.playState,
+       home:!!effects.closest('.upper-page'),visible:e.top>=-1&&e.bottom<=innerHeight+1&&e.left>=-1&&e.right<=innerWidth+1,
+       alignment:Math.max(Math.abs(e.left+e.width/2-a.left-a.width/2),Math.abs(e.top+e.height/2-a.top-a.height/2)),
+       moves:window.__stageMoves,containers:document.querySelectorAll('[data-effects]').length};
+     },{anchor,location});
+     expect(data).toMatchObject({sameEffect:true,paused:'paused',home:location==='home',visible:true,containers:1});
+     expect(data.time).toBeCloseTo(300,0);
+     if(!fallback)expect(data.sameAnimation).toBeTruthy();
+     if(location==='home')expect(data.alignment).toBeLessThan(2);
+     return data;
+    };
+    await center(page,anchor);
+    const first=await check('home');
+    await page.setViewportSize({width:320,height:568});
+    await center(page,anchor);
+    const resized=await check('home');
+    expect(resized.moves).toBe(first.moves);
+    await center(page,frame);
+    const second=await check('travel');
+    if(!fallback)expect(second.moves).toBeGreaterThan(first.moves);
+    await expect(scene.locator(anchor)).toHaveAttribute('aria-pressed',String(selected));
+    // Account for actual virtual time spent settling geometry. The original
+    // 880ms deadline must still hold regardless of how many moves occurred.
+    const elapsed=await page.evaluate(start=>Date.now()-start,start);
+    expect(elapsed).toBeLessThan(880);
+    await page.clock.runFor(879-elapsed);
+    await expect(scene).toHaveAttribute('data-action-state','active');
+    await page.clock.runFor(1);
+    await expect(scene).toHaveAttribute('data-action-state','idle');
+    await expect(scene.locator('.upper-page [data-effects]')).toHaveCount(1);
+    await expect(scene.locator('[data-effects] > *')).toHaveCount(0);
+    await expect(scene.locator('[aria-busy="true"]')).toHaveCount(0);
+    if(selected){await center(page,ring);await tapAt(page,ring)}
+   }
+   await page.emulateMedia({reducedMotion:'reduce'});
+   await center(page,frame);
+   await tapAt(page,frame);
+   await expect(stage.locator('[data-effects] .pulse')).toHaveCSS('animation-name','none');
+   await expect(stage.locator('[data-effects] .effect')).toBeInViewport({ratio:1});
+   await page.clock.runFor(179);
+   await expect(scene).toHaveAttribute('data-action-state','active');
+   await page.clock.runFor(1);
+   await expect(scene).toHaveAttribute('data-action-state','idle');
+   await expect(scene.locator('.upper-page [data-effects] > *')).toHaveCount(0);
+  });
+ }
+});
+));
+    expect(await stage.locator('[data-flow-source-art]').evaluate(el=>el.getBBox().width)).toBeGreaterThan(0);
+    expect(await scene.locator('svg[id^="travel-frame-"]').count()).toBe(11);
     await expect(scene.locator('[role="status"]')).toHaveCount(1);
     await expect(scene.locator('[data-effects]')).toHaveCount(1);
     expect(await stageGeometry(page,id)).toMatchObject({cardVisible:true,labelVisible:true,disjoint:true});

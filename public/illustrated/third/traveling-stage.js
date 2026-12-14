@@ -12,9 +12,11 @@ export function installTravelingStage(root){
  stage.dataset.reactionState='idle';
  stage.setAttribute('aria-hidden','true');
  stage.inert=true;
- stage.innerHTML='<div class="travel-destination"><small>مقصد</small><svg class="travel-object" viewBox="0 0 160 108" focusable="false"><use/></svg><strong></strong></div><div class="travel-copy"><span data-flow-instruction></span><svg class="travel-direction" viewBox="0 0 60 20" focusable="false"><path d="M56 10H7M15 3L7 10L15 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle class="travel-bead" cx="48" cy="10" r="4" fill="currentColor"/></svg><span data-flow-result></span></div><div class="travel-source"><small>شکل پایین</small><div class="travel-reaction"></div><span data-flow-source-name></span></div>';
+ stage.innerHTML='<div class="travel-destination"><small>مقصد</small><div class="travel-destination-art"><svg class="travel-object" viewBox="0 0 160 108" focusable="false"><use/></svg><div class="travel-reaction"></div></div><strong></strong></div><div class="travel-copy"><span data-flow-instruction></span><svg class="travel-direction" viewBox="0 0 60 20" focusable="false"><path d="M56 10H7M15 3L7 10L15 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle class="travel-bead" cx="48" cy="10" r="4" fill="currentColor"/></svg><span data-flow-result></span></div><div class="travel-source"><small>شکل پایین</small><div class="travel-source-art"><svg viewBox="0 0 160 108" focusable="false"><use data-flow-source-art/></svg></div><span data-flow-source-name></span></div>';
  lower.insertBefore(stage,grid);
  const preview=stage.querySelector('use'),name=stage.querySelector('strong'),hint=stage.querySelector('[data-flow-instruction]'),result=stage.querySelector('[data-flow-result]'),sourceName=stage.querySelector('[data-flow-source-name]'),reaction=stage.querySelector('.travel-reaction');
+ const sourceArt=stage.querySelector('[data-flow-source-art]');
+ for(const button of grid.querySelectorAll('[data-panel]'))button.querySelector('svg').id='travel-frame-'+button.dataset.panel;
  const guide=root.querySelector('.ui-guide');
  guide.querySelector('.ui-guide-idle').textContent='۱. مقصد بالا را انتخاب کن. ۲. یک شکل پایین را بزن.';
  guide.querySelector('.ui-guide-selected').textContent='۲. یک شکل پایین را بزن تا نمایش کنار مقصد انجام شود.';
@@ -85,6 +87,14 @@ export function installTravelingStage(root){
   if(stage.dataset.flowState!==phase)stage.dataset.flowState=phase;
   if(stage.dataset.flowDestination!==anchor.dataset.object)stage.dataset.flowDestination=anchor.dataset.object;
   if(stage.dataset.flowSource!==(last?.id||''))stage.dataset.flowSource=last?.id||'';
+  // The shared controller clones the lower SVG verbatim. Remove only
+  // its newly assigned reference ID from the transient clone, so the
+  // source use always references the original card, never the reaction.
+  const cloned=effects.querySelector('.effect > svg[id]');
+  if(cloned)cloned.removeAttribute('id');
+  const sourceHref=last?location.href.split('#')[0]+'#travel-frame-'+last.id:null;
+  if(sourceHref){if(sourceArt.getAttribute('href')!==sourceHref)sourceArt.setAttribute('href',sourceHref)}
+  else if(sourceArt.hasAttribute('href'))sourceArt.removeAttribute('href');
   setText(name,label);
   setText(sourceName,last?.label||'یک شکل را بزن');
   setText(hint,active?'در حال نمایش':last?'نمایش انجام شد':'از پایین به بالا');

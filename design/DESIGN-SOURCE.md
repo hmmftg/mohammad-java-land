@@ -247,3 +247,5 @@ Phase 66 opening review: retain complete figure crops and original lower scene. 
 
 ## Phase 67 — Readable workshop interaction
 Owner reports unclear flow and destination in Game 3. Keep the existing harmless interaction assumption: pick an upper destination (pilot default), then tap an existing lower frame to display its art at that destination. Label the destination visibly, clarify the Persian guidance, and use the existing reserved traveling stage to show the named lower source, directional connector and upper destination. Retain the completed source/destination pair until another selection or action, without retaining effects or adding a timer. Landscape side rail uses vertical flow. Preserve original art, controller, timing, outcome, focus order and all controls; improve paper surface and selection contrast only. No added targets, controls, projectile paths or settings.
+
+The flow preview retains the selected lower frame artwork via an SVG reference; the original single effect plays over the destination thumbnail when traveling. No duplicate game control or effect.

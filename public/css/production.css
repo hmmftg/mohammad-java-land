@@ -1511,3 +1511,31 @@ body.illustrated[data-drawing="third"] .travel-reaction .effect {width:54px}
  .workshop-traveling-stage .travel-destination {grid-row:3}
  .workshop-traveling-stage .travel-direction {transform:rotate(-90deg);height:24px;width:24px}
 }
+
+/* The right-hand source remains visible; the controller-owned effect
+   appears on the left destination itself, not on the initiating card. */
+.workshop-traveling-stage .travel-destination-art,
+.workshop-traveling-stage .travel-source-art {
+ position:relative;width:100%;max-width:76px;height:40px;
+ border:1px solid #7ba0b2;border-radius:8px;background:#f0faf6;box-sizing:border-box;
+}
+.workshop-traveling-stage .travel-object {width:100%;height:100%;border:0;background:none}
+.workshop-traveling-stage .travel-source-art {border-color:#c3a274;background:#fff7e2}
+.workshop-traveling-stage .travel-source-art svg {width:100%;height:100%}
+.workshop-traveling-stage[data-flow-state="ready"] .travel-source-art::before {
+ content:"✧";position:absolute;inset:0;display:grid;place-items:center;color:#8b6329;font-size:23px;
+}
+.workshop-traveling-stage .travel-reaction {
+ position:absolute;inset:0;width:100%;height:100%;max-width:none;border:0;
+ background:none;overflow:visible;
+}
+.workshop-traveling-stage .travel-reaction::before {content:none}
+.workshop-traveling-stage[data-flow-state="complete"] .travel-reaction::before {
+ content:"✓";inset:0 0 auto auto;width:17px;height:17px;border-radius:50%;
+ background:#edf9e9;border:1px solid #6c9e78;color:#326c54;font-size:12px;
+}
+.workshop-traveling-stage[data-reaction-state="active"] .travel-destination-art {
+ border-color:#bc7f28;background:#fff0c7;
+}
+body.illustrated[data-drawing="third"] .travel-reaction .effect-stage {overflow:visible}
+body.illustrated[data-drawing="third"] .travel-reaction .effect {width:50px}
