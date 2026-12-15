@@ -342,3 +342,29 @@ test('record living picture edition at normal speed',{tag:['@screenshots','@late
   await video.saveAs(resolve(out,'sea-picture-living-390.webm'));await video.delete();
  }finally{await context.close()}
 });
+
+test('record real notebook navigation and paper entrances',{tag:['@screenshots','@latest']},async({browser},testInfo)=>{
+ test.setTimeout(30000);
+ const out=resolve('docs/screenshots/latest');await mkdir(out,{recursive:true});
+ const context=await browser.newContext({baseURL:testInfo.project.use.baseURL,viewport:{width:390,height:844},deviceScaleFactor:1,reducedMotion:'no-preference',recordVideo:{dir:out,size:{width:390,height:844}}});
+ const page=await context.newPage();
+ try{
+  await page.goto('./collection/');
+  await page.locator('.card-first').focus();
+  await page.waitForTimeout(650);
+  await page.locator('.card-first').click();
+  for(const [id,next] of [['first','[data-nav-game="second"]'],['second','[data-nav-edition="picture"]'],['sea-picture','[data-nav-game="third"]'],['third',null]]){
+   const root=page.locator('[data-storybook-hud="'+id+'"]');
+   await expect(root).toHaveAttribute('data-notebook-enter','');
+   await expect(root.locator('[data-page-arrival-mark]')).toHaveCount(2);
+   await page.waitForTimeout(1550);
+   await page.screenshot({path:resolve(out,'notebook-entrance-'+id+'-390.png'),animations:'allow'});
+   if(next)await page.locator(next).click();
+  }
+  await page.locator('[data-nav-home]').click();
+  await expect(page.locator('.drawing-card')).toHaveCount(3);
+  await page.waitForTimeout(600);
+  const video=page.video();await page.close();
+  await video.saveAs(resolve(out,'notebook-navigation-390.webm'));await video.delete();
+ }finally{await context.close()}
+});

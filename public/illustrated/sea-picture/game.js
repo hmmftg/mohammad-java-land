@@ -53,6 +53,7 @@ function ambientPreference(){
 function syncAmbient(){
  const paused=ambientAway||document.hidden||!boardVisible||ambientMotion.matches||ambientPreference();
  game.dataset.pictureAmbientPaused=String(paused);
+ if(paused)game.removeAttribute('data-notebook-enter');
 }
 const ambientObserver=new IntersectionObserver(entries=>{
  boardVisible=entries[0].isIntersecting;syncAmbient();
@@ -65,6 +66,11 @@ window.addEventListener('pageshow',()=>{ambientAway=false;syncAmbient()});
 syncAmbient();
 const status=game.querySelector('[role=status]');
 game.dataset.storybookHud='sea-picture';
+// Miniature paper-edge marks occupy the blank top corners, not a hit region.
+for(const side of ['left','right']){
+ board.insertAdjacentHTML('beforeend','<svg class="page-arrival-mark" data-page-arrival-mark="sea-picture" data-side="'+side+'" viewBox="0 0 64 36" aria-hidden="true" focusable="false"><g transform="'+(side==='right'?'translate(64 0) scale(-1 1)':'translate(0 0)')+'"><g class="page-arrival-fold"><path class="page-arrival-ink" pathLength="1" d="M3 27Q10 18 18 27T33 27T48 27T61 27" stroke="#6b9fae" stroke-width="2.4"/><path d="M6 32Q14 26 22 32T38 32T54 32" fill="none" stroke="#d3edea" stroke-width="1.7"/><path d="M8 3H31L22 11 8 17Z" fill="#f5d399" stroke="#b9955d" stroke-width="1"/><path d="M8 3L22 11 31 3" fill="none" stroke="#fff6d8" stroke-width="1.2"/><path d="M40 11Q46 1 54 11Q55 19 47 20Z" fill="#edb7ab" stroke="#b37c73" stroke-width="1"/><path d="M47 19L45 8M47 19L51 8" stroke="#fff0df" stroke-width="1"/></g><g class="page-arrival-spark" fill="#fff2b6" stroke="#bf995d" stroke-width=".8"><path d="M34 1L35.5 5.5 40 7 35.5 8.5 34 13 32.5 8.5 28 7 32.5 5.5Z"/><circle cx="58" cy="5" r="2"/></g></g></svg>');
+}
+if(game.dataset.pictureAmbientPaused==='false')game.setAttribute('data-notebook-enter','');
 status.dataset.hudSurface='';
 const items=[...game.querySelectorAll('[data-item]')],tools=[...game.querySelectorAll('[data-tool]')];
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
