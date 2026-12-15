@@ -331,3 +331,22 @@ body[data-drawing="collection"]{min-height:100svh;background:#fffaf1;color:#293d
 @media(prefers-contrast:more) {
  .collection :is(.collection-intro,.drawing-card,.edition-link,.collection-credit) {border-color:#51473d}
 }
+
+/* Phase 71: native cover links get a local paper sheen on deliberate
+   keyboard/pointer interaction. The static gallery needs no new script. */
+@media(prefers-reduced-motion:no-preference) {
+ .collection .drawing-card:focus-visible .drawing-cover::after,
+ .collection .drawing-card:active .drawing-cover::after {
+  animation:gallery-paper-turn 560ms ease-out 1;
+ }
+ @media(hover:hover) {
+  .collection .drawing-card:hover .drawing-cover::after {animation:gallery-paper-turn 560ms ease-out 1}
+ }
+}
+@keyframes gallery-paper-turn {
+ 0%,100%{opacity:.75;background-position:0 0}
+ 45%{opacity:1;background-position:0 0}
+}
+@media(prefers-reduced-motion:reduce) {
+ .collection .drawing-cover::after {animation:none!important;transition-property:none!important}
+}

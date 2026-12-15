@@ -41,6 +41,7 @@ function installAmbientControl(drawing) {
   button.classList.add('notebook-motion-control');
   function apply(paused){
     root.dataset[key]=String(paused);
+    if(paused)document.querySelector('[data-notebook-enter]')?.removeAttribute('data-notebook-enter');
     button.setAttribute('aria-pressed',String(paused));
     label.textContent=paused?'ادامهٔ حرکت محیط':'توقف حرکت محیط';
   }
@@ -92,6 +93,16 @@ export function decorateNotebook() {
     }
   }
   installAmbientControl(drawing);
+  // One-shot arrival decoration, cancelled rather than restarted on pause
+  // or history restoration. Native links and controller input are untouched.
+  const entranceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  if(scene&&!readAmbientPreference()&&!entranceMotion.matches&&!document.hidden){
+    scene.setAttribute('data-notebook-enter','');
+    const cancel=()=>scene.removeAttribute('data-notebook-enter');
+    window.addEventListener('pagehide',cancel,{once:true});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
+    entranceMotion.addEventListener('change',()=>{if(entranceMotion.matches)cancel()});
+  }
   // A small native decorative divider, separate from the existing title and
   // action indicator. It does not participate in layout or accessible names.
   const motif={

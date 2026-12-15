@@ -123,3 +123,35 @@ body.illustrated[data-drawing="third"] [data-storybook-hud] [data-flow-instructi
   transition-property:none!important;
  }
 }
+
+/* Phase 71: a short paper-light handoff on the existing current tabs.
+   Animate paint only, never the page, links, focus rings or hit geometry. */
+@media(prefers-reduced-motion:no-preference) {
+ [data-notebook-enter] .game-nav a[aria-current] {position:relative}
+ [data-notebook-enter] .game-nav a[aria-current]::after {
+  content:"";position:absolute;inset:2px;border-radius:7px;pointer-events:none;
+  background:linear-gradient(115deg,transparent 28%,#fff5 49%,transparent 70%) 140% 0/250% 100% no-repeat;
+  opacity:0;animation:notebook-tab-light 640ms ease-out 1;
+ }
+ [data-notebook-enter] .game-nav a[aria-current="page"]::after {animation-delay:90ms}
+ [data-notebook-enter] .edition-heading::after {
+  content:"";position:absolute;inset:auto 16% 2px;height:3px;border-radius:3px;
+  pointer-events:none;background:linear-gradient(90deg,transparent,#e8ba72,#fff2bd,#e8ba72,transparent);
+  transform-origin:right center;opacity:0;animation:notebook-paper-open 640ms ease-out 1;
+ }
+}
+@keyframes notebook-tab-light {
+ 0%{opacity:0;background-position:140% 0}
+ 18%{opacity:.85}
+ 80%,100%{opacity:0;background-position:-40% 0}
+}
+@keyframes notebook-paper-open {
+ 0%{opacity:0;transform:scaleX(.12)}
+ 30%{opacity:.9}
+ 100%{opacity:0;transform:scaleX(1)}
+}
+@media(prefers-reduced-motion:reduce) {
+ [data-notebook-enter] :is(.game-nav a[aria-current],.edition-heading)::after {
+  animation:none!important;transition-property:none!important;content:none;
+ }
+}

@@ -53,6 +53,7 @@ function ambientPreference(){
 function syncAmbient(){
  const paused=ambientAway||document.hidden||!boardVisible||ambientMotion.matches||ambientPreference();
  game.dataset.pictureAmbientPaused=String(paused);
+ if(paused)game.removeAttribute('data-notebook-enter');
 }
 const ambientObserver=new IntersectionObserver(entries=>{
  boardVisible=entries[0].isIntersecting;syncAmbient();
@@ -65,6 +66,7 @@ window.addEventListener('pageshow',()=>{ambientAway=false;syncAmbient()});
 syncAmbient();
 const status=game.querySelector('[role=status]');
 game.dataset.storybookHud='sea-picture';
+if(game.dataset.pictureAmbientPaused==='false')game.setAttribute('data-notebook-enter','');
 status.dataset.hudSurface='';
 const items=[...game.querySelectorAll('[data-item]')],tools=[...game.querySelectorAll('[data-tool]')];
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
