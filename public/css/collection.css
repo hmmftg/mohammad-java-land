@@ -244,8 +244,8 @@ body[data-drawing="collection"]{min-height:100svh;background:#fffaf1;color:#293d
   }
 }
 @keyframes scrapbook-ribbon-wave {
-  0%,100%{opacity:1}
-  45%{opacity:.55}
+  0%,100%{opacity:1;transform:none}
+  45%{opacity:.7;transform:scaleX(.83) skewY(6deg)}
 }
 @media(prefers-reduced-motion:reduce) {
   .collection .drawing-cover::before {animation:none!important}
@@ -344,9 +344,30 @@ body[data-drawing="collection"]{min-height:100svh;background:#fffaf1;color:#293d
  }
 }
 @keyframes gallery-paper-turn {
- 0%,100%{opacity:.75;background-position:0 0}
- 45%{opacity:1;background-position:0 0}
+ 0%{opacity:.75;background-position:150% 0,0 0}
+ 45%{opacity:1}
+ 100%{opacity:.75;background-position:-50% 0,0 0}
 }
+/* Retain the original fixed paper glaze beneath a moving highlight. */
+@media(prefers-reduced-motion:no-preference) {
+ .collection .drawing-card:is(:focus-visible,:active) .drawing-cover::after {
+  background-image:linear-gradient(112deg,transparent 37%,#fff7 49%,transparent 62%),linear-gradient(135deg,#fff6 0%,transparent 34%,transparent 80%,#fff3);
+  background-size:250% 100%,100% 100%;background-repeat:no-repeat;
+ }
+ @media(hover:hover) {
+  .collection .drawing-card:hover .drawing-cover::after {
+   background-image:linear-gradient(112deg,transparent 37%,#fff7 49%,transparent 62%),linear-gradient(135deg,#fff6 0%,transparent 34%,transparent 80%,#fff3);
+   background-size:250% 100%,100% 100%;background-repeat:no-repeat;
+  }
+ }
+ .collection .drawing-cover::before {transform-origin:top left}
+ .collection .drawing-card:is(:focus-visible,:active) .play-label>span {animation:gallery-arrow-glide 700ms ease-out 1}
+ @media(hover:hover) {
+  .collection .drawing-card:hover .play-label>span {animation:gallery-arrow-glide 700ms ease-out 1}
+ }
+}
+@keyframes gallery-arrow-glide {0%,100%{transform:none}45%{transform:translateX(-4px)}}
+
 @media(prefers-reduced-motion:reduce) {
  .collection .drawing-cover::after {animation:none!important;transition-property:none!important}
 }

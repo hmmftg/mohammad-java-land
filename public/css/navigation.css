@@ -155,3 +155,50 @@ body.illustrated[data-drawing="third"] [data-storybook-hud] [data-flow-instructi
   animation:none!important;transition-property:none!important;content:none;
  }
 }
+
+/* Phase 71 continuation: illustrated edge stamps stay painted even when
+   motion is disabled. Local ink, paper and light have separate pivots. */
+.page-arrival-mark {
+ position:absolute;bottom:5px;width:clamp(24px,6.6vw,52px);height:auto;
+ pointer-events:none;user-select:none;z-index:0;overflow:hidden;
+}
+.page-arrival-mark * {pointer-events:none}
+.page-arrival-mark[data-side="left"] {left:6px}
+.page-arrival-mark[data-side="right"] {right:6px}
+[data-picture-game] .page-arrival-mark {
+ top:2px;bottom:auto;width:6%;max-width:60px;z-index:1;
+}
+[data-picture-game] .page-arrival-mark[data-side="left"] {left:1%}
+[data-picture-game] .page-arrival-mark[data-side="right"] {right:1%}
+.page-arrival-fold,.page-arrival-spark {transform-box:fill-box;transform-origin:center}
+.page-arrival-spark {opacity:.72}
+.page-arrival-ink {fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:561px) {
+ body.illustrated[data-drawing="third"] .page-arrival-mark {top:48%;bottom:auto}
+}
+@media(prefers-reduced-motion:no-preference) {
+ [data-notebook-enter] .page-arrival-mark[data-side="right"] {--arrival-delay:0ms}
+ [data-notebook-enter] .page-arrival-mark[data-side="left"] {--arrival-delay:140ms}
+ [data-notebook-enter] .page-arrival-ink {
+  stroke-dasharray:1;animation:arrival-ink 760ms ease-out var(--arrival-delay) both;
+ }
+ [data-notebook-enter] .page-arrival-fold {
+  animation:arrival-fold 980ms cubic-bezier(.2,.7,.25,1) var(--arrival-delay) 1;
+ }
+ [data-notebook-enter] .page-arrival-spark {
+  animation:arrival-spark 940ms ease-in-out calc(var(--arrival-delay) + 300ms) 1;
+ }
+ [data-notebook-enter] .game-nav a[aria-current]::before {
+  content:"";position:absolute;inset:auto 10% 3px;height:2px;border-radius:4px;
+  pointer-events:none;background:#fff2ba;transform-origin:right center;opacity:0;
+  animation:arrival-tab-stitch 820ms ease-out 180ms 1;
+ }
+ [data-notebook-enter] .game-nav a[aria-current="page"]::before {animation-delay:270ms}
+}
+@keyframes arrival-ink {from{stroke-dashoffset:.85;opacity:.5}to{stroke-dashoffset:0;opacity:1}}
+@keyframes arrival-fold {0%,100%{transform:none}30%{transform:translateY(-1px) rotate(-7deg) scale(1.05)}65%{transform:rotate(3deg)}}
+@keyframes arrival-spark {0%,100%{opacity:.72;transform:none}45%{opacity:1;transform:translateY(-2px) scale(1.2)}}
+@keyframes arrival-tab-stitch {0%{transform:scaleX(.05);opacity:0}30%{opacity:.95}100%{transform:scaleX(1);opacity:0}}
+@media(prefers-reduced-motion:reduce) {
+ .page-arrival-mark * {animation:none!important;transition-property:none!important}
+}

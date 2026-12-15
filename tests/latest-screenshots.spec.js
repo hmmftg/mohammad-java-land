@@ -350,18 +350,17 @@ test('record real notebook navigation and paper entrances',{tag:['@screenshots',
  const page=await context.newPage();
  try{
   await page.goto('./collection/');
+  await page.locator('.card-first').focus();
+  await page.waitForTimeout(650);
   await page.locator('.card-first').click();
-  await expect(page.locator('[data-storybook-hud="first"]')).toHaveAttribute('data-notebook-enter','');
-  await page.waitForTimeout(900);
-  await page.locator('[data-nav-game="second"]').click();
-  await expect(page.locator('[data-storybook-hud="second"]')).toHaveAttribute('data-notebook-enter','');
-  await page.waitForTimeout(900);
-  await page.locator('[data-nav-edition="picture"]').click();
-  await expect(page.locator('[data-storybook-hud="sea-picture"]')).toHaveAttribute('data-notebook-enter','');
-  await page.waitForTimeout(900);
-  await page.locator('[data-nav-game="third"]').click();
-  await expect(page.locator('[data-storybook-hud="third"]')).toHaveAttribute('data-notebook-enter','');
-  await page.waitForTimeout(900);
+  for(const [id,next] of [['first','[data-nav-game="second"]'],['second','[data-nav-edition="picture"]'],['sea-picture','[data-nav-game="third"]'],['third',null]]){
+   const root=page.locator('[data-storybook-hud="'+id+'"]');
+   await expect(root).toHaveAttribute('data-notebook-enter','');
+   await expect(root.locator('[data-page-arrival-mark]')).toHaveCount(2);
+   await page.waitForTimeout(1550);
+   await page.screenshot({path:resolve(out,'notebook-entrance-'+id+'-390.png'),animations:'allow'});
+   if(next)await page.locator(next).click();
+  }
   await page.locator('[data-nav-home]').click();
   await expect(page.locator('.drawing-card')).toHaveCount(3);
   await page.waitForTimeout(600);
